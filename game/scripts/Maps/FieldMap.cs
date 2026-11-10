@@ -1,0 +1,121 @@
+using Godot;
+using TallTales.Core.Maps;
+using TallTales.Core.Quests;
+
+namespace TallTales.Game;
+
+/// <summary>
+/// A field map built from a <see cref="MapLayout"/>: a ground layer, then a y-sorted layer holding
+/// upright tiles, entities and the party, so characters pass in front of and behind trees by depth.
+/// Walls run around the edge so nobody can walk off the map.
+/// </summary>
+public partial class FieldMap : Node2D
+{
+    const int Tile = TileKinds.Size;
+
+    static readonly PackedScene NpcScene = GD.Load<PackedScene>("res://scenes/actors/npcs/npc.tscn");
+    static readonly PackedScene SignScene = GD.Load<PackedScene>("res://scenes/actors/npcs/sign.tscn");
+    static readonly PackedScene ChestScene = GD.Load<PackedScene>("res://scenes/actors/npcs/chest.tscn");
+
+    public MapLayout Layout { get; private set; } = null!;
+
+    /// <summary>The y-sorted layer characters go on.</summary>
+    public Node2D Actors { get; private set; } = null!;
+
+    public Rect2I Bounds => new(0, 0, Layout.Width * Tile, Layout.Height * Tile);
+
+    /// <summary>The controlled party member stepped onto an exit. Raised after physics, so it's safe to change maps.</summary>
+    public event Action<MapExit>? ExitReached;
+
+    public event Action<FieldEntity, PartyMember>? EntityInteracted;
+
+    public void Build(MapLayout layout, WorldFlags flags)
+    {
+        Layout = layout;
+        Name = layout.Id;
+
+        var tiles = FieldTileSet.Get();
+        var ground = new TileMapLayer { Name = "Ground", TileSet = tiles };
+        AddChild(ground);
+        Actors = new Node2D { Name = "Actors", YSortEnabled = true };
+        AddChild(Actors);
+        var objects = new TileMapLayer { Name = "Objects", TileSet = tiles, YSortEnabled = true };
+        Actors.AddChild(objects);
+
+        for (var y = 0; y < layout.Height; y++)
+            for (var x = 0; x < layout.Width; x++)
+            {
+                var cell = layout.CellAt(new GridPoint(x, y));
+                ground.SetCell(new Vector2I(x, y), FieldTileSet.SourceId, FieldTileSet.AtlasCoords(cell.Ground));
+                if (cell.Object is { } obj) objects.SetCell(new Vector2I(x, y), FieldTileSet.SourceId, FieldTileSet.AtlasCoords(obj));
+            }
+
+        foreach (var entity in layout.Entities) AddEntity(entity, flags);
+        foreach (var exit in layout.Exits) AddExit(exit);
+        AddEdges();
+    }
+
+    /// <summary>Where a party member's feet go when arriving at a spawn point.</summary>
+    public Vector2 SpawnPosition(string spawn) =>
+        Layout.Spawns.TryGetValue(spawn, out var at)
+            ? new Vector2(at.X * Tile + Tile / 2, at.Y * Tile + Tile - 4)
+            : throw new KeyNotFoundException($"Map '{Layout.Id}' has no spawn '{spawn}'.");
+
+    void AddEntity(MapEntity entity, WorldFlags flags)
+    {
+        var node = (entity.Kind switch
+        {
+            EntityKind.Npc => NpcScene,
+            EntityKind.Sign => SignScene,
+            _ => ChestScene,
+        }).Instantiate<FieldEntity>();
+        node.Name = entity.Id;
+        node.Data = entity;
+        node.Position = new Vector2(entity.At.X * Tile + Tile / 2, entity.At.Y * Tile + Tile - 2);
+        if (node is Chest chest) chest.Opened = flags.Has(EntityInteraction.FlagFor(Layout.Id, entity));
+        node.Interacted += (e, who) => EntityInteracted?.Invoke(e, who);
+        Actors.AddChild(node);
+    }
+
+    void AddExit(MapExit exit)
+    {
+        var size = new Vector2(exit.Width * Tile, exit.Height * Tile);
+        var area = new Area2D
+        {
+            Name = $"ExitTo_{exit.ToMap}",
+            Position = new Vector2(exit.At.X * Tile, exit.At.Y * Tile) + size / 2,
+            CollisionLayer = 0,
+            CollisionMask = PhysicsLayers.Party,
+            Monitorable = false,
+        };
+        area.AddChild(new CollisionShape2D { Shape = new RectangleShape2D { Size = size } });
+        area.BodyEntered += body =>
+        {
+            if (body is PartyMember { IsControlled: true })
+                Callable.From(() => ExitReached?.Invoke(exit)).CallDeferred();
+        };
+        AddChild(area);
+    }
+
+    void AddEdges()
+    {
+        var edges = new StaticBody2D { Name = "Edges", CollisionLayer = PhysicsLayers.World, CollisionMask = 0 };
+        var bounds = Bounds;
+        (Vector2 Normal, Vector2 Point)[] sides =
+        [
+            (Vector2.Down, new Vector2(0, 0)),
+            (Vector2.Up, new Vector2(0, bounds.Size.Y)),
+            (Vector2.Right, new Vector2(0, 0)),
+            (Vector2.Left, new Vector2(bounds.Size.X, 0)),
+        ];
+        foreach (var (normal, point) in sides)
+        {
+            edges.AddChild(new CollisionShape2D
+            {
+                Position = point,
+                Shape = new WorldBoundaryShape2D { Normal = normal },
+            });
+        }
+        AddChild(edges);
+    }
+}

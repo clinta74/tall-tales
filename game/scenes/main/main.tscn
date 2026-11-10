@@ -1,10 +1,29 @@
-[gd_scene format=3]
+[gd_scene load_steps=7 format=3]
 
-[node name="Main" type="Node2D"]
+[ext_resource type="Script" path="res://scripts/GameRoot.cs" id="1_root"]
+[ext_resource type="Script" path="res://scripts/Party/PartyCamera.cs" id="2_camera"]
+[ext_resource type="Script" path="res://scripts/UI/ScreenFade.cs" id="3_fade"]
+[ext_resource type="Script" path="res://scripts/UI/AreaBanner.cs" id="4_banner"]
+[ext_resource type="Script" path="res://scripts/UI/DialogueBox.cs" id="5_dialogue"]
+[ext_resource type="Script" path="res://scripts/UI/PauseMenu.cs" id="6_pause"]
 
-[node name="Placeholder" type="Label" parent="."]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 320.0
-offset_bottom = 40.0
-text = "Tall Tales - scaffold. The tutorial map replaces this in Phase 1."
+[node name="Main" type="Node"]
+script = ExtResource("1_root")
+
+[node name="MapHost" type="Node2D" parent="."]
+
+[node name="PartyCamera" type="Camera2D" parent="."]
+process_callback = 0
+script = ExtResource("2_camera")
+
+[node name="AreaBanner" type="CanvasLayer" parent="."]
+script = ExtResource("4_banner")
+
+[node name="DialogueBox" type="CanvasLayer" parent="."]
+script = ExtResource("5_dialogue")
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("6_pause")
+
+[node name="ScreenFade" type="CanvasLayer" parent="."]
+script = ExtResource("3_fade")

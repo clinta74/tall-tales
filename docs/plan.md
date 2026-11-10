@@ -125,8 +125,12 @@ src/TallTales.Core         plain C#, no Godot references; unit tested
   Legends/                 legend definitions, favour, summon gauge, tech grants
   Quests/                  quest state machines, objectives, flags
   Save/                    save data model and serialization
+  Maps/                    map file format, tile rules, entity interactions, cross-map checks
+  Dialogue/                conversation book
+  Movement/                facing rules
 game/                      Godot project (TallTales.csproj references Core)
-  scripts/Autoload/        singletons: game state, scene router, input mode
+  scripts/GameRoot.cs      main scene: party, camera, map loading and travel, interactions
+  scripts/Autoload/        Controls (input + locks), GameData (maps, dialogue, flags), DevTools
   scripts/Actors/          character body, movement, animation driver
   scripts/Party/           follow trail, leader switching, party controller
   scripts/Combat/          hitbox/hurtbox nodes, damage numbers, enemy brains
@@ -154,23 +158,26 @@ default), nearest-neighbour filtering, pixel snapping. Top-down 2D with 16×16 t
 - [x] Godot 4.7 .NET project, 640×360 pixel-art display settings
 - [x] `TallTales.Core` library + xUnit test project, all in one solution
 - [x] Plan file (this document)
-- [~] Git repo (initialised on `main`) + first commit
+- [x] Git repo on `main` + first commit
 - [x] Builds cleanly, imports and runs headless in Godot
 - [x] `tales.cmd` launcher (works around ".NET: Assemblies not found" from winget's symlink)
 
-### Phase 1: Tutorial map & character control ← **current**
+### Phase 1: Tutorial map & character control ✅
 Goal: walk one character around a small hand-built map with proper collision and camera.
-- [ ] Input map: move (WASD / arrows / left stick), attack, tech, dodge, interact, switch next/prev, menu
-- [ ] Placeholder art: 16×16 tileset (grass, path, trees, water, fence, building) and a 4-direction character sheet
-- [ ] `PlayerCharacter` (CharacterBody2D): 8-way movement, accel/decel, facing, walk/idle animation
-- [ ] Tutorial map scene: TileMapLayers (ground, decor, collision), y-sorting so characters pass behind trees
-- [ ] Camera2D following the steered character, clamped to map bounds, smoothed
-- [ ] Interactables: sign, NPC with a short dialogue, chest
-- [ ] Dialogue box (text that types out, advance/skip, speaker name, portrait slot)
-- [ ] Map exits/transitions (tutorial town ↔ woods) with spawn points
-- [ ] Pause menu shell (resume / quit)
+- [x] Input actions with keyboard and gamepad defaults: move, interact, attack, tech, dodge, switch next/prev, menu (`Controls` autoload)
+- [x] Placeholder art drawn by `tools/PlaceholderArt`: 14-tile field tileset, 5 character sheets (4 facings × 4 walk frames), props
+- [x] `PartyMember` (CharacterBody2D): 8-way movement, accel/decel, 4-way facing that holds steady on diagonals, walk/idle animation
+- [x] Maps are JSON files of tile symbols (`game/data/maps`) built into a ground TileMapLayer and a y-sorted object layer at load time; characters walk behind tree canopies
+- [x] Camera follows the steered character, clamped to the map and centred on small maps, with physics interpolation for smooth motion
+- [x] Interactables: NPCs (turn to face you), signs, chests (open once, remembered); different text the first time vs. after
+- [x] Dialogue box: text types out, interact finishes the line then advances, speaker name, blinking ▼ when a line is done
+- [x] Map exits with fades and spawn points: Crossroads ↔ Whisperpine Woods; area name shown on arrival
+- [x] Pause menu shell (resume / quit)
+- [x] Load-time checks: every map, exit, spawn, conversation and NPC look is checked on startup and in a unit test
+- [x] `DevTools`: scripted input and screenshots (`tales -- --steps=…`) for checking changes without playing by hand
+- [-] Dialogue portrait slot: moved to Phase 9; there are no portraits to show yet
 
-### Phase 2: Party & leader switching
+### Phase 2: Party & leader switching ← **next**
 - [ ] Party model in Core (roster, active 3, leader index) + tests
 - [ ] Followers trail the leader along a breadcrumb path and bunch up when the leader stops
 - [ ] Switch control live (next/prev); camera hand-off; the character you left goes to the AI
@@ -217,7 +224,8 @@ Goal: walk one character around a small hand-built map with proper collision and
 - [ ] Remaining regions and legends from the roster
 
 ### Phase 9: Presentation
-- [ ] Final art direction, character portraits
+- [ ] Final art direction, character portraits (and the portrait slot in the dialogue box)
+- [ ] Pixel font for UI text (the default font blurs at 640×360)
 - [ ] Music and SFX
 - [ ] Title screen, options (rebinding, volume, display)
 - [ ] Export pipeline (Windows build)
@@ -231,6 +239,10 @@ Goal: walk one character around a small hand-built map with proper collision and
 | 2026-11-10 | Real-time combat on the map, no battle transition | Core pillar from the brief |
 | 2026-11-10 | Active party of 3, switchable leader | One lead and two companions on screen; switching is a core pillar |
 | 2026-11-10 | 640×360 base, integer scaling, 16×16 tiles | Pixel-art look that scales cleanly to 1080p/1440p/4K |
+| 2026-11-10 | Maps are text grids in JSON, built into TileMapLayers at runtime | Readable and diffable, checked in Core tests; tile collision comes from one table (`TileKinds.Blocker`). Can switch to painting in the editor later if maps outgrow it |
+| 2026-11-10 | Default input bindings defined in code (`Controls`) | Hand-writing InputEvent objects in `project.godot` is error-prone; any action set in the editor's Input Map wins |
+| 2026-11-10 | Tall things collide only across their base | Characters can walk up behind trees and be hidden by the canopy, the usual top-down depth trick |
+| 2026-11-10 | Interactions flag `talked:`/`opened:` + map/id | The first building block for quests and saves |
 
 ## Open questions
 - Final game name?
@@ -243,3 +255,7 @@ Goal: walk one character around a small hand-built map with proper collision and
 ## Progress log
 - **2026-11-10**: Project scaffolded: folder tree, Godot .NET project, Core + tests, this plan.
   Legend roster widened from the Wikipedia US folklore page.
+- **2026-11-10**: Phase 1 done. Crossroads (Old Hollis, Amos, Tess, two signs, a chest) and
+  Whisperpine Woods (Cordwood Pete, a sign, a chest) are walkable and connected. Checked in the
+  running game with scripted input: movement and collision, talking, first-time vs. repeat
+  dialogue, chest opening, pause, map exit, and walking behind trees. 46 Core tests.

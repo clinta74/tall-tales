@@ -1,0 +1,36 @@
+namespace TallTales.Core.Maps;
+
+/// <summary>
+/// The characters a map's rows are written in. An object tile (a tree, a fence) stands on grass
+/// unless the legend says otherwise, so a map never has to spell out what is underneath.
+/// </summary>
+public static class TileLegend
+{
+    public readonly record struct Cell(TileKind Ground, TileKind? Object)
+    {
+        public bool IsWalkable => Object is null && TileKinds.IsWalkable(Ground);
+    }
+
+    static readonly Dictionary<char, Cell> Cells = new()
+    {
+        ['.'] = new(TileKind.Grass, null),
+        [','] = new(TileKind.Path, null),
+        ['*'] = new(TileKind.Flowers, null),
+        ['~'] = new(TileKind.Water, null),
+        ['='] = new(TileKind.Bridge, null),
+        ['_'] = new(TileKind.Floor, null),
+        ['W'] = new(TileKind.Wall, null),
+        ['R'] = new(TileKind.Roof, null),
+        ['D'] = new(TileKind.Door, null),
+        ['T'] = new(TileKind.Grass, TileKind.Tree),
+        ['b'] = new(TileKind.Grass, TileKind.Bush),
+        ['s'] = new(TileKind.Grass, TileKind.Stump),
+        ['#'] = new(TileKind.Grass, TileKind.Fence),
+        ['o'] = new(TileKind.Grass, TileKind.Rock),
+        ['|'] = new(TileKind.Path, TileKind.Fence),
+    };
+
+    public static bool TryGet(char symbol, out Cell cell) => Cells.TryGetValue(symbol, out cell);
+
+    public static IEnumerable<char> Symbols => Cells.Keys;
+}

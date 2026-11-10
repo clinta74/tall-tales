@@ -1,0 +1,61 @@
+{
+  // Crossroads: the tutorial town.
+  "hollis_intro": [
+    { "speaker": "Old Hollis", "text": "Well now. A fresh face at the Crossroads. Don't get many of those since the roads went strange." },
+    { "speaker": "Old Hollis", "text": "You've heard the stories, I expect. Big Paul and his blue ox. John Henry and his hammer. Pecos Bill riding a cyclone like a mule." },
+    { "speaker": "Old Hollis", "text": "Folks call 'em tall tales. Thing is, every one of 'em is true. The legends are still out there. Just... tired. Forgotten." },
+    { "speaker": "Old Hollis", "text": "Do one of them a good turn and they don't forget it. That's how the old stories get told again." },
+    { "speaker": "Old Hollis", "text": "East road takes you through Whisperpine Woods. Start there. And mind the critters." }
+  ],
+  "hollis_repeat": [
+    { "speaker": "Old Hollis", "text": "East road, through Whisperpine. Walk up to folks and press the interact button if you want a word." }
+  ],
+  "amos_intro": [
+    { "speaker": "Amos", "text": "Can't keep a fence standing lately. Something with antlers and a rabbit's hind legs keeps clearing it." },
+    { "speaker": "Amos", "text": "Jackalope, my granddad called it. Thought he was pulling my leg. Now I've got one pulling my turnips." }
+  ],
+  "amos_repeat": [
+    { "speaker": "Amos", "text": "If you see a rabbit wearing antlers, it's not a rabbit. Don't let it charge you." }
+  ],
+  "tess_intro": [
+    { "speaker": "Tess", "text": "Did you know Paul Bunyan dug this pond? He stepped here once and it filled up with rain." },
+    { "speaker": "Tess", "text": "Grandpa Hollis says I made that up. But look at it. It's foot-shaped. Sort of." }
+  ],
+  "tess_repeat": [
+    { "speaker": "Tess", "text": "When I'm big I'm going north to find him. Paul Bunyan, I mean. You can come if you want." }
+  ],
+  "sign_east": [
+    "EAST: Whisperpine Woods.",
+    "Someone has scratched underneath: \"keep to the path\"."
+  ],
+  "sign_north": [
+    "NORTH ROAD: closed by rockfall.",
+    "Beyond it, faintly painted: \"Northwoods. Bunyan Camp, 300 mi.\""
+  ],
+  "chest_cabin": [
+    "You found a Snake Oil Tonic!",
+    "(It goes in your pack once there is a pack to put it in.)"
+  ],
+  "chest_empty": [
+    "It's empty."
+  ],
+
+  // Whisperpine Woods.
+  "sign_fork": [
+    "WHISPERPINE WOODS. The clearing is east, over the creek.",
+    "Below, in fresher paint: \"Hidebehinds sighted. Don't look back.\""
+  ],
+  "pete_intro": [
+    { "speaker": "Lumberjack", "text": "Hoo! Nearly took you for a hidebehind. Name's Pete. Cordwood Pete." },
+    { "speaker": "Cordwood Pete", "text": "My big brother's Paul. Yes, that Paul. He's gone quiet up at the camp, and he won't come down for anybody." },
+    { "speaker": "Cordwood Pete", "text": "Fearsome critters have been pouring out of these woods ever since. That's no coincidence." },
+    { "speaker": "Cordwood Pete", "text": "North road's blocked for now. When it's clear, you and I are paying him a visit." }
+  ],
+  "pete_repeat": [
+    { "speaker": "Cordwood Pete", "text": "Paul once cut a whole forest in an afternoon. Now he can't be bothered to lift his axe. Something's wrong up there." }
+  ],
+  "chest_clearing": [
+    "You found a Whetstone!",
+    "(It goes in your pack once there is a pack to put it in.)"
+  ]
+}

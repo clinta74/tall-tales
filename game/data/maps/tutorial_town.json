@@ -1,0 +1,49 @@
+{
+  "id": "tutorial_town",
+  "name": "Crossroads",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TT...................oo...................TT",
+    "TT...................,,...................TT",
+    "TT.T.RRRRRR.......T..,,..T..RRRRRR..s.....TT",
+    "TT...RRRRRR.....b....,,.....RRRRRR........TT",
+    "TT...WWWWWW..**......,,.**..WWWWWW...T....TT",
+    "TT...WWDWWW..........,,.....WWWDWW........TT",
+    "TT.....,.............,,........,..........TT",
+    "TT.b...,.............,,..b.....,......b...TT",
+    "TT.....,.............,,........,..........TT",
+    "TT.....,........*....,,........,..........TT",
+    "TT.....,.............,,........,..........TT",
+    "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+    "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+    "TT.......,...........,,...................TT",
+    "TT.......,...........,,...................TT",
+    "TT..#####,#####......,,................TT.TT",
+    "TT..#.........#......,,.....**********....TT",
+    "TT..#.........#......,,.....*~~~~~~~~*....TT",
+    "TT..#.*.......#......,,.....*~~~~~~~~*....TT",
+    "TT..#......*..#....o.,,.....*~~~~~~~~*.b..TT",
+    "TT..#.........#..b...,,.....*~~~~~~~~*....TT",
+    "TT..###########......,,.....*~~~~~~~~*..o.TT",
+    "TT.s.................,,.b...**********....TT",
+    "TT..............T....,,...T...............TT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "spawns": {
+    "start": [21, 16],
+    "from_woods": [40, 13]
+  },
+  "entities": [
+    { "kind": "npc", "id": "hollis", "at": [12, 9], "look": "elder", "dialogue": "hollis_intro", "repeat": "hollis_repeat" },
+    { "kind": "npc", "id": "amos", "at": [8, 20], "look": "farmer", "dialogue": "amos_intro", "repeat": "amos_repeat" },
+    { "kind": "npc", "id": "tess", "at": [27, 21], "look": "kid", "dialogue": "tess_intro", "repeat": "tess_repeat" },
+    { "kind": "sign", "id": "sign_east", "at": [39, 12], "dialogue": "sign_east" },
+    { "kind": "sign", "id": "sign_north", "at": [20, 3], "dialogue": "sign_north" },
+    { "kind": "chest", "id": "chest_cabin", "at": [35, 5], "dialogue": "chest_cabin", "repeat": "chest_empty" }
+  ],
+  "exits": [
+    { "at": [43, 13], "size": [1, 2], "to": "tutorial_woods", "spawn": "from_town" }
+  ]
+}

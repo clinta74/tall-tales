@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/Interaction/Chest.cs" id="1_entity"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/props.png" id="2_props"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(14, 8)
+
+[node name="Chest" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_entity")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("body")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_props")
+centered = false
+offset = Vector2(-8, -14)
+region_enabled = true
+region_rect = Rect2(16, 0, 16, 16)

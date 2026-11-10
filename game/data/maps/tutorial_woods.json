@@ -1,0 +1,47 @@
+{
+  "id": "tutorial_woods",
+  "name": "Whisperpine Woods",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTT*T.T.TTTT.T..TTT.bT~~b.T...*.*.oTT..T.TT*.TTT",
+    "TTT...T...TTTT...T.T.T~~T..T.T.TTTTbT...T*.T.*TT",
+    "TT.T.TT*..T..TTTTT.TT*~~b..T..*.TT.T.To.T..b..TT",
+    "TT....T.T...TT.TTo.*s.~~*..*..T*...T..T*....o.TT",
+    "TTTTT....TT....T.T..T.~~bT....T.TT.T.TbTTT*TbTTT",
+    "TTTT..oT.*............~~.........T...oo.T*....TT",
+    "TTTTb..b.T.T..,,,,,,,,==,,,,,,,,...TT.TTT.s..TTT",
+    "TTTToTT.TbTTb.,,,,,,,,==,,,,,,,,.T...TTT.TTTbTTT",
+    "TT.T.T.T...T..,,......~~......,,.T..TT.T..T.T.TT",
+    "TT.TT..T.T.T..,,....T.~~*TTT..,,..TT.TT..TT.T.TT",
+    "TTTTbTsT..TbT.,,.....T~~T.T.T.,,..**bTob.s..TTTT",
+    "TT............,,.TTTT.~~TTT.T.,,.T*.oTT......TTT",
+    ",,,,,,,,,,,,,,,,...T..~~TTbTT.,,.TTTTTTsTT.T..TT",
+    ",,,,,,,,,,,,,,,,..TT..~~.TTbT.,,..bT*TTT..b..TTT",
+    "TT................T.b.~~T...T.,,.*oTTT.....TT.TT",
+    "TT..TT.T......TT.T.*Tb~~.b.TT.,,.....*.......sTT",
+    "TTT..T...TTT.T..To.TT.~~b.Tb..,,.*..*.*..*....TT",
+    "TTb.T*.ToT*.T.s.TT.T..~~TT.T..,,........*.....TT",
+    "TTToTo..bT....Tb....TT~~...TT.,,,,,,,,,,,,*...TT",
+    "TT..To...TTTTT.TT..T.T~~b.T*b.,,,,,,,,,,,,*...TT",
+    "TT.*T*T.TT*bTs......b.~~TTTb............*.....TT",
+    "TTbTT.T..T.TTbTTTT.Tb.~~sT.T.TT.T.b...........TT",
+    "TTTb.Tbb....TTTo...TT.~~.T..T.TTTTT...*.......TT",
+    "TT..*..b.T..T.TT..T.T.~~*.TT.TTTT.TTT.......TTTT",
+    "TTTTT.T..sT...*T.bbTsT~~T.bT...T.bTbTT.*.T.*T.TT",
+    "TTT...T.Tb..T.T.*.TTTT~~s..Tb.T...T.TTT.TTT.bTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "spawns": {
+    "from_town": [2, 14]
+  },
+  "entities": [
+    { "kind": "sign", "id": "sign_fork", "at": [12, 13], "dialogue": "sign_fork" },
+    { "kind": "npc", "id": "pete", "at": [39, 19], "look": "lumberjack", "dialogue": "pete_intro", "repeat": "pete_repeat" },
+    { "kind": "chest", "id": "chest_clearing", "at": [44, 24], "dialogue": "chest_clearing", "repeat": "chest_empty" }
+  ],
+  "exits": [
+    { "at": [0, 14], "size": [1, 2], "to": "tutorial_town", "spawn": "from_woods" }
+  ]
+}

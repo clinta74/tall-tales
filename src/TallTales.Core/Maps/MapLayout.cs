@@ -1,0 +1,168 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace TallTales.Core.Maps;
+
+public readonly record struct GridPoint(int X, int Y);
+
+public enum EntityKind { Npc, Sign, Chest }
+
+/// <summary>Something on the map the leader can walk up to and interact with.</summary>
+/// <param name="Dialogue">What it says the first time.</param>
+/// <param name="Repeat">What it says after that; null repeats <paramref name="Dialogue"/>.</param>
+/// <param name="Look">Which sprite an NPC uses.</param>
+public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string Dialogue, string? Repeat, string? Look);
+
+/// <summary>A strip of cells that moves the party to another map's spawn point.</summary>
+public sealed record MapExit(GridPoint At, int Width, int Height, string ToMap, string ToSpawn)
+{
+    public bool Contains(GridPoint p) => p.X >= At.X && p.X < At.X + Width && p.Y >= At.Y && p.Y < At.Y + Height;
+}
+
+public sealed class MapFormatException(string message) : Exception(message);
+
+/// <summary>
+/// A field map as authored in <c>game/data/maps/*.json</c>: a grid of tile symbols (see
+/// <see cref="TileLegend"/>), named spawn points, interactable entities and exits. Parsing checks
+/// everything that can be checked inside one file, so a broken map fails on load rather than when
+/// someone walks into it.
+/// </summary>
+public sealed class MapLayout
+{
+    public string Id { get; }
+    public string Name { get; }
+    public int Width { get; }
+    public int Height { get; }
+    public IReadOnlyDictionary<string, GridPoint> Spawns { get; }
+    public IReadOnlyList<MapEntity> Entities { get; }
+    public IReadOnlyList<MapExit> Exits { get; }
+
+    readonly TileLegend.Cell[,] cells;
+
+    MapLayout(string id, string name, TileLegend.Cell[,] cells, IReadOnlyDictionary<string, GridPoint> spawns,
+        IReadOnlyList<MapEntity> entities, IReadOnlyList<MapExit> exits)
+    {
+        Id = id;
+        Name = name;
+        this.cells = cells;
+        Width = cells.GetLength(0);
+        Height = cells.GetLength(1);
+        Spawns = spawns;
+        Entities = entities;
+        Exits = exits;
+    }
+
+    public bool InBounds(GridPoint p) => p.X >= 0 && p.Y >= 0 && p.X < Width && p.Y < Height;
+
+    public TileLegend.Cell CellAt(GridPoint p) => cells[p.X, p.Y];
+
+    public bool IsWalkable(GridPoint p) => InBounds(p) && cells[p.X, p.Y].IsWalkable;
+
+    public static MapLayout Parse(string json)
+    {
+        MapFile file;
+        try
+        {
+            file = JsonSerializer.Deserialize<MapFile>(json, JsonOptions) ?? throw new MapFormatException("Map file is empty.");
+        }
+        catch (JsonException e)
+        {
+            throw new MapFormatException($"Map file isn't valid JSON: {e.Message}");
+        }
+
+        var id = Required(file.Id, "id");
+        if (file.Rows is not { Count: > 0 }) throw new MapFormatException($"Map '{id}' has no rows.");
+
+        var width = file.Rows[0].Length;
+        var cells = new TileLegend.Cell[width, file.Rows.Count];
+        for (var y = 0; y < file.Rows.Count; y++)
+        {
+            var row = file.Rows[y];
+            if (row.Length != width)
+                throw new MapFormatException($"Map '{id}' row {y} is {row.Length} wide; row 0 is {width}.");
+            for (var x = 0; x < width; x++)
+            {
+                if (!TileLegend.TryGet(row[x], out cells[x, y]))
+                    throw new MapFormatException($"Map '{id}' has an unknown tile '{row[x]}' at ({x}, {y}).");
+            }
+        }
+
+        var map = new MapLayout(id, file.Name ?? id, cells,
+            (file.Spawns ?? []).ToDictionary(s => s.Key, s => Point(s.Value, $"spawn '{s.Key}'", id)),
+            (file.Entities ?? []).Select(e => Entity(e, id)).ToList(),
+            (file.Exits ?? []).Select(e => Exit(e, id)).ToList());
+        map.Validate();
+        return map;
+    }
+
+    void Validate()
+    {
+        if (Spawns.Count == 0) throw new MapFormatException($"Map '{Id}' has no spawn points.");
+        foreach (var (name, at) in Spawns)
+        {
+            if (!IsWalkable(at)) throw new MapFormatException($"Map '{Id}' spawn '{name}' at ({at.X}, {at.Y}) isn't on walkable ground.");
+        }
+
+        var ids = new HashSet<string>();
+        foreach (var entity in Entities)
+        {
+            if (!ids.Add(entity.Id)) throw new MapFormatException($"Map '{Id}' has two entities called '{entity.Id}'.");
+            if (!IsWalkable(entity.At))
+                throw new MapFormatException($"Map '{Id}' entity '{entity.Id}' at ({entity.At.X}, {entity.At.Y}) isn't on walkable ground.");
+        }
+
+        foreach (var exit in Exits)
+        {
+            var far = new GridPoint(exit.At.X + exit.Width - 1, exit.At.Y + exit.Height - 1);
+            if (exit.Width < 1 || exit.Height < 1 || !InBounds(exit.At) || !InBounds(far))
+                throw new MapFormatException($"Map '{Id}' exit to '{exit.ToMap}' isn't inside the map.");
+            foreach (var spawn in Spawns.Values)
+            {
+                // Arriving on an exit would bounce the party straight back out.
+                if (exit.Contains(spawn)) throw new MapFormatException($"Map '{Id}' has a spawn point inside its exit to '{exit.ToMap}'.");
+            }
+        }
+    }
+
+    static MapEntity Entity(EntityFile e, string mapId)
+    {
+        var id = Required(e.Id, $"entities[].id in '{mapId}'");
+        var kind = e.Kind?.ToLowerInvariant() switch
+        {
+            "npc" => EntityKind.Npc,
+            "sign" => EntityKind.Sign,
+            "chest" => EntityKind.Chest,
+            _ => throw new MapFormatException($"Map '{mapId}' entity '{id}' has an unknown kind '{e.Kind}'."),
+        };
+        return new MapEntity(kind, id, Point(e.At, $"entity '{id}'", mapId),
+            Required(e.Dialogue, $"dialogue of entity '{id}' in '{mapId}'"), e.Repeat, e.Look);
+    }
+
+    static MapExit Exit(ExitFile e, string mapId)
+    {
+        var to = Required(e.To, $"exits[].to in '{mapId}'");
+        var size = e.Size ?? [1, 1];
+        if (size.Length != 2) throw new MapFormatException($"Map '{mapId}' exit to '{to}' needs a size of [width, height].");
+        return new MapExit(Point(e.At, $"exit to '{to}'", mapId), size[0], size[1], to, Required(e.Spawn, $"spawn of exit to '{to}' in '{mapId}'"));
+    }
+
+    static GridPoint Point(int[]? xy, string what, string mapId) =>
+        xy is [var x, var y] ? new GridPoint(x, y) : throw new MapFormatException($"Map '{mapId}' {what} needs a position of [x, y].");
+
+    static string Required(string? value, string what) =>
+        string.IsNullOrWhiteSpace(value) ? throw new MapFormatException($"Missing {what}.") : value;
+
+    static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        ReadCommentHandling = JsonCommentHandling.Skip,
+        AllowTrailingCommas = true,
+    };
+
+    sealed record MapFile(string? Id, string? Name, List<string>? Rows, Dictionary<string, int[]>? Spawns,
+        List<EntityFile>? Entities, List<ExitFile>? Exits);
+
+    sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look);
+
+    sealed record ExitFile(int[]? At, int[]? Size, string? To, string? Spawn);
+}
