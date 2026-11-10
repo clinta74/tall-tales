@@ -1,5 +1,6 @@
 using TallTales.Core.Dialogue;
 using TallTales.Core.Maps;
+using TallTales.Core.Party;
 using TallTales.Core.Quests;
 
 namespace TallTales.Core.Tests;
@@ -9,6 +10,17 @@ public class WorldTests
     static MapLayout Map(string id, string exits = "[]", string entities = "[]") => MapLayout.Parse($$"""
         { "id": "{{id}}", "rows": ["....", "...."], "spawns": { "start": [1, 1] }, "exits": {{exits}}, "entities": {{entities}} }
         """);
+
+    static CharacterBook Characters()
+    {
+        var book = new CharacterBook();
+        book.Load("""
+            { "lead": { "name": "W", "look": "lead", "hp": 1, "energy": 1 }, "pete": { "name": "P", "look": "lumberjack", "hp": 1, "energy": 1 } }
+            """, "test");
+        return book;
+    }
+
+    static PartyRoster NewParty() => new(Characters().Lead);
 
     static DialogueBook Book(params string[] ids)
     {
@@ -23,7 +35,7 @@ public class WorldTests
         var a = Map("a", """[ { "at": [3, 0], "to": "b", "spawn": "start" } ]""", """[ { "kind": "sign", "id": "s", "at": [0, 0], "dialogue": "read", "repeat": "reread" } ]""");
         var b = Map("b", """[ { "at": [0, 0], "to": "a", "spawn": "start" } ]""");
 
-        Assert.Empty(WorldCheck.Problems([a, b], Book("read", "reread")));
+        Assert.Empty(WorldCheck.Problems([a, b], Book("read", "reread"), Characters()));
     }
 
     [Fact]
@@ -33,7 +45,7 @@ public class WorldTests
             """[ { "kind": "npc", "id": "n", "at": [0, 0], "dialogue": "hi", "repeat": "missing" } ]""");
         var b = Map("b");
 
-        var problems = WorldCheck.Problems([a, b, Map("b")], Book("hi"));
+        var problems = WorldCheck.Problems([a, b, Map("b")], Book("hi"), Characters());
 
         Assert.Contains(problems, p => p.Contains("'nowhere', which doesn't exist"));
         Assert.Contains(problems, p => p.Contains("spawn 'back'"));
@@ -47,11 +59,11 @@ public class WorldTests
         var npc = new MapEntity(EntityKind.Npc, "hollis", new(0, 0), "intro", "again", null);
         var flags = new WorldFlags();
 
-        var first = EntityInteraction.Resolve("town", npc, flags);
+        var first = EntityInteraction.Resolve("town", npc, flags, NewParty());
         Assert.Equal(new InteractionResult("intro", "talked:town/hollis"), first);
 
         flags.Set(first.Flag);
-        Assert.Equal("again", EntityInteraction.Resolve("town", npc, flags).Dialogue);
+        Assert.Equal("again", EntityInteraction.Resolve("town", npc, flags, NewParty()).Dialogue);
     }
 
     [Fact]
@@ -61,7 +73,36 @@ public class WorldTests
         var flags = new WorldFlags();
         flags.Set("opened:town/c");
 
-        Assert.Equal(new InteractionResult("found", "opened:town/c"), EntityInteraction.Resolve("town", chest, flags));
+        Assert.Equal(new InteractionResult("found", "opened:town/c"), EntityInteraction.Resolve("town", chest, flags, NewParty()));
+    }
+
+    [Fact]
+    public void A_joining_npc_joins_once_then_leaves_the_map()
+    {
+        var npc = new MapEntity(EntityKind.Npc, "pete", new(0, 0), "intro", null, "lumberjack", Joins: "pete");
+        var characters = Characters();
+        var party = new PartyRoster(characters.Lead);
+
+        Assert.True(EntityInteraction.IsPresent(npc, party));
+        Assert.Equal("pete", EntityInteraction.Resolve("woods", npc, new WorldFlags(), party).Joins);
+
+        party.Join(characters["pete"]);
+        Assert.False(EntityInteraction.IsPresent(npc, party));
+        Assert.Null(EntityInteraction.Resolve("woods", npc, new WorldFlags(), party).Joins);
+    }
+
+    [Fact]
+    public void Reports_joins_that_are_unknown_or_the_lead()
+    {
+        var a = Map("a", entities: """
+            [ { "kind": "npc", "id": "x", "at": [0, 0], "dialogue": "hi", "joins": "nobody" },
+              { "kind": "npc", "id": "y", "at": [1, 0], "dialogue": "hi", "joins": "lead" } ]
+            """);
+
+        var problems = WorldCheck.Problems([a], Book("hi"), Characters());
+
+        Assert.Contains(problems, p => p.Contains("'nobody', which isn't a character"));
+        Assert.Contains(problems, p => p.Contains("joins as the lead"));
     }
 
     [Fact]
@@ -75,7 +116,7 @@ public class WorldTests
         }
     }
 
-    /// <summary>The maps and dialogue the game actually ships with load and agree with each other.</summary>
+    /// <summary>The maps, dialogue and characters the game actually ships with load and agree with each other.</summary>
     [Fact]
     public void Shipped_game_data_is_consistent()
     {
@@ -84,9 +125,11 @@ public class WorldTests
         foreach (var file in Directory.GetFiles(Path.Combine(data, "dialogue"), "*.json"))
             book.Load(File.ReadAllText(file), Path.GetFileName(file));
         var maps = Directory.GetFiles(Path.Combine(data, "maps"), "*.json").Select(f => MapLayout.Parse(File.ReadAllText(f))).ToList();
+        var characters = new CharacterBook();
+        characters.Load(File.ReadAllText(Path.Combine(data, "characters.json")), "characters.json");
 
         Assert.NotEmpty(maps);
-        Assert.Empty(WorldCheck.Problems(maps, book));
+        Assert.Empty(WorldCheck.Problems(maps, book, characters));
     }
 
     static string RepoRoot()

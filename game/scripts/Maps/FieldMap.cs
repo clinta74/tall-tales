@@ -1,5 +1,6 @@
 using Godot;
 using TallTales.Core.Maps;
+using TallTales.Core.Party;
 using TallTales.Core.Quests;
 
 namespace TallTales.Game;
@@ -29,7 +30,7 @@ public partial class FieldMap : Node2D
 
     public event Action<FieldEntity, PartyMember>? EntityInteracted;
 
-    public void Build(MapLayout layout, WorldFlags flags)
+    public void Build(MapLayout layout, WorldFlags flags, PartyRoster party)
     {
         Layout = layout;
         Name = layout.Id;
@@ -50,7 +51,7 @@ public partial class FieldMap : Node2D
                 if (cell.Object is { } obj) objects.SetCell(new Vector2I(x, y), FieldTileSet.SourceId, FieldTileSet.AtlasCoords(obj));
             }
 
-        foreach (var entity in layout.Entities) AddEntity(entity, flags);
+        foreach (var entity in layout.Entities.Where(e => EntityInteraction.IsPresent(e, party))) AddEntity(entity, flags);
         foreach (var exit in layout.Exits) AddExit(exit);
         AddEdges();
     }
@@ -58,8 +59,11 @@ public partial class FieldMap : Node2D
     /// <summary>Where a party member's feet go when arriving at a spawn point.</summary>
     public Vector2 SpawnPosition(string spawn) =>
         Layout.Spawns.TryGetValue(spawn, out var at)
-            ? new Vector2(at.X * Tile + Tile / 2, at.Y * Tile + Tile - 4)
+            ? StandingSpot(at)
             : throw new KeyNotFoundException($"Map '{Layout.Id}' has no spawn '{spawn}'.");
+
+    /// <summary>Where a character's feet go to stand on a cell.</summary>
+    public static Vector2 StandingSpot(GridPoint cell) => new(cell.X * Tile + Tile / 2, cell.Y * Tile + Tile - 4);
 
     void AddEntity(MapEntity entity, WorldFlags flags)
     {

@@ -17,6 +17,16 @@ public static class Ui
         ContentMarginLeft = 10, ContentMarginRight = 10, ContentMarginTop = 6, ContentMarginBottom = 6,
     };
 
+    /// <summary>A compact window for HUD panels; <paramref name="highlighted"/> gives it a gold frame.</summary>
+    public static StyleBoxFlat SmallWindow(bool highlighted) => new()
+    {
+        BgColor = new Color("1b2448e0"),
+        BorderColor = highlighted ? Accent : new Color("8a90a8"),
+        BorderWidthLeft = 1, BorderWidthTop = 1, BorderWidthRight = 1, BorderWidthBottom = 1,
+        CornerRadiusTopLeft = 2, CornerRadiusTopRight = 2, CornerRadiusBottomLeft = 2, CornerRadiusBottomRight = 2,
+        ContentMarginLeft = 4, ContentMarginRight = 5, ContentMarginTop = 2, ContentMarginBottom = 3,
+    };
+
     public static Label Label(string text = "", int size = 11, Color? color = null)
     {
         var label = new Label { Text = text };

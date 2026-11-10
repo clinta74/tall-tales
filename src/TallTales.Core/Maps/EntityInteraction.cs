@@ -1,10 +1,12 @@
+using TallTales.Core.Party;
 using TallTales.Core.Quests;
 
 namespace TallTales.Core.Maps;
 
 /// <param name="Dialogue">The conversation to show.</param>
 /// <param name="Flag">The world flag that records this entity has been used.</param>
-public readonly record struct InteractionResult(string Dialogue, string Flag);
+/// <param name="Joins">The character who joins the party once the conversation ends, if any.</param>
+public readonly record struct InteractionResult(string Dialogue, string Flag, string? Joins = null);
 
 public static class EntityInteraction
 {
@@ -16,10 +18,14 @@ public static class EntityInteraction
     /// What happens when the leader uses an entity: its first conversation the first time, and its
     /// repeat conversation (if it has one) every time after. Setting the flag is left to the caller.
     /// </summary>
-    public static InteractionResult Resolve(string mapId, MapEntity entity, WorldFlags flags)
+    public static InteractionResult Resolve(string mapId, MapEntity entity, WorldFlags flags, PartyRoster party)
     {
         var flag = FlagFor(mapId, entity);
         var dialogue = flags.Has(flag) && entity.Repeat is { } repeat ? repeat : entity.Dialogue;
-        return new InteractionResult(dialogue, flag);
+        var joins = entity.Joins is { } id && !party.Has(id) ? id : null;
+        return new InteractionResult(dialogue, flag, joins);
     }
+
+    /// <summary>Whether an entity is on its map: NPCs who have joined the party travel with it instead.</summary>
+    public static bool IsPresent(MapEntity entity, PartyRoster party) => entity.Joins is null || !party.Has(entity.Joins);
 }

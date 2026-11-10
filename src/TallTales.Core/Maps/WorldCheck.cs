@@ -1,15 +1,16 @@
 using TallTales.Core.Dialogue;
+using TallTales.Core.Party;
 
 namespace TallTales.Core.Maps;
 
 /// <summary>
 /// Checks that maps and dialogue agree with each other: every exit lands on a real map and spawn,
-/// and every conversation an entity names exists. <see cref="MapLayout.Parse"/> checks each map on
+/// every conversation an entity names exists, and everyone who joins the party is a real character. <see cref="MapLayout.Parse"/> checks each map on
 /// its own; this checks what only shows up with all of them loaded.
 /// </summary>
 public static class WorldCheck
 {
-    public static IReadOnlyList<string> Problems(IReadOnlyCollection<MapLayout> maps, DialogueBook dialogue)
+    public static IReadOnlyList<string> Problems(IReadOnlyCollection<MapLayout> maps, DialogueBook dialogue, CharacterBook characters)
     {
         var problems = new List<string>();
         var byId = new Dictionary<string, MapLayout>();
@@ -34,6 +35,13 @@ public static class WorldCheck
                 {
                     if (id is not null && !dialogue.Contains(id))
                         problems.Add($"Map '{map.Id}' entity '{entity.Id}' uses dialogue '{id}', which doesn't exist.");
+                }
+                if (entity.Joins is { } joins)
+                {
+                    if (!characters.Contains(joins))
+                        problems.Add($"Map '{map.Id}' entity '{entity.Id}' joins as '{joins}', which isn't a character.");
+                    else if (characters[joins].IsLead)
+                        problems.Add($"Map '{map.Id}' entity '{entity.Id}' joins as the lead, who is always in the party.");
                 }
             }
         }

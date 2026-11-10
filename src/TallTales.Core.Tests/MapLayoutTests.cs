@@ -84,6 +84,7 @@ public class MapLayoutTests
     [InlineData("""{ "id": "m", "rows": ["..."], "spawns": { "s": [0, 0] }, "entities": [ { "kind": "npc", "id": "x", "at": [1, 0], "dialogue": "d" }, { "kind": "npc", "id": "x", "at": [2, 0], "dialogue": "d" } ] }""", "two entities called 'x'")]
     [InlineData("""{ "id": "m", "rows": ["..."], "spawns": { "s": [0, 0] }, "exits": [ { "at": [2, 0], "size": [2, 1], "to": "n", "spawn": "s" } ] }""", "isn't inside the map")]
     [InlineData("""{ "id": "m", "rows": ["..."], "spawns": { "s": [0, 0] }, "exits": [ { "at": [0, 0], "to": "n", "spawn": "s" } ] }""", "spawn point inside its exit")]
+    [InlineData("""{ "id": "m", "rows": ["..."], "spawns": { "s": [0, 0] }, "entities": [ { "kind": "chest", "id": "x", "at": [1, 0], "dialogue": "d", "joins": "pete" } ] }""", "only NPCs can")]
     [InlineData("""{ "rows": ["..."], "spawns": { "s": [0, 0] } }""", "Missing id")]
     [InlineData("""{ "id": "m", "rows": [] }""", "has no rows")]
     [InlineData("not json", "isn't valid JSON")]

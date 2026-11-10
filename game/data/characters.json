@@ -1,0 +1,6 @@
+{
+  // Playable characters. "lead" is the protagonist and is always in the party.
+  // hp and energy are placeholders until stats arrive in Phase 3.
+  "lead": { "name": "Wren", "look": "lead", "hp": 120, "energy": 30 },
+  "pete": { "name": "Cordwood Pete", "look": "lumberjack", "hp": 160, "energy": 20 }
+}

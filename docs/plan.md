@@ -177,14 +177,19 @@ Goal: walk one character around a small hand-built map with proper collision and
 - [x] `DevTools`: scripted input and screenshots (`tales -- --steps=…`) for checking changes without playing by hand
 - [-] Dialogue portrait slot: moved to Phase 9; there are no portraits to show yet
 
-### Phase 2: Party & leader switching ← **next**
-- [ ] Party model in Core (roster, active 3, leader index) + tests
-- [ ] Followers trail the leader along a breadcrumb path and bunch up when the leader stops
-- [ ] Switch control live (next/prev); camera hand-off; the character you left goes to the AI
-- [ ] A companion joins in the tutorial (scripted join event)
-- [ ] Party HUD: portraits, HP/energy bars, which character you're steering
+### Phase 2: Party & leader switching ✅
+Goal: a companion joins and walks with you, and you can take control of either of you at any time.
+- [x] Party model in Core: roster, active 3 plus reserve, leader index, switching that skips anyone knocked out, swapping reserve members in (lead always stays on the field) + tests
+- [x] Characters as data (`game/data/characters.json`: name, look, HP, energy), checked on load
+- [x] Followers trail the leader along a breadcrumb path (`Trail` in Core), measured along the path so they go round corners; they close up when the leader stops, and one stuck on a corner is put back on the trail
+- [x] Switch control live (next/prev); the camera glides to the new leader, an arrow flashes over them, and the trail is relaid through where everyone stands so nobody crosses the party
+- [x] A companion joins in the tutorial: talk to Cordwood Pete in Whisperpine Woods and he joins on the spot (`"joins"` on a map NPC); he's gone from the map once he's in the party
+- [x] Party HUD: face, name, HP and energy bars per member; the one you're steering is framed in gold
+- [x] DevTools steps `join:`, `goto:` and `place:` for testing party scenes without walking there
+- [-] The character you leave goes to the AI: for now the AI just follows. Combat AI arrives with Phase 4
+- [-] Swapping reserve members in: the rule is in Core; the menu for it comes with the pause menu screens
 
-### Phase 3: Real-time combat core
+### Phase 3: Real-time combat core ← **next**
 - [ ] Stats & damage formulas in Core + tests
 - [ ] Hitbox/hurtbox components; basic 3-hit attack combo per character
 - [ ] Dodge/guard, invulnerability after a hit, knockback, hit-stop
@@ -243,11 +248,16 @@ Goal: walk one character around a small hand-built map with proper collision and
 | 2026-11-10 | Default input bindings defined in code (`Controls`) | Hand-writing InputEvent objects in `project.godot` is error-prone; any action set in the editor's Input Map wins |
 | 2026-11-10 | Tall things collide only across their base | Characters can walk up behind trees and be hidden by the canopy, the usual top-down depth trick |
 | 2026-11-10 | Interactions flag `talked:`/`opened:` + map/id | The first building block for quests and saves |
+| 2026-11-10 | "Leader" means whoever the player is steering; "lead" means the protagonist | Any active member can lead; the lead character can't leave the field |
+| 2026-11-10 | Followers walk to a spot a set distance back along the leader's breadcrumb trail | Path distance rather than straight-line distance keeps them out of walls on corners; the gap shrinks when the leader stops |
+| 2026-11-10 | Party members don't collide with each other | A switch or a doubling back never jams the party in a corridor |
+| 2026-11-10 | NPCs join through a `"joins"` field on the map entity | One line of data per recruit until the quest system (Phase 6) can drive joins |
 
 ## Open questions
 - Final game name?
 - Who is the lead character, and who are the first companions? (Original characters, or
-  legends' kin, e.g. Slue-Foot Sue?)
+  legends' kin, e.g. Slue-Foot Sue?) The lead is called **Wren** for now, as a placeholder; it's
+  one line in `game/data/characters.json`. Cordwood Pete is the first companion.
 - Should the dodge be a dash, a roll, or a guard button?
 - Art: draw our own pixel art, or start with a CC0 placeholder pack?
 - Gamepad first or keyboard first for the default control layout?
@@ -259,3 +269,8 @@ Goal: walk one character around a small hand-built map with proper collision and
   Whisperpine Woods (Cordwood Pete, a sign, a chest) are walkable and connected. Checked in the
   running game with scripted input: movement and collision, talking, first-time vs. repeat
   dialogue, chest opening, pause, map exit, and walking behind trees. 46 Core tests.
+- **2026-11-10**: Phase 2 done. Cordwood Pete joins after you talk to him in the woods and follows
+  you along your trail; Q/R (or LB/RB) switch who you're steering, with the camera gliding over.
+  Party HUD in the top-left corner. Checked in the running game: joining, the join line, following
+  round corners, closing up on stopping, switching both ways with three members, travelling
+  between maps with the party, and Pete gone from the woods after joining. 63 Core tests.

@@ -10,12 +10,18 @@ namespace TallTales.Game;
 /// <item><c>action:seconds</c> holds an input action that long; a bare <c>action</c> taps it</item>
 /// <item><c>wait:seconds</c> does nothing for that long</item>
 /// <item><c>shot:path</c> saves the screen as a PNG</item>
+/// <item><c>join:character</c> adds a character to the party where the leader stands</item>
+/// <item><c>goto:map/spawn</c> travels straight to a map</item>
+/// <item><c>place:x/y</c> puts the party on a tile of the current map</item>
 /// <item><c>quit</c> exits</item>
 /// </list>
 /// Does nothing without <c>--steps</c>.
 /// </summary>
 public partial class DevTools : Node
 {
+    /// <summary>A step for the game itself to carry out (<c>join</c>, <c>goto</c>): name and argument.</summary>
+    public static event Action<string, string>? Command;
+
     public override void _Ready()
     {
         ProcessMode = ProcessModeEnum.Always;
@@ -27,6 +33,8 @@ public partial class DevTools : Node
     {
         try
         {
+            // Let the main scene finish setting up before the first step.
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             foreach (var step in steps)
             {
                 var (name, arg) = step.IndexOf(':') is var i and > 0 ? (step[..i], step[(i + 1)..]) : (step, null);
@@ -39,6 +47,10 @@ public partial class DevTools : Node
                         await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
                         var error = GetViewport().GetTexture().GetImage().SavePng(arg);
                         GD.Print(error == Error.Ok ? $"[dev] saved {arg}" : $"[dev] couldn't save {arg}: {error}");
+                        break;
+                    case "join" or "goto" or "place":
+                        Command?.Invoke(name, arg ?? "");
+                        await Wait(0.05);
                         break;
                     case "quit":
                         GetTree().Quit();

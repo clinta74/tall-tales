@@ -38,7 +38,7 @@
   },
   "entities": [
     { "kind": "sign", "id": "sign_fork", "at": [12, 13], "dialogue": "sign_fork" },
-    { "kind": "npc", "id": "pete", "at": [39, 19], "look": "lumberjack", "dialogue": "pete_intro", "repeat": "pete_repeat" },
+    { "kind": "npc", "id": "pete", "at": [39, 19], "look": "lumberjack", "dialogue": "pete_intro", "joins": "pete" },
     { "kind": "chest", "id": "chest_clearing", "at": [44, 24], "dialogue": "chest_clearing", "repeat": "chest_empty" }
   ],
   "exits": [

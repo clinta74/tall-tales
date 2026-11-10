@@ -1,0 +1,70 @@
+using System.Text.Json;
+
+namespace TallTales.Core.Party;
+
+/// <summary>A playable character: who they are and what they start with.</summary>
+/// <param name="Look">The character sheet they use, the same sheets NPCs use.</param>
+public sealed record CharacterDef(string Id, string Name, string Look, int MaxHp, int MaxEnergy)
+{
+    public bool IsLead => Id == CharacterBook.LeadId;
+}
+
+/// <summary>
+/// Every playable character, loaded from <c>game/data/characters.json</c>: an object of
+/// id → <c>{"name", "look", "hp", "energy"}</c>. The protagonist is always <see cref="LeadId"/>.
+/// </summary>
+public sealed class CharacterBook
+{
+    public const string LeadId = "lead";
+
+    readonly Dictionary<string, CharacterDef> characters = new();
+
+    public CharacterDef this[string id] =>
+        characters.TryGetValue(id, out var c) ? c : throw new KeyNotFoundException($"No character called '{id}'.");
+
+    public bool Contains(string id) => characters.ContainsKey(id);
+
+    public IEnumerable<CharacterDef> All => characters.Values;
+
+    public CharacterDef Lead => this[LeadId];
+
+    /// <param name="source">Named in errors, usually the file name.</param>
+    public void Load(string json, string source)
+    {
+        JsonDocument doc;
+        try
+        {
+            doc = JsonDocument.Parse(json, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        }
+        catch (JsonException e)
+        {
+            throw new FormatException($"{source}: isn't valid JSON: {e.Message}");
+        }
+
+        using (doc)
+        {
+            if (doc.RootElement.ValueKind != JsonValueKind.Object)
+                throw new FormatException($"{source}: characters file must be an object of id → character.");
+            foreach (var entry in doc.RootElement.EnumerateObject())
+            {
+                var id = entry.Name;
+                if (characters.ContainsKey(id)) throw new FormatException($"{source}: character '{id}' is already defined.");
+                var c = entry.Value;
+                if (c.ValueKind != JsonValueKind.Object) throw new FormatException($"{source}: character '{id}' must be an object.");
+                characters[id] = new CharacterDef(id, Text(c, "name", id, source), Text(c, "look", id, source),
+                    Positive(c, "hp", id, source), Positive(c, "energy", id, source));
+            }
+        }
+        if (!characters.ContainsKey(LeadId)) throw new FormatException($"{source}: there's no '{LeadId}' character.");
+    }
+
+    static string Text(JsonElement c, string name, string id, string source) =>
+        c.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String && v.GetString() is { Length: > 0 } s
+            ? s
+            : throw new FormatException($"{source}: character '{id}' needs a \"{name}\".");
+
+    static int Positive(JsonElement c, string name, string id, string source) =>
+        c.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetInt32(out var n) && n > 0
+            ? n
+            : throw new FormatException($"{source}: character '{id}' needs a whole \"{name}\" above 0.");
+}

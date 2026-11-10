@@ -8,6 +8,8 @@ public partial class Npc : FieldEntity
 {
     CharacterSprite sprite = null!;
 
+    public Facing Facing => sprite.Facing;
+
     public override void _Ready()
     {
         sprite = GetNode<CharacterSprite>("Sprite");

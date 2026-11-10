@@ -49,10 +49,8 @@
     { "speaker": "Lumberjack", "text": "Hoo! Nearly took you for a hidebehind. Name's Pete. Cordwood Pete." },
     { "speaker": "Cordwood Pete", "text": "My big brother's Paul. Yes, that Paul. He's gone quiet up at the camp, and he won't come down for anybody." },
     { "speaker": "Cordwood Pete", "text": "Fearsome critters have been pouring out of these woods ever since. That's no coincidence." },
-    { "speaker": "Cordwood Pete", "text": "North road's blocked for now. When it's clear, you and I are paying him a visit." }
-  ],
-  "pete_repeat": [
-    { "speaker": "Cordwood Pete", "text": "Paul once cut a whole forest in an afternoon. Now he can't be bothered to lift his axe. Something's wrong up there." }
+    { "speaker": "Cordwood Pete", "text": "Paul once cut a whole forest in an afternoon. Now he can't be bothered to lift his axe. Something's wrong up there." },
+    { "speaker": "Cordwood Pete", "text": "North road's blocked for now. Till it's clear, I'm sticking with you. Critters out here are thicker than ticks." }
   ],
   "chest_clearing": [
     "You found a Whetstone!",
