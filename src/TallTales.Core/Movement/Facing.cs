@@ -28,6 +28,10 @@ public static class FacingRules
         return ax > ay ? horizontal : vertical;
     }
 
+    /// <summary>The facing that points most nearly along a direction, for turning to face something.</summary>
+    public static Facing Toward(float x, float y) =>
+        Math.Abs(x) >= Math.Abs(y) ? (x < 0 ? Facing.Left : Facing.Right) : (y < 0 ? Facing.Up : Facing.Down);
+
     /// <summary>One grid step in the direction faced, with y growing downwards.</summary>
     public static (int X, int Y) Step(this Facing facing) => facing switch
     {

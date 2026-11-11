@@ -5,6 +5,15 @@ namespace TallTales.Core.Tests;
 public class FacingTests
 {
     [Theory]
+    [InlineData(5, 1, Facing.Right)]
+    [InlineData(-5, 4, Facing.Left)]
+    [InlineData(1, -5, Facing.Up)]
+    [InlineData(-2, 3, Facing.Down)]
+    [InlineData(3, 3, Facing.Right)]
+    public void Toward_picks_the_axis_the_direction_mostly_runs_along(float x, float y, Facing expected) =>
+        Assert.Equal(expected, FacingRules.Toward(x, y));
+
+    [Theory]
     [InlineData(0f, -1f, Facing.Up)]
     [InlineData(0f, 1f, Facing.Down)]
     [InlineData(-1f, 0f, Facing.Left)]

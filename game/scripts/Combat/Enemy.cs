@@ -1,6 +1,7 @@
 using Godot;
 using TallTales.Core.Combat;
 using TallTales.Core.Movement;
+using TallTales.Core.Tactics;
 using NVector2 = System.Numerics.Vector2;
 
 namespace TallTales.Game;
@@ -22,6 +23,14 @@ public partial class Enemy : Combatant
 
     /// <summary>Who it can go after.</summary>
     public Func<IEnumerable<PartyMember>> Targets { get; set; } = () => [];
+
+    /// <summary>The party member it's going after, if any.</summary>
+    public PartyMember? Target { get; private set; }
+
+    public int Hp => hp;
+
+    /// <summary>How the party's companions see it.</summary>
+    public EnemyView View => new(GetInstanceId(), ToCore(GlobalPosition), hp, Def.MaxHp, mood == EnemyMood.WindUp, Target?.State.Id);
 
     public override int Attack => Def.Attack;
     public override int Defense => Def.Defense;
@@ -66,6 +75,8 @@ public partial class Enemy : Combatant
 
         var target = Targets().Where(m => !m.IsDown && m.IsInsideTree()).MinBy(m => m.GlobalPosition.DistanceSquaredTo(GlobalPosition));
         var intent = brain.Think(new Senses(ToCore(GlobalPosition), ToCore(Home), target is null ? null : ToCore(target.GlobalPosition)), dt);
+        // Only counts as after someone once it has noticed them.
+        Target = intent.Mood is EnemyMood.Idle or EnemyMood.Wander ? null : target;
         if (intent.Mood != mood) Changed(mood, intent.Mood);
 
         var velocity = new Vector2(intent.Velocity.X, intent.Velocity.Y);
@@ -102,6 +113,7 @@ public partial class Enemy : Combatant
         if (hp > 0) return;
 
         brain.Down();
+        Target = null;
         Hitbox.End();
         notice.Visible = false;
         CollisionLayer = 0;

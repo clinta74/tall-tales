@@ -205,13 +205,16 @@ Goal: fight jackalopes in the woods: hit, get hit, dodge, fall, get back up, los
 - [-] Attack animation frames: swings show an arc over the standing sprite until real art (Phase 9)
 - [-] Companions fighting back: they follow (and can be hit) until companion AI in Phase 4
 
-### Phase 4: Companion AI & tactics screen ← **next**
-- [ ] Tactics model in Core (aggression, target priority, support rules, retreat) + tests
-- [ ] AI brain that runs a companion from those settings
-- [ ] Tactics screen UI (per companion, editable in the pause menu and during fights)
-- [ ] Tutorial step that teaches switching and tactics
+### Phase 4: Companion AI & tactics screen ✅
+Goal: companions fight for themselves the way you tell them to, and you can hop between them.
+- [x] Tactics model in Core (`TacticsSettings`): aggression (Reckless / Aggressive / Balanced / Defensive / Passive), target (nearest, weakest, strongest, your target, your attacker), help fallen allies up, fall back at 25% / 50% HP / never; each member has their own, the lead included
+- [x] `CompanionBrain` in Core + tests: dodge a wind-up aimed at them (more often the more defensive), fall back behind the leader when hurt (not when Reckless), help a fallen ally up when no enemy is on top of them, otherwise fight within a range of the leader set by aggression (and a little further for anything coming after them or the leader), sticking with one target; then follow
+- [x] Companions carry out the brain's orders on the field: walk up beside the enemy, face it and swing as many times as their aggression says, dodge sideways, fall back, help up. Whoever you switch away from (Wren included) fights the same way
+- [x] Tactics screen: one member at a time (Q / R to change who), ← / → to change a setting, with a line explaining each value. Opens with T (Back on a gamepad) anywhere, mid-fight included, or from the pause menu; the game waits while it's open
+- [x] Tutorial: after joining, Pete explains switching and the tactics screen (`"afterJoin"` on a joining NPC)
+- [-] Heal and save-energy support rules: need techs and items, so they come with Phases 5 and 7
 
-### Phase 5: Techs & energy
+### Phase 5: Techs & energy ← **next**
 - [ ] Tech definitions as data (cost, cooldown, range, area, effect)
 - [ ] Energy resource, tech slots per character, tech input (quick-select)
 - [ ] First single techs for the lead and the first companion
@@ -264,6 +267,9 @@ Goal: fight jackalopes in the woods: hit, get hit, dodge, fall, get back up, los
 | 2026-11-10 | Party and enemies pass through each other; a lunge stops when it connects | No getting pinned in corridors; knockback separates fighters instead |
 | 2026-11-10 | Enemies come back whenever the party re-enters a map | Simple, and leaves room for grinding; story fights can use flags later |
 | 2026-11-10 | KO'd members are helped up by walking over and pressing interact; campfires heal fully | Revival works before items exist (Phase 7); campfires become save points then |
+| 2026-11-10 | Companions decide in Core from a snapshot (`Situation`) and the game carries out the order | The tactics rules are tested without Godot; the game side only walks, faces and presses buttons |
+| 2026-11-10 | Aggression sets how far from the leader a companion fights, how many swings it throws and how often it dodges | One setting the player can read at a glance changes behaviour in ways you can see |
+| 2026-11-10 | The tactics screen pauses the game and opens straight from the field | Changing plans mid-fight is part of the design; no need to dig through the pause menu |
 
 ## Open questions
 - Final game name?
@@ -290,3 +296,9 @@ Goal: fight jackalopes in the woods: hit, get hit, dodge, fall, get back up, los
   control passing on, helping a fallen ally up, campfire rest, and game over with try again.
   Four jackalopes in Whisperpine Woods. Checked in the running game: noticing, being hit, the
   combo landing 9/9/15, dodging a charge, KO and help-up, resting, wipe and retry. 82 Core tests.
+- **2026-11-10**: Phase 4 done. Companions fight on their own by their tactics; the tactics screen
+  (T, or the pause menu) sets aggression, target, helping up and falling back per member. Pete
+  explains switching and tactics after he joins. Checked in the running game: Pete fighting
+  jackalopes while Wren stands idle, Wren fighting while you steer Pete, Passive Pete staying
+  out of a fight, the screen's controls, and opening it from the field and the pause menu.
+  106 Core tests.

@@ -60,6 +60,11 @@
     "Underneath, in pencil: \"Hit 'em with the attack button. Press it again quick for a combo. When one crouches and shakes, it's about to charge, so dodge.\"",
     "And smaller still: \"If a friend goes down, walk up and help 'em to their feet.\""
   ],
+  "pete_joined": [
+    { "speaker": "Cordwood Pete", "text": "Two of us, then. You can take a turn being me if you like: the switch buttons (Q and R) hand control back and forth, even mid-scrap." },
+    { "speaker": "Cordwood Pete", "text": "Whoever you're not steering fights on their own. Tell us how on the Tactics screen. Press T, or find it in the pause menu." },
+    { "speaker": "Cordwood Pete", "text": "Set me Aggressive and I'll go looking for trouble. Set me Passive and I'll just tag along and keep my head down." }
+  ],
   "chest_clearing": [
     "You found a Whetstone!",
     "(It goes in your pack once there is a pack to put it in.)"

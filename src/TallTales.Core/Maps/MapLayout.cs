@@ -16,7 +16,8 @@ public sealed record EnemySpawn(string Kind, GridPoint At);
 /// <param name="Look">Which sprite an NPC uses.</param>
 /// <param name="Joins">The character an NPC becomes when they join the party after talking; once
 /// they have, they're no longer on the map.</param>
-public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string Dialogue, string? Repeat, string? Look, string? Joins = null);
+/// <param name="AfterJoin">What they say once they've joined, e.g. a tutorial.</param>
+public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string Dialogue, string? Repeat, string? Look, string? Joins = null, string? AfterJoin = null);
 
 /// <summary>A strip of cells that moves the party to another map's spawn point.</summary>
 public sealed record MapExit(GridPoint At, int Width, int Height, string ToMap, string ToSpawn)
@@ -151,8 +152,10 @@ public sealed class MapLayout
         };
         if (e.Joins is not null && kind != EntityKind.Npc)
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can't join the party; only NPCs can.");
+        if (e.AfterJoin is not null && e.Joins is null)
+            throw new MapFormatException($"Map '{mapId}' entity '{id}' has an \"afterJoin\" but doesn't join.");
         return new MapEntity(kind, id, Point(e.At, $"entity '{id}'", mapId),
-            Required(e.Dialogue, $"dialogue of entity '{id}' in '{mapId}'"), e.Repeat, e.Look, e.Joins);
+            Required(e.Dialogue, $"dialogue of entity '{id}' in '{mapId}'"), e.Repeat, e.Look, e.Joins, e.AfterJoin);
     }
 
     static EnemySpawn Enemy(EnemyFile e, string mapId)
@@ -187,7 +190,7 @@ public sealed class MapLayout
 
     sealed record EnemyFile(string? Kind, int[]? At);
 
-    sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look, string? Joins);
+    sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look, string? Joins, string? AfterJoin);
 
     sealed record ExitFile(int[]? At, int[]? Size, string? To, string? Spawn);
 }

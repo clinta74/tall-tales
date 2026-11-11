@@ -43,6 +43,7 @@ public partial class GameRoot : Node
         party.Wiped += () => Run(PartyWiped());
         gameOver.Retry += () => Run(TryAgain());
         GetNode<PartyHud>("PartyHud").Watch(party);
+        GetNode<TacticsScreen>("TacticsScreen").Watch(party);
         DevTools.Command += OnDevCommand;
 
         Run(Travel(StartMap, StartSpawn, Facing.Down, fadeOut: false));
@@ -80,6 +81,8 @@ public partial class GameRoot : Node
         map = new FieldMap();
         map.Build(layout, GameData.Flags, party.Roster, GameData.Enemies);
         foreach (var enemy in map.Enemies) enemy.Targets = () => party.OnField;
+        var enemies = map.Enemies;
+        party.Enemies = () => enemies.Where(e => IsInstanceValid(e));
         map.ExitReached += exit => Run(Travel(exit.ToMap, exit.ToSpawn, FacingFrom(exit, layout)));
         map.EntityInteracted += OnEntityInteracted;
         mapHost.AddChild(map);
@@ -99,12 +102,12 @@ public partial class GameRoot : Node
         dialogue.Open(GameData.Dialogue[result.Dialogue], () =>
         {
             GameData.Flags.Set(result.Flag);
-            if (result.Joins is { } id) Join(GameData.Characters[id], entity);
+            if (result.Joins is { } id) Join(GameData.Characters[id], entity, entity.Data.AfterJoin);
         });
     }
 
     /// <summary>An NPC steps out of the scenery and into the party, right where they stood.</summary>
-    void Join(CharacterDef character, FieldEntity npc)
+    void Join(CharacterDef character, FieldEntity npc, string? afterJoin)
     {
         var facing = npc is Npc person ? person.Facing : Facing.Down;
         var at = npc.Position;
@@ -113,7 +116,9 @@ public partial class GameRoot : Node
         var line = result == JoinResult.Reserve
             ? $"{character.Name} joined the party! (Waiting in reserve.)"
             : $"{character.Name} joined the party!";
-        dialogue.Open([new DialogueLine(null, line)]);
+        var lines = new List<DialogueLine> { new(null, line) };
+        if (afterJoin is not null) lines.AddRange(GameData.Dialogue[afterJoin]);
+        dialogue.Open(lines);
     }
 
     /// <summary>Lets the last one fall, then stops the game and offers to try again.</summary>

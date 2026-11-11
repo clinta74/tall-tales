@@ -54,6 +54,7 @@ The first command opens the editor, and `.\tales --` runs the game.
 | Attack (press again during a swing for a combo) | J | X |
 | Dodge | L / Shift | B |
 | Switch character (previous / next) | Q / R (Tab also goes to next) | LB / RB |
+| Tactics screen (how the others fight) | T | Back / Select |
 | Pause | Esc | Start |
 
 Tech (K / Y) is bound already but does nothing until Phase 5.
@@ -64,7 +65,8 @@ Tech (K / Y) is bound already but does nothing until Phase 5.
   `src/TallTales.Core/Maps/TileLegend.cs`), plus spawn points, entities and exits.
 - **Dialogue:** `game/data/dialogue/*.json`, conversation id → lines.
 - **Characters:** `game/data/characters.json`, playable characters (name, sprite, HP, energy).
-  A map NPC with `"joins": "<character id>"` joins the party after you talk to them.
+  A map NPC with `"joins": "<character id>"` joins the party after you talk to them, then says
+  its `"afterJoin"` conversation if it has one.
 - **Enemies:** `game/data/enemies.json` (stats, speeds, sight, attack timings). Maps place them
   under `"enemies"`; they come back each time the party enters the map.
 - **Campfires:** a map entity of kind `"camp"`; resting there restores the party.

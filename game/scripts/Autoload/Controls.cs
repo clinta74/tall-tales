@@ -30,6 +30,7 @@ public partial class Controls : Node
         Define("dodge", Key(Godot.Key.L), Key(Godot.Key.Shift), Pad(JoyButton.B));
         Define("switch_next", Key(Godot.Key.R), Key(Godot.Key.Tab), Pad(JoyButton.RightShoulder));
         Define("switch_prev", Key(Godot.Key.Q), Pad(JoyButton.LeftShoulder));
+        Define("tactics", Key(Godot.Key.T), Pad(JoyButton.Back));
         Define("menu", Key(Godot.Key.Escape), Pad(JoyButton.Start));
     }
 

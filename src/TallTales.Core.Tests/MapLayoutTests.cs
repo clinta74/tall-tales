@@ -87,6 +87,7 @@ public class MapLayoutTests
     [InlineData("""{ "id": "m", "rows": ["..."], "spawns": { "s": [0, 0] }, "entities": [ { "kind": "chest", "id": "x", "at": [1, 0], "dialogue": "d", "joins": "pete" } ] }""", "only NPCs can")]
     [InlineData("""{ "id": "m", "rows": ["..T"], "spawns": { "s": [0, 0] }, "enemies": [ { "kind": "j", "at": [2, 0] } ] }""", "enemy 'j' at (2, 0)")]
     [InlineData("""{ "id": "m", "rows": ["..."], "spawns": { "s": [0, 0] }, "enemies": [ { "at": [1, 0] } ] }""", "Missing enemies[].kind")]
+    [InlineData("""{ "id": "m", "rows": ["..."], "spawns": { "s": [0, 0] }, "entities": [ { "kind": "npc", "id": "x", "at": [1, 0], "dialogue": "d", "afterJoin": "e" } ] }""", "doesn't join")]
     [InlineData("""{ "rows": ["..."], "spawns": { "s": [0, 0] } }""", "Missing id")]
     [InlineData("""{ "id": "m", "rows": [] }""", "has no rows")]
     [InlineData("not json", "isn't valid JSON")]

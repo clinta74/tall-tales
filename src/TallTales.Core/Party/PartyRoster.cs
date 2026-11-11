@@ -1,3 +1,5 @@
+using TallTales.Core.Tactics;
+
 namespace TallTales.Core.Party;
 
 /// <summary>One character's running state in the party.</summary>
@@ -22,6 +24,9 @@ public sealed class PartyMemberState(CharacterDef def)
     }
 
     public bool IsKnockedOut => hp == 0;
+
+    /// <summary>How they fight when the player isn't steering them.</summary>
+    public TacticsSettings Tactics { get; } = new();
 
     /// <summary>Back to full HP and energy, getting up if knocked out.</summary>
     public void Restore()

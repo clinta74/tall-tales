@@ -1,6 +1,7 @@
 using Godot;
 using TallTales.Core.Movement;
 using TallTales.Core.Party;
+using TallTales.Core.Tactics;
 using NVector2 = System.Numerics.Vector2;
 
 namespace TallTales.Game;
@@ -31,6 +32,9 @@ public partial class PartyController : Node
 
     public PartyRoster Roster { get; private set; } = null!;
 
+    /// <summary>The enemies on the current map still standing, for companions to size up.</summary>
+    public Func<IEnumerable<Enemy>> Enemies { get; set; } = () => [];
+
     /// <summary>Raised when someone joins, falls or gets up, or the leader changes.</summary>
     public event Action? Changed;
 
@@ -39,6 +43,8 @@ public partial class PartyController : Node
 
     readonly Dictionary<string, PartyMember> bodies = new();
     readonly Dictionary<string, double> stuckFor = new();
+    readonly Dictionary<string, CompanionBrain> brains = new();
+    readonly Random random = new();
     readonly Trail trail = new(step: 2, maxLength: 160);
     PartyCamera camera = null!;
     float gap = WalkingGap;
@@ -148,12 +154,15 @@ public partial class PartyController : Node
 
         // Anyone knocked out stays where they fell; the rest close up the line.
         var followers = Roster.Followers.Where(m => !m.IsKnockedOut).ToList();
+        var situation = Situation();
         for (var i = 0; i < followers.Count; i++)
         {
             var body = bodies[followers[i].Id];
             var spot = ToGodot(trail.PointBehind(gap * (i + 1)));
             body.FollowPoint = spot;
-            Unstick(body, spot, delta);
+            var brain = brains.TryGetValue(body.State.Id, out var b) ? b : brains[body.State.Id] = new CompanionBrain(random);
+            body.Command(brain.Decide(situation with { Self = View(body) }, body.State.Tactics));
+            if (body.Order.Kind == OrderKind.Follow) Unstick(body, spot, delta);
         }
     }
 
@@ -169,6 +178,18 @@ public partial class PartyController : Node
         standingFor = 0;
         gap = WalkingGap;
     }
+
+    /// <summary>The fight as the companions see it; each one fills in <see cref="Situation.Self"/>.</summary>
+    Situation Situation()
+    {
+        var leader = View(Leader);
+        var allies = OnField.Select(View).ToList();
+        var enemies = Enemies().Where(e => IsInstanceValid(e) && !e.IsDown).Select(e => e.View).ToList();
+        return new Situation(leader, leader, allies, enemies, Leader.LastStruck?.GetInstanceId());
+    }
+
+    static AllyView View(PartyMember body) =>
+        new(body.State.Id, ToCore(body.GlobalPosition), (float)body.State.Hp / body.State.Def.MaxHp, body.IsDown);
 
     /// <summary>A follower caught on a corner far from its spot is put straight onto it.</summary>
     void Unstick(PartyMember body, Vector2 spot, double delta)

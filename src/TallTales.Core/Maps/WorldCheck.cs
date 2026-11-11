@@ -39,7 +39,7 @@ public static class WorldCheck
 
             foreach (var entity in map.Entities)
             {
-                foreach (var id in new[] { entity.Dialogue, entity.Repeat })
+                foreach (var id in new[] { entity.Dialogue, entity.Repeat, entity.AfterJoin })
                 {
                     if (id is not null && !dialogue.Contains(id))
                         problems.Add($"Map '{map.Id}' entity '{entity.Id}' uses dialogue '{id}', which doesn't exist.");

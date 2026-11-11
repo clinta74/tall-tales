@@ -2,13 +2,15 @@ using Godot;
 using TallTales.Core.Combat;
 using TallTales.Core.Movement;
 using TallTales.Core.Party;
+using TallTales.Core.Tactics;
 
 namespace TallTales.Game;
 
 /// <summary>
 /// A party character on the field. The one the player is steering walks, attacks, dodges, talks
-/// and helps fallen allies up; the others walk to the spot <see cref="PartyController"/> gives them
-/// on the leader's trail (they fight for themselves once companion AI arrives in Phase 4).
+/// and helps fallen allies up. The others carry out the <see cref="CompanionOrder"/> their
+/// <see cref="CompanionBrain"/> gives them each tick: following the leader's trail, fighting,
+/// dodging, falling back, or helping someone up.
 /// </summary>
 public partial class PartyMember : Combatant
 {
@@ -53,6 +55,12 @@ public partial class PartyMember : Combatant
     /// <summary>Where a follower is heading, set each physics tick by the party.</summary>
     public Vector2 FollowPoint { get; set; }
 
+    /// <summary>What this member does while the player isn't steering them.</summary>
+    public CompanionOrder Order { get; private set; } = CompanionOrder.Follow;
+
+    /// <summary>The enemy this member last hit, for companions told to go after the leader's target.</summary>
+    public Enemy? LastStruck => lastStruck is not null && IsInstanceValid(lastStruck) && !lastStruck.IsDown ? lastStruck : null;
+
     public Facing Facing => Sprite.Facing;
 
     /// <summary>Whether the character is actually covering ground, not just pushing against a wall.</summary>
@@ -75,6 +83,11 @@ public partial class PartyMember : Combatant
     double dodging, dodgeCooldown, helping;
     Vector2 dodgeDirection;
     PartyMember? helpingUp;
+    Enemy? lastStruck;
+
+    /// <summary>A dodge the brain asked for, held briefly in case it can't happen this instant (mid-swing, say).</summary>
+    Vector2 dodgeOrder;
+    double dodgeOrderFor;
     LeaderMarker marker = null!;
     SwingEffect swing = null!;
 
@@ -86,7 +99,11 @@ public partial class PartyMember : Combatant
         AddChild(marker);
         swing = new SwingEffect();
         AddChild(swing);
-        Hitbox.Landed += _ => HitStop.Freeze(this, 0.05);
+        Hitbox.Landed += target =>
+        {
+            if (target is Enemy enemy) lastStruck = enemy;
+            HitStop.Freeze(this, IsControlled ? 0.05 : 0.03);
+        };
     }
 
     /// <summary>Free to start something new: not knocked out, stunned, dodging or helping someone up.</summary>
@@ -101,7 +118,9 @@ public partial class PartyMember : Combatant
         var dt = (float)delta;
         TickCombat(dt);
         dodgeCooldown = Math.Max(0, dodgeCooldown - dt);
+        dodgeOrderFor = Math.Max(0, dodgeOrderFor - dt);
         OnCombo(combo.Tick(dt));
+        if (!IsControlled && dodgeOrderFor > 0 && TryDodge(dodgeOrder)) dodgeOrderFor = 0;
 
         if (IsDown || Stunned > 0)
         {
@@ -128,9 +147,11 @@ public partial class PartyMember : Combatant
             Velocity = lunging ? FacingVector * combo.Current!.Lunge : Vector2.Zero;
             MoveAndSlide();
             Sprite.Pose(Facing, walking: false);
+            // A companion keeps the combo going as far as their tactics say.
+            if (!IsControlled && Order.Kind == OrderKind.Attack && combo.Step < Order.ComboLength) OnCombo(combo.Press());
         }
         else if (IsControlled) Steer(dt);
-        else Follow(dt);
+        else Obey(dt);
     }
 
     public override void _Process(double delta)
@@ -149,6 +170,68 @@ public partial class PartyMember : Combatant
 
         var facing = FacingRules.FromMovement(input.X, input.Y, Sprite.Facing);
         Sprite.Pose(facing, walking: input != Vector2.Zero && IsMoving);
+    }
+
+    /// <summary>Takes a new order from the party's brain for this member.</summary>
+    public void Command(CompanionOrder order)
+    {
+        if (order.Kind == OrderKind.Dodge)
+        {
+            dodgeOrder = new Vector2(order.Point.X, order.Point.Y);
+            dodgeOrderFor = 0.3;
+            return;
+        }
+        Order = order;
+    }
+
+    /// <summary>Where the current order points, in Godot terms.</summary>
+    Vector2 OrderPoint => new(Order.Point.X, Order.Point.Y);
+
+    void Obey(float delta)
+    {
+        switch (Order.Kind)
+        {
+            case OrderKind.MoveTo:
+                Walk(OrderPoint, delta);
+                break;
+            case OrderKind.Attack:
+                Velocity = Velocity.MoveToward(Vector2.Zero, Deceleration * delta);
+                MoveAndSlide();
+                Face(OrderPoint - GlobalPosition);
+                OnCombo(combo.Press());
+                break;
+            case OrderKind.HelpUp when GlobalPosition.DistanceTo(OrderPoint) <= ProbeReach + 4:
+                Velocity = Vector2.Zero;
+                Face(OrderPoint - GlobalPosition);
+                TryHelpUp();
+                break;
+            case OrderKind.HelpUp:
+                // Walk up to them from whichever side is nearer.
+                var side = GlobalPosition - OrderPoint;
+                Walk(OrderPoint + (side == Vector2.Zero ? Vector2.Up : side.Normalized()) * ProbeReach, delta);
+                break;
+            default:
+                Follow(delta);
+                break;
+        }
+    }
+
+    /// <summary>Walks straight to a point at full speed, stopping on it.</summary>
+    void Walk(Vector2 point, float delta)
+    {
+        var toward = point - GlobalPosition;
+        var distance = toward.Length();
+        var wanted = distance < Arrived ? Vector2.Zero : toward / distance * Mathf.Min(Speed, distance * CatchUp);
+        Velocity = Velocity.MoveToward(wanted, (wanted == Vector2.Zero ? Deceleration : Acceleration * 2) * delta);
+        MoveAndSlide();
+        var moving = Velocity.LengthSquared() > 100;
+        if (moving) Sprite.Pose(FacingRules.FromMovement(Velocity.X, Velocity.Y, Sprite.Facing), walking: IsMoving);
+        else Sprite.Pose(Sprite.Facing, walking: false);
+    }
+
+    void Face(Vector2 direction)
+    {
+        if (direction != Vector2.Zero) Sprite.Pose(FacingRules.Toward(direction.X, direction.Y), walking: false);
     }
 
     void Follow(float delta)
@@ -178,7 +261,7 @@ public partial class PartyMember : Combatant
         }
         else if (e.IsActionPressed("dodge"))
         {
-            TryDodge();
+            TryDodge(MoveInput);
             GetViewport().SetInputAsHandled();
         }
         else if (e.IsActionPressed("interact") && CanAct && !combo.IsAttacking)
@@ -215,17 +298,19 @@ public partial class PartyMember : Combatant
         return new Rect2(centre - size / 2, size);
     }
 
-    void TryDodge()
+    /// <summary>Dashes in <paramref name="direction"/> (or the way they face, for none) if free to.</summary>
+    /// <returns>Whether they dodged.</returns>
+    bool TryDodge(Vector2 direction)
     {
-        if (!CanAct || dodgeCooldown > 0) return;
-        if (combo.IsAttacking && combo.Phase != SwingPhase.Recover) return;
+        if (!CanAct || dodgeCooldown > 0) return false;
+        if (combo.IsAttacking && combo.Phase != SwingPhase.Recover) return false;
         OnCombo(combo.Cancel());
-        var input = IsControlled ? MoveInput : Vector2.Zero;
-        dodgeDirection = input != Vector2.Zero ? input.Normalized() : FacingVector;
+        dodgeDirection = direction != Vector2.Zero ? direction.Normalized() : FacingVector;
         Sprite.Pose(FacingRules.FromMovement(dodgeDirection.X, dodgeDirection.Y, Facing), walking: true);
         dodging = DodgeTime;
         Invulnerable = Math.Max(Invulnerable, DodgeTime + 0.04);
         dodgeCooldown = DodgeTime + DodgeCooldown;
+        return true;
     }
 
     protected override void LoseHp(int amount) => State.Hp -= amount;
@@ -275,6 +360,8 @@ public partial class PartyMember : Combatant
     {
         Position = position;
         FollowPoint = position;
+        Order = CompanionOrder.Follow;
+        dodgeOrderFor = 0;
         Velocity = Vector2.Zero;
         Knockback = Vector2.Zero;
         OnCombo(combo.Cancel());
