@@ -3,6 +3,7 @@ using TallTales.Core.Combat;
 using TallTales.Core.Movement;
 using TallTales.Core.Party;
 using TallTales.Core.Tactics;
+using TallTales.Core.Techs;
 
 namespace TallTales.Game;
 
@@ -94,7 +95,7 @@ public partial class PartyMember : Combatant
     public override void _Ready()
     {
         base._Ready();
-        if (State is not null) Sprite.Sheet = GD.Load<Texture2D>(CharacterSprite.SheetPath(State.Def.Look));
+        Sprite.Sheet = GD.Load<Texture2D>(CharacterSprite.SheetPath(State.Def.Look));
         marker = new LeaderMarker { Position = new Vector2(0, -27) };
         AddChild(marker);
         swing = new SwingEffect();
@@ -102,12 +103,14 @@ public partial class PartyMember : Combatant
         Hitbox.Landed += target =>
         {
             if (target is Enemy enemy) lastStruck = enemy;
+            // Plain swings that land build energy back up; techs don't.
+            if (casting is null) State.Energy += TechRules.EnergyPerHit;
             HitStop.Freeze(this, IsControlled ? 0.05 : 0.03);
         };
     }
 
-    /// <summary>Free to start something new: not knocked out, stunned, dodging or helping someone up.</summary>
-    bool CanAct => !IsDown && Stunned <= 0 && dodging <= 0 && helping <= 0;
+    /// <summary>Free to start something new: not knocked out, stunned, dodging, using a tech or helping someone up.</summary>
+    bool CanAct => !IsDown && Stunned <= 0 && dodging <= 0 && helping <= 0 && casting is null;
 
     Vector2 FacingVector => Facing.Step() is var (x, y) ? new Vector2(x, y) : Vector2.Down;
 
@@ -119,6 +122,7 @@ public partial class PartyMember : Combatant
         TickCombat(dt);
         dodgeCooldown = Math.Max(0, dodgeCooldown - dt);
         dodgeOrderFor = Math.Max(0, dodgeOrderFor - dt);
+        State.Tick(dt, TechRules.EnergyPerSecond);
         OnCombo(combo.Tick(dt));
         if (!IsControlled && dodgeOrderFor > 0 && TryDodge(dodgeOrder)) dodgeOrderFor = 0;
 
@@ -127,6 +131,7 @@ public partial class PartyMember : Combatant
             Velocity = Knockback;
             MoveAndSlide();
         }
+        else if (casting is not null) CastTick(dt);
         else if (helping > 0)
         {
             helping -= dt;
@@ -199,6 +204,10 @@ public partial class PartyMember : Combatant
                 MoveAndSlide();
                 Face(OrderPoint - GlobalPosition);
                 OnCombo(combo.Press());
+                break;
+            case OrderKind.UseTech when Order.Tech is { } id:
+                Velocity = Vector2.Zero;
+                if (TryTech(GameData.Techs[id], OrderPoint) != TechReadiness.Ready) Follow(delta);
                 break;
             case OrderKind.HelpUp when GlobalPosition.DistanceTo(OrderPoint) <= ProbeReach + 4:
                 Velocity = Vector2.Zero;
@@ -317,6 +326,8 @@ public partial class PartyMember : Combatant
 
     protected override void OnHit(Hit hit, int damage)
     {
+        // A hit breaks off a tech; the energy is gone.
+        EndCast();
         OnCombo(combo.Cancel());
         dodging = 0;
         helping = 0;
@@ -362,6 +373,7 @@ public partial class PartyMember : Combatant
         FollowPoint = position;
         Order = CompanionOrder.Follow;
         dodgeOrderFor = 0;
+        EndCast();
         Velocity = Vector2.Zero;
         Knockback = Vector2.Zero;
         OnCombo(combo.Cancel());

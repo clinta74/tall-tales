@@ -28,11 +28,32 @@ public sealed class PartyMemberState(CharacterDef def)
     /// <summary>How they fight when the player isn't steering them.</summary>
     public TacticsSettings Tactics { get; } = new();
 
+    readonly Dictionary<string, float> cooldowns = new();
+    float regen;
+
+    /// <summary>Seconds until a tech can be used again; 0 when ready.</summary>
+    public float CooldownLeft(string techId) => cooldowns.GetValueOrDefault(techId);
+
+    public void StartCooldown(string techId, float seconds) => cooldowns[techId] = seconds;
+
+    /// <summary>Counts cooldowns down and lets energy trickle back (not while knocked out).</summary>
+    public void Tick(float delta, float energyPerSecond)
+    {
+        foreach (var id in cooldowns.Keys.ToList()) cooldowns[id] = Math.Max(0, cooldowns[id] - delta);
+        if (IsKnockedOut) return;
+        regen += energyPerSecond * delta;
+        var whole = (int)regen;
+        if (whole == 0) return;
+        regen -= whole;
+        Energy += whole;
+    }
+
     /// <summary>Back to full HP and energy, getting up if knocked out.</summary>
     public void Restore()
     {
         hp = Def.MaxHp;
         energy = Def.MaxEnergy;
+        cooldowns.Clear();
     }
 
     /// <summary>Gets a knocked-out member back up with part of their HP.</summary>

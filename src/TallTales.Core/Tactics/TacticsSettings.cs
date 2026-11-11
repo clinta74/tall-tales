@@ -20,6 +20,9 @@ public enum TargetPriority
 /// <summary>When a companion falls back behind the leader.</summary>
 public enum RetreatAt { Never, QuarterHp, HalfHp }
 
+/// <summary>How hurt someone has to be before a companion spends a healing tech on them.</summary>
+public enum HealAt { Never, QuarterHp, HalfHp }
+
 /// <summary>One party member's orders for when the player isn't steering them.</summary>
 public sealed class TacticsSettings
 {
@@ -30,6 +33,19 @@ public sealed class TacticsSettings
     public bool HelpUpAllies { get; set; } = true;
 
     public RetreatAt Retreat { get; set; } = RetreatAt.QuarterHp;
+
+    public HealAt Heal { get; set; } = HealAt.HalfHp;
+
+    /// <summary>Keeps enough energy back for their most expensive combo tech, so it's there when the player calls for it.</summary>
+    public bool SaveForCombos { get; set; }
+
+    /// <summary>The HP fraction at or below which they heal someone; 0 for never.</summary>
+    public float HealFraction => Heal switch
+    {
+        HealAt.QuarterHp => 0.25f,
+        HealAt.HalfHp => 0.5f,
+        _ => 0,
+    };
 
     /// <summary>The HP fraction at or below which they retreat; 0 for never.</summary>
     public float RetreatFraction => Retreat switch
@@ -47,14 +63,15 @@ public sealed class TacticsSettings
 /// <param name="ComboLength">How many swings of the combo they throw before letting up.</param>
 /// <param name="DodgeChance">The chance they dodge an enemy winding up an attack on them.</param>
 /// <param name="Retreats">Whether their retreat setting applies.</param>
-public sealed record AggressionStyle(bool Fights, float EngageRange, float Leash, int ComboLength, double DodgeChance, bool Retreats)
+/// <param name="TechAppetite">How full their energy has to be (as a fraction) before they spend it on an attack tech; above 1 for never.</param>
+public sealed record AggressionStyle(bool Fights, float EngageRange, float Leash, int ComboLength, double DodgeChance, bool Retreats, float TechAppetite)
 {
     public static AggressionStyle For(Aggression aggression) => aggression switch
     {
-        Aggression.Reckless => new(Fights: true, EngageRange: 200, Leash: 260, ComboLength: 3, DodgeChance: 0.1, Retreats: false),
-        Aggression.Aggressive => new(Fights: true, EngageRange: 144, Leash: 192, ComboLength: 3, DodgeChance: 0.35, Retreats: true),
-        Aggression.Balanced => new(Fights: true, EngageRange: 96, Leash: 128, ComboLength: 2, DodgeChance: 0.6, Retreats: true),
-        Aggression.Defensive => new(Fights: true, EngageRange: 48, Leash: 72, ComboLength: 1, DodgeChance: 0.85, Retreats: true),
-        _ => new(Fights: false, EngageRange: 0, Leash: 0, ComboLength: 0, DodgeChance: 0.9, Retreats: true),
+        Aggression.Reckless => new(Fights: true, EngageRange: 200, Leash: 260, ComboLength: 3, DodgeChance: 0.1, Retreats: false, TechAppetite: 0),
+        Aggression.Aggressive => new(Fights: true, EngageRange: 144, Leash: 192, ComboLength: 3, DodgeChance: 0.35, Retreats: true, TechAppetite: 0),
+        Aggression.Balanced => new(Fights: true, EngageRange: 96, Leash: 128, ComboLength: 2, DodgeChance: 0.6, Retreats: true, TechAppetite: 0.5f),
+        Aggression.Defensive => new(Fights: true, EngageRange: 48, Leash: 72, ComboLength: 1, DodgeChance: 0.85, Retreats: true, TechAppetite: 1),
+        _ => new(Fights: false, EngageRange: 0, Leash: 0, ComboLength: 0, DodgeChance: 0.9, Retreats: true, TechAppetite: 2),
     };
 }

@@ -1,0 +1,41 @@
+{
+  // Techs cost energy and have a cooldown (seconds). "users" is one character, or two for a combo
+  // tech. Areas: "around" (circle of "reach" round the user), "front" (box "reach" long and
+  // "width" wide ahead), "between" (band "width" wide between a combo's two users, who must be
+  // within "partnerRange" of each other). Effects: "damage" ("power", "knockback") or "heal"
+  // ("power" is HP restored to the party inside the area). Timings: "windUp", "active", "recover";
+  // "lunge" carries the user forward at that speed while active.
+
+  "whirlwind": {
+    "name": "Whirlwind", "text": "Spin with the blade out, hitting everything around you.",
+    "users": ["lead"], "cost": 8, "cooldown": 3,
+    "effect": "damage", "area": "around", "power": 9, "knockback": 170, "reach": 26,
+    "windUp": 0.12, "active": 0.22, "recover": 0.3
+  },
+  "rally": {
+    "name": "Rally", "text": "A whoop and a holler: you and anyone close by get back 30 HP.",
+    "users": ["lead"], "cost": 10, "cooldown": 8,
+    "effect": "heal", "area": "around", "power": 30, "reach": 56,
+    "windUp": 0.25, "active": 0.05, "recover": 0.3
+  },
+  "timber": {
+    "name": "Timber!", "text": "A slow overhead chop that hits hard and knocks enemies flying.",
+    "users": ["pete"], "cost": 8, "cooldown": 4,
+    "effect": "damage", "area": "front", "power": 18, "knockback": 260, "reach": 30, "width": 24,
+    "windUp": 0.35, "active": 0.1, "recover": 0.4
+  },
+  "log_roll": {
+    "name": "Log Roll", "text": "Barrel forward, bowling over anything in the way.",
+    "users": ["pete"], "cost": 6, "cooldown": 3,
+    "effect": "damage", "area": "front", "power": 9, "knockback": 180, "reach": 16, "width": 20,
+    "windUp": 0.08, "active": 0.25, "recover": 0.25, "lunge": 260
+  },
+
+  // Combo techs.
+  "crosscut": {
+    "name": "Crosscut Saw", "text": "Wren and Pete work a two-man saw between them, cutting through everything in the line.",
+    "users": ["lead", "pete"], "cost": 10, "cooldown": 6,
+    "effect": "damage", "area": "between", "power": 22, "knockback": 150, "width": 16, "partnerRange": 96,
+    "windUp": 0.3, "active": 0.35, "recover": 0.35
+  }
+}

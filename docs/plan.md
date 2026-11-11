@@ -212,15 +212,20 @@ Goal: companions fight for themselves the way you tell them to, and you can hop 
 - [x] Companions carry out the brain's orders on the field: walk up beside the enemy, face it and swing as many times as their aggression says, dodge sideways, fall back, help up. Whoever you switch away from (Wren included) fights the same way
 - [x] Tactics screen: one member at a time (Q / R to change who), ← / → to change a setting, with a line explaining each value. Opens with T (Back on a gamepad) anywhere, mid-fight included, or from the pause menu; the game waits while it's open
 - [x] Tutorial: after joining, Pete explains switching and the tactics screen (`"afterJoin"` on a joining NPC)
-- [-] Heal and save-energy support rules: need techs and items, so they come with Phases 5 and 7
+- [x] Heal and save-energy support rules: added in Phase 5 with techs
 
-### Phase 5: Techs & energy ← **next**
-- [ ] Tech definitions as data (cost, cooldown, range, area, effect)
-- [ ] Energy resource, tech slots per character, tech input (quick-select)
-- [ ] First single techs for the lead and the first companion
-- [ ] Combo techs (2-person) with the proximity + readiness check
+### Phase 5: Techs & energy ✅
+Goal: each character has special moves that cost energy, and two characters can team up on one.
+- [x] Techs as data (`game/data/techs.json`): cost, cooldown, effect (damage or heal), area (around the user, in front, or between two combo partners), power, knockback, reach, width, timings, lunge; `TechBook` in Core checks their shape, and `WorldCheck` that every tech a character knows exists and is theirs
+- [x] Energy: refills 1 per second and 2 for each plain swing that lands; techs spend it; cooldowns per tech; resting clears them
+- [x] Tech slots: each character's known techs listed in `characters.json`; the quick tech menu (K / Y) pauses, lists their techs and combos with costs and why any can't be used yet, and opens on the last one used (so repeating a tech is two presses). A tech picked while the character is busy goes off as soon as they're free
+- [x] First techs: Wren has Whirlwind (hits all round) and Rally (heals everyone nearby); Pete has Timber! (slow, heavy chop) and Log Roll (charging hit)
+- [x] Combo tech: Crosscut Saw (Wren + Pete) hits everything along the line between them. Both have to be standing within 96 px with the energy to spare; both pay, and both are tied up for it
+- [x] Companions use techs: attack techs as their aggression allows (Reckless/Aggressive whenever ready, Balanced from half energy, Defensive only at full, Passive never), healing techs on anyone below their heal line, and can keep a reserve for combo techs. Two new rows on the tactics screen: Healing and Energy
+- [x] Techs break off if the user is hit (the energy is lost)
+- [-] Companions starting combo techs themselves: only the player starts combos for now
 
-### Phase 6: First legend (vertical slice): Paul Bunyan
+### Phase 6: First legend (vertical slice): Paul Bunyan ← **next**
 - [ ] Quest system in Core: objectives, flags, state machine + tests
 - [ ] Paul Bunyan NPC + quest line in the Northwoods edge
 - [ ] Legend gauge + summon input + *Timber!* Great Feat cinematic
@@ -270,6 +275,9 @@ Goal: companions fight for themselves the way you tell them to, and you can hop 
 | 2026-11-10 | Companions decide in Core from a snapshot (`Situation`) and the game carries out the order | The tactics rules are tested without Godot; the game side only walks, faces and presses buttons |
 | 2026-11-10 | Aggression sets how far from the leader a companion fights, how many swings it throws and how often it dodges | One setting the player can read at a glance changes behaviour in ways you can see |
 | 2026-11-10 | The tactics screen pauses the game and opens straight from the field | Changing plans mid-fight is part of the design; no need to dig through the pause menu |
+| 2026-11-10 | Tech menu pauses the game (a quick list rather than a ring) | Readable at 640×360 and works the same on keyboard and pad; techs stay deliberate choices |
+| 2026-11-10 | Energy refills slowly over time and faster from landing plain hits | Rewards fighting in close; techs are a payoff, not the default attack |
+| 2026-11-10 | Combo techs are started by the player; both partners pay and are committed | Keeps combos a deliberate team move; the AI can save energy so the partner is ready |
 
 ## Open questions
 - Final game name?
@@ -302,3 +310,8 @@ Goal: companions fight for themselves the way you tell them to, and you can hop 
   jackalopes while Wren stands idle, Wren fighting while you steer Pete, Passive Pete staying
   out of a fight, the screen's controls, and opening it from the field and the pause menu.
   106 Core tests.
+- **2026-11-10**: Phase 5 done. Techs and energy: Whirlwind and Rally for Wren, Timber! and Log
+  Roll for Pete, and the Crosscut Saw combo between them, from a quick tech menu. Companions spend
+  energy on techs by their tactics and heal whoever drops below their line. Checked in the running
+  game: the menu, the combo hitting two jackalopes, Whirlwind, AI Wren healing a hurt Pete with
+  Rally, and Pete using Timber! and Log Roll on his own. 119 Core tests.

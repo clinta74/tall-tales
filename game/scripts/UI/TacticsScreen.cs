@@ -6,7 +6,8 @@ namespace TallTales.Game;
 
 /// <summary>
 /// Sets how each party member fights while the player isn't steering them: aggression, which
-/// enemy to go for, helping fallen allies up, and when to fall back. Opens from the pause menu or
+/// enemy to go for, helping fallen allies up, when to fall back, when to heal, and whether to save
+/// energy for combo techs. Opens from the pause menu or
 /// straight from the field with the tactics button, mid-fight included; the game waits while it's up.
 /// </summary>
 public partial class TacticsScreen : CanvasLayer
@@ -35,6 +36,19 @@ public partial class TacticsScreen : CanvasLayer
         ("On", "Helps fallen allies to their feet when no enemy is on top of them."),
     ];
 
+    static readonly (string Name, string Says)[] HealText =
+    [
+        ("Never", "Saves healing techs for when you use them yourself."),
+        ("Below 25% HP", "Uses a healing tech on anyone, themselves included, whose HP drops to a quarter."),
+        ("Below 50% HP", "Uses a healing tech on anyone, themselves included, whose HP drops to half."),
+    ];
+
+    static readonly (string Name, string Says)[] SaveText =
+    [
+        ("Spend freely", "Spends energy on techs whenever their fighting style says to."),
+        ("Save for combos", "Keeps enough energy back for a combo tech, so it's ready when you call for one."),
+    ];
+
     static readonly (string Name, string Says)[] RetreatText =
     [
         ("Never", "Keeps fighting however hurt."),
@@ -45,7 +59,7 @@ public partial class TacticsScreen : CanvasLayer
     ColorRect shade = null!;
     Label who = null!;
     Label says = null!;
-    CycleButton aggression = null!, target = null!, helpUp = null!, retreat = null!;
+    CycleButton aggression = null!, target = null!, helpUp = null!, retreat = null!, heal = null!, save = null!;
     PartyController? party;
     int member;
     bool pausedHere;
@@ -89,6 +103,8 @@ public partial class TacticsScreen : CanvasLayer
         target = Row(grid, "Target", TargetText, (t, i) => t.Target = (TargetPriority)i);
         helpUp = Row(grid, "Fallen allies", HelpText, (t, i) => t.HelpUpAllies = i == 1);
         retreat = Row(grid, "Fall back", RetreatText, (t, i) => t.Retreat = (RetreatAt)i);
+        heal = Row(grid, "Healing", HealText, (t, i) => t.Heal = (HealAt)i);
+        save = Row(grid, "Energy", SaveText, (t, i) => t.SaveForCombos = i == 1);
 
         says = Ui.Label("", 10, Ui.Text);
         says.AutowrapMode = TextServer.AutowrapMode.WordSmart;
@@ -165,6 +181,8 @@ public partial class TacticsScreen : CanvasLayer
         target.Index = (int)t.Target;
         helpUp.Index = t.HelpUpAllies ? 1 : 0;
         retreat.Index = (int)t.Retreat;
+        heal.Index = (int)t.Heal;
+        save.Index = t.SaveForCombos ? 1 : 0;
         Describe();
     }
 
@@ -175,6 +193,8 @@ public partial class TacticsScreen : CanvasLayer
             focused == target ? TargetText[target.Index].Says :
             focused == helpUp ? HelpText[helpUp.Index].Says :
             focused == retreat ? RetreatText[retreat.Index].Says :
+            focused == heal ? HealText[heal.Index].Says :
+            focused == save ? SaveText[save.Index].Says :
             AggressionText[aggression.Index].Says;
     }
 

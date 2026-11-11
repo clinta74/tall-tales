@@ -1,0 +1,126 @@
+using Godot;
+using TallTales.Core.Combat;
+using TallTales.Core.Movement;
+using TallTales.Core.Techs;
+
+namespace TallTales.Game;
+
+/// <summary>Techs: winding up, the effect going off (a hit area or a heal), and recovering.</summary>
+public partial class PartyMember
+{
+    /// <summary>Everyone on the field, for heals that reach the whole party nearby.</summary>
+    public Func<IEnumerable<PartyMember>> Allies { get; set; } = () => [];
+
+    /// <summary>The tech being performed, if any.</summary>
+    public TechDef? Casting => casting;
+
+    /// <summary>Free to start a tech: as free as for anything else, or in the recovery after a swing.</summary>
+    public bool CanStartTech => CanAct && (!combo.IsAttacking || combo.Phase == SwingPhase.Recover);
+
+    TechDef? casting;
+    double castTime;
+    bool castLive, castDone, castLeads;
+    PartyMember? castPartner;
+
+    /// <summary>
+    /// Starts a tech whose energy has already been paid. <paramref name="partner"/> is the other
+    /// half of a combo; only the one who <paramref name="leads"/> sets off its effect.
+    /// </summary>
+    public void Cast(TechDef tech, Vector2 aim, PartyMember? partner = null, bool leads = true)
+    {
+        OnCombo(combo.Cancel());
+        dodging = 0;
+        helping = 0;
+        helpingUp = null;
+        casting = tech;
+        castTime = 0;
+        castLive = castDone = false;
+        castLeads = leads;
+        castPartner = partner;
+        Velocity = Vector2.Zero;
+        var toward = (partner?.GlobalPosition ?? aim) - GlobalPosition;
+        if (toward.LengthSquared() > 1) Sprite.Pose(FacingRules.Toward(toward.X, toward.Y), walking: false);
+        Sprite.Flash(0.05);
+    }
+
+    /// <summary>Spends the energy and starts a tech of their own, if it's ready.</summary>
+    public TechReadiness TryTech(TechDef tech, Vector2 aim)
+    {
+        var readiness = TechRules.Check(State, tech);
+        if (readiness != TechReadiness.Ready || !CanStartTech) return readiness;
+        TechRules.Spend(State, tech);
+        Cast(tech, aim);
+        return readiness;
+    }
+
+    void CastTick(float delta)
+    {
+        var tech = casting!;
+        castTime += delta;
+        if (!castLive && castTime >= tech.WindUp)
+        {
+            castLive = true;
+            if (castLeads) GoOff(tech);
+        }
+        if (castLive && !castDone && castTime >= tech.WindUp + tech.Active)
+        {
+            castDone = true;
+            Hitbox.End();
+        }
+        Velocity = castLive && !castDone && tech.Lunge > 0 ? FacingVector * tech.Lunge : Vector2.Zero;
+        MoveAndSlide();
+        Sprite.Pose(Facing, walking: Velocity != Vector2.Zero);
+        if (castTime >= tech.Duration) EndCast();
+    }
+
+    void GoOff(TechDef tech)
+    {
+        var chest = new Vector2(0, -7);
+        if (tech.Effect == TechEffect.Heal)
+        {
+            foreach (var ally in Allies().Where(a => !a.IsDown && a.GlobalPosition.DistanceTo(GlobalPosition) <= tech.Reach))
+                ally.Heal(tech.Power);
+            TechFlash.Ring(GetParent(), GlobalPosition, tech.Reach, heal: true, 0.6);
+            return;
+        }
+
+        Hit Hitting(Vector2 from) => new(tech.Power, Attack, tech.Knockback, from);
+        switch (tech.Area)
+        {
+            case TechArea.Around:
+                Hitbox.Begin(new CircleShape2D { Radius = tech.Reach }, new Transform2D(0, chest), () => Hitting(GlobalPosition));
+                TechFlash.Ring(GetParent(), GlobalPosition, tech.Reach, heal: false, tech.Active + 0.1);
+                break;
+            case TechArea.Front:
+                var size = FacingVector.X != 0 ? new Vector2(tech.Reach, tech.Width) : new Vector2(tech.Width, tech.Reach);
+                Hitbox.Begin(new RectangleShape2D { Size = size }, new Transform2D(0, chest + FacingVector * (tech.Reach / 2 + 4)), () => Hitting(GlobalPosition));
+                swing.Play(FacingVector, tech.Active + 0.15, heavy: true, reach: Math.Max(16, tech.Reach * 0.7f));
+                break;
+            case TechArea.Between when castPartner is { } partner && IsInstanceValid(partner):
+                var span = partner.GlobalPosition - GlobalPosition;
+                var band = new RectangleShape2D { Size = new Vector2(span.Length() + 12, tech.Width) };
+                Hitbox.Begin(band, new Transform2D(span.Angle(), chest + span / 2), () => Hitting(GlobalPosition + span / 2));
+                TechFlash.Saw(GetParent(), GlobalPosition, partner.GlobalPosition, tech.Active + 0.1);
+                break;
+        }
+    }
+
+    void Heal(int amount)
+    {
+        var before = State.Hp;
+        State.Hp += amount;
+        if (State.Hp > before)
+            DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -20), $"+{State.Hp - before}", DamageNumber.Healed);
+    }
+
+    /// <summary>Stops a tech early (or normally at its end), freeing a combo partner too.</summary>
+    void EndCast()
+    {
+        if (casting is null) return;
+        casting = null;
+        Hitbox.End();
+        var partner = castPartner;
+        castPartner = null;
+        if (partner is not null && IsInstanceValid(partner) && partner.castPartner == this) partner.EndCast();
+    }
+}

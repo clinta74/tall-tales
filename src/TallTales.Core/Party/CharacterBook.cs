@@ -6,14 +6,18 @@ namespace TallTales.Core.Party;
 /// <param name="Look">The character sheet they use, the same sheets NPCs use.</param>
 /// <param name="Attack">How hard they hit; see <see cref="Combat.Damage"/>.</param>
 /// <param name="Defense">How well they take a hit.</param>
-public sealed record CharacterDef(string Id, string Name, string Look, int MaxHp, int MaxEnergy, int Attack = 10, int Defense = 5)
+/// <param name="Techs">The techs they know, in menu order (combo techs aren't listed here).</param>
+public sealed record CharacterDef(string Id, string Name, string Look, int MaxHp, int MaxEnergy, int Attack = 10, int Defense = 5,
+    IReadOnlyList<string>? Techs = null)
 {
     public bool IsLead => Id == CharacterBook.LeadId;
+
+    public IReadOnlyList<string> Techs { get; init; } = Techs ?? [];
 }
 
 /// <summary>
 /// Every playable character, loaded from <c>game/data/characters.json</c>: an object of
-/// id → <c>{"name", "look", "hp", "energy", "attack", "defense"}</c>. The protagonist is always <see cref="LeadId"/>.
+/// id → <c>{"name", "look", "hp", "energy", "attack", "defense", "techs"}</c> (techs optional). The protagonist is always <see cref="LeadId"/>.
 /// </summary>
 public sealed class CharacterBook
 {
@@ -55,10 +59,18 @@ public sealed class CharacterBook
                 if (c.ValueKind != JsonValueKind.Object) throw new FormatException($"{source}: character '{id}' must be an object.");
                 characters[id] = new CharacterDef(id, Text(c, "name", id, source), Text(c, "look", id, source),
                     Positive(c, "hp", id, source), Positive(c, "energy", id, source),
-                    Positive(c, "attack", id, source), Positive(c, "defense", id, source));
+                    Positive(c, "attack", id, source), Positive(c, "defense", id, source), Techs(c, id, source));
             }
         }
         if (!characters.ContainsKey(LeadId)) throw new FormatException($"{source}: there's no '{LeadId}' character.");
+    }
+
+    static List<string> Techs(JsonElement c, string id, string source)
+    {
+        if (!c.TryGetProperty("techs", out var v)) return [];
+        if (v.ValueKind != JsonValueKind.Array || v.EnumerateArray().Any(t => t.ValueKind != JsonValueKind.String))
+            throw new FormatException($"{source}: character '{id}' \"techs\" must be a list of tech ids.");
+        return v.EnumerateArray().Select(t => t.GetString()!).ToList();
     }
 
     static string Text(JsonElement c, string name, string id, string source) =>

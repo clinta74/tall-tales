@@ -2,6 +2,7 @@ using Godot;
 using TallTales.Core.Movement;
 using TallTales.Core.Party;
 using TallTales.Core.Tactics;
+using TallTales.Core.Techs;
 using NVector2 = System.Numerics.Vector2;
 
 namespace TallTales.Game;
@@ -104,6 +105,76 @@ public partial class PartyController : Node
         return result;
     }
 
+    /// <summary>A tech in someone's menu and whether it can be used right now.</summary>
+    public readonly record struct TechChoice(TechDef Tech, TechReadiness Readiness, string? Reason);
+
+    /// <summary>A member's own techs, then the combos they can do with whoever else is on the field.</summary>
+    public IReadOnlyList<TechChoice> TechChoices(PartyMember user)
+    {
+        var state = user.State;
+        var own = state.Def.Techs.Select(id => GameData.Techs[id])
+            .Select(t => Choice(t, TechRules.Check(state, t), state.CooldownLeft(t.Id), null));
+        var combos = GameData.Techs.CombosFor(state.Id)
+            .Where(c => c.Users.All(Roster.Has))
+            .Select(c =>
+            {
+                var partner = Partner(user, c);
+                var readiness = TechRules.CheckCombo(state, partner?.State, c, partner is null ? float.MaxValue : partner.GlobalPosition.DistanceTo(user.GlobalPosition));
+                var partnerName = GameData.Characters[c.Users.First(u => u != state.Id)].Name;
+                return Choice(c, readiness, state.CooldownLeft(c.Id), partnerName);
+            });
+        return own.Concat(combos).ToList();
+
+        static TechChoice Choice(TechDef tech, TechReadiness readiness, float cooldown, string? partner) =>
+            new(tech, readiness, TechRules.Describe(readiness, cooldown, partner));
+    }
+
+    /// <summary>A tech picked while its user was busy (stunned, mid-swing), used as soon as they're free.</summary>
+    (PartyMember User, TechDef Tech, double For)? pendingTech;
+
+    /// <summary>Uses a tech now if the user is free, or as soon as they are within half a second.</summary>
+    public void QueueTech(PartyMember user, TechDef tech)
+    {
+        if (user.CanStartTech) UseTech(user, tech);
+        else pendingTech = (user, tech, 0.6);
+    }
+
+    /// <summary>Uses a tech (paying for it), with the partner joining in for a combo.</summary>
+    public TechReadiness UseTech(PartyMember user, TechDef tech)
+    {
+        var aim = user.GlobalPosition + FacingStep(user) * 16;
+        if (!tech.IsCombo) return user.TryTech(tech, aim);
+
+        var partner = Partner(user, tech);
+        var readiness = TechRules.CheckCombo(user.State, partner?.State, tech, partner is null ? float.MaxValue : partner.GlobalPosition.DistanceTo(user.GlobalPosition));
+        if (readiness != TechReadiness.Ready || !user.CanStartTech) return readiness;
+        TechRules.Spend(user.State, tech);
+        TechRules.Spend(partner!.State, tech);
+        user.Cast(tech, partner.GlobalPosition, partner, leads: true);
+        partner.Cast(tech, user.GlobalPosition, user, leads: false);
+        return readiness;
+    }
+
+    /// <summary>The other half of a combo, if they're on the field.</summary>
+    PartyMember? Partner(PartyMember user, TechDef combo)
+    {
+        var id = combo.Users.FirstOrDefault(u => u != user.State.Id);
+        return OnField.FirstOrDefault(b => b.State.Id == id);
+    }
+
+    static Vector2 FacingStep(PartyMember member) => member.Facing.Step() is var (x, y) ? new Vector2(x, y) : Vector2.Down;
+
+    /// <summary>A companion's techs as their brain weighs them.</summary>
+    TechKit Kit(PartyMember body)
+    {
+        var state = body.State;
+        var techs = state.Def.Techs.Select(id => GameData.Techs[id])
+            .Select(t => new TechOption(t, body.CanStartTech && TechRules.Check(state, t) == TechReadiness.Ready))
+            .ToList();
+        var reserve = GameData.Techs.CombosFor(state.Id).Where(c => c.Users.All(Roster.Has)).Select(c => c.Cost).DefaultIfEmpty(0).Max();
+        return new TechKit(state.Energy, state.Def.MaxEnergy, reserve, techs);
+    }
+
     public bool Switch(int step)
     {
         var from = Leader;
@@ -147,6 +218,16 @@ public partial class PartyController : Node
     {
         if (Roster is null || !Leader.IsInsideTree()) return;
 
+        if (pendingTech is { } pending)
+        {
+            pendingTech = pending.For > delta ? pending with { For = pending.For - delta } : null;
+            if (!pending.User.IsDown && pending.User.CanStartTech)
+            {
+                UseTech(pending.User, pending.Tech);
+                pendingTech = null;
+            }
+        }
+
         trail.Record(ToCore(Leader.GlobalPosition));
         standingFor = Leader.IsMoving ? 0 : standingFor + delta;
         var targetGap = standingFor > SettleDelay ? StandingGap : WalkingGap;
@@ -161,7 +242,7 @@ public partial class PartyController : Node
             var spot = ToGodot(trail.PointBehind(gap * (i + 1)));
             body.FollowPoint = spot;
             var brain = brains.TryGetValue(body.State.Id, out var b) ? b : brains[body.State.Id] = new CompanionBrain(random);
-            body.Command(brain.Decide(situation with { Self = View(body) }, body.State.Tactics));
+            body.Command(brain.Decide(situation with { Self = View(body) }, body.State.Tactics, Kit(body)));
             if (body.Order.Kind == OrderKind.Follow) Unstick(body, spot, delta);
         }
     }
@@ -208,6 +289,7 @@ public partial class PartyController : Node
         body = MemberScene.Instantiate<PartyMember>();
         body.Name = member.Id;
         body.State = member;
+        body.Allies = () => OnField;
         body.Fell += OnFell;
         body.Rose += _ => Changed?.Invoke();
         bodies[member.Id] = body;

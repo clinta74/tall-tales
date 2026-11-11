@@ -9,7 +9,6 @@ namespace TallTales.Game;
 public partial class Hitbox : Area2D
 {
     readonly HashSet<Hurtbox> struck = new();
-    RectangleShape2D rect = null!;
     CollisionShape2D shape = null!;
     Func<Hit>? hit;
 
@@ -21,17 +20,20 @@ public partial class Hitbox : Area2D
     public static Hitbox Create(uint targets)
     {
         var box = new Hitbox { Name = "Hitbox", CollisionLayer = 0, CollisionMask = targets, Monitorable = false, Monitoring = true };
-        box.rect = new RectangleShape2D { Size = Vector2.One };
-        box.shape = new CollisionShape2D { Shape = box.rect };
+        box.shape = new CollisionShape2D { Shape = new RectangleShape2D { Size = Vector2.One } };
         box.AddChild(box.shape);
         return box;
     }
 
     /// <summary>Starts a swing covering <paramref name="area"/> (relative to the owner), hitting with whatever <paramref name="making"/> returns at the moment of contact.</summary>
-    public void Begin(Rect2 area, Func<Hit> making)
+    public void Begin(Rect2 area, Func<Hit> making) =>
+        Begin(new RectangleShape2D { Size = area.Size }, new Transform2D(0, area.GetCenter()), making);
+
+    /// <summary>Starts a swing with any shape, placed (and turned) by <paramref name="transform"/> relative to the owner.</summary>
+    public void Begin(Shape2D area, Transform2D transform, Func<Hit> making)
     {
-        rect.Size = area.Size;
-        shape.Position = area.GetCenter();
+        shape.Shape = area;
+        shape.Transform = transform;
         hit = making;
         struck.Clear();
     }

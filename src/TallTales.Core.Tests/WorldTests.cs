@@ -3,6 +3,7 @@ using TallTales.Core.Dialogue;
 using TallTales.Core.Maps;
 using TallTales.Core.Party;
 using TallTales.Core.Quests;
+using TallTales.Core.Techs;
 
 namespace TallTales.Core.Tests;
 
@@ -46,7 +47,7 @@ public class WorldTests
         var a = Map("a", """[ { "at": [3, 0], "to": "b", "spawn": "start" } ]""", """[ { "kind": "sign", "id": "s", "at": [0, 0], "dialogue": "read", "repeat": "reread" } ]""");
         var b = Map("b", """[ { "at": [0, 0], "to": "a", "spawn": "start" } ]""");
 
-        Assert.Empty(WorldCheck.Problems([a, b], Book("read", "reread"), Characters(), Enemies()));
+        Assert.Empty(WorldCheck.Problems([a, b], Book("read", "reread"), Characters(), Enemies(), new TechBook()));
     }
 
     [Fact]
@@ -56,7 +57,7 @@ public class WorldTests
             """[ { "kind": "npc", "id": "n", "at": [0, 0], "dialogue": "hi", "repeat": "missing" } ]""");
         var b = Map("b");
 
-        var problems = WorldCheck.Problems([a, b, Map("b")], Book("hi"), Characters(), Enemies());
+        var problems = WorldCheck.Problems([a, b, Map("b")], Book("hi"), Characters(), Enemies(), new TechBook());
 
         Assert.Contains(problems, p => p.Contains("'nowhere', which doesn't exist"));
         Assert.Contains(problems, p => p.Contains("spawn 'back'"));
@@ -110,7 +111,7 @@ public class WorldTests
               { "kind": "npc", "id": "y", "at": [1, 0], "dialogue": "hi", "joins": "lead" } ]
             """);
 
-        var problems = WorldCheck.Problems([a], Book("hi"), Characters(), Enemies());
+        var problems = WorldCheck.Problems([a], Book("hi"), Characters(), Enemies(), new TechBook());
 
         Assert.Contains(problems, p => p.Contains("'nobody', which isn't a character"));
         Assert.Contains(problems, p => p.Contains("joins as the lead"));
@@ -125,12 +126,34 @@ public class WorldTests
               "enemies": [ { "kind": "jackalope", "at": [1, 0] }, { "kind": "dragon", "at": [2, 0] } ] }
             """);
 
-        var problems = WorldCheck.Problems([a], Book("hi"), Characters(), Enemies());
+        var problems = WorldCheck.Problems([a], Book("hi"), Characters(), Enemies(), new TechBook());
 
         Assert.Equal(2, a.Enemies.Count);
         Assert.Single(problems);
         Assert.Contains("'dragon'", problems[0]);
         Assert.True(EntityInteraction.Resolve("a", a.Entities[0], new WorldFlags(), NewParty()).Rests);
+    }
+
+    [Fact]
+    public void Reports_techs_that_are_missing_or_not_theirs()
+    {
+        var techs = new TechBook();
+        techs.Load("""
+            { "chop": { "name": "C", "text": "t", "users": ["pete"], "cost": 1, "cooldown": 1, "effect": "damage", "area": "around",
+                        "power": 1, "reach": 9, "windUp": 0, "active": 0.1, "recover": 0 },
+              "zap": { "name": "Z", "text": "t", "users": ["nobody"], "cost": 1, "cooldown": 1, "effect": "damage", "area": "around",
+                       "power": 1, "reach": 9, "windUp": 0, "active": 0.1, "recover": 0 } }
+            """, "test");
+        var characters = new CharacterBook();
+        characters.Load("""
+            { "lead": { "name": "W", "look": "lead", "hp": 1, "energy": 1, "attack": 1, "defense": 1, "techs": ["chop", "nope"] } }
+            """, "test");
+
+        var problems = WorldCheck.Problems([], Book(), characters, Enemies(), techs);
+
+        Assert.Contains(problems, p => p.Contains("'nope', which doesn't exist"));
+        Assert.Contains(problems, p => p.Contains("'chop', which isn't one of theirs"));
+        Assert.Contains(problems, p => p.Contains("'nobody', which isn't a character"));
     }
 
     [Fact]
@@ -144,7 +167,7 @@ public class WorldTests
         }
     }
 
-    /// <summary>The maps, dialogue, characters and enemies the game actually ships with load and agree with each other.</summary>
+    /// <summary>The maps, dialogue, characters, enemies and techs the game actually ships with load and agree with each other.</summary>
     [Fact]
     public void Shipped_game_data_is_consistent()
     {
@@ -157,9 +180,11 @@ public class WorldTests
         characters.Load(File.ReadAllText(Path.Combine(data, "characters.json")), "characters.json");
         var enemies = new EnemyBook();
         enemies.Load(File.ReadAllText(Path.Combine(data, "enemies.json")), "enemies.json");
+        var techs = new TechBook();
+        techs.Load(File.ReadAllText(Path.Combine(data, "techs.json")), "techs.json");
 
         Assert.NotEmpty(maps);
-        Assert.Empty(WorldCheck.Problems(maps, book, characters, enemies));
+        Assert.Empty(WorldCheck.Problems(maps, book, characters, enemies, techs));
     }
 
     static string RepoRoot()

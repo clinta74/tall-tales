@@ -44,6 +44,7 @@ public partial class GameRoot : Node
         gameOver.Retry += () => Run(TryAgain());
         GetNode<PartyHud>("PartyHud").Watch(party);
         GetNode<TacticsScreen>("TacticsScreen").Watch(party);
+        GetNode<TechMenu>("TechMenu").Watch(party);
         DevTools.Command += OnDevCommand;
 
         Run(Travel(StartMap, StartSpawn, Facing.Down, fadeOut: false));
@@ -159,6 +160,10 @@ public partial class GameRoot : Node
                 break;
             case "ko" when party.OnField.FirstOrDefault(m => m.State.Id == arg) is { } member:
                 member.TakeHit(new Hit(9999, 999, 0, member.GlobalPosition));
+                break;
+            case "hurt" when arg.Split('/') is [var id, var amount] && int.TryParse(amount, out var hp) &&
+                             party.OnField.FirstOrDefault(m => m.State.Id == id) is { } hurt:
+                hurt.State.Hp -= hp;
                 break;
             case "wipe":
                 foreach (var member in party.OnField) member.TakeHit(new Hit(9999, 999, 0, member.GlobalPosition));
