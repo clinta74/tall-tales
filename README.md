@@ -50,11 +50,13 @@ The first command opens the editor, and `.\tales --` runs the game.
 | Action | Keyboard | Gamepad |
 |---|---|---|
 | Move | WASD / arrow keys | Left stick / d-pad |
-| Talk, read, open, advance text | E / Enter / Space | A |
+| Talk, read, open, advance text; help a fallen ally up | E / Enter / Space | A |
+| Attack (press again during a swing for a combo) | J | X |
+| Dodge | L / Shift | B |
 | Switch character (previous / next) | Q / R (Tab also goes to next) | LB / RB |
 | Pause | Esc | Start |
 
-Attack (J), tech (K) and dodge (L/Shift) are bound already but do nothing until later phases.
+Tech (K / Y) is bound already but does nothing until Phase 5.
 
 ## Content
 
@@ -63,6 +65,9 @@ Attack (J), tech (K) and dodge (L/Shift) are bound already but do nothing until 
 - **Dialogue:** `game/data/dialogue/*.json`, conversation id → lines.
 - **Characters:** `game/data/characters.json`, playable characters (name, sprite, HP, energy).
   A map NPC with `"joins": "<character id>"` joins the party after you talk to them.
+- **Enemies:** `game/data/enemies.json` (stats, speeds, sight, attack timings). Maps place them
+  under `"enemies"`; they come back each time the party enters the map.
+- **Campfires:** a map entity of kind `"camp"`; resting there restores the party.
 - Broken references (an exit to a missing map, an unknown conversation or character) are reported at launch
   and fail the `Shipped_game_data_is_consistent` test.
 
@@ -76,7 +81,7 @@ dotnet run --project tools/PlaceholderArt -- game/assets
 
 Drive the game with scripted input and take screenshots. Steps are `action:seconds` (hold),
 `action` (tap), `wait:seconds`, `shot:path.png`, `join:character`, `goto:map/spawn`,
-`place:x/y` (put the party on a tile) and `quit`:
+`place:x/y` (put the party on a tile), `ko:character`, `wipe` and `quit`:
 
 ```bash
 .\tales -- --steps=wait:1,move_right:1,interact,wait:1,shot:C:/temp/shot.png,quit

@@ -1,0 +1,10 @@
+{
+  // Fearsome critters. Distances are in pixels (a tile is 16), speeds in pixels per second,
+  // times in seconds. windUp, attackTime and recover are optional (0.5, 0.3, 0.8).
+  "jackalope": {
+    "name": "Jackalope", "look": "jackalope",
+    "hp": 40, "attack": 9, "defense": 4, "power": 8,
+    "speed": 40, "chaseSpeed": 72, "sight": 88, "attackRange": 40, "attackSpeed": 210,
+    "windUp": 0.55, "attackTime": 0.28, "recover": 0.9
+  }
+}

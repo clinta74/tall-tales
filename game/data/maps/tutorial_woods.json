@@ -37,11 +37,19 @@
     "from_town": [2, 14]
   },
   "entities": [
+    { "kind": "camp", "id": "camp_entrance", "at": [6, 16], "dialogue": "camp_rest" },
     { "kind": "sign", "id": "sign_fork", "at": [12, 13], "dialogue": "sign_fork" },
+    { "kind": "sign", "id": "sign_critters", "at": [20, 10], "dialogue": "sign_critters" },
     { "kind": "npc", "id": "pete", "at": [39, 19], "look": "lumberjack", "dialogue": "pete_intro", "joins": "pete" },
     { "kind": "chest", "id": "chest_clearing", "at": [44, 24], "dialogue": "chest_clearing", "repeat": "chest_empty" }
   ],
   "exits": [
     { "at": [0, 14], "size": [1, 2], "to": "tutorial_town", "spawn": "from_woods" }
+  ],
+  "enemies": [
+    { "kind": "jackalope", "at": [26, 7] },
+    { "kind": "jackalope", "at": [28, 10] },
+    { "kind": "jackalope", "at": [36, 18] },
+    { "kind": "jackalope", "at": [43, 17] }
   ]
 }

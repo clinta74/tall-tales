@@ -1,24 +1,33 @@
 using Godot;
+using TallTales.Core.Combat;
 using TallTales.Core.Movement;
 using TallTales.Core.Party;
 
 namespace TallTales.Game;
 
 /// <summary>
-/// A party character on the field. The one the player is steering reads movement and interact
-/// input; the others walk to the spot <see cref="PartyController"/> gives them on the leader's
-/// trail (combat AI takes over from following in later phases).
+/// A party character on the field. The one the player is steering walks, attacks, dodges, talks
+/// and helps fallen allies up; the others walk to the spot <see cref="PartyController"/> gives them
+/// on the leader's trail (they fight for themselves once companion AI arrives in Phase 4).
 /// </summary>
-public partial class PartyMember : CharacterBody2D
+public partial class PartyMember : Combatant
 {
     /// <summary>How far ahead of the feet the interact probe reaches, in pixels.</summary>
-    const float Reach = 12;
+    const float ProbeReach = 12;
 
     /// <summary>A follower this close to its spot stops rather than shuffling on the spot.</summary>
     const float Arrived = 1.5f;
 
     /// <summary>How hard a follower closes the gap to its spot: speed per pixel of distance.</summary>
     const float CatchUp = 14;
+
+    const float DodgeSpeed = 230;
+    const double DodgeTime = 0.18;
+    const double DodgeCooldown = 0.3;
+    const double HurtStun = 0.25;
+    const double HurtInvulnerable = 0.9;
+    const double HelpTime = 0.6;
+    const float HelpUpHp = 0.25f;
 
     [Export] public float Speed { get; set; } = 88;
     [Export] public float Acceleration { get; set; } = 900;
@@ -44,39 +53,102 @@ public partial class PartyMember : CharacterBody2D
     /// <summary>Where a follower is heading, set each physics tick by the party.</summary>
     public Vector2 FollowPoint { get; set; }
 
-    public Facing Facing => sprite.Facing;
+    public Facing Facing => Sprite.Facing;
 
     /// <summary>Whether the character is actually covering ground, not just pushing against a wall.</summary>
     public bool IsMoving => GetRealVelocity().LengthSquared() > 4;
 
-    CharacterSprite sprite = null!;
-    LeaderMarker? marker;
+    public override int Attack => State.Def.Attack;
+    public override int Defense => State.Def.Defense;
+    public override bool IsDown => State.IsKnockedOut;
+    protected override uint HurtLayer => PhysicsLayers.PartyHurt;
+    protected override uint TargetLayer => PhysicsLayers.EnemyHurt;
+    protected override Color DamageColor => DamageNumber.Taken;
+
+    /// <summary>Knocked out.</summary>
+    public event Action<PartyMember>? Fell;
+
+    /// <summary>Back on their feet.</summary>
+    public event Action<PartyMember>? Rose;
+
+    readonly AttackCombo combo = new(AttackCombo.Basic);
+    double dodging, dodgeCooldown, helping;
+    Vector2 dodgeDirection;
+    PartyMember? helpingUp;
+    LeaderMarker marker = null!;
+    SwingEffect swing = null!;
 
     public override void _Ready()
     {
-        sprite = GetNode<CharacterSprite>("Sprite");
-        if (State is not null) sprite.Sheet = GD.Load<Texture2D>(CharacterSprite.SheetPath(State.Def.Look));
+        base._Ready();
+        if (State is not null) Sprite.Sheet = GD.Load<Texture2D>(CharacterSprite.SheetPath(State.Def.Look));
         marker = new LeaderMarker { Position = new Vector2(0, -27) };
         AddChild(marker);
+        swing = new SwingEffect();
+        AddChild(swing);
+        Hitbox.Landed += _ => HitStop.Freeze(this, 0.05);
     }
+
+    /// <summary>Free to start something new: not knocked out, stunned, dodging or helping someone up.</summary>
+    bool CanAct => !IsDown && Stunned <= 0 && dodging <= 0 && helping <= 0;
+
+    Vector2 FacingVector => Facing.Step() is var (x, y) ? new Vector2(x, y) : Vector2.Down;
+
+    static Vector2 MoveInput => Input.GetVector("move_left", "move_right", "move_up", "move_down");
 
     public override void _PhysicsProcess(double delta)
     {
-        if (IsControlled) Steer((float)delta);
-        else Follow((float)delta);
+        var dt = (float)delta;
+        TickCombat(dt);
+        dodgeCooldown = Math.Max(0, dodgeCooldown - dt);
+        OnCombo(combo.Tick(dt));
+
+        if (IsDown || Stunned > 0)
+        {
+            Velocity = Knockback;
+            MoveAndSlide();
+        }
+        else if (helping > 0)
+        {
+            helping -= dt;
+            Velocity = Vector2.Zero;
+            if (helping <= 0) FinishHelpingUp();
+        }
+        else if (dodging > 0)
+        {
+            dodging -= dt;
+            Velocity = dodgeDirection * DodgeSpeed;
+            MoveAndSlide();
+            Sprite.Pose(Facing, walking: true);
+        }
+        else if (combo.IsAttacking)
+        {
+            // Each swing carries the attacker forward a little until it connects.
+            var lunging = combo.Phase is SwingPhase.WindUp or SwingPhase.Active;
+            Velocity = lunging ? FacingVector * combo.Current!.Lunge : Vector2.Zero;
+            MoveAndSlide();
+            Sprite.Pose(Facing, walking: false);
+        }
+        else if (IsControlled) Steer(dt);
+        else Follow(dt);
+    }
+
+    public override void _Process(double delta)
+    {
+        // Flicker while invulnerable after a hit; see-through while dodging.
+        var blinking = Invulnerable > 0 && dodging <= 0 && !IsDown && Time.GetTicksMsec() / 70 % 2 == 0;
+        Sprite.SelfModulate = new Color(1, 1, 1, dodging > 0 ? 0.55f : blinking ? 0.3f : 1);
     }
 
     void Steer(float delta)
     {
-        var input = !Controls.IsLocked
-            ? Input.GetVector("move_left", "move_right", "move_up", "move_down")
-            : Vector2.Zero;
+        var input = !Controls.IsLocked ? MoveInput : Vector2.Zero;
         var rate = input == Vector2.Zero ? Deceleration : Acceleration;
         Velocity = Velocity.MoveToward(input * Speed, rate * delta);
         MoveAndSlide();
 
-        var facing = FacingRules.FromMovement(input.X, input.Y, sprite.Facing);
-        sprite.Pose(facing, walking: input != Vector2.Zero && IsMoving);
+        var facing = FacingRules.FromMovement(input.X, input.Y, Sprite.Facing);
+        Sprite.Pose(facing, walking: input != Vector2.Zero && IsMoving);
     }
 
     void Follow(float delta)
@@ -91,14 +163,111 @@ public partial class PartyMember : CharacterBody2D
         MoveAndSlide();
 
         var moving = Velocity.LengthSquared() > 100;
-        var facing = moving ? FacingRules.FromMovement(Velocity.X, Velocity.Y, sprite.Facing) : sprite.Facing;
-        sprite.Pose(facing, walking: moving && IsMoving);
+        var facing = moving ? FacingRules.FromMovement(Velocity.X, Velocity.Y, Sprite.Facing) : Sprite.Facing;
+        Sprite.Pose(facing, walking: moving && IsMoving);
     }
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (!IsControlled || Controls.IsLocked || !e.IsActionPressed("interact")) return;
-        if (TryInteract()) GetViewport().SetInputAsHandled();
+        if (!IsControlled || Controls.IsLocked || IsDown) return;
+
+        if (e.IsActionPressed("attack"))
+        {
+            if (CanAct) OnCombo(combo.Press());
+            GetViewport().SetInputAsHandled();
+        }
+        else if (e.IsActionPressed("dodge"))
+        {
+            TryDodge();
+            GetViewport().SetInputAsHandled();
+        }
+        else if (e.IsActionPressed("interact") && CanAct && !combo.IsAttacking)
+        {
+            if (TryHelpUp() || TryInteract()) GetViewport().SetInputAsHandled();
+        }
+    }
+
+    void OnCombo(ComboEvent events)
+    {
+        if (events.HasFlag(ComboEvent.HitEnded)) Hitbox.End();
+        if (events.HasFlag(ComboEvent.SwingStarted) && IsControlled)
+        {
+            // Each swing can be aimed with the stick.
+            var aim = MoveInput;
+            if (aim != Vector2.Zero) Sprite.Pose(FacingRules.FromMovement(aim.X, aim.Y, Facing), walking: false);
+        }
+        if (events.HasFlag(ComboEvent.HitStarted) && combo.Current is { } step)
+        {
+            var heavy = combo.Step == combo.Steps.Count;
+            Hitbox.Begin(SwingArea(FacingVector, heavy), () => new Hit(step.Power, Attack, step.Knockback, GlobalPosition));
+            swing.Play(FacingVector, step.Active + 0.12, heavy);
+        }
+    }
+
+    /// <summary>The area a swing covers: in front, about chest height, a little bigger for the heavy swing.</summary>
+    static Rect2 SwingArea(Vector2 direction, bool heavy)
+    {
+        // Wide across the way the character faces, shallower along it.
+        var across = heavy ? 24f : 20f;
+        var along = heavy ? 18f : 14f;
+        var size = direction.X != 0 ? new Vector2(along, across) : new Vector2(across, along);
+        var centre = new Vector2(0, -7) + direction * (heavy ? 13 : 11);
+        return new Rect2(centre - size / 2, size);
+    }
+
+    void TryDodge()
+    {
+        if (!CanAct || dodgeCooldown > 0) return;
+        if (combo.IsAttacking && combo.Phase != SwingPhase.Recover) return;
+        OnCombo(combo.Cancel());
+        var input = IsControlled ? MoveInput : Vector2.Zero;
+        dodgeDirection = input != Vector2.Zero ? input.Normalized() : FacingVector;
+        Sprite.Pose(FacingRules.FromMovement(dodgeDirection.X, dodgeDirection.Y, Facing), walking: true);
+        dodging = DodgeTime;
+        Invulnerable = Math.Max(Invulnerable, DodgeTime + 0.04);
+        dodgeCooldown = DodgeTime + DodgeCooldown;
+    }
+
+    protected override void LoseHp(int amount) => State.Hp -= amount;
+
+    protected override void OnHit(Hit hit, int damage)
+    {
+        OnCombo(combo.Cancel());
+        dodging = 0;
+        helping = 0;
+        helpingUp = null;
+        Stunned = HurtStun;
+        Invulnerable = HurtInvulnerable;
+        HitStop.Freeze(this, 0.07);
+        if (!State.IsKnockedOut) return;
+        Invulnerable = 0;
+        Sprite.Down = true;
+        Fell?.Invoke(this);
+    }
+
+    /// <summary>Gets a knocked-out member back up with part of their HP.</summary>
+    public void HelpUp(float fraction)
+    {
+        if (!State.Revive(fraction)) return;
+        StandUp();
+        DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -20), $"+{State.Hp}", DamageNumber.Healed);
+    }
+
+    /// <summary>Full HP and energy, back on their feet if down.</summary>
+    public void Restore()
+    {
+        var wasDown = State.IsKnockedOut;
+        State.Restore();
+        if (wasDown) StandUp();
+    }
+
+    void StandUp()
+    {
+        Sprite.Down = false;
+        Stunned = 0;
+        Knockback = Vector2.Zero;
+        Invulnerable = 1;
+        Rose?.Invoke(this);
     }
 
     /// <summary>Puts the character down at a spot, standing still and facing a direction.</summary>
@@ -107,28 +276,54 @@ public partial class PartyMember : CharacterBody2D
         Position = position;
         FollowPoint = position;
         Velocity = Vector2.Zero;
+        Knockback = Vector2.Zero;
+        OnCombo(combo.Cancel());
+        dodging = 0;
+        helping = 0;
         ResetPhysicsInterpolation();
-        sprite.Pose(facing, walking: false);
+        Sprite.Pose(facing, walking: false);
+    }
+
+    bool TryHelpUp()
+    {
+        foreach (var body in Probe(PhysicsLayers.Party))
+        {
+            if (body is not PartyMember { IsDown: true } ally || ally == this) continue;
+            helpingUp = ally;
+            helping = HelpTime;
+            return true;
+        }
+        return false;
+    }
+
+    void FinishHelpingUp()
+    {
+        if (helpingUp is { } ally && IsInstanceValid(ally)) ally.HelpUp(HelpUpHp);
+        helpingUp = null;
     }
 
     bool TryInteract()
     {
-        var (x, y) = Facing.Step();
-        var query = new PhysicsShapeQueryParameters2D
+        foreach (var body in Probe(PhysicsLayers.Props))
         {
-            Shape = new CircleShape2D { Radius = 5 },
-            Transform = new Transform2D(0, GlobalPosition + new Vector2(x, y) * Reach + new Vector2(0, -3)),
-            CollisionMask = PhysicsLayers.Props,
-            CollideWithBodies = true,
-        };
-        foreach (var hit in GetWorld2D().DirectSpaceState.IntersectShape(query, 4))
-        {
-            if (hit["collider"].As<GodotObject>() is FieldEntity entity)
-            {
-                entity.Interact(this);
-                return true;
-            }
+            if (body is not FieldEntity entity) continue;
+            entity.Interact(this);
+            return true;
         }
         return false;
+    }
+
+    /// <summary>Bodies on <paramref name="layer"/> just in front of the character's feet.</summary>
+    IEnumerable<GodotObject> Probe(uint layer)
+    {
+        var query = new PhysicsShapeQueryParameters2D
+        {
+            Shape = new CircleShape2D { Radius = 6 },
+            Transform = new Transform2D(0, GlobalPosition + FacingVector * ProbeReach + new Vector2(0, -3)),
+            CollisionMask = layer,
+            CollideWithBodies = true,
+            Exclude = new Godot.Collections.Array<Rid> { GetRid() },
+        };
+        return GetWorld2D().DirectSpaceState.IntersectShape(query, 4).Select(hit => hit["collider"].As<GodotObject>()).ToList();
     }
 }

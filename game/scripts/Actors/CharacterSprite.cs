@@ -14,6 +14,23 @@ public partial class CharacterSprite : AnimatedSprite2D
 
     public static string SheetPath(string look) => $"res://assets/sprites/characters/{look}.png";
 
+    /// <summary>Washes the sprite towards white by <c>flash</c>, for the blink of a hit.</summary>
+    static readonly Shader FlashShader = new()
+    {
+        Code = """
+            shader_type canvas_item;
+            uniform float flash : hint_range(0.0, 1.0) = 0.0;
+            void fragment() {
+                vec4 c = texture(TEXTURE, UV) * COLOR;
+                COLOR = vec4(mix(c.rgb, vec3(1.0), flash), c.a);
+            }
+            """,
+    };
+
+    ShaderMaterial flashMaterial = null!;
+    double flashLeft;
+    bool down;
+
     Texture2D? sheet;
 
     [Export]
@@ -33,7 +50,38 @@ public partial class CharacterSprite : AnimatedSprite2D
     {
         Centered = false;
         Offset = new Vector2(-FrameWidth / 2, -(FrameHeight - 2));
+        flashMaterial = new ShaderMaterial { Shader = FlashShader };
+        Material = flashMaterial;
         Rebuild();
+    }
+
+    public override void _Process(double delta)
+    {
+        if (flashLeft <= 0) return;
+        flashLeft -= delta;
+        flashMaterial.SetShaderParameter("flash", flashLeft > 0 ? 1f : 0f);
+    }
+
+    /// <summary>Goes white for a moment.</summary>
+    public void Flash(double seconds = 0.1)
+    {
+        flashLeft = seconds;
+        flashMaterial.SetShaderParameter("flash", 1f);
+    }
+
+    /// <summary>Lying on the ground, knocked out.</summary>
+    public bool Down
+    {
+        get => down;
+        set
+        {
+            down = value;
+            // Turned on its side about the feet, then shifted so the body lies across them.
+            Rotation = down ? -Mathf.Pi / 2 : 0;
+            Position = down ? new Vector2(10, -4) : Vector2.Zero;
+            Modulate = down ? new Color(0.75f, 0.7f, 0.7f) : Colors.White;
+            if (down) Pose(Facing, walking: false);
+        }
     }
 
     /// <summary>Faces a direction, walking or standing.</summary>

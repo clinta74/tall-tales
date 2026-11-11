@@ -52,6 +52,14 @@
     { "speaker": "Cordwood Pete", "text": "Paul once cut a whole forest in an afternoon. Now he can't be bothered to lift his axe. Something's wrong up there." },
     { "speaker": "Cordwood Pete", "text": "North road's blocked for now. Till it's clear, I'm sticking with you. Critters out here are thicker than ticks." }
   ],
+  "camp_rest": [
+    "You sit by the fire a while. Everyone is back on their feet, rested and ready."
+  ],
+  "sign_critters": [
+    "CAUTION: JACKALOPES. Do not attempt to milk.",
+    "Underneath, in pencil: \"Hit 'em with the attack button. Press it again quick for a combo. When one crouches and shakes, it's about to charge, so dodge.\"",
+    "And smaller still: \"If a friend goes down, walk up and help 'em to their feet.\""
+  ],
   "chest_clearing": [
     "You found a Whetstone!",
     "(It goes in your pack once there is a pack to put it in.)"

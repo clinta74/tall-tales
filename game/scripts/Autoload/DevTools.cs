@@ -13,6 +13,7 @@ namespace TallTales.Game;
 /// <item><c>join:character</c> adds a character to the party where the leader stands</item>
 /// <item><c>goto:map/spawn</c> travels straight to a map</item>
 /// <item><c>place:x/y</c> puts the party on a tile of the current map</item>
+/// <item><c>ko:character</c> knocks out one party member; <c>wipe</c> knocks out all of them</item>
 /// <item><c>quit</c> exits</item>
 /// </list>
 /// Does nothing without <c>--steps</c>.
@@ -48,7 +49,7 @@ public partial class DevTools : Node
                         var error = GetViewport().GetTexture().GetImage().SavePng(arg);
                         GD.Print(error == Error.Ok ? $"[dev] saved {arg}" : $"[dev] couldn't save {arg}: {error}");
                         break;
-                    case "join" or "goto" or "place":
+                    case "join" or "goto" or "place" or "ko" or "wipe":
                         Command?.Invoke(name, arg ?? "");
                         await Wait(0.05);
                         break;

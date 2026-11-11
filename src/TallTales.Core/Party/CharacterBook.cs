@@ -4,14 +4,16 @@ namespace TallTales.Core.Party;
 
 /// <summary>A playable character: who they are and what they start with.</summary>
 /// <param name="Look">The character sheet they use, the same sheets NPCs use.</param>
-public sealed record CharacterDef(string Id, string Name, string Look, int MaxHp, int MaxEnergy)
+/// <param name="Attack">How hard they hit; see <see cref="Combat.Damage"/>.</param>
+/// <param name="Defense">How well they take a hit.</param>
+public sealed record CharacterDef(string Id, string Name, string Look, int MaxHp, int MaxEnergy, int Attack = 10, int Defense = 5)
 {
     public bool IsLead => Id == CharacterBook.LeadId;
 }
 
 /// <summary>
 /// Every playable character, loaded from <c>game/data/characters.json</c>: an object of
-/// id → <c>{"name", "look", "hp", "energy"}</c>. The protagonist is always <see cref="LeadId"/>.
+/// id → <c>{"name", "look", "hp", "energy", "attack", "defense"}</c>. The protagonist is always <see cref="LeadId"/>.
 /// </summary>
 public sealed class CharacterBook
 {
@@ -52,7 +54,8 @@ public sealed class CharacterBook
                 var c = entry.Value;
                 if (c.ValueKind != JsonValueKind.Object) throw new FormatException($"{source}: character '{id}' must be an object.");
                 characters[id] = new CharacterDef(id, Text(c, "name", id, source), Text(c, "look", id, source),
-                    Positive(c, "hp", id, source), Positive(c, "energy", id, source));
+                    Positive(c, "hp", id, source), Positive(c, "energy", id, source),
+                    Positive(c, "attack", id, source), Positive(c, "defense", id, source));
             }
         }
         if (!characters.ContainsKey(LeadId)) throw new FormatException($"{source}: there's no '{LeadId}' character.");

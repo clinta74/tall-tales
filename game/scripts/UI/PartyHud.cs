@@ -5,14 +5,16 @@ namespace TallTales.Game;
 
 /// <summary>
 /// One small panel per member on the field, down the top-left corner: face, name, HP and energy.
-/// The member being steered has a gold frame; the others are dimmed.
+/// The member being steered has a gold frame; the others are dimmed, and anyone knocked out says so.
 /// </summary>
 public partial class PartyHud : CanvasLayer
 {
     const int PanelWidth = 104;
 
     static readonly Color HpFill = new("6cc860");
+    static readonly Color HpLow = new("e8a040");
     static readonly Color EnergyFill = new("58a8e8");
+    static readonly Color KnockedOut = new("ff7a6a");
 
     VBoxContainer column = null!;
     PartyController? party;
@@ -38,6 +40,7 @@ public partial class PartyHud : CanvasLayer
         foreach (var (member, hp, energy) in rows)
         {
             hp.Fraction = (float)member.Hp / member.Def.MaxHp;
+            hp.Fill = hp.Fraction <= 0.25f ? HpLow : HpFill;
             energy.Fraction = (float)member.Energy / member.Def.MaxEnergy;
         }
     }
@@ -52,7 +55,8 @@ public partial class PartyHud : CanvasLayer
 
     Control Panel(PartyMemberState member, bool steering)
     {
-        var panel = new PanelContainer { Modulate = steering ? Colors.White : new Color(1, 1, 1, 0.75f), CustomMinimumSize = new Vector2(PanelWidth, 0) };
+        var dimmed = !steering || member.IsKnockedOut;
+        var panel = new PanelContainer { Modulate = dimmed ? new Color(1, 1, 1, 0.75f) : Colors.White, CustomMinimumSize = new Vector2(PanelWidth, 0) };
         panel.AddThemeStyleboxOverride("panel", Ui.SmallWindow(steering));
 
         var row = new HBoxContainer();
@@ -72,7 +76,11 @@ public partial class PartyHud : CanvasLayer
         var stats = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         stats.AddThemeConstantOverride("separation", 1);
         row.AddChild(stats);
-        stats.AddChild(Ui.Label(member.Def.Name, 9, steering ? Ui.Accent : Ui.Text));
+        var name = new HBoxContainer();
+        name.AddThemeConstantOverride("separation", 4);
+        stats.AddChild(name);
+        name.AddChild(Ui.Label(member.Def.Name, 9, steering ? Ui.Accent : Ui.Text));
+        if (member.IsKnockedOut) name.AddChild(Ui.Label("KO", 9, KnockedOut));
         var hp = new StatBar { Fill = HpFill, CustomMinimumSize = new Vector2(0, 3) };
         var energy = new StatBar { Fill = EnergyFill, CustomMinimumSize = new Vector2(0, 2) };
         stats.AddChild(hp);

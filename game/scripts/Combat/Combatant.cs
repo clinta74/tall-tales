@@ -1,0 +1,82 @@
+using Godot;
+using TallTales.Core.Combat;
+
+namespace TallTales.Game;
+
+/// <summary>
+/// Anyone who fights on the field, party or enemy: takes hits through a <see cref="Hurtbox"/>,
+/// deals them through a <see cref="Hitbox"/>, flashes, shows damage, and gets knocked back and
+/// briefly stunned.
+/// </summary>
+public abstract partial class Combatant : CharacterBody2D
+{
+    /// <summary>How fast knockback dies away, in pixels per second per second.</summary>
+    const float KnockbackFriction = 800;
+
+    static readonly Random Rolls = new();
+
+    /// <summary>The body area hits land on and enemy lunges hit with, relative to the feet.</summary>
+    protected static readonly Rect2 BodyArea = new(-6, -16, 12, 16);
+
+    protected CharacterSprite Sprite { get; private set; } = null!;
+    protected Hitbox Hitbox { get; private set; } = null!;
+    protected Hurtbox Hurtbox { get; private set; } = null!;
+
+    /// <summary>Push from the last hit, fading out.</summary>
+    protected Vector2 Knockback { get; set; }
+
+    /// <summary>Seconds left unable to act after a hit.</summary>
+    protected double Stunned { get; set; }
+
+    /// <summary>Seconds left during which hits don't land.</summary>
+    protected double Invulnerable { get; set; }
+
+    public abstract int Attack { get; }
+    public abstract int Defense { get; }
+    public abstract bool IsDown { get; }
+
+    /// <summary>The hurtbox layer this side is hit on.</summary>
+    protected abstract uint HurtLayer { get; }
+
+    /// <summary>The hurtbox layer this side's attacks look for.</summary>
+    protected abstract uint TargetLayer { get; }
+
+    protected abstract Color DamageColor { get; }
+
+    public override void _Ready()
+    {
+        Sprite = GetNode<CharacterSprite>("Sprite");
+        Hurtbox = Hurtbox.Create(this, HurtLayer, BodyArea);
+        AddChild(Hurtbox);
+        Hitbox = Hitbox.Create(TargetLayer);
+        AddChild(Hitbox);
+    }
+
+    /// <summary>Takes a hit unless down or invulnerable.</summary>
+    /// <returns>Whether it landed.</returns>
+    public bool TakeHit(Hit hit)
+    {
+        if (IsDown || Invulnerable > 0) return false;
+        var damage = Damage.Calculate(hit.Power, hit.Attack, Defense, Rolls.NextDouble());
+        LoseHp(damage);
+        DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -20), damage.ToString(), DamageColor);
+        Sprite.Flash();
+        var away = GlobalPosition - hit.From;
+        Knockback = (away == Vector2.Zero ? Vector2.Down : away.Normalized()) * hit.Knockback;
+        OnHit(hit, damage);
+        return true;
+    }
+
+    protected abstract void LoseHp(int amount);
+
+    /// <summary>React to a hit that landed: stun, cancel attacks, fall if out of HP.</summary>
+    protected abstract void OnHit(Hit hit, int damage);
+
+    /// <summary>Counts down stun and invulnerability and lets knockback fade. Call first each physics tick.</summary>
+    protected void TickCombat(float delta)
+    {
+        Stunned = Math.Max(0, Stunned - delta);
+        Invulnerable = Math.Max(0, Invulnerable - delta);
+        Knockback = Knockback.MoveToward(Vector2.Zero, KnockbackFriction * delta);
+    }
+}

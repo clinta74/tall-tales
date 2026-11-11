@@ -1,0 +1,88 @@
+using System.Text.Json;
+
+namespace TallTales.Core.Combat;
+
+/// <summary>A kind of enemy: its stats and how it behaves.</summary>
+/// <param name="Look">Character sheet, same format as the party's.</param>
+/// <param name="Power">Base damage of its attack.</param>
+/// <param name="Speed">Wandering speed, pixels per second.</param>
+/// <param name="ChaseSpeed">Speed when after someone.</param>
+/// <param name="Sight">How close someone has to come before it notices them.</param>
+/// <param name="AttackRange">How close it gets before winding up its attack.</param>
+/// <param name="AttackSpeed">Speed of its attack lunge.</param>
+/// <param name="WindUp">Seconds of warning before the attack.</param>
+/// <param name="AttackTime">Seconds the attack lunge lasts and can hit.</param>
+/// <param name="Recover">Seconds it stands open after attacking.</param>
+public sealed record EnemyDef(
+    string Id, string Name, string Look, int MaxHp, int Attack, int Defense, int Power,
+    float Speed, float ChaseSpeed, float Sight, float AttackRange, float AttackSpeed,
+    float WindUp = 0.5f, float AttackTime = 0.3f, float Recover = 0.8f)
+{
+    /// <summary>Someone who gets this far away is let go.</summary>
+    public float LoseSight => Sight * 1.75f;
+
+    /// <summary>It gives up a chase this far from where it started.</summary>
+    public float Leash => Sight * 2.5f;
+}
+
+/// <summary>Every kind of enemy, loaded from <c>game/data/enemies.json</c>: an object of id → enemy.</summary>
+public sealed class EnemyBook
+{
+    readonly Dictionary<string, EnemyDef> enemies = new();
+
+    public EnemyDef this[string id] =>
+        enemies.TryGetValue(id, out var e) ? e : throw new KeyNotFoundException($"No enemy called '{id}'.");
+
+    public bool Contains(string id) => enemies.ContainsKey(id);
+
+    public IEnumerable<EnemyDef> All => enemies.Values;
+
+    /// <param name="source">Named in errors, usually the file name.</param>
+    public void Load(string json, string source)
+    {
+        JsonDocument doc;
+        try
+        {
+            doc = JsonDocument.Parse(json, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        }
+        catch (JsonException e)
+        {
+            throw new FormatException($"{source}: isn't valid JSON: {e.Message}");
+        }
+
+        using (doc)
+        {
+            if (doc.RootElement.ValueKind != JsonValueKind.Object)
+                throw new FormatException($"{source}: enemies file must be an object of id → enemy.");
+            foreach (var entry in doc.RootElement.EnumerateObject())
+            {
+                var id = entry.Name;
+                if (enemies.ContainsKey(id)) throw new FormatException($"{source}: enemy '{id}' is already defined.");
+                var e = entry.Value;
+                if (e.ValueKind != JsonValueKind.Object) throw new FormatException($"{source}: enemy '{id}' must be an object.");
+                var read = new Reader(e, id, source);
+                enemies[id] = new EnemyDef(id, read.Text("name"), read.Text("look"),
+                    (int)read.Number("hp"), (int)read.Number("attack"), (int)read.Number("defense"), (int)read.Number("power"),
+                    read.Number("speed"), read.Number("chaseSpeed"), read.Number("sight"), read.Number("attackRange"), read.Number("attackSpeed"),
+                    read.Number("windUp", 0.5f), read.Number("attackTime", 0.3f), read.Number("recover", 0.8f));
+            }
+        }
+    }
+
+    readonly record struct Reader(JsonElement E, string Id, string Source)
+    {
+        public string Text(string name) =>
+            E.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String && v.GetString() is { Length: > 0 } s
+                ? s
+                : throw new FormatException($"{Source}: enemy '{Id}' needs a \"{name}\".");
+
+        public float Number(string name, float? fallback = null)
+        {
+            if (!E.TryGetProperty(name, out var v))
+                return fallback ?? throw new FormatException($"{Source}: enemy '{Id}' needs a \"{name}\".");
+            return v.ValueKind == JsonValueKind.Number && v.GetSingle() is var n && n > 0
+                ? n
+                : throw new FormatException($"{Source}: enemy '{Id}' needs a \"{name}\" above 0.");
+        }
+    }
+}

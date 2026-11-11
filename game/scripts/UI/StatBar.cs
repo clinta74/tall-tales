@@ -9,7 +9,18 @@ public partial class StatBar : Control
 
     float fraction = 1;
 
-    public Color Fill { get; set; } = Colors.White;
+    Color fill = Colors.White;
+
+    public Color Fill
+    {
+        get => fill;
+        set
+        {
+            if (fill == value) return;
+            fill = value;
+            QueueRedraw();
+        }
+    }
 
     public float Fraction
     {
@@ -27,6 +38,6 @@ public partial class StatBar : Control
     {
         DrawRect(new Rect2(Vector2.Zero, Size), Empty);
         var filled = Mathf.Round(Size.X * fraction);
-        if (filled > 0) DrawRect(new Rect2(0, 0, filled, Size.Y), Fill);
+        if (filled > 0) DrawRect(new Rect2(0, 0, filled, Size.Y), fill);
     }
 }

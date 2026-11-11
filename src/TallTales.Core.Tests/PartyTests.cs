@@ -123,18 +123,18 @@ public class PartyTests
         book.Load("""
             {
               // comment
-              "lead": { "name": "Wren", "look": "lead", "hp": 120, "energy": 30 },
-              "pete": { "name": "Cordwood Pete", "look": "lumberjack", "hp": 160, "energy": 20 },
+              "lead": { "name": "Wren", "look": "lead", "hp": 120, "energy": 30, "attack": 12, "defense": 6 },
+              "pete": { "name": "Cordwood Pete", "look": "lumberjack", "hp": 160, "energy": 20, "attack": 15, "defense": 8 },
             }
             """, "test");
 
-        Assert.Equal(new CharacterDef("pete", "Cordwood Pete", "lumberjack", 160, 20), book["pete"]);
+        Assert.Equal(new CharacterDef("pete", "Cordwood Pete", "lumberjack", 160, 20, 15, 8), book["pete"]);
         Assert.True(book.Lead.IsLead);
         Assert.False(book["pete"].IsLead);
 
-        Assert.Throws<FormatException>(() => new CharacterBook().Load("""{ "pete": { "name": "P", "look": "l", "hp": 1, "energy": 1 } }""", "test"));
-        Assert.Throws<FormatException>(() => new CharacterBook().Load("""{ "lead": { "name": "W", "look": "l", "hp": 0, "energy": 1 } }""", "test"));
-        Assert.Throws<FormatException>(() => new CharacterBook().Load("""{ "lead": { "look": "l", "hp": 1, "energy": 1 } }""", "test"));
+        Assert.Throws<FormatException>(() => new CharacterBook().Load("""{ "pete": { "name": "P", "look": "l", "hp": 1, "energy": 1, "attack": 1, "defense": 1 } }""", "test"));
+        Assert.Throws<FormatException>(() => new CharacterBook().Load("""{ "lead": { "name": "W", "look": "l", "hp": 0, "energy": 1, "attack": 1, "defense": 1 } }""", "test"));
+        Assert.Throws<FormatException>(() => new CharacterBook().Load("""{ "lead": { "name": "W", "look": "l", "hp": 1, "energy": 1 } }""", "test"));
         Assert.Throws<FormatException>(() => new CharacterBook().Load("[", "test"));
     }
 }

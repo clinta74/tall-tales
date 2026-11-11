@@ -189,16 +189,23 @@ Goal: a companion joins and walks with you, and you can take control of either o
 - [-] The character you leave goes to the AI: for now the AI just follows. Combat AI arrives with Phase 4
 - [-] Swapping reserve members in: the rule is in Core; the menu for it comes with the pause menu screens
 
-### Phase 3: Real-time combat core ← **next**
-- [ ] Stats & damage formulas in Core + tests
-- [ ] Hitbox/hurtbox components; basic 3-hit attack combo per character
-- [ ] Dodge/guard, invulnerability after a hit, knockback, hit-stop
-- [ ] Damage numbers and hit flash
-- [ ] Enemy base: wander → notice → chase → attack → recover; first critter (jackalope)
-- [ ] KO, revive, party wipe → game over / retry
-- [ ] Tutorial fight: jackalopes in the woods
+### Phase 3: Real-time combat core ✅
+Goal: fight jackalopes in the woods: hit, get hit, dodge, fall, get back up, lose and try again.
+- [x] Stats (attack, defense) on characters and enemies; damage formula in Core (`Damage`) + tests
+- [x] Hitbox/hurtbox components; a 3-swing combo (two quick cuts and a heavy knockback finisher), chained by pressing during a swing, each swing aimable with the stick (`AttackCombo` in Core)
+- [x] Dodge: a short dash with invulnerability, usable out of a swing's recovery
+- [x] Invulnerability (flicker) after a hit, knockback, a short stun, hit-stop when hits land
+- [x] Damage numbers, white hit flash, swing arc
+- [x] Enemies as data (`game/data/enemies.json`); `EnemyBrain` in Core: idle/wander near home → notice ("!") → chase → wind up (shudder) → lunge → recover, stunned by hits, gives up a chase too far from home, stops a lunge that connects; first critter: the jackalope
+- [x] KO: a member at 0 HP lies down; if it was the leader, control passes to the next member standing. Walk up to a fallen ally and press interact to help them up (25% HP)
+- [x] Party wipe → "The party has fallen" → Try again from where the party last arrived, at full health
+- [x] Campfires: interact to rest (full HP and energy, everyone back up). One at the woods entrance
+- [x] Tutorial fight: four jackalopes in Whisperpine Woods (two past the bridge, two in Pete's clearing), plus a sign explaining attack, combo, dodge and helping up
+- [x] DevTools steps `ko:` and `wipe` for testing
+- [-] Attack animation frames: swings show an arc over the standing sprite until real art (Phase 9)
+- [-] Companions fighting back: they follow (and can be hit) until companion AI in Phase 4
 
-### Phase 4: Companion AI & tactics screen
+### Phase 4: Companion AI & tactics screen ← **next**
 - [ ] Tactics model in Core (aggression, target priority, support rules, retreat) + tests
 - [ ] AI brain that runs a companion from those settings
 - [ ] Tactics screen UI (per companion, editable in the pause menu and during fights)
@@ -252,13 +259,17 @@ Goal: a companion joins and walks with you, and you can take control of either o
 | 2026-11-10 | Followers walk to a spot a set distance back along the leader's breadcrumb trail | Path distance rather than straight-line distance keeps them out of walls on corners; the gap shrinks when the leader stops |
 | 2026-11-10 | Party members don't collide with each other | A switch or a doubling back never jams the party in a corridor |
 | 2026-11-10 | NPCs join through a `"joins"` field on the map entity | One line of data per recruit until the quest system (Phase 6) can drive joins |
+| 2026-11-10 | Damage = power × 2·atk/(atk+def) × 0.9–1.1, at least 1 | Even stats deal the move's power; stats scale it smoothly without ever zeroing it |
+| 2026-11-10 | Dodge is a short dash with invulnerability, not a guard | Fits fast real-time fights and the stick-aimed combo; a guard can come later as a tech |
+| 2026-11-10 | Party and enemies pass through each other; a lunge stops when it connects | No getting pinned in corridors; knockback separates fighters instead |
+| 2026-11-10 | Enemies come back whenever the party re-enters a map | Simple, and leaves room for grinding; story fights can use flags later |
+| 2026-11-10 | KO'd members are helped up by walking over and pressing interact; campfires heal fully | Revival works before items exist (Phase 7); campfires become save points then |
 
 ## Open questions
 - Final game name?
 - Who is the lead character, and who are the first companions? (Original characters, or
   legends' kin, e.g. Slue-Foot Sue?) The lead is called **Wren** for now, as a placeholder; it's
   one line in `game/data/characters.json`. Cordwood Pete is the first companion.
-- Should the dodge be a dash, a roll, or a guard button?
 - Art: draw our own pixel art, or start with a CC0 placeholder pack?
 - Gamepad first or keyboard first for the default control layout?
 
@@ -274,3 +285,8 @@ Goal: a companion joins and walks with you, and you can take control of either o
   Party HUD in the top-left corner. Checked in the running game: joining, the join line, following
   round corners, closing up on stopping, switching both ways with three members, travelling
   between maps with the party, and Pete gone from the woods after joining. 63 Core tests.
+- **2026-11-10**: Phase 3 done. Real-time combat: a 3-swing combo, dodge, hits with knockback,
+  flash, damage numbers and hit-stop; jackalopes that notice, chase, wind up and lunge. KO with
+  control passing on, helping a fallen ally up, campfire rest, and game over with try again.
+  Four jackalopes in Whisperpine Woods. Checked in the running game: noticing, being hit, the
+  combo landing 9/9/15, dodging a charge, KO and help-up, resting, wipe and retry. 82 Core tests.

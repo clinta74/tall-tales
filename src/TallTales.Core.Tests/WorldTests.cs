@@ -1,3 +1,4 @@
+using TallTales.Core.Combat;
 using TallTales.Core.Dialogue;
 using TallTales.Core.Maps;
 using TallTales.Core.Party;
@@ -15,7 +16,17 @@ public class WorldTests
     {
         var book = new CharacterBook();
         book.Load("""
-            { "lead": { "name": "W", "look": "lead", "hp": 1, "energy": 1 }, "pete": { "name": "P", "look": "lumberjack", "hp": 1, "energy": 1 } }
+            { "lead": { "name": "W", "look": "lead", "hp": 1, "energy": 1, "attack": 1, "defense": 1 }, "pete": { "name": "P", "look": "lumberjack", "hp": 1, "energy": 1, "attack": 1, "defense": 1 } }
+            """, "test");
+        return book;
+    }
+
+    static EnemyBook Enemies()
+    {
+        var book = new EnemyBook();
+        book.Load("""
+            { "jackalope": { "name": "J", "look": "jackalope", "hp": 1, "attack": 1, "defense": 1, "power": 1, "speed": 1,
+                             "chaseSpeed": 1, "sight": 1, "attackRange": 1, "attackSpeed": 1 } }
             """, "test");
         return book;
     }
@@ -35,7 +46,7 @@ public class WorldTests
         var a = Map("a", """[ { "at": [3, 0], "to": "b", "spawn": "start" } ]""", """[ { "kind": "sign", "id": "s", "at": [0, 0], "dialogue": "read", "repeat": "reread" } ]""");
         var b = Map("b", """[ { "at": [0, 0], "to": "a", "spawn": "start" } ]""");
 
-        Assert.Empty(WorldCheck.Problems([a, b], Book("read", "reread"), Characters()));
+        Assert.Empty(WorldCheck.Problems([a, b], Book("read", "reread"), Characters(), Enemies()));
     }
 
     [Fact]
@@ -45,7 +56,7 @@ public class WorldTests
             """[ { "kind": "npc", "id": "n", "at": [0, 0], "dialogue": "hi", "repeat": "missing" } ]""");
         var b = Map("b");
 
-        var problems = WorldCheck.Problems([a, b, Map("b")], Book("hi"), Characters());
+        var problems = WorldCheck.Problems([a, b, Map("b")], Book("hi"), Characters(), Enemies());
 
         Assert.Contains(problems, p => p.Contains("'nowhere', which doesn't exist"));
         Assert.Contains(problems, p => p.Contains("spawn 'back'"));
@@ -99,10 +110,27 @@ public class WorldTests
               { "kind": "npc", "id": "y", "at": [1, 0], "dialogue": "hi", "joins": "lead" } ]
             """);
 
-        var problems = WorldCheck.Problems([a], Book("hi"), Characters());
+        var problems = WorldCheck.Problems([a], Book("hi"), Characters(), Enemies());
 
         Assert.Contains(problems, p => p.Contains("'nobody', which isn't a character"));
         Assert.Contains(problems, p => p.Contains("joins as the lead"));
+    }
+
+    [Fact]
+    public void Reports_unknown_enemies_and_camps_rest_the_party()
+    {
+        var a = MapLayout.Parse("""
+            { "id": "a", "rows": ["...."], "spawns": { "start": [0, 0] },
+              "entities": [ { "kind": "camp", "id": "fire", "at": [3, 0], "dialogue": "hi" } ],
+              "enemies": [ { "kind": "jackalope", "at": [1, 0] }, { "kind": "dragon", "at": [2, 0] } ] }
+            """);
+
+        var problems = WorldCheck.Problems([a], Book("hi"), Characters(), Enemies());
+
+        Assert.Equal(2, a.Enemies.Count);
+        Assert.Single(problems);
+        Assert.Contains("'dragon'", problems[0]);
+        Assert.True(EntityInteraction.Resolve("a", a.Entities[0], new WorldFlags(), NewParty()).Rests);
     }
 
     [Fact]
@@ -116,7 +144,7 @@ public class WorldTests
         }
     }
 
-    /// <summary>The maps, dialogue and characters the game actually ships with load and agree with each other.</summary>
+    /// <summary>The maps, dialogue, characters and enemies the game actually ships with load and agree with each other.</summary>
     [Fact]
     public void Shipped_game_data_is_consistent()
     {
@@ -127,9 +155,11 @@ public class WorldTests
         var maps = Directory.GetFiles(Path.Combine(data, "maps"), "*.json").Select(f => MapLayout.Parse(File.ReadAllText(f))).ToList();
         var characters = new CharacterBook();
         characters.Load(File.ReadAllText(Path.Combine(data, "characters.json")), "characters.json");
+        var enemies = new EnemyBook();
+        enemies.Load(File.ReadAllText(Path.Combine(data, "enemies.json")), "enemies.json");
 
         Assert.NotEmpty(maps);
-        Assert.Empty(WorldCheck.Problems(maps, book, characters));
+        Assert.Empty(WorldCheck.Problems(maps, book, characters, enemies));
     }
 
     static string RepoRoot()

@@ -1,4 +1,5 @@
 using Godot;
+using TallTales.Core.Combat;
 using TallTales.Core.Maps;
 using TallTales.Core.Party;
 using TallTales.Core.Quests;
@@ -17,11 +18,18 @@ public partial class FieldMap : Node2D
     static readonly PackedScene NpcScene = GD.Load<PackedScene>("res://scenes/actors/npcs/npc.tscn");
     static readonly PackedScene SignScene = GD.Load<PackedScene>("res://scenes/actors/npcs/sign.tscn");
     static readonly PackedScene ChestScene = GD.Load<PackedScene>("res://scenes/actors/npcs/chest.tscn");
+    static readonly PackedScene CampScene = GD.Load<PackedScene>("res://scenes/actors/npcs/camp.tscn");
+    static readonly PackedScene EnemyScene = GD.Load<PackedScene>("res://scenes/actors/enemies/enemy.tscn");
+
+    readonly List<Enemy> enemies = new();
 
     public MapLayout Layout { get; private set; } = null!;
 
     /// <summary>The y-sorted layer characters go on.</summary>
     public Node2D Actors { get; private set; } = null!;
+
+    /// <summary>The enemies put on the map when it was built (some may since have been beaten).</summary>
+    public IReadOnlyList<Enemy> Enemies => enemies;
 
     public Rect2I Bounds => new(0, 0, Layout.Width * Tile, Layout.Height * Tile);
 
@@ -30,7 +38,7 @@ public partial class FieldMap : Node2D
 
     public event Action<FieldEntity, PartyMember>? EntityInteracted;
 
-    public void Build(MapLayout layout, WorldFlags flags, PartyRoster party)
+    public void Build(MapLayout layout, WorldFlags flags, PartyRoster party, EnemyBook enemyBook)
     {
         Layout = layout;
         Name = layout.Id;
@@ -52,6 +60,7 @@ public partial class FieldMap : Node2D
             }
 
         foreach (var entity in layout.Entities.Where(e => EntityInteraction.IsPresent(e, party))) AddEntity(entity, flags);
+        foreach (var spawn in layout.Enemies) AddEnemy(spawn, enemyBook);
         foreach (var exit in layout.Exits) AddExit(exit);
         AddEdges();
     }
@@ -71,6 +80,7 @@ public partial class FieldMap : Node2D
         {
             EntityKind.Npc => NpcScene,
             EntityKind.Sign => SignScene,
+            EntityKind.Camp => CampScene,
             _ => ChestScene,
         }).Instantiate<FieldEntity>();
         node.Name = entity.Id;
@@ -79,6 +89,17 @@ public partial class FieldMap : Node2D
         if (node is Chest chest) chest.Opened = flags.Has(EntityInteraction.FlagFor(Layout.Id, entity));
         node.Interacted += (e, who) => EntityInteracted?.Invoke(e, who);
         Actors.AddChild(node);
+    }
+
+    /// <summary>Enemies come back every time the party arrives on the map.</summary>
+    void AddEnemy(EnemySpawn spawn, EnemyBook book)
+    {
+        var enemy = EnemyScene.Instantiate<Enemy>();
+        enemy.Name = $"{spawn.Kind}_{spawn.At.X}_{spawn.At.Y}";
+        enemy.Def = book[spawn.Kind];
+        enemy.Position = enemy.Home = StandingSpot(spawn.At);
+        Actors.AddChild(enemy);
+        enemies.Add(enemy);
     }
 
     void AddExit(MapExit exit)

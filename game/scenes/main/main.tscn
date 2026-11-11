@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/GameRoot.cs" id="1_root"]
 [ext_resource type="Script" path="res://scripts/Party/PartyCamera.cs" id="2_camera"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/UI/PauseMenu.cs" id="6_pause"]
 [ext_resource type="Script" path="res://scripts/Party/PartyController.cs" id="7_party"]
 [ext_resource type="Script" path="res://scripts/UI/PartyHud.cs" id="8_hud"]
+[ext_resource type="Script" path="res://scripts/UI/GameOverScreen.cs" id="9_gameover"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_root")
@@ -32,6 +33,9 @@ script = ExtResource("5_dialogue")
 
 [node name="PauseMenu" type="CanvasLayer" parent="."]
 script = ExtResource("6_pause")
+
+[node name="GameOverScreen" type="CanvasLayer" parent="."]
+script = ExtResource("9_gameover")
 
 [node name="ScreenFade" type="CanvasLayer" parent="."]
 script = ExtResource("3_fade")

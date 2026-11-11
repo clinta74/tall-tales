@@ -19,6 +19,8 @@ Save(tileset, "tilesets/field.png");
 foreach (var (name, look) in Looks.All)
     Save(Characters.Sheet(look), $"sprites/characters/{name}.png");
 
+Save(Critters.Jackalope(), "sprites/characters/jackalope.png");
+
 Save(Props.Sheet(), "sprites/props/props.png");
 
 void Save(Canvas canvas, string path)
@@ -345,15 +347,105 @@ static class Characters
     }
 }
 
-/// <summary>16x16 props: sign, closed chest, open chest.</summary>
+/// <summary>
+/// Fearsome critters, on the same 16x24 sheet layout as people so the same sprite code plays them.
+/// Walk frames 1 and 3 are mid-hop.
+/// </summary>
+static class Critters
+{
+    public static Canvas Jackalope()
+    {
+        var sheet = new Canvas(Characters.Width * 4, Characters.Height * 4);
+        foreach (var facing in Enum.GetValues<Facing>())
+            for (var frame = 0; frame < 4; frame++)
+            {
+                var side = facing is Facing.Left or Facing.Right;
+                var cell = new Canvas(Characters.Width, Characters.Height);
+                var hop = frame % 2 == 1;
+                if (side) JackalopeSide(cell, hop); else JackalopeFront(cell, facing == Facing.Up, hop);
+                sheet.Stamp(cell, frame * Characters.Width, (int)facing * Characters.Height, mirror: facing == Facing.Right);
+            }
+        sheet.Outline(Palette.Outline, Characters.Width, Characters.Height);
+        return sheet;
+    }
+
+    static readonly Rgba Fur = Rgba.Hex("#b08a5a");
+    static readonly Rgba Belly = Rgba.Hex("#e8d4b0");
+    static readonly Rgba Antler = Rgba.Hex("#ece0c4");
+    static readonly Rgba Nose = Rgba.Hex("#e08a8a");
+
+    static void JackalopeFront(Canvas c, bool back, bool hop)
+    {
+        var y = hop ? -2 : 0;
+        if (hop)
+        {
+            c.Rect(5, 21, 2, 2, Fur.Shade(-0.2f));
+            c.Rect(9, 21, 2, 2, Fur.Shade(-0.2f));
+        }
+        c.Ellipse(8, 18.5f + y, 5, 4, Fur);
+        if (!back) c.Ellipse(8, 19.5f + y, 3, 2.5f, Belly);
+        c.Ellipse(8, 13.5f + y, 3.5f, 3, Fur.Shade(back ? -0.1f : 0));
+        // Ears out to the sides, antlers up and branching.
+        c.Rect(3, 12 + y, 2, 1, Fur.Shade(-0.15f));
+        c.Rect(11, 12 + y, 2, 1, Fur.Shade(-0.15f));
+        c.Rect(6, 7 + y, 1, 4, Antler);
+        c.Rect(9, 7 + y, 1, 4, Antler);
+        c[5, 8 + y] = Antler; c[4, 7 + y] = Antler;
+        c[10, 8 + y] = Antler; c[11, 7 + y] = Antler;
+        c[7, 6 + y] = Antler; c[8, 6 + y] = Antler;
+        if (back)
+        {
+            c.Ellipse(8, 21 + y, 1.6f, 1.4f, Rgba.Hex("#f4f0e8"));
+            return;
+        }
+        c[6, 13 + y] = Palette.Eye;
+        c[9, 13 + y] = Palette.Eye;
+        c[7, 15 + y] = Nose;
+        c[8, 15 + y] = Nose;
+        if (!hop)
+        {
+            c.Rect(5, 22, 2, 1, Belly);
+            c.Rect(9, 22, 2, 1, Belly);
+        }
+    }
+
+    static void JackalopeSide(Canvas c, bool hop)
+    {
+        var y = hop ? -2 : 0;
+        if (hop)
+        {
+            c.Rect(11, 20, 3, 1, Fur.Shade(-0.2f));
+            c.Rect(13, 21, 2, 2, Fur.Shade(-0.2f));
+            c.Rect(3, 20, 1, 2, Fur.Shade(-0.2f));
+        }
+        c.Ellipse(9.5f, 18.5f + y, 5, 3.6f, Fur);
+        c.Ellipse(9, 20 + y, 3.5f, 1.6f, Belly);
+        c.Ellipse(5, 14.5f + y, 3.2f, 2.8f, Fur);
+        c.Rect(7, 12 + y, 4, 1, Fur.Shade(-0.15f)); // ear laid back
+        c.Rect(5, 7 + y, 1, 5, Antler);
+        c[4, 9 + y] = Antler; c[3, 8 + y] = Antler;
+        c[6, 8 + y] = Antler; c[7, 7 + y] = Antler;
+        c[4, 14 + y] = Palette.Eye;
+        c[2, 15 + y] = Nose;
+        c.Ellipse(14.5f, 17.5f + y, 1.5f, 1.4f, Rgba.Hex("#f4f0e8"));
+        if (!hop)
+        {
+            c.Rect(11, 22, 4, 1, Belly);
+            c.Rect(4, 22, 2, 1, Belly);
+        }
+    }
+}
+
+/// <summary>16x16 props: sign, closed chest, open chest, campfire.</summary>
 static class Props
 {
     public static Canvas Sheet()
     {
-        var sheet = new Canvas(16 * 3, 16);
+        var sheet = new Canvas(16 * 4, 16);
         sheet.Stamp(Sign(), 0, 0);
         sheet.Stamp(Chest(open: false), 16, 0);
         sheet.Stamp(Chest(open: true), 32, 0);
+        sheet.Stamp(Campfire(), 48, 0);
         sheet.Outline(Palette.Outline, 16, 16);
         return sheet;
     }
@@ -367,6 +459,22 @@ static class Props
         c.Rect(2, 3, 12, 1, board.Shade(0.2f));
         c.Rect(4, 5, 8, 1, board.Shade(-0.4f));
         c.Rect(4, 7, 6, 1, board.Shade(-0.4f));
+        return c;
+    }
+
+    static Canvas Campfire()
+    {
+        var c = new Canvas(16, 16);
+        var stone = Rgba.Hex("#8a8a8a");
+        foreach (var (x, y) in new[] { (2, 13), (5, 14), (9, 14), (12, 13), (3, 11), (12, 11) })
+            c.Rect(x, y, 2, 2, stone.Shade(Palette.Noise(x, y, 4) * 0.3f - 0.15f));
+        c.Rect(4, 12, 8, 2, Palette.Bark.Shade(-0.2f));
+        c.Rect(5, 11, 6, 1, Palette.Bark);
+        c.Ellipse(8, 8.5f, 3.5f, 4, Rgba.Hex("#e86a20"));
+        c.Ellipse(8, 9.5f, 2.2f, 2.6f, Rgba.Hex("#f4b030"));
+        c.Rect(7, 9, 2, 3, Rgba.Hex("#fff0a0"));
+        c[8, 4] = Rgba.Hex("#e86a20");
+        c[6, 5] = Rgba.Hex("#e86a20");
         return c;
     }
 

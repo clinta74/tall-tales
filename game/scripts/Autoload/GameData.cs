@@ -1,4 +1,5 @@
 using Godot;
+using TallTales.Core.Combat;
 using TallTales.Core.Dialogue;
 using TallTales.Core.Maps;
 using TallTales.Core.Party;
@@ -7,7 +8,7 @@ using TallTales.Core.Quests;
 namespace TallTales.Game;
 
 /// <summary>
-/// Loads every map, conversation and playable character from <c>res://data</c> at startup and checks them against each
+/// Loads every map, conversation, playable character and enemy from <c>res://data</c> at startup and checks them against each
 /// other, and holds the world flags for the session. Problems are reported as errors at launch
 /// rather than when someone walks into a broken exit.
 /// </summary>
@@ -16,11 +17,13 @@ public partial class GameData : Node
     const string MapsDir = "res://data/maps";
     const string DialogueDir = "res://data/dialogue";
     const string CharactersFile = "res://data/characters.json";
+    const string EnemiesFile = "res://data/enemies.json";
 
     static readonly Dictionary<string, MapLayout> Maps = new();
 
     public static DialogueBook Dialogue { get; private set; } = new();
     public static CharacterBook Characters { get; private set; } = new();
+    public static EnemyBook Enemies { get; private set; } = new();
     public static WorldFlags Flags { get; private set; } = new();
 
     public static MapLayout Map(string id) =>
@@ -32,8 +35,10 @@ public partial class GameData : Node
         Dialogue = new DialogueBook();
         Flags = new WorldFlags();
         Characters = new CharacterBook();
+        Enemies = new EnemyBook();
 
         Report("characters.json", () => Characters.Load(Godot.FileAccess.GetFileAsString(CharactersFile), "characters.json"));
+        Report("enemies.json", () => Enemies.Load(Godot.FileAccess.GetFileAsString(EnemiesFile), "enemies.json"));
         foreach (var (file, text) in ReadJson(DialogueDir))
             Report(file, () => Dialogue.Load(text, file));
         foreach (var (file, text) in ReadJson(MapsDir))
@@ -43,9 +48,9 @@ public partial class GameData : Node
                 Maps[map.Id] = map;
             });
 
-        foreach (var problem in WorldCheck.Problems(Maps.Values, Dialogue, Characters))
+        foreach (var problem in WorldCheck.Problems(Maps.Values, Dialogue, Characters, Enemies))
             GD.PushError(problem);
-        var looks = Maps.Values.SelectMany(m => m.Entities).Select(e => e.Look).OfType<string>().Concat(Characters.All.Select(c => c.Look));
+        var looks = Maps.Values.SelectMany(m => m.Entities).Select(e => e.Look).OfType<string>().Concat(Characters.All.Select(c => c.Look)).Concat(Enemies.All.Select(e => e.Look));
         foreach (var look in looks.Distinct())
         {
             if (!ResourceLoader.Exists(CharacterSprite.SheetPath(look)))

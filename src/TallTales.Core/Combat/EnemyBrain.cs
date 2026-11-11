@@ -1,0 +1,163 @@
+using System.Numerics;
+
+namespace TallTales.Core.Combat;
+
+public enum EnemyMood
+{
+    /// <summary>Standing about.</summary>
+    Idle,
+    /// <summary>Ambling somewhere near home, or heading back there after a chase.</summary>
+    Wander,
+    /// <summary>Just spotted someone: a beat to react before it comes for them.</summary>
+    Notice,
+    Chase,
+    /// <summary>The warning before an attack, so the player can get out of the way.</summary>
+    WindUp,
+    Attack,
+    /// <summary>Open to a counterattack after attacking.</summary>
+    Recover,
+    /// <summary>Stunned by a hit.</summary>
+    Hurt,
+    Down,
+}
+
+/// <summary>What an enemy can tell about the world this tick.</summary>
+/// <param name="Self">Where its feet are.</param>
+/// <param name="Home">Where it was put on the map.</param>
+/// <param name="Target">The nearest party member still standing, if any.</param>
+public readonly record struct Senses(Vector2 Self, Vector2 Home, Vector2? Target);
+
+/// <summary>What an enemy wants to do this tick.</summary>
+/// <param name="Velocity">How it wants to move, in pixels per second.</param>
+/// <param name="Facing">Which way it's looking (not normalized; zero means no change).</param>
+/// <param name="Hitting">Whether its attack can hit right now.</param>
+public readonly record struct EnemyIntent(EnemyMood Mood, Vector2 Velocity, Vector2 Facing, bool Hitting);
+
+/// <summary>
+/// An enemy's decisions, without the engine: it wanders near home, notices anyone who comes within
+/// sight, chases, winds up, lunges, then stands open for a moment. A hit stuns it and makes it
+/// come after the party; it gives up a chase that goes too far from home.
+/// </summary>
+public sealed class EnemyBrain(EnemyDef def, Random random)
+{
+    const float NoticeTime = 0.45f;
+    const float WanderRadius = 40;
+    const float Arrived = 3;
+
+    public EnemyDef Def { get; } = def;
+    public EnemyMood Mood { get; private set; } = EnemyMood.Idle;
+
+    float timer = NextIdle(random);
+    Vector2 wanderTo;
+    Vector2 lunge;
+
+    /// <summary>Heading home after giving up a chase; it doesn't look for trouble until it's there.</summary>
+    bool returning;
+
+    public EnemyIntent Think(Senses senses, float delta)
+    {
+        timer -= delta;
+        var toTarget = senses.Target is { } t ? t - senses.Self : (Vector2?)null;
+        var distance = toTarget?.Length() ?? float.PositiveInfinity;
+
+        switch (Mood)
+        {
+            case EnemyMood.Idle or EnemyMood.Wander when distance <= Def.Sight && !returning:
+                Enter(EnemyMood.Notice, NoticeTime);
+                return Stand(toTarget!.Value);
+
+            case EnemyMood.Idle:
+                if (timer > 0) return Stand(Vector2.Zero);
+                var angle = random.NextSingle() * MathF.Tau;
+                var reach = WanderRadius * MathF.Sqrt(random.NextSingle());
+                wanderTo = senses.Home + new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * reach;
+                Enter(EnemyMood.Wander, 2.5f);
+                return Think(senses, 0);
+
+            case EnemyMood.Wander:
+            {
+                var way = wanderTo - senses.Self;
+                if (way.Length() <= Arrived || timer <= 0)
+                {
+                    returning = false;
+                    Enter(EnemyMood.Idle, NextIdle(random));
+                    return Stand(Vector2.Zero);
+                }
+                return Move(way, Def.Speed);
+            }
+
+            case EnemyMood.Notice:
+                if (toTarget is null) return GoHome(senses);
+                if (timer > 0) return Stand(toTarget.Value);
+                Mood = EnemyMood.Chase;
+                return Think(senses, 0);
+
+            case EnemyMood.Chase:
+                if (toTarget is null || distance > Def.LoseSight || Vector2.Distance(senses.Self, senses.Home) > Def.Leash)
+                    return GoHome(senses);
+                if (distance <= Def.AttackRange)
+                {
+                    Enter(EnemyMood.WindUp, Def.WindUp);
+                    return Stand(toTarget.Value);
+                }
+                return Move(toTarget.Value, Def.ChaseSpeed);
+
+            case EnemyMood.WindUp:
+                if (timer > 0) return Stand(toTarget ?? Vector2.Zero);
+                lunge = toTarget is { } aim && aim != Vector2.Zero ? Vector2.Normalize(aim) : Vector2.UnitY;
+                Enter(EnemyMood.Attack, Def.AttackTime);
+                return new EnemyIntent(Mood, lunge * Def.AttackSpeed, lunge, Hitting: true);
+
+            case EnemyMood.Attack:
+                if (timer > 0) return new EnemyIntent(Mood, lunge * Def.AttackSpeed, lunge, Hitting: true);
+                Enter(EnemyMood.Recover, Def.Recover);
+                return Stand(Vector2.Zero);
+
+            case EnemyMood.Recover or EnemyMood.Hurt:
+                if (timer > 0) return Stand(Vector2.Zero);
+                if (toTarget is null || distance > Def.LoseSight) return GoHome(senses);
+                Mood = EnemyMood.Chase;
+                return Think(senses, 0);
+
+            default:
+                return Stand(Vector2.Zero);
+        }
+    }
+
+    /// <summary>Knocked off its feet for a moment; it'll come after the party once it recovers.</summary>
+    public void Hurt(float stun)
+    {
+        if (Mood == EnemyMood.Down) return;
+        returning = false;
+        Enter(EnemyMood.Hurt, stun);
+    }
+
+    public void Down() => Mood = EnemyMood.Down;
+
+    /// <summary>Its attack connected: the lunge stops there and it recovers.</summary>
+    public void Landed()
+    {
+        if (Mood == EnemyMood.Attack) Enter(EnemyMood.Recover, Def.Recover);
+    }
+
+    EnemyIntent GoHome(Senses senses)
+    {
+        wanderTo = senses.Home;
+        returning = true;
+        Enter(EnemyMood.Wander, 6);
+        return Move(senses.Home - senses.Self, Def.Speed);
+    }
+
+    EnemyIntent Move(Vector2 way, float speed) =>
+        way == Vector2.Zero ? Stand(Vector2.Zero) : new EnemyIntent(Mood, Vector2.Normalize(way) * speed, way, Hitting: false);
+
+    EnemyIntent Stand(Vector2 look) => new(Mood, Vector2.Zero, look, Hitting: false);
+
+    void Enter(EnemyMood mood, float seconds)
+    {
+        Mood = mood;
+        timer = seconds;
+    }
+
+    static float NextIdle(Random random) => 0.8f + random.NextSingle() * 1.4f;
+}

@@ -8,7 +8,8 @@ namespace TallTales.Game;
 /// <summary>
 /// Puts the <see cref="PartyRoster"/> on the field: one body per member, the leader's trail, and
 /// a spot on it for each follower. Switch next/previous hands control to another active member
-/// and the camera glides over to them.
+/// and the camera glides over to them; so does the leader being knocked out. With everyone
+/// down, <see cref="Wiped"/> is raised.
 /// </summary>
 public partial class PartyController : Node
 {
@@ -30,8 +31,11 @@ public partial class PartyController : Node
 
     public PartyRoster Roster { get; private set; } = null!;
 
-    /// <summary>Raised when someone joins or the leader changes.</summary>
+    /// <summary>Raised when someone joins, falls or gets up, or the leader changes.</summary>
     public event Action? Changed;
+
+    /// <summary>Everyone on the field has been knocked out.</summary>
+    public event Action? Wiped;
 
     readonly Dictionary<string, PartyMember> bodies = new();
     readonly Dictionary<string, double> stuckFor = new();
@@ -98,12 +102,32 @@ public partial class PartyController : Node
     {
         var from = Leader;
         if (!Roster.SwitchLeader(step)) return false;
+        HandOver(from);
+        return true;
+    }
+
+    /// <summary>Everyone on the field back on their feet at full HP and energy.</summary>
+    public void RestoreAll()
+    {
+        foreach (var body in OnField) body.Restore();
+        Changed?.Invoke();
+    }
+
+    /// <summary>Control moves from <paramref name="from"/> to the roster's new leader.</summary>
+    void HandOver(PartyMember from)
+    {
         from.IsControlled = false;
         Leader.IsControlled = true;
         camera.Target = Leader;
         ReformTrail();
         Changed?.Invoke();
-        return true;
+    }
+
+    void OnFell(PartyMember member)
+    {
+        if (member.State == Roster.Leader && Roster.PassLeadIfDown()) HandOver(member);
+        else Changed?.Invoke();
+        if (Roster.IsWiped) Wiped?.Invoke();
     }
 
     public override void _UnhandledInput(InputEvent e)
@@ -122,7 +146,8 @@ public partial class PartyController : Node
         var targetGap = standingFor > SettleDelay ? StandingGap : WalkingGap;
         gap = Mathf.MoveToward(gap, targetGap, 40 * (float)delta);
 
-        var followers = Roster.Followers;
+        // Anyone knocked out stays where they fell; the rest close up the line.
+        var followers = Roster.Followers.Where(m => !m.IsKnockedOut).ToList();
         for (var i = 0; i < followers.Count; i++)
         {
             var body = bodies[followers[i].Id];
@@ -138,7 +163,7 @@ public partial class PartyController : Node
     /// </summary>
     void ReformTrail()
     {
-        var path = Roster.Followers.Reverse().Select(m => bodies[m.Id]).Where(b => b.IsInsideTree())
+        var path = Roster.Followers.Where(m => !m.IsKnockedOut).Reverse().Select(m => bodies[m.Id]).Where(b => b.IsInsideTree())
             .Select(b => ToCore(b.GlobalPosition)).Append(ToCore(Leader.GlobalPosition));
         trail.Reset(path);
         standingFor = 0;
@@ -162,6 +187,8 @@ public partial class PartyController : Node
         body = MemberScene.Instantiate<PartyMember>();
         body.Name = member.Id;
         body.State = member;
+        body.Fell += OnFell;
+        body.Rose += _ => Changed?.Invoke();
         bodies[member.Id] = body;
         return body;
     }

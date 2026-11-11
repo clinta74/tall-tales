@@ -22,6 +22,22 @@ public sealed class PartyMemberState(CharacterDef def)
     }
 
     public bool IsKnockedOut => hp == 0;
+
+    /// <summary>Back to full HP and energy, getting up if knocked out.</summary>
+    public void Restore()
+    {
+        hp = Def.MaxHp;
+        energy = Def.MaxEnergy;
+    }
+
+    /// <summary>Gets a knocked-out member back up with part of their HP.</summary>
+    /// <returns>Whether they were down.</returns>
+    public bool Revive(float fraction)
+    {
+        if (!IsKnockedOut) return false;
+        Hp = Math.Max(1, (int)MathF.Ceiling(Def.MaxHp * fraction));
+        return true;
+    }
 }
 
 public enum JoinResult { Active, Reserve, AlreadyMember }
@@ -65,6 +81,13 @@ public sealed class PartyRoster
     /// </summary>
     public IReadOnlyList<PartyMemberState> Followers =>
         Enumerable.Range(1, active.Count - 1).Select(i => active[(LeaderIndex + i) % active.Count]).ToList();
+
+    /// <summary>Everyone on the field is knocked out: the fight is lost.</summary>
+    public bool IsWiped => active.All(m => m.IsKnockedOut);
+
+    /// <summary>If the leader has been knocked out, hands control to the next member still standing.</summary>
+    /// <returns>Whether the leader changed.</returns>
+    public bool PassLeadIfDown() => Leader.IsKnockedOut && SwitchLeader(1);
 
     public bool Has(string id) => roster.Any(m => m.Id == id);
 

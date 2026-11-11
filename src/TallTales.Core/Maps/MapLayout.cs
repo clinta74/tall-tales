@@ -5,7 +5,10 @@ namespace TallTales.Core.Maps;
 
 public readonly record struct GridPoint(int X, int Y);
 
-public enum EntityKind { Npc, Sign, Chest }
+public enum EntityKind { Npc, Sign, Chest, Camp }
+
+/// <summary>Where an enemy stands when the party arrives on the map.</summary>
+public sealed record EnemySpawn(string Kind, GridPoint At);
 
 /// <summary>Something on the map the leader can walk up to and interact with.</summary>
 /// <param name="Dialogue">What it says the first time.</param>
@@ -25,7 +28,7 @@ public sealed class MapFormatException(string message) : Exception(message);
 
 /// <summary>
 /// A field map as authored in <c>game/data/maps/*.json</c>: a grid of tile symbols (see
-/// <see cref="TileLegend"/>), named spawn points, interactable entities and exits. Parsing checks
+/// <see cref="TileLegend"/>), named spawn points, interactable entities, exits and enemies. Parsing checks
 /// everything that can be checked inside one file, so a broken map fails on load rather than when
 /// someone walks into it.
 /// </summary>
@@ -38,11 +41,12 @@ public sealed class MapLayout
     public IReadOnlyDictionary<string, GridPoint> Spawns { get; }
     public IReadOnlyList<MapEntity> Entities { get; }
     public IReadOnlyList<MapExit> Exits { get; }
+    public IReadOnlyList<EnemySpawn> Enemies { get; }
 
     readonly TileLegend.Cell[,] cells;
 
     MapLayout(string id, string name, TileLegend.Cell[,] cells, IReadOnlyDictionary<string, GridPoint> spawns,
-        IReadOnlyList<MapEntity> entities, IReadOnlyList<MapExit> exits)
+        IReadOnlyList<MapEntity> entities, IReadOnlyList<MapExit> exits, IReadOnlyList<EnemySpawn> enemies)
     {
         Id = id;
         Name = name;
@@ -52,6 +56,7 @@ public sealed class MapLayout
         Spawns = spawns;
         Entities = entities;
         Exits = exits;
+        Enemies = enemies;
     }
 
     public bool InBounds(GridPoint p) => p.X >= 0 && p.Y >= 0 && p.X < Width && p.Y < Height;
@@ -92,7 +97,8 @@ public sealed class MapLayout
         var map = new MapLayout(id, file.Name ?? id, cells,
             (file.Spawns ?? []).ToDictionary(s => s.Key, s => Point(s.Value, $"spawn '{s.Key}'", id)),
             (file.Entities ?? []).Select(e => Entity(e, id)).ToList(),
-            (file.Exits ?? []).Select(e => Exit(e, id)).ToList());
+            (file.Exits ?? []).Select(e => Exit(e, id)).ToList(),
+            (file.Enemies ?? []).Select(e => Enemy(e, id)).ToList());
         map.Validate();
         return map;
     }
@@ -111,6 +117,12 @@ public sealed class MapLayout
             if (!ids.Add(entity.Id)) throw new MapFormatException($"Map '{Id}' has two entities called '{entity.Id}'.");
             if (!IsWalkable(entity.At))
                 throw new MapFormatException($"Map '{Id}' entity '{entity.Id}' at ({entity.At.X}, {entity.At.Y}) isn't on walkable ground.");
+        }
+
+        foreach (var enemy in Enemies)
+        {
+            if (!IsWalkable(enemy.At))
+                throw new MapFormatException($"Map '{Id}' enemy '{enemy.Kind}' at ({enemy.At.X}, {enemy.At.Y}) isn't on walkable ground.");
         }
 
         foreach (var exit in Exits)
@@ -134,12 +146,19 @@ public sealed class MapLayout
             "npc" => EntityKind.Npc,
             "sign" => EntityKind.Sign,
             "chest" => EntityKind.Chest,
+            "camp" => EntityKind.Camp,
             _ => throw new MapFormatException($"Map '{mapId}' entity '{id}' has an unknown kind '{e.Kind}'."),
         };
         if (e.Joins is not null && kind != EntityKind.Npc)
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can't join the party; only NPCs can.");
         return new MapEntity(kind, id, Point(e.At, $"entity '{id}'", mapId),
             Required(e.Dialogue, $"dialogue of entity '{id}' in '{mapId}'"), e.Repeat, e.Look, e.Joins);
+    }
+
+    static EnemySpawn Enemy(EnemyFile e, string mapId)
+    {
+        var kind = Required(e.Kind, $"enemies[].kind in '{mapId}'");
+        return new EnemySpawn(kind, Point(e.At, $"enemy '{kind}'", mapId));
     }
 
     static MapExit Exit(ExitFile e, string mapId)
@@ -164,7 +183,9 @@ public sealed class MapLayout
     };
 
     sealed record MapFile(string? Id, string? Name, List<string>? Rows, Dictionary<string, int[]>? Spawns,
-        List<EntityFile>? Entities, List<ExitFile>? Exits);
+        List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies);
+
+    sealed record EnemyFile(string? Kind, int[]? At);
 
     sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look, string? Joins);
 

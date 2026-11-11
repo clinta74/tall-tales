@@ -1,0 +1,119 @@
+using Godot;
+using TallTales.Core.Combat;
+using TallTales.Core.Movement;
+using NVector2 = System.Numerics.Vector2;
+
+namespace TallTales.Game;
+
+/// <summary>
+/// A critter on the field. <see cref="EnemyBrain"/> decides what it does; this moves the body,
+/// plays the sprite, shows the "!" and the shudder before an attack, and lunges with its hitbox.
+/// </summary>
+public partial class Enemy : Combatant
+{
+    const float LungeKnockback = 170;
+    const float HurtStun = 0.35f;
+
+    /// <summary>What kind of enemy. Set before it enters the tree.</summary>
+    public EnemyDef Def { get; set; } = null!;
+
+    /// <summary>Where it wanders around and goes back to.</summary>
+    public Vector2 Home { get; set; }
+
+    /// <summary>Who it can go after.</summary>
+    public Func<IEnumerable<PartyMember>> Targets { get; set; } = () => [];
+
+    public override int Attack => Def.Attack;
+    public override int Defense => Def.Defense;
+    public override bool IsDown => hp <= 0;
+    protected override uint HurtLayer => PhysicsLayers.EnemyHurt;
+    protected override uint TargetLayer => PhysicsLayers.PartyHurt;
+    protected override Color DamageColor => DamageNumber.Dealt;
+
+    EnemyBrain brain = null!;
+    EnemyMood mood;
+    NoticeMark notice = null!;
+    int hp;
+
+    public override void _Ready()
+    {
+        base._Ready();
+        hp = Def.MaxHp;
+        brain = new EnemyBrain(Def, new Random((int)GetInstanceId()));
+        Sprite.Sheet = GD.Load<Texture2D>(CharacterSprite.SheetPath(Def.Look));
+        notice = new NoticeMark { Position = new Vector2(0, -22) };
+        AddChild(notice);
+        Hitbox.Landed += target =>
+        {
+            // Bounce off whoever it hit rather than charging on through them.
+            brain.Landed();
+            var away = GlobalPosition - target.GlobalPosition;
+            Knockback = (away == Vector2.Zero ? Vector2.Up : away.Normalized()) * 90;
+        };
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        var dt = (float)delta;
+        TickCombat(dt);
+        if (IsDown)
+        {
+            // Sliding to a stop, knocked flying by the last hit.
+            Velocity = Knockback;
+            MoveAndSlide();
+            return;
+        }
+
+        var target = Targets().Where(m => !m.IsDown && m.IsInsideTree()).MinBy(m => m.GlobalPosition.DistanceSquaredTo(GlobalPosition));
+        var intent = brain.Think(new Senses(ToCore(GlobalPosition), ToCore(Home), target is null ? null : ToCore(target.GlobalPosition)), dt);
+        if (intent.Mood != mood) Changed(mood, intent.Mood);
+
+        var velocity = new Vector2(intent.Velocity.X, intent.Velocity.Y);
+        Velocity = velocity + Knockback;
+        MoveAndSlide();
+
+        if (intent.Facing != NVector2.Zero) Sprite.Pose(FacingRules.FromMovement(intent.Facing.X, intent.Facing.Y, Sprite.Facing), walking: velocity != Vector2.Zero);
+        else Sprite.Pose(Sprite.Facing, walking: velocity != Vector2.Zero);
+
+        // A shudder while winding up: the tell to get out of the way.
+        Sprite.Position = intent.Mood == EnemyMood.WindUp ? new Vector2(Time.GetTicksMsec() / 40 % 2 == 0 ? -1 : 1, 0) : Vector2.Zero;
+    }
+
+    void Changed(EnemyMood from, EnemyMood to)
+    {
+        mood = to;
+        if (from == EnemyMood.Attack) Hitbox.End();
+        switch (to)
+        {
+            case EnemyMood.Notice:
+                notice.Flash(0.6);
+                break;
+            case EnemyMood.Attack:
+                Hitbox.Begin(BodyArea.Grow(2), () => new Hit(Def.Power, Def.Attack, LungeKnockback, GlobalPosition));
+                break;
+        }
+    }
+
+    protected override void LoseHp(int amount) => hp = Math.Max(0, hp - amount);
+
+    protected override void OnHit(Hit hit, int damage)
+    {
+        brain.Hurt(HurtStun);
+        if (hp > 0) return;
+
+        brain.Down();
+        Hitbox.End();
+        notice.Visible = false;
+        CollisionLayer = 0;
+        CollisionMask = PhysicsLayers.World;
+        Hurtbox.SetDeferred(Area2D.PropertyName.Monitorable, false);
+        // Knocked flying, then gone in a puff.
+        var tween = CreateTween();
+        tween.TweenInterval(0.15);
+        tween.TweenProperty(Sprite, "scale", new Vector2(1.3f, 0.2f), 0.25).SetEase(Tween.EaseType.In);
+        tween.Parallel().TweenProperty(Sprite, "modulate:a", 0f, 0.25);
+        tween.TweenCallback(Callable.From(QueueFree));
+    }
+
+    static NVector2 ToCore(Vector2 v) => new(v.X, v.Y);
+}
