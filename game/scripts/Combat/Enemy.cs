@@ -1,5 +1,6 @@
 using Godot;
 using TallTales.Core.Combat;
+using TallTales.Core.Maps;
 using TallTales.Core.Movement;
 using TallTales.Core.Tactics;
 using NVector2 = System.Numerics.Vector2;
@@ -8,7 +9,8 @@ namespace TallTales.Game;
 
 /// <summary>
 /// A critter on the field. <see cref="EnemyBrain"/> decides what it does; this moves the body,
-/// plays the sprite, shows the "!" and the shudder before an attack, and lunges with its hitbox.
+/// plays the sprite, shows the "!" and the shudder before an attack, and lunges (or sweeps) with
+/// its hitbox. Big enemies are the same body drawn and sized up.
 /// </summary>
 public partial class Enemy : Combatant
 {
@@ -20,6 +22,12 @@ public partial class Enemy : Combatant
 
     /// <summary>Where it wanders around and goes back to.</summary>
     public Vector2 Home { get; set; }
+
+    /// <summary>Where the map put it, with any flag it sets when beaten. Set before it enters the tree.</summary>
+    public EnemySpawn Spawn { get; set; } = null!;
+
+    /// <summary>Beaten: raised once, as it falls.</summary>
+    public event Action<Enemy>? Defeated;
 
     /// <summary>Who it can go after.</summary>
     public Func<IEnumerable<PartyMember>> Targets { get; set; } = () => [];
@@ -48,9 +56,12 @@ public partial class Enemy : Combatant
     {
         base._Ready();
         hp = Def.MaxHp;
+        // Everything scales together: sprite, shadow, feet, hurtbox and hitbox.
+        Scale = Vector2.One * Def.Scale;
         brain = new EnemyBrain(Def, new Random((int)GetInstanceId()));
         Sprite.Sheet = GD.Load<Texture2D>(CharacterSprite.SheetPath(Def.Look));
         notice = new NoticeMark { Position = new Vector2(0, -22) };
+        notice.Scale = Vector2.One / Def.Scale;
         AddChild(notice);
         Hitbox.Landed += target =>
         {
@@ -77,7 +88,7 @@ public partial class Enemy : Combatant
         var intent = brain.Think(new Senses(ToCore(GlobalPosition), ToCore(Home), target is null ? null : ToCore(target.GlobalPosition)), dt);
         // Only counts as after someone once it has noticed them.
         Target = intent.Mood is EnemyMood.Idle or EnemyMood.Wander ? null : target;
-        if (intent.Mood != mood) Changed(mood, intent.Mood);
+        if (intent.Mood != mood) Changed(mood, intent);
 
         var velocity = new Vector2(intent.Velocity.X, intent.Velocity.Y);
         Velocity = velocity + Knockback;
@@ -90,14 +101,21 @@ public partial class Enemy : Combatant
         Sprite.Position = intent.Mood == EnemyMood.WindUp ? new Vector2(Time.GetTicksMsec() / 40 % 2 == 0 ? -1 : 1, 0) : Vector2.Zero;
     }
 
-    void Changed(EnemyMood from, EnemyMood to)
+    void Changed(EnemyMood from, EnemyIntent intent)
     {
-        mood = to;
+        mood = intent.Mood;
         if (from == EnemyMood.Attack) Hitbox.End();
-        switch (to)
+        switch (intent.Mood)
         {
             case EnemyMood.Notice:
                 notice.Flash(0.6);
+                break;
+            case EnemyMood.Attack when intent.Sweeping:
+                // Radius in the enemy's own (scaled) space, so it covers SweepRange in the world.
+                var radius = (Def.SweepRange + 8) / Def.Scale;
+                Hitbox.Begin(new CircleShape2D { Radius = radius }, new Transform2D(0, new Vector2(0, -6)),
+                    () => new Hit(Def.SweepPower, Def.Attack, LungeKnockback * 1.3f, GlobalPosition));
+                TechFlash.Ring(GetParent(), GlobalPosition, Def.SweepRange + 8, heal: false, Def.AttackTime);
                 break;
             case EnemyMood.Attack:
                 Hitbox.Begin(BodyArea.Grow(2), () => new Hit(Def.Power, Def.Attack, LungeKnockback, GlobalPosition));
@@ -114,6 +132,7 @@ public partial class Enemy : Combatant
 
         brain.Down();
         Target = null;
+        Defeated?.Invoke(this);
         Hitbox.End();
         notice.Visible = false;
         CollisionLayer = 0;

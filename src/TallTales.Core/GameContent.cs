@@ -1,0 +1,21 @@
+using TallTales.Core.Combat;
+using TallTales.Core.Dialogue;
+using TallTales.Core.Legends;
+using TallTales.Core.Maps;
+using TallTales.Core.Party;
+using TallTales.Core.Quests;
+using TallTales.Core.Techs;
+
+namespace TallTales.Core;
+
+/// <summary>Everything the game loads from its data folder, for checking against itself.</summary>
+public sealed record GameContent
+{
+    public IReadOnlyCollection<MapLayout> Maps { get; init; } = [];
+    public DialogueBook Dialogue { get; init; } = new();
+    public CharacterBook Characters { get; init; } = new();
+    public EnemyBook Enemies { get; init; } = new();
+    public TechBook Techs { get; init; } = new();
+    public QuestBook Quests { get; init; } = new();
+    public LegendBook Legends { get; init; } = new();
+}

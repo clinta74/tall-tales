@@ -2,13 +2,15 @@ using Godot;
 
 namespace TallTales.Game;
 
-/// <summary>Pauses the game on the menu button: Resume, Tactics and Quit. Party and item screens hang off it later.</summary>
+/// <summary>Pauses the game on the menu button: Resume, Tactics, Quests and Quit. Party and item screens hang off it later.</summary>
 public partial class PauseMenu : CanvasLayer
 {
     Control root = null!;
     Button resume = null!;
     Button tacticsButton = null!;
     TacticsScreen tactics = null!;
+    QuestScreen quests = null!;
+    Button questsButton = null!;
 
     public override void _Ready()
     {
@@ -35,12 +37,14 @@ public partial class PauseMenu : CanvasLayer
         tactics = GetNode<TacticsScreen>("../TacticsScreen");
         resume = AddButton(column, "Resume", Close);
         tacticsButton = AddButton(column, "Tactics", OpenTactics);
+        quests = GetNode<QuestScreen>("../QuestScreen");
+        questsButton = AddButton(column, "Quests", OpenQuests);
         AddButton(column, "Quit", () => GetTree().Quit());
     }
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (tactics.IsOpen) return;
+        if (tactics.IsOpen || quests.IsOpen) return;
         if (e.IsActionPressed("menu") || (root.Visible && e.IsActionPressed("ui_cancel")))
         {
             if (root.Visible) Close();
@@ -56,6 +60,16 @@ public partial class PauseMenu : CanvasLayer
         {
             root.Visible = true;
             tacticsButton.GrabFocus();
+        });
+    }
+
+    void OpenQuests()
+    {
+        root.Visible = false;
+        quests.Open(() =>
+        {
+            root.Visible = true;
+            questsButton.GrabFocus();
         });
     }
 

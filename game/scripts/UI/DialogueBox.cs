@@ -85,9 +85,9 @@ public partial class DialogueBox : CanvasLayer
     void ShowLine()
     {
         var line = lines[index];
-        speaker.Text = line.Speaker ?? "";
+        speaker.Text = Ui.Fill(line.Speaker ?? "");
         speaker.Visible = line.Speaker is not null;
-        text.Text = line.Text;
+        text.Text = Ui.Fill(line.Text);
         text.VisibleCharacters = 0;
         typed = 0;
         more.Visible = false;

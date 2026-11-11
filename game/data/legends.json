@@ -1,0 +1,9 @@
+{
+  // Legends the party can summon with a full legend gauge, once their quest is done.
+  // "power" is the feat's first blow against every enemy on screen, "followUp" a second one.
+  "paul": {
+    "name": "Paul Bunyan", "feat": "Timber!",
+    "featText": "Paul fells a stand of pines across the field, then Babe the Blue Ox stampedes through.",
+    "quest": "paul", "attack": 30, "power": 45, "followUp": 25, "look": "paul", "followUpLook": "babe"
+  }
+}

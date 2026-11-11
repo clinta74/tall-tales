@@ -1,23 +1,36 @@
 using Godot;
+using TallTales.Core.Legends;
 
 namespace TallTales.Game;
 
 /// <summary>
 /// The quick tech menu. The tech button opens it and the game waits; up and down pick, and the tech
 /// (or attack) button again uses the pick. It opens on whatever was used last, so repeating a tech
-/// is two presses. Techs that can't be used say why.
+/// is two presses. Below the techs are the legends the party can call on, ready once the legend
+/// gauge is full. Anything that can't be used yet says why.
 /// </summary>
 public partial class TechMenu : CanvasLayer
 {
+    /// <summary>One line of the menu.</summary>
+    /// <param name="Key">Remembers the last pick between openings.</param>
+    /// <param name="Right">The cost, or why it can't be used.</param>
+    sealed record Entry(string Key, string Name, string Right, bool Ready, string Text, Action Use);
+
     PanelContainer panel = null!;
     VBoxContainer rows = null!;
     Label energy = null!;
     Label says = null!;
     PartyController? party;
     PartyMember? user;
-    IReadOnlyList<PartyController.TechChoice> choices = [];
+    List<Entry> entries = [];
     int index;
     readonly Dictionary<string, string> lastUsed = new();
+
+    /// <summary>The legends the party has earned. Set by the game.</summary>
+    public Func<IEnumerable<LegendDef>> Legends { get; set; } = () => [];
+
+    /// <summary>Calls on a legend. Set by the game.</summary>
+    public Action<LegendDef> Summon { get; set; } = _ => { };
 
     public bool IsOpen => panel.Visible;
 
@@ -26,7 +39,7 @@ public partial class TechMenu : CanvasLayer
         Layer = 25;
         ProcessMode = ProcessModeEnum.Always;
 
-        panel = new PanelContainer { Visible = false, CustomMinimumSize = new Vector2(230, 0) };
+        panel = new PanelContainer { Visible = false, CustomMinimumSize = new Vector2(250, 0) };
         panel.AddThemeStyleboxOverride("panel", Ui.Window());
         panel.SetAnchorsPreset(Control.LayoutPreset.CenterBottom);
         panel.GrowHorizontal = Control.GrowDirection.Both;
@@ -45,7 +58,7 @@ public partial class TechMenu : CanvasLayer
         column.AddChild(rows);
         says = Ui.Label("", 9, new Color(Ui.Text, 0.85f));
         says.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        says.CustomMinimumSize = new Vector2(210, 0);
+        says.CustomMinimumSize = new Vector2(230, 0);
         column.AddChild(says);
     }
 
@@ -74,12 +87,24 @@ public partial class TechMenu : CanvasLayer
     void Open(PartyMember member)
     {
         user = member;
-        choices = party!.TechChoices(member);
-        if (choices.Count == 0) return;
-        index = lastUsed.TryGetValue(member.State.Id, out var last) ? Math.Max(0, choices.ToList().FindIndex(c => c.Tech.Id == last)) : 0;
+        entries = Entries(member);
+        if (entries.Count == 0) return;
+        index = lastUsed.TryGetValue(member.State.Id, out var last) ? Math.Max(0, entries.FindIndex(c => c.Key == last)) : 0;
         GetTree().Paused = true;
         panel.Visible = true;
         Draw();
+    }
+
+    List<Entry> Entries(PartyMember member)
+    {
+        var list = party!.TechChoices(member)
+            .Select(c => new Entry(c.Tech.Id, $"{c.Tech.Name}{(c.Tech.IsCombo ? "  (combo)" : "")}", c.Reason ?? $"{c.Tech.Cost} EN",
+                c.Reason is null, c.Tech.Text, () => party.QueueTech(member, c.Tech)))
+            .ToList();
+        var full = party.Gauge.IsFull;
+        list.AddRange(Legends().Select(l => new Entry($"legend:{l.Id}", $"★ {l.Name}: {l.Feat}", full ? "Legend" : "gauge not full",
+            full, l.FeatText, () => Summon(l))));
+        return list;
     }
 
     void Close()
@@ -90,17 +115,17 @@ public partial class TechMenu : CanvasLayer
 
     void Move(int by)
     {
-        index = (index + by + choices.Count) % choices.Count;
+        index = (index + by + entries.Count) % entries.Count;
         Draw();
     }
 
     void Use()
     {
-        var choice = choices[index];
-        if (choice.Reason is not null) return;
-        lastUsed[user!.State.Id] = choice.Tech.Id;
+        var entry = entries[index];
+        if (!entry.Ready) return;
+        lastUsed[user!.State.Id] = entry.Key;
         Close();
-        party!.QueueTech(user, choice.Tech);
+        entry.Use();
     }
 
     void Draw()
@@ -108,19 +133,19 @@ public partial class TechMenu : CanvasLayer
         var state = user!.State;
         energy.Text = $"{state.Def.Name}   Energy {state.Energy}/{state.Def.MaxEnergy}";
         foreach (var child in rows.GetChildren()) child.QueueFree();
-        for (var i = 0; i < choices.Count; i++)
+        for (var i = 0; i < entries.Count; i++)
         {
-            var c = choices[i];
+            var e = entries[i];
             var selected = i == index;
             var row = new HBoxContainer();
             row.AddThemeConstantOverride("separation", 6);
-            var colour = c.Reason is not null ? new Color(Ui.Text, 0.45f) : selected ? Ui.Accent : Ui.Text;
-            var name = Ui.Label($"{(selected ? "▶" : "  ")} {c.Tech.Name}{(c.Tech.IsCombo ? "  (combo)" : "")}", 11, colour);
+            var colour = !e.Ready ? new Color(Ui.Text, 0.45f) : selected ? Ui.Accent : Ui.Text;
+            var name = Ui.Label($"{(selected ? "▶" : "  ")} {e.Name}", 11, colour);
             name.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
             row.AddChild(name);
-            row.AddChild(Ui.Label(c.Reason ?? $"{c.Tech.Cost} EN", 10, colour));
+            row.AddChild(Ui.Label(e.Right, 10, colour));
             rows.AddChild(row);
         }
-        says.Text = choices[index].Tech.Text;
+        says.Text = Ui.Fill(entries[index].Text);
     }
 }

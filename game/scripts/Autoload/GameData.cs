@@ -1,6 +1,8 @@
 using Godot;
+using TallTales.Core;
 using TallTales.Core.Combat;
 using TallTales.Core.Dialogue;
+using TallTales.Core.Legends;
 using TallTales.Core.Maps;
 using TallTales.Core.Party;
 using TallTales.Core.Quests;
@@ -9,17 +11,15 @@ using TallTales.Core.Techs;
 namespace TallTales.Game;
 
 /// <summary>
-/// Loads every map, conversation, playable character, enemy and tech from <c>res://data</c> at startup and checks them against each
-/// other, and holds the world flags for the session. Problems are reported as errors at launch
-/// rather than when someone walks into a broken exit.
+/// Loads everything in <c>res://data</c> at startup (maps, conversations, characters, enemies, techs,
+/// quests, legends) and checks it all against itself, and holds the world flags and quest log for
+/// the session. Problems are reported as errors at launch rather than when someone walks into them.
 /// </summary>
 public partial class GameData : Node
 {
     const string MapsDir = "res://data/maps";
     const string DialogueDir = "res://data/dialogue";
-    const string CharactersFile = "res://data/characters.json";
-    const string EnemiesFile = "res://data/enemies.json";
-    const string TechsFile = "res://data/techs.json";
+    const string Data = "res://data";
 
     static readonly Dictionary<string, MapLayout> Maps = new();
 
@@ -27,7 +27,12 @@ public partial class GameData : Node
     public static CharacterBook Characters { get; private set; } = new();
     public static EnemyBook Enemies { get; private set; } = new();
     public static TechBook Techs { get; private set; } = new();
+    public static QuestBook Quests { get; private set; } = new();
+    public static LegendBook Legends { get; private set; } = new();
     public static WorldFlags Flags { get; private set; } = new();
+
+    /// <summary>Where every quest stands, worked out from <see cref="Flags"/>.</summary>
+    public static QuestLog QuestLog { get; private set; } = new(new QuestBook());
 
     public static MapLayout Map(string id) =>
         Maps.TryGetValue(id, out var map) ? map : throw new KeyNotFoundException($"No map called '{id}' in {MapsDir}.");
@@ -40,10 +45,14 @@ public partial class GameData : Node
         Characters = new CharacterBook();
         Enemies = new EnemyBook();
         Techs = new TechBook();
+        Quests = new QuestBook();
+        Legends = new LegendBook();
 
-        Report("characters.json", () => Characters.Load(Godot.FileAccess.GetFileAsString(CharactersFile), "characters.json"));
-        Report("enemies.json", () => Enemies.Load(Godot.FileAccess.GetFileAsString(EnemiesFile), "enemies.json"));
-        Report("techs.json", () => Techs.Load(Godot.FileAccess.GetFileAsString(TechsFile), "techs.json"));
+        LoadFile("characters.json", Characters.Load);
+        LoadFile("enemies.json", Enemies.Load);
+        LoadFile("techs.json", Techs.Load);
+        LoadFile("quests.json", Quests.Load);
+        LoadFile("legends.json", Legends.Load);
         foreach (var (file, text) in ReadJson(DialogueDir))
             Report(file, () => Dialogue.Load(text, file));
         foreach (var (file, text) in ReadJson(MapsDir))
@@ -52,16 +61,26 @@ public partial class GameData : Node
                 var map = MapLayout.Parse(text);
                 Maps[map.Id] = map;
             });
+        QuestLog = new QuestLog(Quests);
 
-        foreach (var problem in WorldCheck.Problems(Maps.Values, Dialogue, Characters, Enemies, Techs))
+        var content = new GameContent
+        {
+            Maps = Maps.Values, Dialogue = Dialogue, Characters = Characters, Enemies = Enemies,
+            Techs = Techs, Quests = Quests, Legends = Legends,
+        };
+        foreach (var problem in WorldCheck.Problems(content))
             GD.PushError(problem);
-        var looks = Maps.Values.SelectMany(m => m.Entities).Select(e => e.Look).OfType<string>().Concat(Characters.All.Select(c => c.Look)).Concat(Enemies.All.Select(e => e.Look));
+        var looks = Maps.Values.SelectMany(m => m.Entities).Select(e => e.Look).OfType<string>()
+            .Concat(Characters.All.Select(c => c.Look)).Concat(Enemies.All.Select(e => e.Look)).Concat(Legends.All.Select(l => l.Look));
         foreach (var look in looks.Distinct())
         {
             if (!ResourceLoader.Exists(CharacterSprite.SheetPath(look)))
                 GD.PushError($"No character sheet for look '{look}' at {CharacterSprite.SheetPath(look)}.");
         }
     }
+
+    static void LoadFile(string name, Action<string, string> load) =>
+        Report(name, () => load(Godot.FileAccess.GetFileAsString($"{Data}/{name}"), name));
 
     static void Report(string file, Action load)
     {

@@ -1,4 +1,5 @@
 using Godot;
+using TallTales.Core.Legends;
 using TallTales.Core.Movement;
 using TallTales.Core.Party;
 using TallTales.Core.Tactics;
@@ -32,6 +33,9 @@ public partial class PartyController : Node
     static readonly PackedScene MemberScene = GD.Load<PackedScene>("res://scenes/actors/party/party_member.tscn");
 
     public PartyRoster Roster { get; private set; } = null!;
+
+    /// <summary>The party's legend gauge, filled by fighting.</summary>
+    public LegendGauge Gauge { get; } = new();
 
     /// <summary>The enemies on the current map still standing, for companions to size up.</summary>
     public Func<IEnumerable<Enemy>> Enemies { get; set; } = () => [];
@@ -112,7 +116,7 @@ public partial class PartyController : Node
     public IReadOnlyList<TechChoice> TechChoices(PartyMember user)
     {
         var state = user.State;
-        var own = state.Def.Techs.Select(id => GameData.Techs[id])
+        var own = state.Techs.Select(id => GameData.Techs[id])
             .Select(t => Choice(t, TechRules.Check(state, t), state.CooldownLeft(t.Id), null));
         var combos = GameData.Techs.CombosFor(state.Id)
             .Where(c => c.Users.All(Roster.Has))
@@ -168,7 +172,7 @@ public partial class PartyController : Node
     TechKit Kit(PartyMember body)
     {
         var state = body.State;
-        var techs = state.Def.Techs.Select(id => GameData.Techs[id])
+        var techs = state.Techs.Select(id => GameData.Techs[id])
             .Select(t => new TechOption(t, body.CanStartTech && TechRules.Check(state, t) == TechReadiness.Ready))
             .ToList();
         var reserve = GameData.Techs.CombosFor(state.Id).Where(c => c.Users.All(Roster.Has)).Select(c => c.Cost).DefaultIfEmpty(0).Max();
@@ -290,6 +294,8 @@ public partial class PartyController : Node
         body.Name = member.Id;
         body.State = member;
         body.Allies = () => OnField;
+        body.Struck += _ => Gauge.Value += LegendGauge.PerHitDealt;
+        body.Hurt += _ => Gauge.Value += LegendGauge.PerHitTaken;
         body.Fell += OnFell;
         body.Rose += _ => Changed?.Invoke();
         bodies[member.Id] = body;

@@ -1,0 +1,144 @@
+using Godot;
+using TallTales.Core.Legends;
+using TallTales.Core.Maps;
+
+namespace TallTales.Game;
+
+/// <summary>
+/// A legend's Great Feat, played over the screen while the fight waits: the legend strides in,
+/// a stand of pines comes crashing down across the field, and (for Paul) Babe stampedes through.
+/// Each blow hits every enemy on screen.
+/// </summary>
+public partial class GreatFeat : CanvasLayer
+{
+    static readonly Texture2D Tiles = GD.Load<Texture2D>("res://assets/tilesets/field.png");
+
+    public bool IsPlaying { get; private set; }
+
+    public override void _Ready()
+    {
+        Layer = 45;
+        ProcessMode = ProcessModeEnum.Always;
+    }
+
+    /// <param name="targets">The enemies on screen, hit by each blow.</param>
+    public async Task Play(LegendDef legend, IReadOnlyList<Enemy> targets)
+    {
+        if (IsPlaying) return;
+        IsPlaying = true;
+        Controls.Lock(this);
+        GetTree().Paused = true;
+        var screen = GetViewport().GetVisibleRect().Size;
+
+        var root = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
+        root.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        AddChild(root);
+        var shade = new ColorRect { Color = new Color(0.05f, 0.04f, 0.1f, 0), MouseFilter = Control.MouseFilterEnum.Ignore };
+        shade.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        root.AddChild(shade);
+
+        var title = Ui.Label($"{legend.Name}:  {legend.Feat}", 18, Ui.Accent);
+        title.AddThemeConstantOverride("outline_size", 5);
+        title.AddThemeColorOverride("font_outline_color", new Color("20160e"));
+        title.HorizontalAlignment = HorizontalAlignment.Center;
+        title.Size = new Vector2(screen.X, 30);
+        title.Position = new Vector2(0, 22);
+        title.Modulate = Colors.Transparent;
+        root.AddChild(title);
+
+        // The legend, giant even by giant standards, facing right.
+        var giant = Figure(legend.Look, 6, new Vector2(-110, screen.Y - 150));
+        root.AddChild(giant);
+
+        var stride = CreateTween().SetParallel();
+        stride.TweenProperty(shade, "color:a", 0.55f, 0.3);
+        stride.TweenProperty(title, "modulate:a", 1f, 0.3);
+        stride.TweenProperty(giant, "position:x", 24f, 0.55).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
+        await ToSignal(stride, Tween.SignalName.Finished);
+        await Pause(0.25);
+
+        // The swing, then a row of pines topples across the field.
+        var swing = CreateTween();
+        swing.TweenProperty(giant, "rotation", 0.25f, 0.12);
+        swing.TweenProperty(giant, "rotation", -0.1f, 0.1);
+        swing.TweenProperty(giant, "rotation", 0f, 0.15);
+        var trees = new List<TextureRect>();
+        var random = new Random();
+        for (var i = 0; i < 7; i++)
+        {
+            var tree = new TextureRect
+            {
+                Texture = new AtlasTexture { Atlas = Tiles, Region = new Rect2((int)TileKind.Tree * TileKinds.Size, 0, TileKinds.Size, TileKinds.Size) },
+                StretchMode = TextureRect.StretchModeEnum.Scale,
+                TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+                Size = new Vector2(72, 72),
+                PivotOffset = new Vector2(36, 70),
+                Position = new Vector2(150 + i * 66, 40 + random.Next(0, 70)),
+            };
+            root.AddChild(tree);
+            trees.Add(tree);
+        }
+        var fall = CreateTween().SetParallel();
+        for (var i = 0; i < trees.Count; i++)
+            fall.TweenProperty(trees[i], "rotation", Mathf.Pi / 2.1f, 0.45).SetDelay(0.15 + i * 0.07).SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
+        await ToSignal(fall, Tween.SignalName.Finished);
+
+        Blow(targets, legend.Power, legend.Attack);
+        await Shake(root, 0.35);
+
+        if (legend.FollowUp > 0 && legend.FollowUpLook is { } runner)
+        {
+            // Babe comes through at a gallop, straight across the field.
+            var ox = Figure(runner, 5, new Vector2(-100, screen.Y - 135));
+            root.AddChild(ox);
+            var charge = CreateTween();
+            charge.TweenProperty(ox, "position:x", screen.X + 20, 0.75).SetTrans(Tween.TransitionType.Linear);
+            await Pause(0.35);
+            Blow(targets, legend.FollowUp, legend.Attack);
+            await Shake(root, 0.25);
+            await ToSignal(charge, Tween.SignalName.Finished);
+        }
+
+        var fade = CreateTween();
+        fade.TweenProperty(root, "modulate:a", 0f, 0.4);
+        await ToSignal(fade, Tween.SignalName.Finished);
+        root.QueueFree();
+        GetTree().Paused = false;
+        Controls.Unlock(this);
+        IsPlaying = false;
+    }
+
+    /// <summary>A character from their sheet, standing and facing right, blown up for the feat.</summary>
+    static TextureRect Figure(string look, int scale, Vector2 at)
+    {
+        var sheet = GD.Load<Texture2D>(CharacterSprite.SheetPath(look));
+        return new TextureRect
+        {
+            Texture = new AtlasTexture { Atlas = sheet, Region = new Rect2(0, 3 * 24, 16, 24) },
+            StretchMode = TextureRect.StretchModeEnum.Scale,
+            TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            Size = new Vector2(16, 24) * scale,
+            PivotOffset = new Vector2(8, 24) * scale,
+            Position = at,
+        };
+    }
+
+    static void Blow(IReadOnlyList<Enemy> targets, int power, int attack)
+    {
+        foreach (var enemy in targets.Where(e => IsInstanceValid(e) && !e.IsDown))
+            enemy.TakeHit(new Hit(power, attack, 160, enemy.GlobalPosition + new Vector2(0, -30)));
+    }
+
+    async Task Shake(Control root, double seconds)
+    {
+        var shake = CreateTween();
+        var random = new Random();
+        for (var t = 0.0; t < seconds; t += 0.04)
+            shake.TweenProperty(root, "position", new Vector2(random.Next(-5, 6), random.Next(-4, 5)), 0.04);
+        shake.TweenProperty(root, "position", Vector2.Zero, 0.04);
+        await ToSignal(shake, Tween.SignalName.Finished);
+    }
+
+    SignalAwaiter Pause(double seconds) =>
+        ToSignal(GetTree().CreateTimer(seconds, processAlways: true), SceneTreeTimer.SignalName.Timeout);
+}

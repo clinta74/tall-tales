@@ -225,14 +225,22 @@ Goal: each character has special moves that cost energy, and two characters can 
 - [x] Techs break off if the user is hit (the energy is lost)
 - [-] Companions starting combo techs themselves: only the player starts combos for now
 
-### Phase 6: First legend (vertical slice): Paul Bunyan ← **next**
-- [ ] Quest system in Core: objectives, flags, state machine + tests
-- [ ] Paul Bunyan NPC + quest line in the Northwoods edge
-- [ ] Legend gauge + summon input + *Timber!* Great Feat cinematic
-- [ ] Legend Tech grant (Axe sweep) on quest completion
-- [ ] Boss: a hodag
+### Phase 6: First legend (vertical slice): Paul Bunyan ✅
+Goal: one legend's whole loop, from meeting them to calling them into a fight.
+- [x] Quest system in Core (`QuestBook`, `QuestLog`) + tests: quests in `game/data/quests.json` start on a flag and move through stages as flags are set, in order; progress is worked out from world flags (nothing extra to save); the log reports each start, step and finish once
+- [x] Quest notices across the top of the screen, and a Quests page in the pause menu
+- [x] Map entities that change with flags: `"when"` conversations (first matching flag wins, can `"sets"` another flag), `"hiddenIf"` to take one off the map, `"obstacle"` kind (the rockfall), `"scale"` for giants; one-off enemies with a `"flag"` set when beaten and a `"dialogue"` said after
+- [x] Quest line "The Quiet Camp": Pete clears the rockfall on the north road out of Crossroads → the Northwoods Edge (Paul's camp, Babe, a campfire, jackalopes) → Paul's axe was taken by the hodag → beat the hodag in its den → bring the axe back
+- [x] Boss: the hodag (twice size, 260 HP, a lunge from range and a sweep all round up close), with a health bar along the bottom of the screen; once beaten it stays beaten
+- [x] Legend gauge (Core `LegendGauge`): fills 3 per hit the party lands and 2 per hit taken; shown under the party once a legend can be called
+- [x] Summon from the tech menu once the gauge is full: Paul Bunyan's *Timber!* Great Feat (Paul strides in, a row of pines comes down across the screen, Babe stampedes through; two blows against every enemy on screen). Legends in `game/data/legends.json`
+- [x] Legend Tech grant: quest rewards teach techs (`"rewards": {"techs": ...}`); Wren learns Axe Sweep from Paul. Finishing the quest also fills the gauge so the feat can be tried at once
+- [x] Pete's "Timber!" tech renamed Overhand Chop, so it doesn't clash with Paul's feat
+- [x] `{lead}` in dialogue and tech text is replaced with the lead's name, so renaming Wren is still one line
+- [x] DevTools steps `flag:`, `gauge:` and `smite:`
+- [-] Babe's Blue Ox charge as a second legend tech: later, with more legend techs
 
-### Phase 7: Progression
+### Phase 7: Progression ← **next**
 - [ ] XP & levels, stat growth
 - [ ] Equipment (weapon, armor, charm) and inventory
 - [ ] Items (heal, revive, energy), shop NPC
@@ -278,6 +286,11 @@ Goal: each character has special moves that cost energy, and two characters can 
 | 2026-11-10 | Tech menu pauses the game (a quick list rather than a ring) | Readable at 640×360 and works the same on keyboard and pad; techs stay deliberate choices |
 | 2026-11-10 | Energy refills slowly over time and faster from landing plain hits | Rewards fighting in close; techs are a payoff, not the default attack |
 | 2026-11-10 | Combo techs are started by the player; both partners pay and are committed | Keeps combos a deliberate team move; the AI can save energy so the partner is ready |
+| 2026-11-11 | Quest progress is derived from world flags, not stored | One source of truth; saves only need the flags; data files stay declarative |
+| 2026-11-11 | Legends are called from the tech menu, not a separate button | One menu for everything special; the gauge decides when it's available |
+| 2026-11-11 | Finishing a legend's quest fills the gauge | The player gets to see the Great Feat straight away |
+| 2026-11-11 | Bosses and giants are the same scenes drawn and sized up (`"scale"`) | Placeholder art stays 16×24; real big sprites can replace them later |
+| 2026-11-11 | Beaten bosses stay beaten (a `"flag"` on the spawn); ordinary enemies come back | Story fights are one-offs; fields stay lively |
 
 ## Open questions
 - Final game name?
@@ -315,3 +328,9 @@ Goal: each character has special moves that cost energy, and two characters can 
   energy on techs by their tactics and heal whoever drops below their line. Checked in the running
   game: the menu, the combo hitting two jackalopes, Whirlwind, AI Wren healing a hurt Pete with
   Rally, and Pete using Timber! and Log Roll on his own. 119 Core tests.
+- **2026-11-11**: Phase 6 done. The first legend, end to end: Pete clears the north road, Paul
+  Bunyan is moping in the Northwoods because the hodag stole his axe, the hodag is beaten in its
+  den, and returning the axe teaches Wren Axe Sweep and lets the party call Paul's *Timber!*
+  Great Feat from the tech menu. Quests, quest notices and log, the legend gauge, a boss with a
+  health bar. Fixed a hit-stop bug that could leave the game stuck in slow motion. Checked in the
+  running game from the rockfall to the feat. 135 Core tests.

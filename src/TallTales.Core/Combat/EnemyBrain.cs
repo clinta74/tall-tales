@@ -31,7 +31,8 @@ public readonly record struct Senses(Vector2 Self, Vector2 Home, Vector2? Target
 /// <param name="Velocity">How it wants to move, in pixels per second.</param>
 /// <param name="Facing">Which way it's looking (not normalized; zero means no change).</param>
 /// <param name="Hitting">Whether its attack can hit right now.</param>
-public readonly record struct EnemyIntent(EnemyMood Mood, Vector2 Velocity, Vector2 Facing, bool Hitting);
+/// <param name="Sweeping">The attack is a sweep all round rather than a lunge.</param>
+public readonly record struct EnemyIntent(EnemyMood Mood, Vector2 Velocity, Vector2 Facing, bool Hitting, bool Sweeping = false);
 
 /// <summary>
 /// An enemy's decisions, without the engine: it wanders near home, notices anyone who comes within
@@ -50,6 +51,9 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
     float timer = NextIdle(random);
     Vector2 wanderTo;
     Vector2 lunge;
+
+    /// <summary>The attack being wound up is a sweep, not a lunge.</summary>
+    bool sweep;
 
     /// <summary>Heading home after giving up a chase; it doesn't look for trouble until it's there.</summary>
     bool returning;
@@ -95,8 +99,9 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
             case EnemyMood.Chase:
                 if (toTarget is null || distance > Def.LoseSight || Vector2.Distance(senses.Self, senses.Home) > Def.Leash)
                     return GoHome(senses);
-                if (distance <= Def.AttackRange)
+                if (distance <= Def.AttackRange || distance <= Def.SweepRange)
                 {
+                    sweep = distance <= Def.SweepRange;
                     Enter(EnemyMood.WindUp, Def.WindUp);
                     return Stand(toTarget.Value);
                 }
@@ -106,10 +111,10 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
                 if (timer > 0) return Stand(toTarget ?? Vector2.Zero);
                 lunge = toTarget is { } aim && aim != Vector2.Zero ? Vector2.Normalize(aim) : Vector2.UnitY;
                 Enter(EnemyMood.Attack, Def.AttackTime);
-                return new EnemyIntent(Mood, lunge * Def.AttackSpeed, lunge, Hitting: true);
+                return Attacking();
 
             case EnemyMood.Attack:
-                if (timer > 0) return new EnemyIntent(Mood, lunge * Def.AttackSpeed, lunge, Hitting: true);
+                if (timer > 0) return Attacking();
                 Enter(EnemyMood.Recover, Def.Recover);
                 return Stand(Vector2.Zero);
 
@@ -139,6 +144,9 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
     {
         if (Mood == EnemyMood.Attack) Enter(EnemyMood.Recover, Def.Recover);
     }
+
+    /// <summary>A lunge carries it at the target; a sweep stays put and hits all round.</summary>
+    EnemyIntent Attacking() => new(Mood, sweep ? Vector2.Zero : lunge * Def.AttackSpeed, lunge, Hitting: true, Sweeping: sweep);
 
     EnemyIntent GoHome(Senses senses)
     {

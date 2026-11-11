@@ -80,6 +80,12 @@ public partial class PartyMember : Combatant
     /// <summary>Back on their feet.</summary>
     public event Action<PartyMember>? Rose;
 
+    /// <summary>One of their hits landed (a swing or a tech).</summary>
+    public event Action<PartyMember>? Struck;
+
+    /// <summary>They were hit.</summary>
+    public event Action<PartyMember>? Hurt;
+
     readonly AttackCombo combo = new(AttackCombo.Basic);
     double dodging, dodgeCooldown, helping;
     Vector2 dodgeDirection;
@@ -106,6 +112,7 @@ public partial class PartyMember : Combatant
             // Plain swings that land build energy back up; techs don't.
             if (casting is null) State.Energy += TechRules.EnergyPerHit;
             HitStop.Freeze(this, IsControlled ? 0.05 : 0.03);
+            Struck?.Invoke(this);
         };
     }
 
@@ -335,6 +342,7 @@ public partial class PartyMember : Combatant
         Stunned = HurtStun;
         Invulnerable = HurtInvulnerable;
         HitStop.Freeze(this, 0.07);
+        Hurt?.Invoke(this);
         if (!State.IsKnockedOut) return;
         Invulnerable = 0;
         Sprite.Down = true;

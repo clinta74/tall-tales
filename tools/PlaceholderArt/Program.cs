@@ -20,6 +20,8 @@ foreach (var (name, look) in Looks.All)
     Save(Characters.Sheet(look), $"sprites/characters/{name}.png");
 
 Save(Critters.Jackalope(), "sprites/characters/jackalope.png");
+Save(Critters.Babe(), "sprites/characters/babe.png");
+Save(Critters.Hodag(), "sprites/characters/hodag.png");
 
 Save(Props.Sheet(), "sprites/props/props.png");
 
@@ -225,7 +227,7 @@ static class Tiles
     }
 }
 
-record Look(Rgba Skin, Rgba Hair, Rgba Shirt, Rgba Pants, Rgba Shoes, Rgba? Hat = null, Rgba? Beard = null, bool LongHair = false);
+record Look(Rgba Skin, Rgba Hair, Rgba Shirt, Rgba Pants, Rgba Shoes, Rgba? Hat = null, Rgba? Beard = null, bool LongHair = false, bool Plaid = false);
 
 static class Looks
 {
@@ -235,6 +237,8 @@ static class Looks
         ("elder", new Look(Rgba.Hex("#d9a77a"), Rgba.Hex("#e8e8e8"), Rgba.Hex("#5f8a4a"), Rgba.Hex("#4a4a5a"), Rgba.Hex("#2a2a2a"), Beard: Rgba.Hex("#e8e8e8"))),
         ("farmer", new Look(Rgba.Hex("#c98b5a"), Rgba.Hex("#3a2414"), Rgba.Hex("#c94a3a"), Rgba.Hex("#4a6aa0"), Rgba.Hex("#3a2616"), Hat: Rgba.Hex("#e0c070"))),
         ("lumberjack", new Look(Rgba.Hex("#e0a878"), Rgba.Hex("#4a2a14"), Rgba.Hex("#b83a2a"), Rgba.Hex("#3a4a6a"), Rgba.Hex("#2a1a0e"), Hat: Rgba.Hex("#2a3a5a"), Beard: Rgba.Hex("#5a3418"))),
+        ("paul", new Look(Rgba.Hex("#e0a070"), Rgba.Hex("#1e1410"), Rgba.Hex("#c83232"), Rgba.Hex("#34508c"), Rgba.Hex("#2a1a0e"),
+            Hat: Rgba.Hex("#c83232"), Beard: Rgba.Hex("#1e1410"), Plaid: true)),
         ("kid", new Look(Rgba.Hex("#f0c49a"), Rgba.Hex("#d8a040"), Rgba.Hex("#e0a030"), Rgba.Hex("#6a4a8a"), Rgba.Hex("#3a2616"), LongHair: true)),
     ];
 }
@@ -282,6 +286,7 @@ static class Characters
         c.Rect(4, 11, 1, 7, l.Shirt.Shade(-0.2f));
         c.Rect(11, 11, 1, 7, l.Shirt.Shade(-0.2f));
         c.Rect(4, 17, 8, 1, l.Pants.Shade(-0.3f)); // belt
+        if (l.Plaid) Plaid(c, 4, 11, 8, 6, l.Shirt);
 
         // Arms swing opposite to the legs.
         c.Rect(3, 11 + Math.Max(step, 0), 1, 5, l.Shirt.Shade(-0.3f));
@@ -309,9 +314,18 @@ static class Characters
         c.Rect(5, 11, 6, 7, l.Shirt);
         c.Rect(10, 11, 1, 7, l.Shirt.Shade(-0.2f));
         c.Rect(5, 17, 6, 1, l.Pants.Shade(-0.3f));
+        if (l.Plaid) Plaid(c, 5, 11, 6, 6, l.Shirt);
         var arm = 7 + step;
         c.Rect(arm, 12, 2, 4, l.Shirt.Shade(-0.3f));
         c.Rect(arm, 16, 2, 1, l.Skin);
+    }
+
+    /// <summary>Dark checks over a shirt: a lumberjack's flannel.</summary>
+    static void Plaid(Canvas c, int x, int y, int w, int h, Rgba shirt)
+    {
+        for (var j = y; j < y + h; j++)
+            for (var i = x; i < x + w; i++)
+                if ((i - x) % 3 == 1 || (j - y) % 3 == 1) c[i, j] = shirt.Shade((i - x) % 3 == 1 && (j - y) % 3 == 1 ? -0.55f : -0.3f);
     }
 
     static void Head(Canvas c, Look l, Facing facing)
@@ -367,6 +381,116 @@ static class Critters
             }
         sheet.Outline(Palette.Outline, Characters.Width, Characters.Height);
         return sheet;
+    }
+
+    /// <summary>Sheets for four-legged critters: front and back views share one drawing, side views another.</summary>
+    static Canvas Sheet(Action<Canvas, bool, bool> front, Action<Canvas, bool> side)
+    {
+        var sheet = new Canvas(Characters.Width * 4, Characters.Height * 4);
+        foreach (var facing in Enum.GetValues<Facing>())
+            for (var frame = 0; frame < 4; frame++)
+            {
+                var cell = new Canvas(Characters.Width, Characters.Height);
+                var step = frame % 2 == 1;
+                if (facing is Facing.Left or Facing.Right) side(cell, step); else front(cell, facing == Facing.Up, step);
+                sheet.Stamp(cell, frame * Characters.Width, (int)facing * Characters.Height, mirror: facing == Facing.Right);
+            }
+        sheet.Outline(Palette.Outline, Characters.Width, Characters.Height);
+        return sheet;
+    }
+
+    static readonly Rgba Blue = Rgba.Hex("#4f7fe0");
+    static readonly Rgba Horn = Rgba.Hex("#f0e6c8");
+
+    /// <summary>Babe the Blue Ox.</summary>
+    public static Canvas Babe() => Sheet(BabeFront, BabeSide);
+
+    static void BabeFront(Canvas c, bool back, bool step)
+    {
+        c.Rect(4, 20, 2, step ? 3 : 4, Blue.Shade(-0.3f));
+        c.Rect(10, 20, 2, step ? 4 : 3, Blue.Shade(-0.3f));
+        c.Ellipse(8, 17, 6, 4.5f, Blue);
+        if (back)
+        {
+            c.Rect(7, 14, 2, 6, Blue.Shade(-0.15f));
+            c[8, 21] = Blue.Shade(-0.5f);
+            c.Rect(1, 9, 3, 1, Horn);
+            c.Rect(12, 9, 3, 1, Horn);
+            return;
+        }
+        c.Ellipse(8, 12.5f, 4, 3.5f, Blue.Shade(0.15f));
+        c.Ellipse(8, 15, 2.6f, 1.6f, Rgba.Hex("#a8c4f0"));
+        c[7, 15] = Palette.Eye;
+        c[9, 15] = Palette.Eye;
+        c[6, 11] = Palette.Eye;
+        c[10, 11] = Palette.Eye;
+        c.Rect(1, 9, 4, 1, Horn);
+        c.Rect(11, 9, 4, 1, Horn);
+        c[1, 8] = Horn;
+        c[14, 8] = Horn;
+    }
+
+    static void BabeSide(Canvas c, bool step)
+    {
+        foreach (var (x, lifted) in new[] { (4, step), (6, !step), (11, !step), (13, step) })
+            c.Rect(x, 20, 2, lifted ? 3 : 4, Blue.Shade(-0.3f));
+        c.Ellipse(9.5f, 17, 6.5f, 4, Blue);
+        c.Ellipse(9.5f, 19, 5, 1.5f, Blue.Shade(-0.15f));
+        c.Ellipse(3.5f, 14, 3, 3, Blue.Shade(0.15f));
+        c.Ellipse(1.5f, 15.5f, 1.8f, 1.5f, Rgba.Hex("#a8c4f0"));
+        c[3, 13] = Palette.Eye;
+        c.Rect(3, 10, 3, 1, Horn);
+        c[2, 9] = Horn;
+        c.Rect(15, 15, 1, 4, Blue.Shade(-0.3f));
+    }
+
+    static readonly Rgba Hide = Rgba.Hex("#3e5a2c");
+    static readonly Rgba Spike = Rgba.Hex("#f2eedc");
+    static readonly Rgba RedEye = Rgba.Hex("#ff4a2a");
+
+    /// <summary>The hodag: horned, spiked down the back, and grinning.</summary>
+    public static Canvas Hodag() => Sheet(HodagFront, HodagSide);
+
+    static void HodagFront(Canvas c, bool back, bool step)
+    {
+        c.Rect(3, 20, 3, step ? 3 : 4, Hide.Shade(-0.3f));
+        c.Rect(10, 20, 3, step ? 4 : 3, Hide.Shade(-0.3f));
+        c.Ellipse(8, 17, 7, 5, Hide);
+        if (back)
+        {
+            foreach (var y in new[] { 11, 14, 17 }) { c[8, y] = Spike; c[7, y + 1] = Spike; c[9, y + 1] = Spike; }
+            c.Rect(2, 7, 2, 2, Spike);
+            c.Rect(12, 7, 2, 2, Spike);
+            return;
+        }
+        c.Ellipse(8, 12.5f, 5, 4, Hide.Shade(0.12f));
+        c.Rect(4, 14, 9, 2, Rgba.Hex("#2a1210"));
+        for (var x = 4; x < 13; x += 2) { c[x, 14] = Spike; c[x + 1, 15] = Spike; }
+        c[6, 11] = RedEye;
+        c[10, 11] = RedEye;
+        c.Rect(2, 7, 2, 2, Spike);
+        c.Rect(12, 7, 2, 2, Spike);
+        c[3, 9] = Spike;
+        c[12, 9] = Spike;
+        c[8, 8] = Spike;
+        c[7, 9] = Spike;
+        c[9, 9] = Spike;
+    }
+
+    static void HodagSide(Canvas c, bool step)
+    {
+        foreach (var (x, lifted) in new[] { (4, step), (7, !step), (11, !step), (13, step) })
+            c.Rect(x, 20, 2, lifted ? 3 : 4, Hide.Shade(-0.3f));
+        c.Ellipse(9.5f, 17, 6.5f, 4.5f, Hide);
+        c.Rect(14, 17, 2, 2, Hide.Shade(-0.1f));
+        c[15, 16] = Spike;
+        foreach (var x in new[] { 6, 9, 12 }) { c[x, 12] = Spike; c[x - 1, 13] = Spike; c[x + 1, 13] = Spike; }
+        c.Ellipse(3.5f, 15, 3.5f, 3, Hide.Shade(0.12f));
+        c.Rect(0, 16, 6, 2, Rgba.Hex("#2a1210"));
+        for (var x = 0; x < 6; x += 2) c[x, 16] = Spike;
+        c[3, 14] = RedEye;
+        c.Rect(4, 10, 1, 3, Spike);
+        c[3, 10] = Spike;
     }
 
     static readonly Rgba Fur = Rgba.Hex("#b08a5a");
@@ -436,16 +560,17 @@ static class Critters
     }
 }
 
-/// <summary>16x16 props: sign, closed chest, open chest, campfire.</summary>
+/// <summary>Props: sign, closed chest, open chest, campfire (16x16 each), then a 32x16 heap of boulders.</summary>
 static class Props
 {
     public static Canvas Sheet()
     {
-        var sheet = new Canvas(16 * 4, 16);
+        var sheet = new Canvas(16 * 6, 16);
         sheet.Stamp(Sign(), 0, 0);
         sheet.Stamp(Chest(open: false), 16, 0);
         sheet.Stamp(Chest(open: true), 32, 0);
         sheet.Stamp(Campfire(), 48, 0);
+        sheet.Stamp(Boulders(), 64, 0);
         sheet.Outline(Palette.Outline, 16, 16);
         return sheet;
     }
@@ -459,6 +584,18 @@ static class Props
         c.Rect(2, 3, 12, 1, board.Shade(0.2f));
         c.Rect(4, 5, 8, 1, board.Shade(-0.4f));
         c.Rect(4, 7, 6, 1, board.Shade(-0.4f));
+        return c;
+    }
+
+    static Canvas Boulders()
+    {
+        var c = new Canvas(32, 16);
+        var stone = Rgba.Hex("#8a8a8a");
+        foreach (var (x, y, rx, ry, shade) in new[] { (8f, 11f, 7f, 5f, -0.1f), (23f, 11.5f, 8f, 4.5f, 0f), (15f, 7f, 6f, 5f, 0.1f), (27f, 6f, 3.5f, 3f, -0.05f) })
+        {
+            c.Ellipse(x, y, rx, ry, stone.Shade(shade));
+            c.Ellipse(x - rx / 3, y - ry / 3, rx / 3, ry / 3, stone.Shade(shade + 0.25f));
+        }
         return c;
     }
 

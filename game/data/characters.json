@@ -2,5 +2,5 @@
   // Playable characters. "lead" is the protagonist and is always in the party.
   // attack and defense feed the damage formula (src/TallTales.Core/Combat/Damage.cs).
   "lead": { "name": "Wren", "look": "lead", "hp": 120, "energy": 30, "attack": 12, "defense": 6, "techs": ["whirlwind", "rally"] },
-  "pete": { "name": "Cordwood Pete", "look": "lumberjack", "hp": 160, "energy": 20, "attack": 15, "defense": 8, "techs": ["timber", "log_roll"] }
+  "pete": { "name": "Cordwood Pete", "look": "lumberjack", "hp": 160, "energy": 20, "attack": 15, "defense": 8, "techs": ["overhand", "log_roll"] }
 }

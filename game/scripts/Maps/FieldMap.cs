@@ -19,9 +19,11 @@ public partial class FieldMap : Node2D
     static readonly PackedScene SignScene = GD.Load<PackedScene>("res://scenes/actors/npcs/sign.tscn");
     static readonly PackedScene ChestScene = GD.Load<PackedScene>("res://scenes/actors/npcs/chest.tscn");
     static readonly PackedScene CampScene = GD.Load<PackedScene>("res://scenes/actors/npcs/camp.tscn");
+    static readonly PackedScene ObstacleScene = GD.Load<PackedScene>("res://scenes/actors/npcs/obstacle.tscn");
     static readonly PackedScene EnemyScene = GD.Load<PackedScene>("res://scenes/actors/enemies/enemy.tscn");
 
     readonly List<Enemy> enemies = new();
+    readonly List<FieldEntity> entities = new();
 
     public MapLayout Layout { get; private set; } = null!;
 
@@ -59,10 +61,23 @@ public partial class FieldMap : Node2D
                 if (cell.Object is { } obj) objects.SetCell(new Vector2I(x, y), FieldTileSet.SourceId, FieldTileSet.AtlasCoords(obj));
             }
 
-        foreach (var entity in layout.Entities.Where(e => EntityInteraction.IsPresent(e, party))) AddEntity(entity, flags);
-        foreach (var spawn in layout.Enemies) AddEnemy(spawn, enemyBook);
+        foreach (var entity in layout.Entities.Where(e => EntityInteraction.IsPresent(e, party, flags))) AddEntity(entity, flags);
+        foreach (var spawn in layout.Enemies.Where(e => EntityInteraction.IsPresent(e, flags))) AddEnemy(spawn, enemyBook);
         foreach (var exit in layout.Exits) AddExit(exit);
         AddEdges();
+    }
+
+    /// <summary>Takes away entities that shouldn't be here any more, now flags have changed (a rockfall cleared, say).</summary>
+    public void Refresh(WorldFlags flags, PartyRoster party)
+    {
+        foreach (var entity in entities.Where(e => IsInstanceValid(e) && !EntityInteraction.IsPresent(e.Data, party, flags)).ToList())
+        {
+            entities.Remove(entity);
+            var tween = entity.CreateTween();
+            tween.TweenProperty(entity, "modulate:a", 0f, 0.4);
+            tween.TweenCallback(Callable.From(entity.QueueFree));
+            entity.CollisionLayer = 0;
+        }
     }
 
     /// <summary>Where a party member's feet go when arriving at a spawn point.</summary>
@@ -81,6 +96,7 @@ public partial class FieldMap : Node2D
             EntityKind.Npc => NpcScene,
             EntityKind.Sign => SignScene,
             EntityKind.Camp => CampScene,
+            EntityKind.Obstacle => ObstacleScene,
             _ => ChestScene,
         }).Instantiate<FieldEntity>();
         node.Name = entity.Id;
@@ -88,7 +104,9 @@ public partial class FieldMap : Node2D
         node.Position = new Vector2(entity.At.X * Tile + Tile / 2, entity.At.Y * Tile + Tile - 2);
         if (node is Chest chest) chest.Opened = flags.Has(EntityInteraction.FlagFor(Layout.Id, entity));
         node.Interacted += (e, who) => EntityInteracted?.Invoke(e, who);
+        if (entity.Scale != 1) node.Scale = Vector2.One * entity.Scale;
         Actors.AddChild(node);
+        entities.Add(node);
     }
 
     /// <summary>Enemies come back every time the party arrives on the map.</summary>
@@ -97,6 +115,7 @@ public partial class FieldMap : Node2D
         var enemy = EnemyScene.Instantiate<Enemy>();
         enemy.Name = $"{spawn.Kind}_{spawn.At.X}_{spawn.At.Y}";
         enemy.Def = book[spawn.Kind];
+        enemy.Spawn = spawn;
         enemy.Position = enemy.Home = StandingSpot(spawn.At);
         Actors.AddChild(enemy);
         enemies.Add(enemy);

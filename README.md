@@ -53,10 +53,10 @@ The first command opens the editor, and `.\tales --` runs the game.
 | Talk, read, open, advance text; help a fallen ally up | E / Enter / Space | A |
 | Attack (press again during a swing for a combo) | J | X |
 | Dodge | L / Shift | B |
-| Tech menu (↑ ↓ to pick, tech again to use) | K | Y |
+| Tech menu (↑ ↓ to pick, tech again to use); legends are at the bottom | K | Y |
 | Switch character (previous / next) | Q / R (Tab also goes to next) | LB / RB |
 | Tactics screen (how the others fight) | T | Back / Select |
-| Pause | Esc | Start |
+| Pause (Resume, Tactics, Quests, Quit) | Esc | Start |
 
 ## Content
 
@@ -70,6 +70,14 @@ The first command opens the editor, and `.\tales --` runs the game.
   under `"enemies"`; they come back each time the party enters the map.
 - **Techs:** `game/data/techs.json` (cost, cooldown, area, effect, timings). Characters list the
   techs they know under `"techs"` in `characters.json`; a tech with two `"users"` is a combo.
+- **Quests:** `game/data/quests.json`. A quest starts on a flag and each stage is done by a flag;
+  rewards can teach techs. Flags come from talking (`talked:map/id`), opening (`opened:map/id`),
+  joining (`joined:id`), beating one-off enemies, and `"sets"` on conversations.
+- **Legends:** `game/data/legends.json`. A legend can be called once its quest is done and the
+  legend gauge is full.
+- **Map entities** can also have `"when"` (conversations that take over once a flag is set),
+  `"hiddenIf"` (gone once a flag is set) and `"scale"` (giants); `"obstacle"` is a kind for things
+  in the way. Enemies on a map can have a `"flag"` (beaten for good) and a `"dialogue"` said after.
 - **Campfires:** a map entity of kind `"camp"`; resting there restores the party.
 - Broken references (an exit to a missing map, an unknown conversation or character) are reported at launch
   and fail the `Shipped_game_data_is_consistent` test.
@@ -84,7 +92,8 @@ dotnet run --project tools/PlaceholderArt -- game/assets
 
 Drive the game with scripted input and take screenshots. Steps are `action:seconds` (hold),
 `action` (tap), `wait:seconds`, `shot:path.png`, `join:character`, `goto:map/spawn`,
-`place:x/y` (put the party on a tile), `hurt:character/amount`, `ko:character`, `wipe` and `quit`:
+`place:x/y` (put the party on a tile), `hurt:character/amount`, `ko:character`, `wipe`,
+`flag:name`, `gauge:amount`, `smite:power` (hit every enemy) and `quit`:
 
 ```bash
 .\tales -- --steps=wait:1,move_right:1,interact,wait:1,shot:C:/temp/shot.png,quit

@@ -1,0 +1,42 @@
+{
+  "id": "hodag_den",
+  "name": "Hodag's Den",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTo..oT....b..T.TTTTTTTTTT",
+    "TTTTTTTTTTTTTT......b.......b.T..TTTTTTT",
+    "TTTTTTTTTTTTT.....................oTTTTT",
+    "TTTTTTTTTTTTo....o..................TTTT",
+    "TTTTTTTTTT.b..o.....................bTTT",
+    "TTTT.TTTT.........o..................TTT",
+    ",,,,,,,,,,,...........................TT",
+    ",,,,,,,,,,,............................T",
+    "TTTTTTTTTT............................TT",
+    "TTTTTTTTTb............................TT",
+    "TTTTTTTTTT..........................bTTT",
+    "TTTTTTTTTTTT....................oo..TTTT",
+    "TTTTTTTTTTTT....................o.bTTTTT",
+    "TTTTTTTTTTTTTTo................T.TTTTTTT",
+    "TTTTTTTTTTTTTTTT.b..TT..b.b...bTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTbTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "spawns": {
+    "from_camp": [1, 11]
+  },
+  "entities": [
+    {"kind": "sign", "id": "sign_den_inside", "at": [4, 10], "dialogue": "sign_den_inside"}
+  ],
+  "exits": [
+    {"at": [0, 11], "size": [1, 2], "to": "northwoods_edge", "spawn": "from_den"}
+  ],
+  "enemies": [
+    {"kind": "hodag", "at": [25, 12], "flag": "defeated:hodag", "dialogue": "hodag_beaten"}
+  ]
+}

@@ -1,14 +1,17 @@
 using Godot;
 using TallTales.Core.Dialogue;
+using TallTales.Core.Legends;
 using TallTales.Core.Maps;
 using TallTales.Core.Movement;
 using TallTales.Core.Party;
+using TallTales.Core.Quests;
 
 namespace TallTales.Game;
 
 /// <summary>
 /// The main scene: owns the party, the camera and the UI layers, loads field maps and moves the
-/// party between them, and turns entity interactions into dialogue, world flags and party joins.
+/// party between them, and turns what happens on the field (talking, joining, beating a boss) into
+/// world flags, quest progress, rewards and legends to call on.
 /// </summary>
 public partial class GameRoot : Node
 {
@@ -22,6 +25,8 @@ public partial class GameRoot : Node
     DialogueBox dialogue = null!;
     GameOverScreen gameOver = null!;
     PartyCamera camera = null!;
+    Notice notice = null!;
+    GreatFeat feat = null!;
 
     FieldMap? map;
     bool travelling;
@@ -38,15 +43,25 @@ public partial class GameRoot : Node
         dialogue = GetNode<DialogueBox>("DialogueBox");
         gameOver = GetNode<GameOverScreen>("GameOverScreen");
         camera = GetNode<PartyCamera>("PartyCamera");
+        notice = GetNode<Notice>("Notice");
+        feat = GetNode<GreatFeat>("GreatFeat");
 
         party.Start(GameData.Characters.Lead, camera);
         party.Wiped += () => Run(PartyWiped());
         gameOver.Retry += () => Run(TryAgain());
-        GetNode<PartyHud>("PartyHud").Watch(party);
+
+        var hud = GetNode<PartyHud>("PartyHud");
+        hud.Watch(party);
+        hud.ShowGauge = () => KnownLegends().Any();
         GetNode<TacticsScreen>("TacticsScreen").Watch(party);
-        GetNode<TechMenu>("TechMenu").Watch(party);
+        var techs = GetNode<TechMenu>("TechMenu");
+        techs.Watch(party);
+        techs.Legends = KnownLegends;
+        techs.Summon = legend => Run(Summon(legend));
+        GetNode<BossBar>("BossBar").Enemies = () => map?.Enemies ?? (IEnumerable<Enemy>)[];
         DevTools.Command += OnDevCommand;
 
+        GameData.QuestLog.Update(GameData.Flags, quietly: true);
         Run(Travel(StartMap, StartSpawn, Facing.Down, fadeOut: false));
     }
 
@@ -81,7 +96,11 @@ public partial class GameRoot : Node
 
         map = new FieldMap();
         map.Build(layout, GameData.Flags, party.Roster, GameData.Enemies);
-        foreach (var enemy in map.Enemies) enemy.Targets = () => party.OnField;
+        foreach (var enemy in map.Enemies)
+        {
+            enemy.Targets = () => party.OnField;
+            enemy.Defeated += OnEnemyDefeated;
+        }
         var enemies = map.Enemies;
         party.Enemies = () => enemies.Where(e => IsInstanceValid(e));
         map.ExitReached += exit => Run(Travel(exit.ToMap, exit.ToSpawn, FacingFrom(exit, layout)));
@@ -102,7 +121,9 @@ public partial class GameRoot : Node
         if (result.Rests) party.RestoreAll();
         dialogue.Open(GameData.Dialogue[result.Dialogue], () =>
         {
-            GameData.Flags.Set(result.Flag);
+            SetFlag(result.Flag);
+            if (result.Sets is { } sets) SetFlag(sets);
+            map?.Refresh(GameData.Flags, party.Roster);
             if (result.Joins is { } id) Join(GameData.Characters[id], entity, entity.Data.AfterJoin);
         });
     }
@@ -114,13 +135,93 @@ public partial class GameRoot : Node
         var at = npc.Position;
         npc.QueueFree();
         var result = party.Join(character, map!.Actors, at, facing);
+        TeachFinishedQuests(party.Roster[character.Id]);
         var line = result == JoinResult.Reserve
             ? $"{character.Name} joined the party! (Waiting in reserve.)"
             : $"{character.Name} joined the party!";
         var lines = new List<DialogueLine> { new(null, line) };
         if (afterJoin is not null) lines.AddRange(GameData.Dialogue[afterJoin]);
-        dialogue.Open(lines);
+        dialogue.Open(lines, () => SetFlag($"joined:{character.Id}"));
     }
+
+    void OnEnemyDefeated(Enemy enemy)
+    {
+        if (enemy.Spawn.Flag is { } flag) SetFlag(flag);
+        if (enemy.Spawn.Dialogue is { } said) Run(SayAfter(0.8, said));
+    }
+
+    async Task SayAfter(double seconds, string conversation)
+    {
+        await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
+        dialogue.Open(GameData.Dialogue[conversation]);
+    }
+
+    // ---- Flags, quests and rewards --------------------------------------------------------------
+
+    /// <summary>Sets a world flag and lets the quest log catch up.</summary>
+    void SetFlag(string flag)
+    {
+        if (!GameData.Flags.Set(flag)) return;
+        foreach (var e in GameData.QuestLog.Update(GameData.Flags))
+        {
+            switch (e.Kind)
+            {
+                case QuestEventKind.Started:
+                    notice.Post($"New quest: {e.Quest.Name}", Ui.Accent);
+                    if (e.Stage is { } first) notice.Post(first.Goal);
+                    break;
+                case QuestEventKind.Advanced:
+                    notice.Post(e.Stage!.Goal);
+                    break;
+                case QuestEventKind.Completed:
+                    notice.Post($"Quest complete: {e.Quest.Name}!", Ui.Accent);
+                    Reward(e.Quest);
+                    break;
+            }
+        }
+    }
+
+    void Reward(QuestDef quest)
+    {
+        foreach (var member in party.Roster.Roster)
+        {
+            foreach (var id in quest.Rewards.Techs.GetValueOrDefault(member.Id, []))
+            {
+                if (member.Learn(id)) notice.Post($"{member.Def.Name} learned {GameData.Techs[id].Name}!", Ui.Accent);
+            }
+        }
+        foreach (var legend in GameData.Legends.All.Where(l => l.Quest == quest.Id))
+        {
+            // The legend's thanks come with a full gauge, so the feat can be tried straight away.
+            party.Gauge.Value = LegendGauge.Max;
+            notice.Post($"{legend.Name} will answer your call!", Ui.Accent);
+            notice.Post("Fill the legend gauge, then call from the tech menu.");
+        }
+    }
+
+    /// <summary>Someone joining late still gets what finished quests taught them.</summary>
+    static void TeachFinishedQuests(PartyMemberState member)
+    {
+        foreach (var quest in GameData.Quests.All.Where(q => GameData.QuestLog.IsComplete(q.Id, GameData.Flags)))
+            foreach (var id in quest.Rewards.Techs.GetValueOrDefault(member.Id, []))
+                member.Learn(id);
+    }
+
+    static IEnumerable<LegendDef> KnownLegends() =>
+        GameData.Legends.All.Where(l => GameData.QuestLog.IsComplete(l.Quest, GameData.Flags));
+
+    /// <summary>Spends the full gauge on a legend's Great Feat, hitting every enemy on screen.</summary>
+    async Task Summon(LegendDef legend)
+    {
+        if (feat.IsPlaying || !party.Gauge.Spend()) return;
+        var centre = camera.GetScreenCenterPosition();
+        var half = GetViewport().GetVisibleRect().Size / 2 + new Vector2(16, 16);
+        var view = new Rect2(centre - half, half * 2);
+        var targets = (map?.Enemies ?? []).Where(e => IsInstanceValid(e) && !e.IsDown && view.HasPoint(e.GlobalPosition)).ToList();
+        await feat.Play(legend, targets);
+    }
+
+    // ---- Losing ---------------------------------------------------------------------------------
 
     /// <summary>Lets the last one fall, then stops the game and offers to try again.</summary>
     async Task PartyWiped()
@@ -153,10 +254,11 @@ public partial class GameRoot : Node
         {
             case "join" when GameData.Characters.Contains(arg) && map is not null:
                 party.Join(GameData.Characters[arg], map.Actors, party.Leader.Position, party.Leader.Facing);
+                SetFlag($"joined:{arg}");
                 break;
             case "place" when map is not null && arg.Split('/') is [var x, var y] && int.TryParse(x, out var tx) && int.TryParse(y, out var ty):
                 party.Teleport(FieldMap.StandingSpot(new GridPoint(tx, ty)), Facing.Down);
-                GetNode<PartyCamera>("PartyCamera").SnapToTarget();
+                camera.SnapToTarget();
                 break;
             case "ko" when party.OnField.FirstOrDefault(m => m.State.Id == arg) is { } member:
                 member.TakeHit(new Hit(9999, 999, 0, member.GlobalPosition));
@@ -167,6 +269,17 @@ public partial class GameRoot : Node
                 break;
             case "wipe":
                 foreach (var member in party.OnField) member.TakeHit(new Hit(9999, 999, 0, member.GlobalPosition));
+                break;
+            case "flag":
+                SetFlag(arg);
+                map?.Refresh(GameData.Flags, party.Roster);
+                break;
+            case "smite" when int.TryParse(arg, out var power) && map is not null:
+                foreach (var enemy in map.Enemies.Where(e => IsInstanceValid(e) && !e.IsDown).ToList())
+                    enemy.TakeHit(new Hit(power, 20, 100, enemy.GlobalPosition + Vector2.Up));
+                break;
+            case "gauge" when int.TryParse(arg, out var value):
+                party.Gauge.Value = value;
                 break;
             case "goto" when arg.Split('/') is [var mapId, var spawn]:
                 Run(Travel(mapId, spawn, Facing.Down));

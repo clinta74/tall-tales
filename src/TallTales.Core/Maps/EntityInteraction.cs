@@ -7,7 +7,8 @@ namespace TallTales.Core.Maps;
 /// <param name="Flag">The world flag that records this entity has been used.</param>
 /// <param name="Joins">The character who joins the party once the conversation ends, if any.</param>
 /// <param name="Rests">Whether the party rests here: everyone back on their feet at full HP and energy.</param>
-public readonly record struct InteractionResult(string Dialogue, string Flag, string? Joins = null, bool Rests = false);
+/// <param name="Sets">Another flag to set when the conversation ends, from a <see cref="DialogueBranch"/>.</param>
+public readonly record struct InteractionResult(string Dialogue, string Flag, string? Joins = null, bool Rests = false, string? Sets = null);
 
 public static class EntityInteraction
 {
@@ -16,17 +17,28 @@ public static class EntityInteraction
         $"{(entity.Kind == EntityKind.Chest ? "opened" : "talked")}:{mapId}/{entity.Id}";
 
     /// <summary>
-    /// What happens when the leader uses an entity: its first conversation the first time, and its
-    /// repeat conversation (if it has one) every time after. Setting the flag is left to the caller.
+    /// What happens when the leader uses an entity: the first of its <see cref="MapEntity.When"/>
+    /// conversations whose flag is set; otherwise its first conversation the first time and its
+    /// repeat conversation (if it has one) after. Setting flags is left to the caller.
     /// </summary>
     public static InteractionResult Resolve(string mapId, MapEntity entity, WorldFlags flags, PartyRoster party)
     {
         var flag = FlagFor(mapId, entity);
-        var dialogue = flags.Has(flag) && entity.Repeat is { } repeat ? repeat : entity.Dialogue;
         var joins = entity.Joins is { } id && !party.Has(id) ? id : null;
-        return new InteractionResult(dialogue, flag, joins, Rests: entity.Kind == EntityKind.Camp);
+        var rests = entity.Kind == EntityKind.Camp;
+        if (entity.When.FirstOrDefault(w => flags.Has(w.Flag)) is { } branch)
+            return new InteractionResult(branch.Dialogue, flag, joins, rests, branch.Sets);
+        var dialogue = flags.Has(flag) && entity.Repeat is { } repeat ? repeat : entity.Dialogue;
+        return new InteractionResult(dialogue, flag, joins, rests);
     }
 
-    /// <summary>Whether an entity is on its map: NPCs who have joined the party travel with it instead.</summary>
-    public static bool IsPresent(MapEntity entity, PartyRoster party) => entity.Joins is null || !party.Has(entity.Joins);
+    /// <summary>
+    /// Whether an entity is on its map: not once its <see cref="MapEntity.HiddenIf"/> flag is set,
+    /// and not an NPC who has joined the party (they travel with it instead).
+    /// </summary>
+    public static bool IsPresent(MapEntity entity, PartyRoster party, WorldFlags flags) =>
+        (entity.Joins is null || !party.Has(entity.Joins)) && (entity.HiddenIf is null || !flags.Has(entity.HiddenIf));
+
+    /// <summary>Whether an enemy is put on the map: not once it's been beaten for good.</summary>
+    public static bool IsPresent(EnemySpawn enemy, WorldFlags flags) => enemy.Flag is null || !flags.Has(enemy.Flag);
 }

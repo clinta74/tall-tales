@@ -6,6 +6,7 @@ namespace TallTales.Game;
 /// <summary>
 /// One small panel per member on the field, down the top-left corner: face, name, HP and energy.
 /// The member being steered has a gold frame; the others are dimmed, and anyone knocked out says so.
+/// Once the party can call on a legend, the legend gauge sits underneath, glinting when full.
 /// </summary>
 public partial class PartyHud : CanvasLayer
 {
@@ -15,10 +16,17 @@ public partial class PartyHud : CanvasLayer
     static readonly Color HpLow = new("e8a040");
     static readonly Color EnergyFill = new("58a8e8");
     static readonly Color KnockedOut = new("ff7a6a");
+    static readonly Color GaugeFill = new("e8c870");
+    static readonly Color GaugeFull = new("fff4b0");
 
     VBoxContainer column = null!;
     PartyController? party;
     readonly List<(PartyMemberState Member, StatBar Hp, StatBar Energy)> rows = new();
+    Control gaugePanel = null!;
+    StatBar gauge = null!;
+
+    /// <summary>Whether to show the legend gauge: once there's a legend to call. Set by the game.</summary>
+    public Func<bool> ShowGauge { get; set; } = () => false;
 
     public override void _Ready()
     {
@@ -26,6 +34,19 @@ public partial class PartyHud : CanvasLayer
         column = new VBoxContainer { Position = new Vector2(6, 6) };
         column.AddThemeConstantOverride("separation", 3);
         AddChild(column);
+
+        var holder = new VBoxContainer { Position = new Vector2(6, 0) };
+        AddChild(holder);
+        var legend = new PanelContainer { CustomMinimumSize = new Vector2(PanelWidth, 0), Visible = false };
+        legend.AddThemeStyleboxOverride("panel", Ui.SmallWindow(highlighted: false));
+        var inside = new VBoxContainer();
+        inside.AddThemeConstantOverride("separation", 1);
+        legend.AddChild(inside);
+        inside.AddChild(Ui.Label("Legend", 9, Ui.Accent));
+        gauge = new StatBar { Fill = GaugeFill, CustomMinimumSize = new Vector2(0, 3) };
+        inside.AddChild(gauge);
+        holder.AddChild(legend);
+        gaugePanel = legend;
     }
 
     public void Watch(PartyController controller)
@@ -43,6 +64,13 @@ public partial class PartyHud : CanvasLayer
             hp.Fill = hp.Fraction <= 0.25f ? HpLow : HpFill;
             energy.Fraction = (float)member.Energy / member.Def.MaxEnergy;
         }
+
+        if (party is null) return;
+        gaugePanel.Visible = ShowGauge();
+        // Sits just under the member panels.
+        gaugePanel.GetParent<Control>().Position = new Vector2(6, column.Position.Y + column.Size.Y + 3);
+        gauge.Fraction = party.Gauge.Fraction;
+        gauge.Fill = party.Gauge.IsFull && Time.GetTicksMsec() / 250 % 2 == 0 ? GaugeFull : GaugeFill;
     }
 
     void Rebuild()

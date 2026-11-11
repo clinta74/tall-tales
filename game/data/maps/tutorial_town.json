@@ -2,9 +2,9 @@
   "id": "tutorial_town",
   "name": "Crossroads",
   "rows": [
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "TT...................oo...................TT",
+    "TTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTT",
+    "TT...................,,...................TT",
     "TT...................,,...................TT",
     "TT.T.RRRRRR.......T..,,..T..RRRRRR..s.....TT",
     "TT...RRRRRR.....b....,,.....RRRRRR........TT",
@@ -33,9 +33,12 @@
   ],
   "spawns": {
     "start": [21, 16],
-    "from_woods": [40, 13]
+    "from_woods": [40, 13],
+    "from_north": [21, 1]
   },
   "entities": [
+    { "kind": "obstacle", "id": "rockfall", "at": [21, 2], "dialogue": "rockfall_alone", "hiddenIf": "road_cleared",
+      "when": [ { "flag": "joined:pete", "dialogue": "rockfall_clear", "sets": "road_cleared" } ] },
     { "kind": "npc", "id": "hollis", "at": [12, 9], "look": "elder", "dialogue": "hollis_intro", "repeat": "hollis_repeat" },
     { "kind": "npc", "id": "amos", "at": [8, 20], "look": "farmer", "dialogue": "amos_intro", "repeat": "amos_repeat" },
     { "kind": "npc", "id": "tess", "at": [27, 21], "look": "kid", "dialogue": "tess_intro", "repeat": "tess_repeat" },
@@ -44,6 +47,7 @@
     { "kind": "chest", "id": "chest_cabin", "at": [35, 5], "dialogue": "chest_cabin", "repeat": "chest_empty" }
   ],
   "exits": [
+    { "at": [21, 0], "size": [2, 1], "to": "northwoods_edge", "spawn": "from_town" },
     { "at": [43, 13], "size": [1, 2], "to": "tutorial_woods", "spawn": "from_town" }
   ]
 }

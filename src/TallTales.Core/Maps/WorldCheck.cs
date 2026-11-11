@@ -1,20 +1,17 @@
-using TallTales.Core.Combat;
-using TallTales.Core.Dialogue;
-using TallTales.Core.Party;
-using TallTales.Core.Techs;
-
 namespace TallTales.Core.Maps;
 
 /// <summary>
-/// Checks that maps and dialogue agree with each other: every exit lands on a real map and spawn,
-/// every conversation an entity names exists, everyone who joins the party is a real character, and
-/// every enemy is a known kind, and every tech a character knows exists and is theirs to use. <see cref="MapLayout.Parse"/> checks each map on
-/// its own; this checks what only shows up with all of them loaded.
+/// Checks that the game's data agrees with itself: every exit lands on a real map and spawn, every
+/// conversation an entity names exists, everyone who joins the party is a real character, every
+/// enemy is a known kind, every tech a character knows (or is taught by a quest) exists and is
+/// theirs, and every legend's quest exists. <see cref="MapLayout.Parse"/> and the books check each
+/// file on its own; this checks what only shows up with all of them loaded.
 /// </summary>
 public static class WorldCheck
 {
-    public static IReadOnlyList<string> Problems(IReadOnlyCollection<MapLayout> maps, DialogueBook dialogue, CharacterBook characters, EnemyBook enemies, TechBook techs)
+    public static IReadOnlyList<string> Problems(GameContent content)
     {
+        var (maps, dialogue, characters, enemies, techs) = (content.Maps, content.Dialogue, content.Characters, content.Enemies, content.Techs);
         var problems = new List<string>();
         var byId = new Dictionary<string, MapLayout>();
         foreach (var map in maps)
@@ -22,19 +19,33 @@ public static class WorldCheck
             if (!byId.TryAdd(map.Id, map)) problems.Add($"Two maps are called '{map.Id}'.");
         }
 
+        void CheckTech(string who, string characterId, string id)
+        {
+            if (!techs.Contains(id)) problems.Add($"{who} '{id}', which doesn't exist.");
+            else if (techs[id].IsCombo) problems.Add($"{who} combo tech '{id}'; combos are found from their users.");
+            else if (!techs[id].UsedBy(characterId)) problems.Add($"{who} '{id}', which isn't one of theirs.");
+        }
+
         foreach (var character in characters.All)
         {
-            foreach (var id in character.Techs)
-            {
-                if (!techs.Contains(id)) problems.Add($"Character '{character.Id}' knows tech '{id}', which doesn't exist.");
-                else if (techs[id].IsCombo) problems.Add($"Character '{character.Id}' lists combo tech '{id}'; combos are found from their users.");
-                else if (!techs[id].UsedBy(character.Id)) problems.Add($"Character '{character.Id}' knows tech '{id}', which isn't one of theirs.");
-            }
+            foreach (var id in character.Techs) CheckTech($"Character '{character.Id}' knows tech", character.Id, id);
         }
         foreach (var tech in techs.All)
         {
             foreach (var user in tech.Users.Where(u => !characters.Contains(u)))
                 problems.Add($"Tech '{tech.Id}' is used by '{user}', which isn't a character.");
+        }
+        foreach (var quest in content.Quests.All)
+        {
+            foreach (var (characterId, taught) in quest.Rewards.Techs)
+            {
+                if (!characters.Contains(characterId)) problems.Add($"Quest '{quest.Id}' teaches '{characterId}', which isn't a character.");
+                else foreach (var id in taught) CheckTech($"Quest '{quest.Id}' teaches '{characterId}' tech", characterId, id);
+            }
+        }
+        foreach (var legend in content.Legends.All)
+        {
+            if (!content.Quests.Contains(legend.Quest)) problems.Add($"Legend '{legend.Id}' is earned by quest '{legend.Quest}', which doesn't exist.");
         }
 
         foreach (var map in maps)
@@ -51,11 +62,13 @@ public static class WorldCheck
             {
                 if (!enemies.Contains(enemy.Kind))
                     problems.Add($"Map '{map.Id}' has an enemy '{enemy.Kind}' at ({enemy.At.X}, {enemy.At.Y}), which isn't a kind of enemy.");
+                if (enemy.Dialogue is { } said && !dialogue.Contains(said))
+                    problems.Add($"Map '{map.Id}' enemy '{enemy.Kind}' uses dialogue '{said}', which doesn't exist.");
             }
 
             foreach (var entity in map.Entities)
             {
-                foreach (var id in new[] { entity.Dialogue, entity.Repeat, entity.AfterJoin })
+                foreach (var id in new[] { entity.Dialogue, entity.Repeat, entity.AfterJoin }.Concat(entity.When.Select(w => w.Dialogue)))
                 {
                     if (id is not null && !dialogue.Contains(id))
                         problems.Add($"Map '{map.Id}' entity '{entity.Id}' uses dialogue '{id}', which doesn't exist.");

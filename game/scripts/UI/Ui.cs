@@ -27,6 +27,9 @@ public static class Ui
         ContentMarginLeft = 4, ContentMarginRight = 5, ContentMarginTop = 2, ContentMarginBottom = 3,
     };
 
+    /// <summary>Fills in names that can change: <c>{lead}</c> becomes the lead character's name.</summary>
+    public static string Fill(string text) => text.Replace("{lead}", GameData.Characters.Lead.Name);
+
     public static Label Label(string text = "", int size = 11, Color? color = null)
     {
         var label = new Label { Text = text };

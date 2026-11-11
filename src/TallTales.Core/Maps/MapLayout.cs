@@ -5,10 +5,16 @@ namespace TallTales.Core.Maps;
 
 public readonly record struct GridPoint(int X, int Y);
 
-public enum EntityKind { Npc, Sign, Chest, Camp }
+public enum EntityKind { Npc, Sign, Chest, Camp, Obstacle }
 
 /// <summary>Where an enemy stands when the party arrives on the map.</summary>
-public sealed record EnemySpawn(string Kind, GridPoint At);
+/// <param name="Flag">Set when it's beaten; it doesn't come back after that. Null for enemies that come back every visit.</param>
+/// <param name="Dialogue">What's said once it's beaten (a boss dropping something, say).</param>
+public sealed record EnemySpawn(string Kind, GridPoint At, string? Flag = null, string? Dialogue = null);
+
+/// <summary>A conversation an entity has instead of its usual one, once a world flag is set.</summary>
+/// <param name="Sets">A flag to set when the conversation ends.</param>
+public sealed record DialogueBranch(string Flag, string Dialogue, string? Sets = null);
 
 /// <summary>Something on the map the leader can walk up to and interact with.</summary>
 /// <param name="Dialogue">What it says the first time.</param>
@@ -17,7 +23,14 @@ public sealed record EnemySpawn(string Kind, GridPoint At);
 /// <param name="Joins">The character an NPC becomes when they join the party after talking; once
 /// they have, they're no longer on the map.</param>
 /// <param name="AfterJoin">What they say once they've joined, e.g. a tutorial.</param>
-public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string Dialogue, string? Repeat, string? Look, string? Joins = null, string? AfterJoin = null);
+/// <param name="When">Conversations that take over once a flag is set, checked in order.</param>
+/// <param name="HiddenIf">A flag that, once set, takes the entity off the map (a cleared rockfall, say).</param>
+/// <param name="Scale">Drawn this many times bigger, for giants.</param>
+public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string Dialogue, string? Repeat, string? Look,
+    string? Joins = null, string? AfterJoin = null, IReadOnlyList<DialogueBranch>? When = null, string? HiddenIf = null, float Scale = 1)
+{
+    public IReadOnlyList<DialogueBranch> When { get; init; } = When ?? [];
+}
 
 /// <summary>A strip of cells that moves the party to another map's spawn point.</summary>
 public sealed record MapExit(GridPoint At, int Width, int Height, string ToMap, string ToSpawn)
@@ -148,20 +161,27 @@ public sealed class MapLayout
             "sign" => EntityKind.Sign,
             "chest" => EntityKind.Chest,
             "camp" => EntityKind.Camp,
+            "obstacle" => EntityKind.Obstacle,
             _ => throw new MapFormatException($"Map '{mapId}' entity '{id}' has an unknown kind '{e.Kind}'."),
         };
         if (e.Joins is not null && kind != EntityKind.Npc)
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can't join the party; only NPCs can.");
         if (e.AfterJoin is not null && e.Joins is null)
             throw new MapFormatException($"Map '{mapId}' entity '{id}' has an \"afterJoin\" but doesn't join.");
+        if (e.Scale is { } scale && (scale < 1 || kind != EntityKind.Npc))
+            throw new MapFormatException($"Map '{mapId}' entity '{id}' can only have a \"scale\" of 1 or more, and only as an NPC.");
+        var when = (e.When ?? []).Select((w, i) => new DialogueBranch(
+            Required(w.Flag, $"when[{i}].flag of entity '{id}' in '{mapId}'"),
+            Required(w.Dialogue, $"when[{i}].dialogue of entity '{id}' in '{mapId}'"), w.Sets)).ToList();
         return new MapEntity(kind, id, Point(e.At, $"entity '{id}'", mapId),
-            Required(e.Dialogue, $"dialogue of entity '{id}' in '{mapId}'"), e.Repeat, e.Look, e.Joins, e.AfterJoin);
+            Required(e.Dialogue, $"dialogue of entity '{id}' in '{mapId}'"), e.Repeat, e.Look, e.Joins, e.AfterJoin,
+            when.Count > 0 ? when : null, e.HiddenIf, e.Scale ?? 1);
     }
 
     static EnemySpawn Enemy(EnemyFile e, string mapId)
     {
         var kind = Required(e.Kind, $"enemies[].kind in '{mapId}'");
-        return new EnemySpawn(kind, Point(e.At, $"enemy '{kind}'", mapId));
+        return new EnemySpawn(kind, Point(e.At, $"enemy '{kind}'", mapId), e.Flag, e.Dialogue);
     }
 
     static MapExit Exit(ExitFile e, string mapId)
@@ -188,9 +208,12 @@ public sealed class MapLayout
     sealed record MapFile(string? Id, string? Name, List<string>? Rows, Dictionary<string, int[]>? Spawns,
         List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies);
 
-    sealed record EnemyFile(string? Kind, int[]? At);
+    sealed record EnemyFile(string? Kind, int[]? At, string? Flag, string? Dialogue);
 
-    sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look, string? Joins, string? AfterJoin);
+    sealed record BranchFile(string? Flag, string? Dialogue, string? Sets);
+
+    sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look, string? Joins, string? AfterJoin,
+        List<BranchFile>? When, string? HiddenIf, float? Scale);
 
     sealed record ExitFile(int[]? At, int[]? Size, string? To, string? Spawn);
 }

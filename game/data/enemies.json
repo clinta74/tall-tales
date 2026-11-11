@@ -6,5 +6,15 @@
     "hp": 40, "attack": 9, "defense": 4, "power": 8,
     "speed": 40, "chaseSpeed": 72, "sight": 88, "attackRange": 40, "attackSpeed": 210,
     "windUp": 0.55, "attackTime": 0.28, "recover": 0.9
+  },
+
+  // Bosses. "sweepRange" swaps the lunge for a sweep all round when someone is that close;
+  // "scale" draws (and sizes) it bigger; "boss" shows its health bar on screen.
+  "hodag": {
+    "name": "Hodag", "look": "hodag", "boss": true, "scale": 2,
+    "hp": 260, "attack": 14, "defense": 10, "power": 14,
+    "speed": 30, "chaseSpeed": 58, "sight": 150, "attackRange": 72, "attackSpeed": 240,
+    "windUp": 0.7, "attackTime": 0.35, "recover": 1.1,
+    "sweepRange": 30, "sweepPower": 12
   }
 }

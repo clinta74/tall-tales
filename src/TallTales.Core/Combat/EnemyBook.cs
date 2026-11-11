@@ -13,10 +13,15 @@ namespace TallTales.Core.Combat;
 /// <param name="WindUp">Seconds of warning before the attack.</param>
 /// <param name="AttackTime">Seconds the attack lunge lasts and can hit.</param>
 /// <param name="Recover">Seconds it stands open after attacking.</param>
+/// <param name="SweepRange">Anyone this close gets a sweep all round instead of a lunge; 0 for no sweep.</param>
+/// <param name="SweepPower">Power of the sweep.</param>
+/// <param name="Scale">Drawn (and sized) this many times bigger.</param>
+/// <param name="Boss">Shows a health bar on screen while it's fighting.</param>
 public sealed record EnemyDef(
     string Id, string Name, string Look, int MaxHp, int Attack, int Defense, int Power,
     float Speed, float ChaseSpeed, float Sight, float AttackRange, float AttackSpeed,
-    float WindUp = 0.5f, float AttackTime = 0.3f, float Recover = 0.8f)
+    float WindUp = 0.5f, float AttackTime = 0.3f, float Recover = 0.8f,
+    float SweepRange = 0, int SweepPower = 0, float Scale = 1, bool Boss = false)
 {
     /// <summary>Someone who gets this far away is let go.</summary>
     public float LoseSight => Sight * 1.75f;
@@ -64,7 +69,9 @@ public sealed class EnemyBook
                 enemies[id] = new EnemyDef(id, read.Text("name"), read.Text("look"),
                     (int)read.Number("hp"), (int)read.Number("attack"), (int)read.Number("defense"), (int)read.Number("power"),
                     read.Number("speed"), read.Number("chaseSpeed"), read.Number("sight"), read.Number("attackRange"), read.Number("attackSpeed"),
-                    read.Number("windUp", 0.5f), read.Number("attackTime", 0.3f), read.Number("recover", 0.8f));
+                    read.Number("windUp", 0.5f), read.Number("attackTime", 0.3f), read.Number("recover", 0.8f),
+                    read.Number("sweepRange", 0), (int)read.Number("sweepPower", 0), read.Number("scale", 1),
+                    e.TryGetProperty("boss", out var boss) && boss.ValueKind == JsonValueKind.True);
             }
         }
     }

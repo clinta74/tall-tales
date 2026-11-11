@@ -1,0 +1,56 @@
+{
+  // Crossroads: the north road.
+  "rockfall_alone": [
+    "A heap of boulders blocks the road north. Far too heavy to shift on your own."
+  ],
+  "rockfall_clear": [
+    { "speaker": "Cordwood Pete", "text": "Rockfall, is it? Stand back. Every lumberjack knows a log makes a fine lever." },
+    "Pete wedges a fallen trunk under the biggest boulder. Together you heave, and heave again...",
+    "...and the whole heap rumbles off the road. The way north is open."
+  ],
+
+  // Northwoods Edge.
+  "sign_northwoods": [
+    "NORTHWOODS. BUNYAN CAMP, STRAIGHT ON.",
+    "Someone has added: \"Mind the Babe. She's bigger than she looks. She looks very big.\""
+  ],
+  "paul_intro": [
+    { "speaker": "Paul Bunyan", "text": "Petey? Little brother? ...And you've brought a friend. Well. Sit by the fire, if you like." },
+    { "speaker": "Cordwood Pete", "text": "Paul, the whole Northwoods is crawling with critters. Since when do you sit around?" },
+    { "speaker": "Paul Bunyan", "text": "Since the hodag took my axe. Snuck in one night, grinned that awful grin, and dragged it off to its den." },
+    { "speaker": "Paul Bunyan", "text": "Can't fell a tree without my axe. Can't keep the critters back without the trees cut. And I'm too big to fit in the den." },
+    { "speaker": "Paul Bunyan", "text": "The den's east of camp. If you bring my axe home, I'll owe you more than I can say. Mind its horns. And its spikes. And its grin." }
+  ],
+  "paul_waiting": [
+    { "speaker": "Paul Bunyan", "text": "The hodag's den is east of camp. Rest by the fire before you go. You'll want your strength." }
+  ],
+  "paul_axe_back": [
+    { "speaker": "Paul Bunyan", "text": "Is that... MY AXE! Ha! Babe, look! They beat the hodag and brought it home!" },
+    "Paul lifts the axe like it weighs nothing and swings it round his head. The pines lean away from the wind of it.",
+    { "speaker": "Paul Bunyan", "text": "Now, a favour for a favour. {lead}, watch close: don't chop, SWEEP. Wide and flat, like you're clearing a forty." },
+    { "speaker": "Paul Bunyan", "text": "And when you're in a real fix, give a holler. Fill up that legend gauge of yours, call my name, and stand well back." },
+    { "speaker": "Cordwood Pete", "text": "Good to have you back, big brother." }
+  ],
+  "paul_after": [
+    { "speaker": "Paul Bunyan", "text": "Fill your legend gauge, then call on me from your tech menu. TIMBER!" }
+  ],
+  "babe_moody": [
+    "Babe the Blue Ox lets out a long, sad moo. Even her horns seem to droop."
+  ],
+  "babe_happy": [
+    "Babe the Blue Ox stamps a hoof and the ground jumps. She looks ready to run clear across Minnesota."
+  ],
+  "sign_den": [
+    "HODAG DEN. EAST.",
+    "Scrawled beneath: \"It smells like a bear that ate a skunk that ate a buzzard.\""
+  ],
+
+  // The hodag's den.
+  "sign_den_inside": [
+    "Claw marks score the post. Something big, horned and spiky lives here, and it's watching."
+  ],
+  "hodag_beaten": [
+    "The hodag lets out a furious bellow and crashes off into the deep woods.",
+    "Lying where it stood is an enormous, gleaming axe. Paul's axe! Better bring it home."
+  ]
+}

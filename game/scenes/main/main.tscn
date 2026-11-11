@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/GameRoot.cs" id="1_root"]
 [ext_resource type="Script" path="res://scripts/Party/PartyCamera.cs" id="2_camera"]
@@ -11,6 +11,10 @@
 [ext_resource type="Script" path="res://scripts/UI/GameOverScreen.cs" id="9_gameover"]
 [ext_resource type="Script" path="res://scripts/UI/TacticsScreen.cs" id="10_tactics"]
 [ext_resource type="Script" path="res://scripts/UI/TechMenu.cs" id="11_techs"]
+[ext_resource type="Script" path="res://scripts/UI/Notice.cs" id="12_notice"]
+[ext_resource type="Script" path="res://scripts/UI/BossBar.cs" id="13_boss"]
+[ext_resource type="Script" path="res://scripts/UI/QuestScreen.cs" id="14_quests"]
+[ext_resource type="Script" path="res://scripts/UI/GreatFeat.cs" id="15_feat"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_root")
@@ -32,6 +36,18 @@ script = ExtResource("4_banner")
 
 [node name="DialogueBox" type="CanvasLayer" parent="."]
 script = ExtResource("5_dialogue")
+
+[node name="BossBar" type="CanvasLayer" parent="."]
+script = ExtResource("13_boss")
+
+[node name="Notice" type="CanvasLayer" parent="."]
+script = ExtResource("12_notice")
+
+[node name="QuestScreen" type="CanvasLayer" parent="."]
+script = ExtResource("14_quests")
+
+[node name="GreatFeat" type="CanvasLayer" parent="."]
+script = ExtResource("15_feat")
 
 [node name="TechMenu" type="CanvasLayer" parent="."]
 script = ExtResource("11_techs")

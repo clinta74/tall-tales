@@ -12,16 +12,20 @@ public static class HitStop
 
     static ulong until;
 
+    /// <summary>Counts freezes, so only the timer of the latest one puts the speed back.</summary>
+    static int latest;
+
     public static void Freeze(Node any, double seconds)
     {
         var end = Time.GetTicksMsec() + (ulong)(seconds * 1000);
         if (end <= until) return;
         until = end;
+        var mine = ++latest;
         Engine.TimeScale = Slow;
         var timer = any.GetTree().CreateTimer(seconds, processAlways: true, processInPhysics: false, ignoreTimeScale: true);
         timer.Timeout += () =>
         {
-            if (Time.GetTicksMsec() >= until) Engine.TimeScale = 1;
+            if (mine == latest) Clear();
         };
     }
 

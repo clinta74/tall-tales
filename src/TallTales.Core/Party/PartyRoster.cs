@@ -28,6 +28,20 @@ public sealed class PartyMemberState(CharacterDef def)
     /// <summary>How they fight when the player isn't steering them.</summary>
     public TacticsSettings Tactics { get; } = new();
 
+    readonly List<string> learned = new();
+
+    /// <summary>Every tech they know: their own, then any taught along the way.</summary>
+    public IReadOnlyList<string> Techs => Def.Techs.Concat(learned).ToList();
+
+    /// <summary>Teaches a tech.</summary>
+    /// <returns>Whether it was new to them.</returns>
+    public bool Learn(string techId)
+    {
+        if (Techs.Contains(techId)) return false;
+        learned.Add(techId);
+        return true;
+    }
+
     readonly Dictionary<string, float> cooldowns = new();
     float regen;
 

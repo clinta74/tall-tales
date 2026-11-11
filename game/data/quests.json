@@ -1,0 +1,16 @@
+{
+  // Quests. A quest starts once its "start" flag is set; each stage is done once its "done" flag
+  // is set, in order. Flags come from the world: "talked:map/entity", "opened:map/entity",
+  // "joined:character", "defeated:..." on one-off enemies, and "sets" on entity conversations.
+  "paul": {
+    "name": "The Quiet Camp",
+    "start": "joined:pete",
+    "stages": [
+      { "id": "road", "goal": "Clear the rockfall off the north road out of Crossroads.", "done": "road_cleared" },
+      { "id": "camp", "goal": "Find Paul Bunyan's camp in the Northwoods.", "done": "talked:northwoods_edge/paul" },
+      { "id": "hodag", "goal": "Get Paul's axe back from the hodag's den, east of the camp.", "done": "defeated:hodag" },
+      { "id": "return", "goal": "Bring the axe back to Paul.", "done": "paul_axe_returned" }
+    ],
+    "rewards": { "techs": { "lead": ["axe_sweep"] } }
+  }
+}
