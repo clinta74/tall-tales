@@ -240,13 +240,22 @@ Goal: one legend's whole loop, from meeting them to calling them into a fight.
 - [x] DevTools steps `flag:`, `gauge:` and `smite:`
 - [-] Babe's Blue Ox charge as a second legend tech: later, with more legend techs
 
-### Phase 7: Progression ← **next**
-- [ ] XP & levels, stat growth
-- [ ] Equipment (weapon, armor, charm) and inventory
-- [ ] Items (heal, revive, energy), shop NPC
-- [ ] Save/load (slots, save points)
+### Phase 7: Progression ✅
+Goal: the party grows stronger, gears up, shops, and can save and come back.
+- [x] XP and levels in Core (`PartyMemberState`, `Leveling`): XP to next level 20, 28, 36...; per-level growth for each character in `characters.json`; a level-up brings its extra HP and energy straight away. Everyone standing gets an enemy's full XP
+- [x] Equipment: weapon, armor and charm slots; gear adds attack, defense, max HP and max energy; some gear is for one character only; characters join wearing their `"starts"` gear
+- [x] Items as data (`game/data/items.json`): Snake Oil Tonic, Doc's Elixir, Camp Coffee, Smelling Salts, Bunyan Flapjack; Pocketknife, Bowie Knife, Hatchet, Double-Bit Axe; Flannel Shirt, Buckskin Jacket; Whetstone, Lucky Rabbit's Foot. Items aren't wasted on someone they wouldn't help
+- [x] Inventory and money; enemies give XP and money and sometimes drop an item; chests give what they hold (the cabin's tonic, the clearing's whetstone)
+- [x] Party screen (pause menu → Party): level, XP, stats, money; change gear with ← →; use items on whoever is shown
+- [x] Items in the tech menu mid-fight: healing on yourself, smelling salts on whoever is down
+- [x] Shops (`game/data/shops.json`): Mabel's General Store in Crossroads, Sourdough Sam's Cookhouse at Paul's camp; buy one at a time
+- [x] Save/load: three slots (`user://saves`), saved at campfires after resting, loaded from the pause menu; the save holds the map and spot, flags, the party (levels, gear, techs learned, tactics), pack, money and legend gauge (`SaveGame` in Core + tests)
+- [x] HUD shows each member's level
+- [x] DevTools steps `give:`, `money:`, `xp:`, and `--save-dir=` to keep test saves out of the real save folder
+- [-] Selling to shops: later
+- [-] Title screen with Continue: Phase 9
 
-### Phase 8: World
+### Phase 8: World ← **next**
 - [ ] World map / region travel
 - [ ] Second legend: John Henry (Appalachian Rail)
 - [ ] Remaining regions and legends from the roster
@@ -291,6 +300,10 @@ Goal: one legend's whole loop, from meeting them to calling them into a fight.
 | 2026-11-11 | Finishing a legend's quest fills the gauge | The player gets to see the Great Feat straight away |
 | 2026-11-11 | Bosses and giants are the same scenes drawn and sized up (`"scale"`) | Placeholder art stays 16×24; real big sprites can replace them later |
 | 2026-11-11 | Beaten bosses stay beaten (a `"flag"` on the spawn); ordinary enemies come back | Story fights are one-offs; fields stay lively |
+| 2026-11-12 | Everyone standing gets each enemy's full XP (not split) | Companions keep pace with the lead; knocked-out members miss out, which matters |
+| 2026-11-12 | Stats = base + growth × (level − 1) + gear, worked out on the fly | Nothing derived is stored, so saves only hold level, XP and what's equipped |
+| 2026-11-12 | Campfires are the save points | They already rest the party; one place to stop and write things down |
+| 2026-11-12 | Saves are JSON with enum values stored by name and a version number | Readable, diffable, and survive reordering; a version bump can migrate old saves |
 
 ## Open questions
 - Final game name?
@@ -334,3 +347,8 @@ Goal: one legend's whole loop, from meeting them to calling them into a fight.
   Great Feat from the tech menu. Quests, quest notices and log, the legend gauge, a boss with a
   health bar. Fixed a hit-stop bug that could leave the game stuck in slow motion. Checked in the
   running game from the rockfall to the feat. 135 Core tests.
+- **2026-11-12**: Phase 7 done. XP and levels with per-character growth, three gear slots, an item
+  pack with money, enemy drops and chest contents, Mabel's store and Sourdough Sam's cookhouse,
+  a Party screen, items in the tech menu, and save/load in three slots at campfires. Checked in
+  the running game: buying, equipping (ATK 14 → 17), spoils and level-ups, a tonic and smelling
+  salts mid-fight, saving at a campfire and loading back. 145 Core tests.

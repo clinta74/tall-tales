@@ -2,7 +2,7 @@ using Godot;
 
 namespace TallTales.Game;
 
-/// <summary>Pauses the game on the menu button: Resume, Tactics, Quests and Quit. Party and item screens hang off it later.</summary>
+/// <summary>Pauses the game on the menu button: Resume, Party, Tactics, Quests, Load and Quit.</summary>
 public partial class PauseMenu : CanvasLayer
 {
     Control root = null!;
@@ -11,6 +11,13 @@ public partial class PauseMenu : CanvasLayer
     TacticsScreen tactics = null!;
     QuestScreen quests = null!;
     Button questsButton = null!;
+    PartyScreen partyScreen = null!;
+    Button partyButton = null!;
+    SaveScreen saves = null!;
+    Button loadButton = null!;
+
+    /// <summary>Loads a saved game. Set by the game.</summary>
+    public Action<TallTales.Core.Save.SaveData> LoadGame { get; set; } = _ => { };
 
     public override void _Ready()
     {
@@ -35,16 +42,20 @@ public partial class PauseMenu : CanvasLayer
         title.HorizontalAlignment = HorizontalAlignment.Center;
         column.AddChild(title);
         tactics = GetNode<TacticsScreen>("../TacticsScreen");
-        resume = AddButton(column, "Resume", Close);
-        tacticsButton = AddButton(column, "Tactics", OpenTactics);
+        partyScreen = GetNode<PartyScreen>("../PartyScreen");
+        saves = GetNode<SaveScreen>("../SaveScreen");
         quests = GetNode<QuestScreen>("../QuestScreen");
+        resume = AddButton(column, "Resume", Close);
+        partyButton = AddButton(column, "Party", () => Over(partyButton, back => partyScreen.Open(back)));
+        tacticsButton = AddButton(column, "Tactics", OpenTactics);
         questsButton = AddButton(column, "Quests", OpenQuests);
+        loadButton = AddButton(column, "Load", OpenLoad);
         AddButton(column, "Quit", () => GetTree().Quit());
     }
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (tactics.IsOpen || quests.IsOpen) return;
+        if (tactics.IsOpen || quests.IsOpen || partyScreen.IsOpen || saves.IsOpen) return;
         if (e.IsActionPressed("menu") || (root.Visible && e.IsActionPressed("ui_cancel")))
         {
             if (root.Visible) Close();
@@ -62,6 +73,25 @@ public partial class PauseMenu : CanvasLayer
             tacticsButton.GrabFocus();
         });
     }
+
+    /// <summary>Hides the menu while another screen is up, and comes back to <paramref name="from"/> after.</summary>
+    void Over(Button from, Action<Action> open)
+    {
+        root.Visible = false;
+        open(() =>
+        {
+            root.Visible = true;
+            GetTree().Paused = true;
+            from.GrabFocus();
+        });
+    }
+
+    void OpenLoad() => Over(loadButton, back => saves.OpenToLoad(save =>
+    {
+        root.Visible = false;
+        GetTree().Paused = false;
+        LoadGame(save);
+    }, back));
 
     void OpenQuests()
     {

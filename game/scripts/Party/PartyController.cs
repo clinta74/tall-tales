@@ -1,4 +1,5 @@
 using Godot;
+using TallTales.Core.Items;
 using TallTales.Core.Legends;
 using TallTales.Core.Movement;
 using TallTales.Core.Party;
@@ -37,6 +38,9 @@ public partial class PartyController : Node
     /// <summary>The party's legend gauge, filled by fighting.</summary>
     public LegendGauge Gauge { get; } = new();
 
+    /// <summary>The party's pack and money.</summary>
+    public Inventory Pack { get; private set; } = new();
+
     /// <summary>The enemies on the current map still standing, for companions to size up.</summary>
     public Func<IEnumerable<Enemy>> Enemies { get; set; } = () => [];
 
@@ -64,6 +68,7 @@ public partial class PartyController : Node
     {
         camera = partyCamera;
         Roster = new PartyRoster(lead);
+        Outfit(Roster.Leader);
         Body(Roster.Leader).IsControlled = true;
         camera.Target = Leader;
     }
@@ -98,6 +103,7 @@ public partial class PartyController : Node
     public JoinResult Join(CharacterDef character, Node2D actors, Vector2 at, Facing facing)
     {
         var result = Roster.Join(character);
+        if (result != JoinResult.AlreadyMember) Outfit(Roster[character.Id]);
         if (result == JoinResult.Active)
         {
             var body = Body(Roster[character.Id]);
@@ -176,7 +182,7 @@ public partial class PartyController : Node
             .Select(t => new TechOption(t, body.CanStartTech && TechRules.Check(state, t) == TechReadiness.Ready))
             .ToList();
         var reserve = GameData.Techs.CombosFor(state.Id).Where(c => c.Users.All(Roster.Has)).Select(c => c.Cost).DefaultIfEmpty(0).Max();
-        return new TechKit(state.Energy, state.Def.MaxEnergy, reserve, techs);
+        return new TechKit(state.Energy, state.MaxEnergy, reserve, techs);
     }
 
     public bool Switch(int step)
@@ -185,6 +191,56 @@ public partial class PartyController : Node
         if (!Roster.SwitchLeader(step)) return false;
         HandOver(from);
         return true;
+    }
+
+    /// <summary>Puts on the gear a character joins with, and tops them up to match.</summary>
+    static void Outfit(PartyMemberState member)
+    {
+        foreach (var id in member.Def.Starts.Where(GameData.Items.Contains)) member.Equip(GameData.Items[id]);
+        member.Restore();
+    }
+
+    /// <summary>Shares XP out to everyone on the field still standing.</summary>
+    /// <returns>Who levelled up.</returns>
+    public IReadOnlyList<PartyMember> GainXp(int xp)
+    {
+        var levelled = OnField.Where(b => !b.IsDown && b.State.GainXp(xp) > 0).ToList();
+        if (levelled.Count > 0) Changed?.Invoke();
+        return levelled;
+    }
+
+    /// <summary>The body of a member, if they're on the field.</summary>
+    public PartyMember? BodyOf(PartyMemberState member) => bodies.TryGetValue(member.Id, out var body) && Roster.Active.Contains(member) ? body : null;
+
+    /// <summary>Uses an item from the pack on a member, on the field or not.</summary>
+    public ItemResult UseItem(ItemDef item, PartyMemberState target)
+    {
+        if (Pack.Count(item.Id) == 0) return new ItemResult(false, Why: "none left");
+        var result = BodyOf(target) is { } body ? body.UseItem(item) : ItemRules.Use(item, target);
+        if (result.Used)
+        {
+            Pack.Remove(item.Id);
+            Changed?.Invoke();
+        }
+        return result;
+    }
+
+    /// <summary>Swaps in a party, pack and gauge from a save. The party is off every map until it next arrives.</summary>
+    public void Load(PartyRoster roster, Inventory pack, int gauge)
+    {
+        LeaveMap();
+        foreach (var body in bodies.Values) body.QueueFree();
+        bodies.Clear();
+        brains.Clear();
+        stuckFor.Clear();
+        pendingTech = null;
+        Roster = roster;
+        Pack = pack;
+        Gauge.Value = gauge;
+        foreach (var member in Roster.Active) Body(member);
+        Leader.IsControlled = true;
+        camera.Target = Leader;
+        Changed?.Invoke();
     }
 
     /// <summary>Everyone on the field back on their feet at full HP and energy.</summary>
@@ -274,7 +330,7 @@ public partial class PartyController : Node
     }
 
     static AllyView View(PartyMember body) =>
-        new(body.State.Id, ToCore(body.GlobalPosition), (float)body.State.Hp / body.State.Def.MaxHp, body.IsDown);
+        new(body.State.Id, ToCore(body.GlobalPosition), (float)body.State.Hp / body.State.MaxHp, body.IsDown);
 
     /// <summary>A follower caught on a corner far from its spot is put straight onto it.</summary>
     void Unstick(PartyMember body, Vector2 spot, double delta)

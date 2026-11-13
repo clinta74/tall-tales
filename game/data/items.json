@@ -1,0 +1,39 @@
+{
+  // Items. "kind" is consumable, weapon, armor or charm. Consumables "heal" HP, "revive" a
+  // knocked-out member (fraction of HP) and/or restore "energy". Gear adds "attack", "defense",
+  // "hp" and "maxEnergy" while worn; "users" limits who can wear it. "price" is what shops charge.
+
+  // Consumables.
+  "tonic": { "name": "Snake Oil Tonic", "kind": "consumable", "heal": 50, "price": 20,
+             "text": "A bottle of something brown and fizzy. Heals 50 HP, they say." },
+  "elixir": { "name": "Doc's Elixir", "kind": "consumable", "heal": 120, "price": 55,
+              "text": "The good stuff, from behind the counter. Heals 120 HP." },
+  "coffee": { "name": "Camp Coffee", "kind": "consumable", "energy": 15, "price": 15,
+              "text": "Strong enough to float a horseshoe. Restores 15 energy." },
+  "salts": { "name": "Smelling Salts", "kind": "consumable", "revive": 0.4, "price": 45,
+             "text": "One whiff gets a knocked-out friend back up with 40% of their HP." },
+  "flapjack": { "name": "Bunyan Flapjack", "kind": "consumable", "heal": 80, "energy": 10, "price": 35,
+                "text": "Cooked on a griddle greased by skaters with bacon on their boots. Heals 80 HP and 10 energy." },
+
+  // Weapons.
+  "pocketknife": { "name": "Pocketknife", "kind": "weapon", "attack": 2, "users": ["lead"],
+                   "text": "Small, sharp, and always handy." },
+  "bowie_knife": { "name": "Bowie Knife", "kind": "weapon", "attack": 5, "price": 80, "users": ["lead"],
+                   "text": "A big frontier blade. Hits a good deal harder." },
+  "hatchet": { "name": "Hatchet", "kind": "weapon", "attack": 2, "users": ["pete"],
+               "text": "Pete's everyday chopper." },
+  "double_axe": { "name": "Double-Bit Axe", "kind": "weapon", "attack": 6, "price": 110, "users": ["pete"],
+                  "text": "Two edges, twice the timber. A proper lumberjack's axe." },
+
+  // Armor.
+  "flannel": { "name": "Flannel Shirt", "kind": "armor", "defense": 1,
+               "text": "Warm, soft, and better than nothing." },
+  "buckskin": { "name": "Buckskin Jacket", "kind": "armor", "defense": 3, "hp": 15, "price": 90,
+                "text": "Tough leather that turns claws and antlers. +15 max HP too." },
+
+  // Charms.
+  "whetstone": { "name": "Whetstone", "kind": "charm", "attack": 2,
+                 "text": "Keeps an edge keen. Carried, it adds a little bite to every swing." },
+  "rabbit_foot": { "name": "Lucky Rabbit's Foot", "kind": "charm", "defense": 1, "maxEnergy": 5, "price": 60,
+                   "text": "Lucky for you, anyway. A little defense and 5 more energy." }
+}

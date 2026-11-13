@@ -60,9 +60,9 @@ public partial class PartyHud : CanvasLayer
     {
         foreach (var (member, hp, energy) in rows)
         {
-            hp.Fraction = (float)member.Hp / member.Def.MaxHp;
+            hp.Fraction = (float)member.Hp / member.MaxHp;
             hp.Fill = hp.Fraction <= 0.25f ? HpLow : HpFill;
-            energy.Fraction = (float)member.Energy / member.Def.MaxEnergy;
+            energy.Fraction = (float)member.Energy / member.MaxEnergy;
         }
 
         if (party is null) return;
@@ -108,6 +108,7 @@ public partial class PartyHud : CanvasLayer
         name.AddThemeConstantOverride("separation", 4);
         stats.AddChild(name);
         name.AddChild(Ui.Label(member.Def.Name, 9, steering ? Ui.Accent : Ui.Text));
+        name.AddChild(Ui.Label($"Lv{member.Level}", 8, new Color(Ui.Text, 0.7f)));
         if (member.IsKnockedOut) name.AddChild(Ui.Label("KO", 9, KnockedOut));
         var hp = new StatBar { Fill = HpFill, CustomMinimumSize = new Vector2(0, 3) };
         var energy = new StatBar { Fill = EnergyFill, CustomMinimumSize = new Vector2(0, 2) };

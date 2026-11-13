@@ -33,8 +33,7 @@
     "Beyond it, faintly painted: \"Northwoods. Bunyan Camp, 300 mi.\""
   ],
   "chest_cabin": [
-    "You found a Snake Oil Tonic!",
-    "(It goes in your pack once there is a pack to put it in.)"
+    "You found a Snake Oil Tonic!"
   ],
   "chest_empty": [
     "It's empty."
@@ -53,7 +52,11 @@
     { "speaker": "Cordwood Pete", "text": "North road's blocked for now. Till it's clear, I'm sticking with you. Critters out here are thicker than ticks." }
   ],
   "camp_rest": [
-    "You sit by the fire a while. Everyone is back on their feet, rested and ready."
+    "You sit by the fire a while. Everyone is back on their feet, rested and ready.",
+    "It's a good spot to write in your journal, too."
+  ],
+  "mabel_hello": [
+    { "speaker": "Mabel", "text": "Welcome to Mabel's! If it's on the shelf, it's for sale. If it isn't, you don't need it." }
   ],
   "sign_critters": [
     "CAUTION: JACKALOPES. Do not attempt to milk.",
@@ -66,7 +69,6 @@
     { "speaker": "Cordwood Pete", "text": "Set me Aggressive and I'll go looking for trouble. Set me Passive and I'll just tag along and keep my head down." }
   ],
   "chest_clearing": [
-    "You found a Whetstone!",
-    "(It goes in your pack once there is a pack to put it in.)"
+    "You found a Whetstone! Wear it as a charm from the Party screen to sharpen every swing."
   ]
 }

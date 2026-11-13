@@ -17,11 +17,16 @@ namespace TallTales.Core.Combat;
 /// <param name="SweepPower">Power of the sweep.</param>
 /// <param name="Scale">Drawn (and sized) this many times bigger.</param>
 /// <param name="Boss">Shows a health bar on screen while it's fighting.</param>
+/// <param name="Xp">XP for each party member standing when it's beaten.</param>
+/// <param name="Money">Money it drops.</param>
+/// <param name="Drop">An item it sometimes drops.</param>
+/// <param name="DropChance">How often, from 0 to 1.</param>
 public sealed record EnemyDef(
     string Id, string Name, string Look, int MaxHp, int Attack, int Defense, int Power,
     float Speed, float ChaseSpeed, float Sight, float AttackRange, float AttackSpeed,
     float WindUp = 0.5f, float AttackTime = 0.3f, float Recover = 0.8f,
-    float SweepRange = 0, int SweepPower = 0, float Scale = 1, bool Boss = false)
+    float SweepRange = 0, int SweepPower = 0, float Scale = 1, bool Boss = false,
+    int Xp = 0, int Money = 0, string? Drop = null, float DropChance = 0)
 {
     /// <summary>Someone who gets this far away is let go.</summary>
     public float LoseSight => Sight * 1.75f;
@@ -71,7 +76,10 @@ public sealed class EnemyBook
                     read.Number("speed"), read.Number("chaseSpeed"), read.Number("sight"), read.Number("attackRange"), read.Number("attackSpeed"),
                     read.Number("windUp", 0.5f), read.Number("attackTime", 0.3f), read.Number("recover", 0.8f),
                     read.Number("sweepRange", 0), (int)read.Number("sweepPower", 0), read.Number("scale", 1),
-                    e.TryGetProperty("boss", out var boss) && boss.ValueKind == JsonValueKind.True);
+                    e.TryGetProperty("boss", out var boss) && boss.ValueKind == JsonValueKind.True,
+                    (int)read.Number("xp", 0), (int)read.Number("money", 0),
+                    e.TryGetProperty("drop", out var drop) && drop.ValueKind == JsonValueKind.String ? drop.GetString() : null,
+                    Math.Min(1, read.Number("dropChance", 0)));
             }
         }
     }

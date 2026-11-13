@@ -34,6 +34,9 @@
   "paul_after": [
     { "speaker": "Paul Bunyan", "text": "Fill your legend gauge, then call on me from your tech menu. TIMBER!" }
   ],
+  "sam_hello": [
+    { "speaker": "Sourdough Sam", "text": "Flapjacks! Get 'em while they're hot. Paul eats ninety a morning, so don't dawdle." }
+  ],
   "babe_moody": [
     "Babe the Blue Ox lets out a long, sad moo. Even her horns seem to droop."
   ],

@@ -2,6 +2,7 @@ using Godot;
 using TallTales.Core;
 using TallTales.Core.Combat;
 using TallTales.Core.Dialogue;
+using TallTales.Core.Items;
 using TallTales.Core.Legends;
 using TallTales.Core.Maps;
 using TallTales.Core.Party;
@@ -29,6 +30,8 @@ public partial class GameData : Node
     public static TechBook Techs { get; private set; } = new();
     public static QuestBook Quests { get; private set; } = new();
     public static LegendBook Legends { get; private set; } = new();
+    public static ItemBook Items { get; private set; } = new();
+    public static ShopBook Shops { get; private set; } = new();
     public static WorldFlags Flags { get; private set; } = new();
 
     /// <summary>Where every quest stands, worked out from <see cref="Flags"/>.</summary>
@@ -47,12 +50,16 @@ public partial class GameData : Node
         Techs = new TechBook();
         Quests = new QuestBook();
         Legends = new LegendBook();
+        Items = new ItemBook();
+        Shops = new ShopBook();
 
         LoadFile("characters.json", Characters.Load);
         LoadFile("enemies.json", Enemies.Load);
         LoadFile("techs.json", Techs.Load);
         LoadFile("quests.json", Quests.Load);
         LoadFile("legends.json", Legends.Load);
+        LoadFile("items.json", Items.Load);
+        LoadFile("shops.json", Shops.Load);
         foreach (var (file, text) in ReadJson(DialogueDir))
             Report(file, () => Dialogue.Load(text, file));
         foreach (var (file, text) in ReadJson(MapsDir))
@@ -66,7 +73,7 @@ public partial class GameData : Node
         var content = new GameContent
         {
             Maps = Maps.Values, Dialogue = Dialogue, Characters = Characters, Enemies = Enemies,
-            Techs = Techs, Quests = Quests, Legends = Legends,
+            Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops,
         };
         foreach (var problem in WorldCheck.Problems(content))
             GD.PushError(problem);
@@ -77,6 +84,14 @@ public partial class GameData : Node
             if (!ResourceLoader.Exists(CharacterSprite.SheetPath(look)))
                 GD.PushError($"No character sheet for look '{look}' at {CharacterSprite.SheetPath(look)}.");
         }
+    }
+
+    /// <summary>Swaps in world flags from a save; the quest log takes them as its starting point.</summary>
+    public static void ResetWorld(WorldFlags flags)
+    {
+        Flags = flags;
+        QuestLog = new QuestLog(Quests);
+        QuestLog.Update(Flags, quietly: true);
     }
 
     static void LoadFile(string name, Action<string, string> load) =>

@@ -1,84 +1,4 @@
-using TallTales.Core.Tactics;
-
 namespace TallTales.Core.Party;
-
-/// <summary>One character's running state in the party.</summary>
-public sealed class PartyMemberState(CharacterDef def)
-{
-    public CharacterDef Def { get; } = def;
-    public string Id => Def.Id;
-
-    int hp = def.MaxHp;
-    int energy = def.MaxEnergy;
-
-    public int Hp
-    {
-        get => hp;
-        set => hp = Math.Clamp(value, 0, Def.MaxHp);
-    }
-
-    public int Energy
-    {
-        get => energy;
-        set => energy = Math.Clamp(value, 0, Def.MaxEnergy);
-    }
-
-    public bool IsKnockedOut => hp == 0;
-
-    /// <summary>How they fight when the player isn't steering them.</summary>
-    public TacticsSettings Tactics { get; } = new();
-
-    readonly List<string> learned = new();
-
-    /// <summary>Every tech they know: their own, then any taught along the way.</summary>
-    public IReadOnlyList<string> Techs => Def.Techs.Concat(learned).ToList();
-
-    /// <summary>Teaches a tech.</summary>
-    /// <returns>Whether it was new to them.</returns>
-    public bool Learn(string techId)
-    {
-        if (Techs.Contains(techId)) return false;
-        learned.Add(techId);
-        return true;
-    }
-
-    readonly Dictionary<string, float> cooldowns = new();
-    float regen;
-
-    /// <summary>Seconds until a tech can be used again; 0 when ready.</summary>
-    public float CooldownLeft(string techId) => cooldowns.GetValueOrDefault(techId);
-
-    public void StartCooldown(string techId, float seconds) => cooldowns[techId] = seconds;
-
-    /// <summary>Counts cooldowns down and lets energy trickle back (not while knocked out).</summary>
-    public void Tick(float delta, float energyPerSecond)
-    {
-        foreach (var id in cooldowns.Keys.ToList()) cooldowns[id] = Math.Max(0, cooldowns[id] - delta);
-        if (IsKnockedOut) return;
-        regen += energyPerSecond * delta;
-        var whole = (int)regen;
-        if (whole == 0) return;
-        regen -= whole;
-        Energy += whole;
-    }
-
-    /// <summary>Back to full HP and energy, getting up if knocked out.</summary>
-    public void Restore()
-    {
-        hp = Def.MaxHp;
-        energy = Def.MaxEnergy;
-        cooldowns.Clear();
-    }
-
-    /// <summary>Gets a knocked-out member back up with part of their HP.</summary>
-    /// <returns>Whether they were down.</returns>
-    public bool Revive(float fraction)
-    {
-        if (!IsKnockedOut) return false;
-        Hp = Math.Max(1, (int)MathF.Ceiling(Def.MaxHp * fraction));
-        return true;
-    }
-}
 
 public enum JoinResult { Active, Reserve, AlreadyMember }
 
@@ -100,6 +20,15 @@ public sealed class PartyRoster
         var member = new PartyMemberState(lead);
         roster.Add(member);
         active.Add(member);
+    }
+
+    /// <summary>Rebuilds a party as saved: everyone who'd joined, who's on the field, and who leads.</summary>
+    public PartyRoster(IEnumerable<PartyMemberState> members, IEnumerable<string> onField, int leaderIndex)
+    {
+        roster.AddRange(members);
+        foreach (var id in onField.Take(ActiveSize)) active.Add(this[id]);
+        if (!active.Any(m => m.Def.IsLead)) throw new ArgumentException("The lead character has to be on the field.", nameof(onField));
+        LeaderIndex = Math.Clamp(leaderIndex, 0, active.Count - 1);
     }
 
     /// <summary>Everyone who has joined, in joining order.</summary>

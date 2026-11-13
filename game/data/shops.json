@@ -1,0 +1,11 @@
+{
+  // Shops: a name and what's on the shelf, in order. Shopkeepers are NPCs with "shop" on the map.
+  "mabel": {
+    "name": "Mabel's General Store",
+    "items": ["tonic", "elixir", "coffee", "salts", "bowie_knife", "buckskin", "rabbit_foot"]
+  },
+  "sam": {
+    "name": "Sourdough Sam's Cookhouse",
+    "items": ["flapjack", "tonic", "coffee", "double_axe"]
+  }
+}

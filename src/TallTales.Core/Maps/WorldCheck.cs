@@ -43,6 +43,35 @@ public static class WorldCheck
                 else foreach (var id in taught) CheckTech($"Quest '{quest.Id}' teaches '{characterId}' tech", characterId, id);
             }
         }
+        var items = content.Items;
+        void CheckItem(string who, string id)
+        {
+            if (!items.Contains(id)) problems.Add($"{who} '{id}', which isn't an item.");
+        }
+        foreach (var character in characters.All)
+        {
+            foreach (var id in character.Starts)
+            {
+                CheckItem($"Character '{character.Id}' starts with", id);
+                if (items.Contains(id) && !items[id].CanEquip(character.Id))
+                    problems.Add($"Character '{character.Id}' starts with '{id}', which they can't equip.");
+            }
+        }
+        foreach (var enemy in enemies.All.Where(e => e.Drop is not null)) CheckItem($"Enemy '{enemy.Id}' drops", enemy.Drop!);
+        foreach (var shop in content.Shops.All)
+        {
+            foreach (var id in shop.Items)
+            {
+                CheckItem($"Shop '{shop.Id}' sells", id);
+                if (items.Contains(id) && items[id].Price <= 0) problems.Add($"Shop '{shop.Id}' sells '{id}', which has no price.");
+            }
+        }
+        foreach (var item in items.All)
+        {
+            foreach (var user in item.Users.Where(u => !characters.Contains(u)))
+                problems.Add($"Item '{item.Id}' is for '{user}', which isn't a character.");
+        }
+
         foreach (var legend in content.Legends.All)
         {
             if (!content.Quests.Contains(legend.Quest)) problems.Add($"Legend '{legend.Id}' is earned by quest '{legend.Quest}', which doesn't exist.");
@@ -73,6 +102,9 @@ public static class WorldCheck
                     if (id is not null && !dialogue.Contains(id))
                         problems.Add($"Map '{map.Id}' entity '{entity.Id}' uses dialogue '{id}', which doesn't exist.");
                 }
+                if (entity.Gives is { } gives) CheckItem($"Map '{map.Id}' entity '{entity.Id}' gives", gives);
+                if (entity.Shop is { } shopId && !content.Shops.Contains(shopId))
+                    problems.Add($"Map '{map.Id}' entity '{entity.Id}' keeps shop '{shopId}', which doesn't exist.");
                 if (entity.Joins is { } joins)
                 {
                     if (!characters.Contains(joins))

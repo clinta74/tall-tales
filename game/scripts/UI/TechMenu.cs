@@ -1,4 +1,5 @@
 using Godot;
+using TallTales.Core.Items;
 using TallTales.Core.Legends;
 
 namespace TallTales.Game;
@@ -101,6 +102,17 @@ public partial class TechMenu : CanvasLayer
             .Select(c => new Entry(c.Tech.Id, $"{c.Tech.Name}{(c.Tech.IsCombo ? "  (combo)" : "")}", c.Reason ?? $"{c.Tech.Cost} EN",
                 c.Reason is null, c.Tech.Text, () => party.QueueTech(member, c.Tech)))
             .ToList();
+        foreach (var (id, have) in party.Pack.Items.Where(i => GameData.Items.Contains(i.Id) && !GameData.Items[i.Id].IsGear))
+        {
+            var item = GameData.Items[id];
+            // Reviving items go to whoever's down; everything else to whoever's using it.
+            var revivesOnly = item.Revive > 0 && item.Heal == 0 && item.Energy == 0;
+            var target = revivesOnly ? party.OnField.FirstOrDefault(b => b.IsDown) : member;
+            var why = target is null ? "nobody's down" : ItemRules.Check(item, target.State);
+            var right = why ?? (target == member ? "item" : $"on {target!.State.Def.Name}");
+            list.Add(new Entry($"item:{id}", $"{item.Name} ×{have}", right, why is null, item.Text,
+                () => party.UseItem(item, target!.State)));
+        }
         var full = party.Gauge.IsFull;
         list.AddRange(Legends().Select(l => new Entry($"legend:{l.Id}", $"★ {l.Name}: {l.Feat}", full ? "Legend" : "gauge not full",
             full, l.FeatText, () => Summon(l))));
@@ -131,7 +143,7 @@ public partial class TechMenu : CanvasLayer
     void Draw()
     {
         var state = user!.State;
-        energy.Text = $"{state.Def.Name}   Energy {state.Energy}/{state.Def.MaxEnergy}";
+        energy.Text = $"{state.Def.Name}   Energy {state.Energy}/{state.MaxEnergy}";
         foreach (var child in rows.GetChildren()) child.QueueFree();
         for (var i = 0; i < entries.Count; i++)
         {

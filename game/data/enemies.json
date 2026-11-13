@@ -1,11 +1,14 @@
 {
   // Fearsome critters. Distances are in pixels (a tile is 16), speeds in pixels per second,
   // times in seconds. windUp, attackTime and recover are optional (0.5, 0.3, 0.8).
+  // "xp" goes to each party member standing when it's beaten; "money" is dropped; "drop" is an
+  // item it leaves behind "dropChance" of the time.
   "jackalope": {
     "name": "Jackalope", "look": "jackalope",
     "hp": 40, "attack": 9, "defense": 4, "power": 8,
     "speed": 40, "chaseSpeed": 72, "sight": 88, "attackRange": 40, "attackSpeed": 210,
-    "windUp": 0.55, "attackTime": 0.28, "recover": 0.9
+    "windUp": 0.55, "attackTime": 0.28, "recover": 0.9,
+    "xp": 6, "money": 4, "drop": "tonic", "dropChance": 0.12
   },
 
   // Bosses. "sweepRange" swaps the lunge for a sweep all round when someone is that close;
@@ -15,6 +18,7 @@
     "hp": 260, "attack": 14, "defense": 10, "power": 14,
     "speed": 30, "chaseSpeed": 58, "sight": 150, "attackRange": 72, "attackSpeed": 240,
     "windUp": 0.7, "attackTime": 0.35, "recover": 1.1,
-    "sweepRange": 30, "sweepPower": 12
+    "sweepRange": 30, "sweepPower": 12,
+    "xp": 120, "money": 80
   }
 }

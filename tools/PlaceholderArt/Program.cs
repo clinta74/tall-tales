@@ -239,6 +239,9 @@ static class Looks
         ("lumberjack", new Look(Rgba.Hex("#e0a878"), Rgba.Hex("#4a2a14"), Rgba.Hex("#b83a2a"), Rgba.Hex("#3a4a6a"), Rgba.Hex("#2a1a0e"), Hat: Rgba.Hex("#2a3a5a"), Beard: Rgba.Hex("#5a3418"))),
         ("paul", new Look(Rgba.Hex("#e0a070"), Rgba.Hex("#1e1410"), Rgba.Hex("#c83232"), Rgba.Hex("#34508c"), Rgba.Hex("#2a1a0e"),
             Hat: Rgba.Hex("#c83232"), Beard: Rgba.Hex("#1e1410"), Plaid: true)),
+        ("storekeeper", new Look(Rgba.Hex("#f0c49a"), Rgba.Hex("#8a4a2a"), Rgba.Hex("#7a4a9a"), Rgba.Hex("#4a3a5a"), Rgba.Hex("#2a1a10"), LongHair: true)),
+        ("cook", new Look(Rgba.Hex("#e8b88a"), Rgba.Hex("#5a3a1a"), Rgba.Hex("#eeeae0"), Rgba.Hex("#6a5a4a"), Rgba.Hex("#2a1a10"),
+            Hat: Rgba.Hex("#f6f4ee"), Beard: Rgba.Hex("#5a3a1a"))),
         ("kid", new Look(Rgba.Hex("#f0c49a"), Rgba.Hex("#d8a040"), Rgba.Hex("#e0a030"), Rgba.Hex("#6a4a8a"), Rgba.Hex("#3a2616"), LongHair: true)),
     ];
 }

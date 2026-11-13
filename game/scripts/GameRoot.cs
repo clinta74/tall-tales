@@ -5,13 +5,15 @@ using TallTales.Core.Maps;
 using TallTales.Core.Movement;
 using TallTales.Core.Party;
 using TallTales.Core.Quests;
+using TallTales.Core.Save;
 
 namespace TallTales.Game;
 
 /// <summary>
 /// The main scene: owns the party, the camera and the UI layers, loads field maps and moves the
-/// party between them, and turns what happens on the field (talking, joining, beating a boss) into
-/// world flags, quest progress, rewards and legends to call on.
+/// party between them, and turns what happens on the field (talking, joining, beating enemies,
+/// opening chests, shopping, resting) into world flags, quest progress, XP, items, legends to call
+/// on, and saves.
 /// </summary>
 public partial class GameRoot : Node
 {
@@ -27,12 +29,18 @@ public partial class GameRoot : Node
     PartyCamera camera = null!;
     Notice notice = null!;
     GreatFeat feat = null!;
+    ShopScreen shop = null!;
+    SaveScreen saves = null!;
+    readonly Random luck = new();
+
+    /// <summary>Time spent playing (not paused), for save slots.</summary>
+    double playSeconds;
 
     FieldMap? map;
     bool travelling;
 
-    /// <summary>Where the party last arrived, which is where "Try again" starts from.</summary>
-    (string Map, string Spawn, Facing Facing) checkpoint = (StartMap, StartSpawn, Facing.Down);
+    /// <summary>Where the party last arrived (a spawn, or a spot for a loaded game), which is where "Try again" starts from.</summary>
+    (string Map, string? Spawn, Vector2 At, Facing Facing) checkpoint = (StartMap, StartSpawn, Vector2.Zero, Facing.Down);
 
     public override void _Ready()
     {
@@ -45,6 +53,8 @@ public partial class GameRoot : Node
         camera = GetNode<PartyCamera>("PartyCamera");
         notice = GetNode<Notice>("Notice");
         feat = GetNode<GreatFeat>("GreatFeat");
+        shop = GetNode<ShopScreen>("ShopScreen");
+        saves = GetNode<SaveScreen>("SaveScreen");
 
         party.Start(GameData.Characters.Lead, camera);
         party.Wiped += () => Run(PartyWiped());
@@ -59,6 +69,9 @@ public partial class GameRoot : Node
         techs.Legends = KnownLegends;
         techs.Summon = legend => Run(Summon(legend));
         GetNode<BossBar>("BossBar").Enemies = () => map?.Enemies ?? (IEnumerable<Enemy>)[];
+        GetNode<PartyScreen>("PartyScreen").Watch(party);
+        shop.Watch(party);
+        GetNode<PauseMenu>("PauseMenu").LoadGame = save => Run(LoadGame(save));
         DevTools.Command += OnDevCommand;
 
         GameData.QuestLog.Update(GameData.Flags, quietly: true);
@@ -67,7 +80,13 @@ public partial class GameRoot : Node
 
     public override void _ExitTree() => DevTools.Command -= OnDevCommand;
 
-    async Task Travel(string mapId, string spawn, Facing facing, bool fadeOut = true)
+    public override void _Process(double delta)
+    {
+        if (!GetTree().Paused) playSeconds += delta;
+    }
+
+    /// <summary>Moves the party to a map, at a spawn point or (for a loaded game) at a spot.</summary>
+    async Task Travel(string mapId, string? spawn, Facing facing, bool fadeOut = true, Vector2? at = null)
     {
         if (travelling) return;
         travelling = true;
@@ -75,7 +94,7 @@ public partial class GameRoot : Node
         try
         {
             if (fadeOut) await fade.Out();
-            LoadMap(GameData.Map(mapId), spawn, facing);
+            LoadMap(GameData.Map(mapId), spawn, facing, at);
             await fade.In();
         }
         finally
@@ -85,7 +104,7 @@ public partial class GameRoot : Node
         }
     }
 
-    void LoadMap(MapLayout layout, string spawn, Facing facing)
+    void LoadMap(MapLayout layout, string? spawn, Facing facing, Vector2? at = null)
     {
         party.LeaveMap();
         if (map is not null)
@@ -107,8 +126,9 @@ public partial class GameRoot : Node
         map.EntityInteracted += OnEntityInteracted;
         mapHost.AddChild(map);
 
-        party.Arrive(map.Actors, map.SpawnPosition(spawn), facing);
-        checkpoint = (layout.Id, spawn, facing);
+        var arrival = at ?? map.SpawnPosition(spawn!);
+        party.Arrive(map.Actors, arrival, facing);
+        checkpoint = (layout.Id, spawn, arrival, facing);
         camera.SetBounds(map.Bounds);
         camera.SnapToTarget();
         banner.Announce(layout.Name);
@@ -124,7 +144,11 @@ public partial class GameRoot : Node
             SetFlag(result.Flag);
             if (result.Sets is { } sets) SetFlag(sets);
             map?.Refresh(GameData.Flags, party.Roster);
+            if (result.Gives is { } item) Give(item);
             if (result.Joins is { } id) Join(GameData.Characters[id], entity, entity.Data.AfterJoin);
+            if (result.Shop is { } shopId) shop.Open(GameData.Shops[shopId]);
+            // Campfires are where the journey gets written down.
+            if (result.Rests) saves.OpenToSave(Save);
         });
     }
 
@@ -146,8 +170,57 @@ public partial class GameRoot : Node
 
     void OnEnemyDefeated(Enemy enemy)
     {
+        var def = enemy.Def;
+        party.Pack.Money += def.Money;
+        var spoils = def.Money > 0 ? $"+{def.Xp} XP  +${def.Money}" : $"+{def.Xp} XP";
+        if (def.Xp > 0 || def.Money > 0) DamageNumber.Spawn(enemy.GetParent(), enemy.GlobalPosition + new Vector2(0, -30), spoils, Ui.Accent);
+        foreach (var member in party.GainXp(def.Xp))
+        {
+            member.CelebrateLevel();
+            notice.Post($"{member.State.Def.Name} reached level {member.State.Level}!", Ui.Accent);
+        }
+        if (def.Drop is { } drop && luck.NextDouble() < def.DropChance) Give(drop);
+
         if (enemy.Spawn.Flag is { } flag) SetFlag(flag);
         if (enemy.Spawn.Dialogue is { } said) Run(SayAfter(0.8, said));
+    }
+
+    /// <summary>Puts an item in the pack and says so.</summary>
+    void Give(string itemId)
+    {
+        party.Pack.Add(itemId);
+        notice.Post($"Got {GameData.Items[itemId].Name}.");
+    }
+
+    // ---- Saving and loading ---------------------------------------------------------------------
+
+    void Save(int slot)
+    {
+        var leader = party.Leader;
+        var save = SaveGame.Capture(party.Roster, party.Pack, GameData.Flags, party.Gauge) with
+        {
+            SavedAt = DateTime.Now,
+            PlaySeconds = playSeconds,
+            Map = map!.Layout.Id,
+            Place = map.Layout.Name,
+            X = leader.Position.X,
+            Y = leader.Position.Y,
+            Facing = leader.Facing.ToString(),
+        };
+        var error = SaveFiles.Write(slot, save);
+        if (error != Error.Ok) notice.Post($"Couldn't save: {error}.");
+    }
+
+    async Task LoadGame(SaveData save)
+    {
+        if (!GameData.Characters.Contains(CharacterBook.LeadId)) return;
+        HitStop.Clear();
+        notice.Clear();
+        GameData.ResetWorld(SaveGame.RestoreFlags(save));
+        party.Load(SaveGame.RestoreParty(save, GameData.Characters, GameData.Items), SaveGame.RestorePack(save, GameData.Items), save.Gauge);
+        playSeconds = save.PlaySeconds;
+        var facing = Enum.TryParse<Facing>(save.Facing, out var f) ? f : Facing.Down;
+        await Travel(save.Map, null, facing, at: new Vector2(save.X, save.Y));
     }
 
     async Task SayAfter(double seconds, string conversation)
@@ -237,7 +310,7 @@ public partial class GameRoot : Node
         HitStop.Clear();
         party.RestoreAll();
         Controls.Unlock(gameOver);
-        await Travel(checkpoint.Map, checkpoint.Spawn, checkpoint.Facing);
+        await Travel(checkpoint.Map, checkpoint.Spawn, checkpoint.Facing, at: checkpoint.Spawn is null ? checkpoint.At : null);
     }
 
     /// <summary>The way to face on arrival: onward, away from the edge of the map the exit was on.</summary>
@@ -277,6 +350,15 @@ public partial class GameRoot : Node
             case "smite" when int.TryParse(arg, out var power) && map is not null:
                 foreach (var enemy in map.Enemies.Where(e => IsInstanceValid(e) && !e.IsDown).ToList())
                     enemy.TakeHit(new Hit(power, 20, 100, enemy.GlobalPosition + Vector2.Up));
+                break;
+            case "give" when GameData.Items.Contains(arg):
+                Give(arg);
+                break;
+            case "money" when int.TryParse(arg, out var cash):
+                party.Pack.Money += cash;
+                break;
+            case "xp" when int.TryParse(arg, out var xp):
+                foreach (var member in party.GainXp(xp)) member.CelebrateLevel();
                 break;
             case "gauge" when int.TryParse(arg, out var value):
                 party.Gauge.Value = value;

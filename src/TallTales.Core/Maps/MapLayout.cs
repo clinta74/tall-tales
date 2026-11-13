@@ -26,8 +26,11 @@ public sealed record DialogueBranch(string Flag, string Dialogue, string? Sets =
 /// <param name="When">Conversations that take over once a flag is set, checked in order.</param>
 /// <param name="HiddenIf">A flag that, once set, takes the entity off the map (a cleared rockfall, say).</param>
 /// <param name="Scale">Drawn this many times bigger, for giants.</param>
+/// <param name="Gives">An item a chest holds, given the first time it's opened.</param>
+/// <param name="Shop">The shop an NPC keeps; their stock comes up after they've spoken.</param>
 public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string Dialogue, string? Repeat, string? Look,
-    string? Joins = null, string? AfterJoin = null, IReadOnlyList<DialogueBranch>? When = null, string? HiddenIf = null, float Scale = 1)
+    string? Joins = null, string? AfterJoin = null, IReadOnlyList<DialogueBranch>? When = null, string? HiddenIf = null, float Scale = 1,
+    string? Gives = null, string? Shop = null)
 {
     public IReadOnlyList<DialogueBranch> When { get; init; } = When ?? [];
 }
@@ -170,12 +173,16 @@ public sealed class MapLayout
             throw new MapFormatException($"Map '{mapId}' entity '{id}' has an \"afterJoin\" but doesn't join.");
         if (e.Scale is { } scale && (scale < 1 || kind != EntityKind.Npc))
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can only have a \"scale\" of 1 or more, and only as an NPC.");
+        if (e.Gives is not null && kind != EntityKind.Chest)
+            throw new MapFormatException($"Map '{mapId}' entity '{id}' can't give items; only chests can.");
+        if (e.Shop is not null && kind != EntityKind.Npc)
+            throw new MapFormatException($"Map '{mapId}' entity '{id}' can't keep a shop; only NPCs can.");
         var when = (e.When ?? []).Select((w, i) => new DialogueBranch(
             Required(w.Flag, $"when[{i}].flag of entity '{id}' in '{mapId}'"),
             Required(w.Dialogue, $"when[{i}].dialogue of entity '{id}' in '{mapId}'"), w.Sets)).ToList();
         return new MapEntity(kind, id, Point(e.At, $"entity '{id}'", mapId),
             Required(e.Dialogue, $"dialogue of entity '{id}' in '{mapId}'"), e.Repeat, e.Look, e.Joins, e.AfterJoin,
-            when.Count > 0 ? when : null, e.HiddenIf, e.Scale ?? 1);
+            when.Count > 0 ? when : null, e.HiddenIf, e.Scale ?? 1, e.Gives, e.Shop);
     }
 
     static EnemySpawn Enemy(EnemyFile e, string mapId)
@@ -213,7 +220,7 @@ public sealed class MapLayout
     sealed record BranchFile(string? Flag, string? Dialogue, string? Sets);
 
     sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look, string? Joins, string? AfterJoin,
-        List<BranchFile>? When, string? HiddenIf, float? Scale);
+        List<BranchFile>? When, string? HiddenIf, float? Scale, string? Gives, string? Shop);
 
     sealed record ExitFile(int[]? At, int[]? Size, string? To, string? Spawn);
 }

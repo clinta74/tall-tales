@@ -31,6 +31,9 @@ public partial class Notice : CanvasLayer
         if (!showing) Next();
     }
 
+    /// <summary>Drops anything still waiting, e.g. on loading a game.</summary>
+    public void Clear() => waiting.Clear();
+
     void Next()
     {
         if (!waiting.TryDequeue(out var next))

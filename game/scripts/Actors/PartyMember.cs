@@ -1,5 +1,6 @@
 using Godot;
 using TallTales.Core.Combat;
+using TallTales.Core.Items;
 using TallTales.Core.Movement;
 using TallTales.Core.Party;
 using TallTales.Core.Tactics;
@@ -67,8 +68,8 @@ public partial class PartyMember : Combatant
     /// <summary>Whether the character is actually covering ground, not just pushing against a wall.</summary>
     public bool IsMoving => GetRealVelocity().LengthSquared() > 4;
 
-    public override int Attack => State.Def.Attack;
-    public override int Defense => State.Def.Defense;
+    public override int Attack => State.Attack;
+    public override int Defense => State.Defense;
     public override bool IsDown => State.IsKnockedOut;
     protected override uint HurtLayer => PhysicsLayers.PartyHurt;
     protected override uint TargetLayer => PhysicsLayers.EnemyHurt;
@@ -355,6 +356,27 @@ public partial class PartyMember : Combatant
         if (!State.Revive(fraction)) return;
         StandUp();
         DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -20), $"+{State.Hp}", DamageNumber.Healed);
+    }
+
+    /// <summary>Uses an item on this member: getting them up if it revives, then healing and restoring energy.</summary>
+    public ItemResult UseItem(ItemDef item)
+    {
+        var wasDown = State.IsKnockedOut;
+        var result = ItemRules.Use(item, State);
+        if (!result.Used) return result;
+        if (wasDown) StandUp();
+        var at = GlobalPosition + new Vector2(0, -20);
+        if (result.Healed > 0) DamageNumber.Spawn(GetParent(), at, $"+{result.Healed}", DamageNumber.Healed);
+        if (result.Energy > 0) DamageNumber.Spawn(GetParent(), at + new Vector2(0, -9), $"+{result.Energy} EN", new Color("8ccff0"));
+        Sprite.Flash(0.08);
+        return result;
+    }
+
+    /// <summary>A flash and a word over their head on reaching a new level.</summary>
+    public void CelebrateLevel()
+    {
+        Sprite.Flash(0.2);
+        DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -28), "LEVEL UP!", Ui.Accent);
     }
 
     /// <summary>Full HP and energy, back on their feet if down.</summary>

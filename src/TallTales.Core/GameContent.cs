@@ -1,5 +1,6 @@
 using TallTales.Core.Combat;
 using TallTales.Core.Dialogue;
+using TallTales.Core.Items;
 using TallTales.Core.Legends;
 using TallTales.Core.Maps;
 using TallTales.Core.Party;
@@ -18,4 +19,6 @@ public sealed record GameContent
     public TechBook Techs { get; init; } = new();
     public QuestBook Quests { get; init; } = new();
     public LegendBook Legends { get; init; } = new();
+    public ItemBook Items { get; init; } = new();
+    public ShopBook Shops { get; init; } = new();
 }
