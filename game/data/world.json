@@ -1,0 +1,38 @@
+{
+  // The world map. "at" places a region's marker, from [0, 0] (north-west) to [1, 1] (south-east).
+  // "entry" is the [map, spawn] travel arrives at; "maps" are the region's maps (for "you are here");
+  // "opensWith" is a flag the road needs. "coming": true shows a region that isn't built yet.
+  "regions": {
+    "crossroads": {
+      "name": "Crossroads", "text": "A frontier town where every road in the country seems to meet.",
+      "at": [0.56, 0.42], "entry": ["tutorial_town", "from_world"], "maps": ["tutorial_town", "tutorial_woods"]
+    },
+    "northwoods": {
+      "name": "The Northwoods", "text": "Pine forest to the edge of the sky. Paul Bunyan's camp.",
+      "at": [0.57, 0.17], "entry": ["northwoods_edge", "from_town"], "maps": ["northwoods_edge", "hodag_den"],
+      "opensWith": "road_cleared"
+    },
+    "appalachia": {
+      "name": "Appalachian Rail", "text": "Mountains, hollows, and the railroad driving through them. John Henry works the Big Bend Tunnel.",
+      "at": [0.79, 0.49], "entry": ["rail_camp", "from_world"], "maps": ["rail_camp", "big_bend_tunnel"],
+      "opensWith": "paul_axe_returned"
+    },
+    "plains": { "name": "Great Plains", "text": "Wheat to the horizon, weather that won't sit still. Febold Feboldson's country.",
+                "at": [0.45, 0.38], "coming": true },
+    "southwest": { "name": "Pecos Country", "text": "Cactus, cattle and cyclones. Pecos Bill rides here.",
+                   "at": [0.38, 0.76], "coming": true },
+    "ohio": { "name": "Ohio Valley", "text": "Orchards planted one seed at a time by Johnny Appleseed.",
+              "at": [0.71, 0.39], "coming": true },
+    "steel": { "name": "Steel Valley", "text": "Mills and molten steel. Joe Magarac was poured here.",
+               "at": [0.83, 0.34], "coming": true },
+    "coast": { "name": "New England Coast", "text": "Fog, gales and Old Stormalong's great ship.",
+               "at": [0.92, 0.2], "coming": true },
+    "delta": { "name": "Mississippi Delta", "text": "The great river's mouth, where Annie Christmas poles her keelboat.",
+               "at": [0.6, 0.79], "coming": true }
+  },
+  "roads": [
+    ["crossroads", "northwoods"], ["crossroads", "appalachia"], ["crossroads", "plains"], ["crossroads", "ohio"],
+    ["ohio", "steel"], ["appalachia", "steel"], ["steel", "coast"], ["crossroads", "delta"],
+    ["plains", "southwest"], ["southwest", "delta"]
+  ]
+}

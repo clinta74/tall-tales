@@ -11,6 +11,14 @@
     "xp": 6, "money": 4, "drop": "tonic", "dropChance": 0.12
   },
 
+  "wampus_cat": {
+    "name": "Wampus Cat", "look": "wampus_cat",
+    "hp": 60, "attack": 13, "defense": 6, "power": 11,
+    "speed": 50, "chaseSpeed": 95, "sight": 100, "attackRange": 46, "attackSpeed": 260,
+    "windUp": 0.4, "attackTime": 0.25, "recover": 0.7,
+    "xp": 12, "money": 7, "drop": "coffee", "dropChance": 0.15
+  },
+
   // Bosses. "sweepRange" swaps the lunge for a sweep all round when someone is that close;
   // "scale" draws (and sizes) it bigger; "boss" shows its health bar on screen.
   "hodag": {
@@ -20,5 +28,13 @@
     "windUp": 0.7, "attackTime": 0.35, "recover": 1.1,
     "sweepRange": 30, "sweepPower": 12,
     "xp": 120, "money": 80
+  },
+  "steam_drill": {
+    "name": "Runaway Steam Drill", "look": "steam_drill", "boss": true, "scale": 2,
+    "hp": 420, "attack": 18, "defense": 14, "power": 18,
+    "speed": 26, "chaseSpeed": 52, "sight": 170, "attackRange": 90, "attackSpeed": 280,
+    "windUp": 0.8, "attackTime": 0.45, "recover": 1.2,
+    "sweepRange": 34, "sweepPower": 15,
+    "xp": 260, "money": 150
   }
 }

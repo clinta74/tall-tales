@@ -1,9 +1,15 @@
 {
   // Legends the party can summon with a full legend gauge, once their quest is done.
   // "power" is the feat's first blow against every enemy on screen, "followUp" a second one.
+  // "style" is how it plays out: "timber" (a stand of pines comes down) or "quake" (the ground heaves).
   "paul": {
     "name": "Paul Bunyan", "feat": "Timber!",
     "featText": "Paul fells a stand of pines across the field, then Babe the Blue Ox stampedes through.",
     "quest": "paul", "attack": 30, "power": 45, "followUp": 25, "look": "paul", "followUpLook": "babe"
+  },
+  "john_henry": {
+    "name": "John Henry", "feat": "Steel-Drivin'",
+    "featText": "John Henry drives a steel spike into the ground so hard the whole field shakes. Then he does it again.",
+    "quest": "john_henry", "attack": 32, "power": 40, "followUp": 35, "look": "john_henry", "style": "quake"
   }
 }

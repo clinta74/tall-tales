@@ -22,6 +22,8 @@ foreach (var (name, look) in Looks.All)
 Save(Critters.Jackalope(), "sprites/characters/jackalope.png");
 Save(Critters.Babe(), "sprites/characters/babe.png");
 Save(Critters.Hodag(), "sprites/characters/hodag.png");
+Save(Critters.WampusCat(), "sprites/characters/wampus_cat.png");
+Save(Critters.SteamDrill(), "sprites/characters/steam_drill.png");
 
 Save(Props.Sheet(), "sprites/props/props.png");
 
@@ -40,6 +42,7 @@ static class Palette
     public static readonly Rgba Bark = Rgba.Hex("#7a4e2a");
     public static readonly Rgba Gold = Rgba.Hex("#e0c050");
     public static readonly Rgba Eye = Rgba.Hex("#2a1a10");
+    public static readonly Rgba EyeWhite = Rgba.Hex("#f4f0e6");
 
     /// <summary>A fixed pseudo-random value in [0, 1) for a pixel, so tiles look hand-speckled but come out the same every run.</summary>
     public static float Noise(int x, int y, int seed)
@@ -71,6 +74,10 @@ static class Tiles
             case TileKind.Roof: Roof(c); break;
             case TileKind.Door: Door(c); break;
             case TileKind.Rock: Rock(c); break;
+            case TileKind.Rail: Rail(c, vertical: true); break;
+            case TileKind.RailSide: Rail(c, vertical: false); break;
+            case TileKind.Stone: Speckle(c, Rgba.Hex("#6e6a64"), 8); break;
+            case TileKind.Cliff: Cliff(c); break;
         }
         return c;
     }
@@ -216,6 +223,34 @@ static class Tiles
         c[10, 9] = Palette.Gold;
     }
 
+    /// <summary>Two steel rails on wooden ties over gravel.</summary>
+    static void Rail(Canvas c, bool vertical)
+    {
+        Speckle(c, Rgba.Hex("#8a8278"), 12);
+        var tie = Rgba.Hex("#6a4a2a");
+        var steel = Rgba.Hex("#b8bcc4");
+        for (var i = 1; i < 16; i += 4)
+        {
+            if (vertical) c.Rect(1, i, 14, 2, tie); else c.Rect(i, 1, 2, 14, tie);
+        }
+        foreach (var at in new[] { 4, 11 })
+        {
+            if (vertical) { c.Rect(at, 0, 1, 16, steel); c.Rect(at + 1, 0, 1, 16, steel.Shade(-0.35f)); }
+            else { c.Rect(0, at, 16, 1, steel); c.Rect(0, at + 1, 16, 1, steel.Shade(-0.35f)); }
+        }
+    }
+
+    /// <summary>A sheer face of layered rock.</summary>
+    static void Cliff(Canvas c)
+    {
+        var rock = Rgba.Hex("#5a5048");
+        Speckle(c, rock, 14);
+        for (var y = 3; y < 16; y += 5)
+            for (var x = 0; x < 16; x++)
+                if (Palette.Noise(x, y, 15) < 0.7f) c[x, y] = rock.Shade(-0.35f);
+        for (var x = 0; x < 16; x += 6) c[x + (int)(Palette.Noise(x, 0, 16) * 3), 1] = rock.Shade(0.25f);
+    }
+
     static void Rock(Canvas c)
     {
         var stone = Rgba.Hex("#8a8a8a");
@@ -227,7 +262,9 @@ static class Tiles
     }
 }
 
-record Look(Rgba Skin, Rgba Hair, Rgba Shirt, Rgba Pants, Rgba Shoes, Rgba? Hat = null, Rgba? Beard = null, bool LongHair = false, bool Plaid = false);
+/// <param name="EyeWhites">Draws the whites of the eyes, so they read on darker skin.</param>
+record Look(Rgba Skin, Rgba Hair, Rgba Shirt, Rgba Pants, Rgba Shoes, Rgba? Hat = null, Rgba? Beard = null, bool LongHair = false, bool Plaid = false,
+    bool EyeWhites = false);
 
 static class Looks
 {
@@ -242,6 +279,8 @@ static class Looks
         ("storekeeper", new Look(Rgba.Hex("#f0c49a"), Rgba.Hex("#8a4a2a"), Rgba.Hex("#7a4a9a"), Rgba.Hex("#4a3a5a"), Rgba.Hex("#2a1a10"), LongHair: true)),
         ("cook", new Look(Rgba.Hex("#e8b88a"), Rgba.Hex("#5a3a1a"), Rgba.Hex("#eeeae0"), Rgba.Hex("#6a5a4a"), Rgba.Hex("#2a1a10"),
             Hat: Rgba.Hex("#f6f4ee"), Beard: Rgba.Hex("#5a3a1a"))),
+        ("john_henry", new Look(Rgba.Hex("#5a3824"), Rgba.Hex("#1a1410"), Rgba.Hex("#ece8dc"), Rgba.Hex("#34508c"), Rgba.Hex("#2a1a10"), EyeWhites: true)),
+        ("polly_ann", new Look(Rgba.Hex("#6b4428"), Rgba.Hex("#1a1410"), Rgba.Hex("#b8405a"), Rgba.Hex("#4a2a3a"), Rgba.Hex("#2a1a10"), LongHair: true, EyeWhites: true)),
         ("kid", new Look(Rgba.Hex("#f0c49a"), Rgba.Hex("#d8a040"), Rgba.Hex("#e0a030"), Rgba.Hex("#6a4a8a"), Rgba.Hex("#3a2616"), LongHair: true)),
     ];
 }
@@ -342,6 +381,11 @@ static class Characters
                 c.Rect(11, 5, 1, l.LongHair ? 6 : 2, l.Hair);
                 c[6, 7] = Palette.Eye;
                 c[9, 7] = Palette.Eye;
+                if (l.EyeWhites)
+                {
+                    c[5, 7] = Palette.EyeWhite;
+                    c[10, 7] = Palette.EyeWhite;
+                }
                 if (l.Beard is { } beard) c.Rect(5, 8, 6, 3, beard);
                 break;
             case Facing.Up:
@@ -352,6 +396,7 @@ static class Characters
                 c.Rect(4, 3, 8, 2, l.Hair);
                 c.Rect(8, 5, 4, l.LongHair ? 6 : 4, l.Hair);
                 c[5, 7] = Palette.Eye;
+                if (l.EyeWhites) c[4, 7] = Palette.EyeWhite;
                 c[3, 7] = l.Skin; // nose
                 if (l.Beard is { } sideBeard) c.Rect(4, 8, 4, 3, sideBeard);
                 break;
@@ -494,6 +539,83 @@ static class Critters
         c[3, 14] = RedEye;
         c.Rect(4, 10, 1, 3, Spike);
         c[3, 10] = Spike;
+    }
+
+    static readonly Rgba Panther = Rgba.Hex("#2c2a34");
+    static readonly Rgba CatEye = Rgba.Hex("#f0e040");
+
+    /// <summary>The wampus cat: a black mountain cat with lamp-yellow eyes.</summary>
+    public static Canvas WampusCat() => Sheet(CatFront, CatSide);
+
+    static void CatFront(Canvas c, bool back, bool step)
+    {
+        c.Rect(4, 20, 2, step ? 3 : 4, Panther.Shade(-0.2f));
+        c.Rect(10, 20, 2, step ? 4 : 3, Panther.Shade(-0.2f));
+        c.Ellipse(8, 17.5f, 5, 4, Panther);
+        c.Ellipse(8, 12.5f, 4, 3.5f, Panther.Shade(0.08f));
+        c.Rect(4, 8, 2, 3, Panther);
+        c.Rect(10, 8, 2, 3, Panther);
+        if (back)
+        {
+            c.Rect(12, 13, 2, 7, Panther.Shade(0.1f));
+            c.Rect(13, 11, 2, 2, Panther.Shade(0.1f));
+            return;
+        }
+        c[6, 12] = CatEye;
+        c[10, 12] = CatEye;
+        c[8, 14] = Rgba.Hex("#e08a8a");
+    }
+
+    static void CatSide(Canvas c, bool step)
+    {
+        foreach (var (x, lifted) in new[] { (4, step), (6, !step), (11, !step), (13, step) })
+            c.Rect(x, 20, 2, lifted ? 3 : 4, Panther.Shade(-0.2f));
+        c.Ellipse(9.5f, 17, 6, 3.5f, Panther);
+        c.Ellipse(4, 14, 3.2f, 3, Panther.Shade(0.08f));
+        c.Rect(3, 10, 2, 2, Panther);
+        c[2, 14] = CatEye;
+        c.Rect(15, 12, 1, 6, Panther.Shade(0.1f));
+        c.Rect(14, 11, 2, 1, Panther.Shade(0.1f));
+    }
+
+    static readonly Rgba Iron = Rgba.Hex("#5c6470");
+    static readonly Rgba Brass = Rgba.Hex("#c8a040");
+
+    /// <summary>The runaway steam drill: a boiler on wheels with a drill bit out front.</summary>
+    public static Canvas SteamDrill() => Sheet(DrillFront, DrillSide);
+
+    static void DrillFront(Canvas c, bool back, bool step)
+    {
+        c.Ellipse(4, 21, 2.5f, 2.5f, Rgba.Hex("#2a2a2e"));
+        c.Ellipse(12, 21, 2.5f, 2.5f, Rgba.Hex("#2a2a2e"));
+        c[4, step ? 20 : 22] = Brass;
+        c[12, step ? 22 : 20] = Brass;
+        c.Rect(2, 11, 12, 9, Iron);
+        c.Rect(2, 14, 12, 1, Brass);
+        c.Rect(6, 4, 4, 7, Iron.Shade(-0.25f));
+        c.Rect(5, 3, 6, 1, Iron.Shade(-0.4f));
+        if (back) return;
+        c.Ellipse(8, 16.5f, 3.5f, 3, Rgba.Hex("#9aa0aa"));
+        c.Rect(7, 15, 2, 3, Rgba.Hex("#e8ecf0"));
+        c[5, 12] = Rgba.Hex("#ff6a2a");
+        c[10, 12] = Rgba.Hex("#ff6a2a");
+    }
+
+    static void DrillSide(Canvas c, bool step)
+    {
+        c.Ellipse(5, 21, 2.5f, 2.5f, Rgba.Hex("#2a2a2e"));
+        c.Ellipse(12, 21, 2.5f, 2.5f, Rgba.Hex("#2a2a2e"));
+        c[5, step ? 20 : 22] = Brass;
+        c[12, step ? 22 : 20] = Brass;
+        c.Rect(4, 12, 11, 8, Iron);
+        c.Rect(4, 15, 11, 1, Brass);
+        c.Rect(11, 5, 3, 7, Iron.Shade(-0.25f));
+        // The drill bit, pointing the way it faces.
+        c.Rect(0, 15, 4, 3, Rgba.Hex("#b8bec8"));
+        c[0, 16] = Rgba.Hex("#e8ecf0");
+        c[1, 14] = Rgba.Hex("#b8bec8");
+        c[1, 18] = Rgba.Hex("#b8bec8");
+        c[6, 13] = Rgba.Hex("#ff6a2a");
     }
 
     static readonly Rgba Fur = Rgba.Hex("#b08a5a");

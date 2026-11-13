@@ -5,9 +5,10 @@ using TallTales.Core.Maps;
 namespace TallTales.Game;
 
 /// <summary>
-/// A legend's Great Feat, played over the screen while the fight waits: the legend strides in,
-/// a stand of pines comes crashing down across the field, and (for Paul) Babe stampedes through.
-/// Each blow hits every enemy on screen.
+/// A legend's Great Feat, played over the screen while the fight waits. The legend strides in;
+/// then either a stand of pines comes crashing down across the field and Babe stampedes through
+/// ("timber"), or a hammer comes down twice and the ground heaves ("quake"). Each blow hits every
+/// enemy on screen.
 /// </summary>
 public partial class GreatFeat : CanvasLayer
 {
@@ -57,6 +58,13 @@ public partial class GreatFeat : CanvasLayer
         await ToSignal(stride, Tween.SignalName.Finished);
         await Pause(0.25);
 
+        if (legend.Style == "quake")
+        {
+            await Quake(root, giant, screen, targets, legend);
+            await Finish(root);
+            return;
+        }
+
         // The swing, then a row of pines topples across the field.
         var swing = CreateTween();
         swing.TweenProperty(giant, "rotation", 0.25f, 0.12);
@@ -99,6 +107,11 @@ public partial class GreatFeat : CanvasLayer
             await ToSignal(charge, Tween.SignalName.Finished);
         }
 
+        await Finish(root);
+    }
+
+    async Task Finish(Control root)
+    {
         var fade = CreateTween();
         fade.TweenProperty(root, "modulate:a", 0f, 0.4);
         await ToSignal(fade, Tween.SignalName.Finished);
@@ -106,6 +119,48 @@ public partial class GreatFeat : CanvasLayer
         GetTree().Paused = false;
         Controls.Unlock(this);
         IsPlaying = false;
+    }
+
+    /// <summary>Two hammer blows into the ground: the earth cracks open across the field and rocks fly.</summary>
+    async Task Quake(Control root, TextureRect giant, Vector2 screen, IReadOnlyList<Enemy> targets, LegendDef legend)
+    {
+        var random = new Random();
+        foreach (var (power, crackY) in new[] { (legend.Power, screen.Y - 70f), (legend.FollowUp, screen.Y - 110f) })
+        {
+            if (power <= 0) continue;
+            var lift = CreateTween();
+            lift.TweenProperty(giant, "rotation", -0.35f, 0.25).SetEase(Tween.EaseType.Out);
+            lift.TweenProperty(giant, "rotation", 0.3f, 0.08).SetEase(Tween.EaseType.In);
+            await ToSignal(lift, Tween.SignalName.Finished);
+
+            // A crack racing out across the ground from the hammer.
+            var crack = new Line2D { Width = 3, DefaultColor = new Color("2a1a0e"), Points = [new Vector2(110, crackY)] };
+            root.AddChild(crack);
+            var points = new List<Vector2> { new(110, crackY) };
+            for (var x = 140f; x < screen.X + 20; x += 30) points.Add(new Vector2(x, crackY + random.Next(-10, 11)));
+            var grow = CreateTween();
+            grow.TweenMethod(Callable.From<float>(t =>
+                crack.Points = points.Take(Math.Max(1, (int)(t * points.Count))).ToArray()), 0f, 1f, 0.3);
+
+            // Rocks thrown up along the crack.
+            for (var i = 0; i < 14; i++)
+            {
+                var chunk = new ColorRect { Color = new Color("7a6e60"), Size = new Vector2(6, 5), Position = new Vector2(120 + i * 36, crackY) };
+                root.AddChild(chunk);
+                var fly = CreateTween();
+                var peak = crackY - random.Next(30, 90);
+                fly.TweenProperty(chunk, "position:y", peak, 0.25).SetEase(Tween.EaseType.Out).SetDelay(i * 0.02);
+                fly.TweenProperty(chunk, "position:y", crackY + 20, 0.3).SetEase(Tween.EaseType.In);
+                fly.TweenProperty(chunk, "modulate:a", 0f, 0.15);
+            }
+
+            Blow(targets, power, legend.Attack);
+            await Shake(root, 0.45);
+            var settle = CreateTween();
+            settle.TweenProperty(giant, "rotation", 0f, 0.15);
+            await ToSignal(settle, Tween.SignalName.Finished);
+        }
+        await Pause(0.3);
     }
 
     /// <summary>A character from their sheet, standing and facing right, blown up for the feat.</summary>

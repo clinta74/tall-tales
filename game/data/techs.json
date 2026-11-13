@@ -39,6 +39,13 @@
     "windUp": 0.18, "active": 0.14, "recover": 0.32
   },
 
+  "hammer_drive": {
+    "name": "Hammer Drive", "text": "John Henry's swing: a long, slow blow that drives anything in front clean off its feet.",
+    "users": ["pete"], "cost": 10, "cooldown": 5,
+    "effect": "damage", "area": "front", "power": 24, "knockback": 320, "reach": 26, "width": 22,
+    "windUp": 0.4, "active": 0.1, "recover": 0.45
+  },
+
   // Combo techs.
   "crosscut": {
     "name": "Crosscut Saw", "text": "{lead} and Pete work a two-man saw between them, cutting through everything in the line.",

@@ -12,5 +12,14 @@
       { "id": "return", "goal": "Bring the axe back to Paul.", "done": "paul_axe_returned" }
     ],
     "rewards": { "techs": { "lead": ["axe_sweep"] } }
+  },
+  "john_henry": {
+    "name": "The Steel-Driving Man",
+    "start": "talked:rail_camp/john_henry",
+    "stages": [
+      { "id": "tunnel", "goal": "Go into Big Bend Tunnel and stop whatever is tearing it apart.", "done": "defeated:steam_drill" },
+      { "id": "race", "goal": "Tell John Henry the tunnel is clear.", "done": "john_henry_raced" }
+    ],
+    "rewards": { "techs": { "pete": ["hammer_drive"] } }
   }
 }

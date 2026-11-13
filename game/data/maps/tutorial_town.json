@@ -28,13 +28,14 @@
     "TT..###########......,,.....*~~~~~~~~*..o.TT",
     "TT.s.................,,.b...**********....TT",
     "TT..............T....,,...T...............TT",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTT"
   ],
   "spawns": {
     "start": [21, 16],
     "from_woods": [40, 13],
-    "from_north": [21, 1]
+    "from_north": [21, 1],
+    "from_world": [21, 25]
   },
   "entities": [
     { "kind": "obstacle", "id": "rockfall", "at": [21, 2], "dialogue": "rockfall_alone", "hiddenIf": "road_cleared",
@@ -48,6 +49,7 @@
     { "kind": "npc", "id": "mabel", "at": [33, 8], "look": "storekeeper", "dialogue": "mabel_hello", "shop": "mabel" }
   ],
   "exits": [
+    { "at": [21, 27], "size": [2, 1], "to": "world" },
     { "at": [21, 0], "size": [2, 1], "to": "northwoods_edge", "spawn": "from_town" },
     { "at": [43, 13], "size": [1, 2], "to": "tutorial_woods", "spawn": "from_town" }
   ]

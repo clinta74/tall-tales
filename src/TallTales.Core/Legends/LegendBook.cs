@@ -11,8 +11,9 @@ namespace TallTales.Core.Legends;
 /// <param name="FollowUp">Power of a second blow (Babe's charge, say); 0 for none.</param>
 /// <param name="Look">The character sheet drawn for them in the feat.</param>
 /// <param name="FollowUpLook">The sheet drawn for the second blow (Babe), if it has its own.</param>
+/// <param name="Style">How the feat plays out on screen: "timber" (trees fall) or "quake" (the ground heaves).</param>
 public sealed record LegendDef(string Id, string Name, string Feat, string FeatText, string Quest, int Attack, int Power, int FollowUp, string Look,
-    string? FollowUpLook = null);
+    string? FollowUpLook = null, string Style = "timber");
 
 /// <summary>Every legend, loaded from <c>game/data/legends.json</c>.</summary>
 public sealed class LegendBook
@@ -59,7 +60,10 @@ public sealed class LegendBook
                 if (e.ValueKind != JsonValueKind.Object) Fail<bool>("must be an object");
                 legends[id] = new LegendDef(id, Text("name"), Text("feat"), Text("featText"), Text("quest"),
                     Number("attack"), Number("power"), Number("followUp", 0), Text("look"),
-                    e.TryGetProperty("followUpLook", out var f) && f.ValueKind == JsonValueKind.String ? f.GetString() : null);
+                    e.TryGetProperty("followUpLook", out var f) && f.ValueKind == JsonValueKind.String ? f.GetString() : null,
+                    e.TryGetProperty("style", out var st) && st.GetString() is { } style
+                        ? style is "timber" or "quake" ? style : Fail<string>($"has an unknown style '{style}'")
+                        : "timber");
             }
         }
     }

@@ -55,7 +55,7 @@ public partial class PauseMenu : CanvasLayer
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (tactics.IsOpen || quests.IsOpen || partyScreen.IsOpen || saves.IsOpen) return;
+        if (tactics.IsOpen || quests.IsOpen || partyScreen.IsOpen || saves.IsOpen || GetNode<WorldMapScreen>("../WorldMapScreen").IsOpen) return;
         if (e.IsActionPressed("menu") || (root.Visible && e.IsActionPressed("ui_cancel")))
         {
             if (root.Visible) Close();

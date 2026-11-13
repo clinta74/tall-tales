@@ -1,0 +1,49 @@
+{
+  // Big Bend rail camp.
+  "sign_rail": [
+    "C&O RAILWAY. BIG BEND TUNNEL, NORTH.",
+    "A notice is nailed beneath: \"Tunnel closed until further notice. By order of the foreman.\""
+  ],
+  "john_intro": [
+    { "speaker": "John Henry", "text": "Easy now. You've got the look of folks who came a long way. Name's John Henry. I drive steel on this line." },
+    { "speaker": "John Henry", "text": "The company brought in a steam drill to race me through the mountain. Said a machine would beat a man any day." },
+    { "speaker": "John Henry", "text": "Night before the race, its boiler blew its governor. That drill tore off into the tunnel on its own, chewing up track and shaking the roof down." },
+    { "speaker": "John Henry", "text": "I held the timbers up till the last of the crew got clear. My arms are still shaking from it, and the wampus cats have moved into the dark behind it." },
+    { "speaker": "Cordwood Pete", "text": "A machine loose in a mountain. Paul would've liked this one." },
+    { "speaker": "John Henry", "text": "If you can stop that drill, I'll have my race when it's mended. Fair and square, hammer against steam. Mind the cats in there." }
+  ],
+  "john_waiting": [
+    { "speaker": "John Henry", "text": "The drill's somewhere deep in Big Bend. Polly Ann keeps the commissary stocked. Take what you need." }
+  ],
+  "john_race": [
+    { "speaker": "John Henry", "text": "You stopped it? Then the race is on. Polly Ann! Fetch me my twenty-pound hammers!" },
+    "They patch the drill's boiler and set it at the rock face beside John Henry. The whistle blows.",
+    "Steam hisses. Hammers ring. The whole camp holds its breath while the mountain shakes...",
+    "...and when the dust settles, John Henry has driven fourteen feet of steel. The drill has managed nine.",
+    { "speaker": "John Henry", "text": "Ha! A good machine, that. But not good enough. Pete, come here. You've got the shoulders for this." },
+    { "speaker": "John Henry", "text": "Don't swing from the arms. Swing from the ground up, and let the hammer do the falling." },
+    { "speaker": "John Henry", "text": "And if you're ever in a tight spot, holler for me. I'll come drive the ground right out from under them." }
+  ],
+  "john_after": [
+    { "speaker": "John Henry", "text": "Fill that legend gauge and call my name. I'll bring the hammers." }
+  ],
+  "polly_hello": [
+    { "speaker": "Polly Ann", "text": "Welcome to the commissary. John says you're going into the tunnel, so you'll want tonics. And boots. Good boots." }
+  ],
+  "chest_coffee": [
+    "You found a tin of Camp Coffee!"
+  ],
+
+  // Big Bend Tunnel.
+  "sign_tunnel": [
+    "Chalked on the rock: \"DRILL WENT THAT WAY. SO DID WE. -- THE CREW\"",
+    "An arrow points deeper into the dark."
+  ],
+  "chest_salts": [
+    "Someone left their kit behind in a hurry. You found Smelling Salts!"
+  ],
+  "drill_beaten": [
+    "The runaway drill shudders, hisses one last cloud of steam, and grinds to a stop.",
+    "It's quiet in Big Bend Tunnel for the first time in days. Better tell John Henry."
+  ]
+}

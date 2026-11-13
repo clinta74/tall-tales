@@ -28,6 +28,11 @@ public static class TileLegend
         ['#'] = new(TileKind.Grass, TileKind.Fence),
         ['o'] = new(TileKind.Grass, TileKind.Rock),
         ['|'] = new(TileKind.Path, TileKind.Fence),
+        ['+'] = new(TileKind.Rail, null),
+        ['-'] = new(TileKind.RailSide, null),
+        [':'] = new(TileKind.Stone, null),
+        ['^'] = new(TileKind.Cliff, null),
+        ['O'] = new(TileKind.Stone, TileKind.Rock),
     };
 
     public static bool TryGet(char symbol, out Cell cell) => Cells.TryGetValue(symbol, out cell);

@@ -20,16 +20,22 @@
                    "text": "Small, sharp, and always handy." },
   "bowie_knife": { "name": "Bowie Knife", "kind": "weapon", "attack": 5, "price": 80, "users": ["lead"],
                    "text": "A big frontier blade. Hits a good deal harder." },
+  "spike_knife": { "name": "Spike Knife", "kind": "weapon", "attack": 8, "price": 190, "users": ["lead"],
+                   "text": "Hammered out of a railroad spike. Heavy for a knife, and mean." },
   "hatchet": { "name": "Hatchet", "kind": "weapon", "attack": 2, "users": ["pete"],
                "text": "Pete's everyday chopper." },
   "double_axe": { "name": "Double-Bit Axe", "kind": "weapon", "attack": 6, "price": 110, "users": ["pete"],
                   "text": "Two edges, twice the timber. A proper lumberjack's axe." },
+  "spike_maul": { "name": "Spike Maul", "kind": "weapon", "attack": 9, "price": 210, "users": ["pete"],
+                  "text": "A steel driver's hammer. Pete swings it like an axe and doesn't seem to mind." },
 
   // Armor.
   "flannel": { "name": "Flannel Shirt", "kind": "armor", "defense": 1,
                "text": "Warm, soft, and better than nothing." },
   "buckskin": { "name": "Buckskin Jacket", "kind": "armor", "defense": 3, "hp": 15, "price": 90,
                 "text": "Tough leather that turns claws and antlers. +15 max HP too." },
+  "steel_toes": { "name": "Steel-Toed Boots", "kind": "armor", "defense": 5, "hp": 20, "price": 170,
+                  "text": "Railroad issue. Nothing gets through these. +20 max HP." },
 
   // Charms.
   "whetstone": { "name": "Whetstone", "kind": "charm", "attack": 2,

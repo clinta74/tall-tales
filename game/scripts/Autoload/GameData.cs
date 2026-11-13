@@ -8,6 +8,7 @@ using TallTales.Core.Maps;
 using TallTales.Core.Party;
 using TallTales.Core.Quests;
 using TallTales.Core.Techs;
+using TallTales.Core.World;
 
 namespace TallTales.Game;
 
@@ -32,6 +33,7 @@ public partial class GameData : Node
     public static LegendBook Legends { get; private set; } = new();
     public static ItemBook Items { get; private set; } = new();
     public static ShopBook Shops { get; private set; } = new();
+    public static WorldAtlas World { get; private set; } = new();
     public static WorldFlags Flags { get; private set; } = new();
 
     /// <summary>Where every quest stands, worked out from <see cref="Flags"/>.</summary>
@@ -52,6 +54,7 @@ public partial class GameData : Node
         Legends = new LegendBook();
         Items = new ItemBook();
         Shops = new ShopBook();
+        World = new WorldAtlas();
 
         LoadFile("characters.json", Characters.Load);
         LoadFile("enemies.json", Enemies.Load);
@@ -60,6 +63,7 @@ public partial class GameData : Node
         LoadFile("legends.json", Legends.Load);
         LoadFile("items.json", Items.Load);
         LoadFile("shops.json", Shops.Load);
+        LoadFile("world.json", World.Load);
         foreach (var (file, text) in ReadJson(DialogueDir))
             Report(file, () => Dialogue.Load(text, file));
         foreach (var (file, text) in ReadJson(MapsDir))
@@ -73,7 +77,7 @@ public partial class GameData : Node
         var content = new GameContent
         {
             Maps = Maps.Values, Dialogue = Dialogue, Characters = Characters, Enemies = Enemies,
-            Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops,
+            Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops, World = World,
         };
         foreach (var problem in WorldCheck.Problems(content))
             GD.PushError(problem);

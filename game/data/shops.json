@@ -4,6 +4,10 @@
     "name": "Mabel's General Store",
     "items": ["tonic", "elixir", "coffee", "salts", "bowie_knife", "buckskin", "rabbit_foot"]
   },
+  "polly": {
+    "name": "Polly Ann's Commissary",
+    "items": ["tonic", "elixir", "coffee", "salts", "spike_knife", "spike_maul", "steel_toes"]
+  },
   "sam": {
     "name": "Sourdough Sam's Cookhouse",
     "items": ["flapjack", "tonic", "coffee", "double_axe"]

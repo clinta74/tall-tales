@@ -255,10 +255,22 @@ Goal: the party grows stronger, gears up, shops, and can save and come back.
 - [-] Selling to shops: later
 - [-] Title screen with Continue: Phase 9
 
-### Phase 8: World ← **next**
-- [ ] World map / region travel
-- [ ] Second legend: John Henry (Appalachian Rail)
-- [ ] Remaining regions and legends from the roster
+### Phase 8: World ← **in progress**
+Goal: the wider country, one region and legend at a time.
+- [x] World map (`game/data/world.json`, `WorldAtlas` in Core + tests): ten regions placed on a rough map of the country, roads between them, each opened by a flag (or marked as not built yet). Walking onto a road marked `"to": "world"` opens it; arrows hop between regions, interact travels to an open one, Esc steps back off the road
+- [x] Crossroads gets a road south to the world map; the Northwoods opens once the rockfall is cleared, the Appalachian Rail once Paul's axe is back
+- [x] New tiles: north–south and east–west railroad track (`+`, `-`), stone floor (`:`), cliff (`^`), and rock on stone (`O`)
+- [x] Second legend: John Henry (Appalachian Rail). Big Bend Rail Camp (John Henry, Polly Ann's Commissary, a campfire, wampus cats) and Big Bend Tunnel (a winding tunnel of track and stone). Quest "The Steel-Driving Man": the company's steam drill ran wild in the tunnel; stop it, then John Henry wins his race and teaches Pete Hammer Drive
+- [x] Boss: the Runaway Steam Drill (420 HP, a charge from range and a steam sweep up close)
+- [x] Great Feat *Steel-Drivin'*: a new "quake" style: two hammer blows crack the ground across the screen and throw up rocks
+- [x] New gear at the commissary: Spike Knife (Wren), Spike Maul (Pete), Steel-Toed Boots
+- [x] DevTools step `where` (prints the leader's map, position and whether controls are locked)
+- [ ] Ohio Valley: Johnny Appleseed (*Orchard Bloom*: heals and shields the party)
+- [ ] Southwest: Pecos Bill (*Rides the Cyclone*)
+- [ ] Steel Valley: Joe Magarac (*Molten Pour*)
+- [ ] Mississippi Delta: Annie Christmas (*River Rush*)
+- [ ] New England coast: Old Stormalong (*Tidal Wave*)
+- [ ] Great Plains: Febold Feboldson (*Weather-Maker*)
 
 ### Phase 9: Presentation
 - [ ] Final art direction, character portraits (and the portrait slot in the dialogue box)
@@ -304,6 +316,10 @@ Goal: the party grows stronger, gears up, shops, and can save and come back.
 | 2026-11-12 | Stats = base + growth × (level − 1) + gear, worked out on the fly | Nothing derived is stored, so saves only hold level, XP and what's equipped |
 | 2026-11-12 | Campfires are the save points | They already rest the party; one place to stop and write things down |
 | 2026-11-12 | Saves are JSON with enum values stored by name and a version number | Readable, diffable, and survive reordering; a version bump can migrate old saves |
+| 2026-11-13 | The world map is a screen, not a walkable map | Travel between regions is a choice, not a trek; regions stay self-contained |
+| 2026-11-13 | Regions open one after another by story flags; unbuilt ones show on the map | The player sees the whole country from the start and what's still ahead |
+| 2026-11-13 | Great Feats come in styles ("timber", "quake") picked in data | Each legend's feat can look like them without new code for every one |
+| 2026-11-13 | John Henry wins his race and lives | The tall tale's heroism without its ending; keeps the tone of the rest |
 
 ## Open questions
 - Final game name?
@@ -352,3 +368,8 @@ Goal: the party grows stronger, gears up, shops, and can save and come back.
   a Party screen, items in the tech menu, and save/load in three slots at campfires. Checked in
   the running game: buying, equipping (ATK 14 → 17), spoils and level-ups, a tonic and smelling
   salts mid-fight, saving at a campfire and loading back. 145 Core tests.
+- **2026-11-13**: Phase 8, first half. The world map (ten regions, three open), the south road out
+  of Crossroads, and the Appalachian Rail: Big Bend Rail Camp and Tunnel, wampus cats, the Runaway
+  Steam Drill boss, John Henry's quest, Hammer Drive for Pete, and the *Steel-Drivin'* quake feat.
+  Checked in the running game: world map travel, meeting John Henry, the tunnel and boss, the race
+  and rewards, and the feat. 155 Core tests. The other six regions are still to build.

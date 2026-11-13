@@ -30,6 +30,7 @@ public partial class GameRoot : Node
     Notice notice = null!;
     GreatFeat feat = null!;
     ShopScreen shop = null!;
+    WorldMapScreen worldMap = null!;
     SaveScreen saves = null!;
     readonly Random luck = new();
 
@@ -54,6 +55,7 @@ public partial class GameRoot : Node
         notice = GetNode<Notice>("Notice");
         feat = GetNode<GreatFeat>("GreatFeat");
         shop = GetNode<ShopScreen>("ShopScreen");
+        worldMap = GetNode<WorldMapScreen>("WorldMapScreen");
         saves = GetNode<SaveScreen>("SaveScreen");
 
         party.Start(GameData.Characters.Lead, camera);
@@ -122,7 +124,11 @@ public partial class GameRoot : Node
         }
         var enemies = map.Enemies;
         party.Enemies = () => enemies.Where(e => IsInstanceValid(e));
-        map.ExitReached += exit => Run(Travel(exit.ToMap, exit.ToSpawn, FacingFrom(exit, layout)));
+        map.ExitReached += exit =>
+        {
+            if (exit.ToWorld) OpenWorldMap(exit, layout);
+            else Run(Travel(exit.ToMap, exit.ToSpawn, FacingFrom(exit, layout)));
+        };
         map.EntityInteracted += OnEntityInteracted;
         mapHost.AddChild(map);
 
@@ -190,6 +196,30 @@ public partial class GameRoot : Node
     {
         party.Pack.Add(itemId);
         notice.Post($"Got {GameData.Items[itemId].Name}.");
+    }
+
+    // ---- The world map --------------------------------------------------------------------------
+
+    /// <summary>The open road: pick a region to travel to, or step back off the road and stay.</summary>
+    void OpenWorldMap(MapExit exit, MapLayout layout)
+    {
+        var here = GameData.World.RegionOf(layout.Id)?.Id;
+        worldMap.Open(GameData.World, here,
+            region => Run(Travel(region.EntryMap!, region.EntrySpawn!, Facing.Up)),
+            () =>
+            {
+                // Staying: back off the exit so it doesn't fire again straight away.
+                var onward = FacingFrom(exit, layout).Step();
+                var back = party.Leader.Position - new Vector2(onward.X, onward.Y) * 24;
+                party.Teleport(back, FacingFrom(exit, layout) switch
+                {
+                    Facing.Up => Facing.Down,
+                    Facing.Down => Facing.Up,
+                    Facing.Left => Facing.Right,
+                    _ => Facing.Left,
+                });
+                camera.SnapToTarget();
+            });
     }
 
     // ---- Saving and loading ---------------------------------------------------------------------
@@ -359,6 +389,9 @@ public partial class GameRoot : Node
                 break;
             case "xp" when int.TryParse(arg, out var xp):
                 foreach (var member in party.GainXp(xp)) member.CelebrateLevel();
+                break;
+            case "where":
+                GD.Print($"[dev] {map?.Layout.Id} leader at {party.Leader.Position} (tile {(int)party.Leader.Position.X / 16}, {(int)party.Leader.Position.Y / 16}), locked={Controls.IsLocked}, paused={GetTree().Paused}");
                 break;
             case "gauge" when int.TryParse(arg, out var value):
                 party.Gauge.Value = value;

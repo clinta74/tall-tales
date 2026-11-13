@@ -1,0 +1,55 @@
+{
+  "id": "rail_camp",
+  "name": "Big Bend Rail Camp",
+  "rows": [
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^::^^^^^^^^^^^^^^^^^^^^^^^",
+    "....^^..^...^^..^..^..^::^^^.......^..^^..^.^...",
+    "TTTT.TT.o.......o......++.....o.......o..T.TTTTT",
+    "TTTT.T.............o...++...................TTTT",
+    "TTTT...................++....o...........T.TTTTT",
+    "TTTT..T................++................T..TTTT",
+    "TTTTT....RRRRRR........++.................T.TTTT",
+    "TTTT.TT..RRRRRR.....*..++................T..TTTT",
+    "TTTTTTT..WWWWWW........++......RRRRRRR...T..TTTT",
+    "TTTTT.T..WWDWWW........++......RRRRRRR...TTTTTTT",
+    "TTTTTT............s....++......WWWWWWW...TT.TTTT",
+    "TTTT.T.................++......WWWDWWW...T..TTTT",
+    "TTTT...................++.................TTTTTT",
+    "TTTT.....RRRRRR........++..*.............T..TTTT",
+    "TTTTT....RRRRRR........++................TTTTTTT",
+    "TTTTT.T..WWWWWW........++................T..TTTT",
+    "TTTTT.T..WWWDWW........++........s.......T.TTTTT",
+    "TTTTTT.................++................T.TTTTT",
+    "TTTT..T........*.......++...................TTTT",
+    "TTTTT.T................++...s...............TTTT",
+    "TTTTT............s.....++...........*.....T.TTTT",
+    "TTTT...................++..................TTTTT",
+    "TTTT.TT................++................T.TTTTT",
+    "TTTT...................++.................T.TTTT",
+    "TTTTT..................++................T.TTTTT"
+  ],
+  "spawns": {
+    "from_world": [23, 27],
+    "from_tunnel": [23, 8]
+  },
+  "entities": [
+    {"kind": "npc", "id": "john_henry", "at": [21, 9], "look": "john_henry", "dialogue": "john_intro", "repeat": "john_waiting", "when": [{"flag": "john_henry_raced", "dialogue": "john_after"}, {"flag": "defeated:steam_drill", "dialogue": "john_race", "sets": "john_henry_raced"}]},
+    {"kind": "npc", "id": "polly_ann", "at": [34, 17], "look": "polly_ann", "dialogue": "polly_hello", "shop": "polly"},
+    {"kind": "camp", "id": "camp_rail", "at": [27, 21], "dialogue": "camp_rest"},
+    {"kind": "sign", "id": "sign_rail", "at": [25, 26], "dialogue": "sign_rail"},
+    {"kind": "chest", "id": "chest_bunkhouse", "at": [10, 15], "dialogue": "chest_coffee", "repeat": "chest_empty", "gives": "coffee"}
+  ],
+  "exits": [
+    {"at": [23, 29], "size": [2, 1], "to": "world"},
+    {"at": [23, 4], "size": [2, 1], "to": "big_bend_tunnel", "spawn": "from_camp"}
+  ],
+  "enemies": [
+    {"kind": "wampus_cat", "at": [7, 24]},
+    {"kind": "wampus_cat", "at": [40, 22]}
+  ]
+}

@@ -82,6 +82,8 @@ The first command opens the editor, and `.\tales --` runs the game.
 - **Items:** `game/data/items.json` (consumables and gear); **shops:** `game/data/shops.json`. A chest
   with `"gives"` holds an item; an NPC with `"shop"` opens that shop after speaking. Characters have
   `"growth"` per level and `"starts"` gear; enemies have `"xp"`, `"money"` and a `"drop"`.
+- **World map:** `game/data/world.json` (regions, where they sit, how they open, roads). A map exit
+  with `"to": "world"` opens it.
 - **Saves** go in `user://saves/slot1.json` to `slot3.json` (on Windows,
   `%APPDATA%\Godot\app_userdata\Tall Tales\saves`).
 - Broken references (an exit to a missing map, an unknown conversation or character) are reported at launch
@@ -98,8 +100,8 @@ dotnet run --project tools/PlaceholderArt -- game/assets
 Drive the game with scripted input and take screenshots. Steps are `action:seconds` (hold),
 `action` (tap), `wait:seconds`, `shot:path.png`, `join:character`, `goto:map/spawn`,
 `place:x/y` (put the party on a tile), `hurt:character/amount`, `ko:character`, `wipe`,
-`flag:name`, `gauge:amount`, `smite:power` (hit every enemy), `give:item`, `money:amount`, `xp:amount`
-and `quit`. Add `--save-dir=path` to keep test saves out of the real save folder:
+`flag:name`, `gauge:amount`, `smite:power` (hit every enemy), `give:item`, `money:amount`, `xp:amount`,
+`where` (print the leader's position) and `quit`. Add `--save-dir=path` to keep test saves out of the real save folder:
 
 ```bash
 .\tales -- --steps=wait:1,move_right:1,interact,wait:1,shot:C:/temp/shot.png,quit

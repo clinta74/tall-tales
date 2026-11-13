@@ -20,6 +20,14 @@ public enum TileKind
     Roof,
     Door,
     Rock,
+    /// <summary>Railroad track on gravel, running north–south.</summary>
+    Rail,
+    /// <summary>Railroad track running east–west.</summary>
+    RailSide,
+    /// <summary>Bare stone underfoot, for tunnels and caves.</summary>
+    Stone,
+    /// <summary>A sheer rock face.</summary>
+    Cliff,
 }
 
 /// <summary>The solid part of a tile in tile pixels, from (Left, Top) up to but not including (Right, Bottom).</summary>
@@ -38,7 +46,7 @@ public static class TileKinds
     /// </summary>
     public static TileBox? Blocker(TileKind kind) => kind switch
     {
-        TileKind.Water or TileKind.Wall or TileKind.Roof or TileKind.Door => Full,
+        TileKind.Water or TileKind.Wall or TileKind.Roof or TileKind.Door or TileKind.Cliff => Full,
         TileKind.Tree => new(2, 8, 14, 16),
         TileKind.Bush => new(1, 6, 15, 16),
         TileKind.Stump => new(3, 7, 13, 16),

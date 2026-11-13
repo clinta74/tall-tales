@@ -6,6 +6,7 @@ using TallTales.Core.Maps;
 using TallTales.Core.Party;
 using TallTales.Core.Quests;
 using TallTales.Core.Techs;
+using TallTales.Core.World;
 
 namespace TallTales.Core.Tests;
 
@@ -192,9 +193,11 @@ public class WorldTests
         items.Load(File.ReadAllText(Path.Combine(data, "items.json")), "items.json");
         var shops = new ShopBook();
         shops.Load(File.ReadAllText(Path.Combine(data, "shops.json")), "shops.json");
+        var world = new WorldAtlas();
+        world.Load(File.ReadAllText(Path.Combine(data, "world.json")), "world.json");
 
         Assert.NotEmpty(maps);
-        Assert.Empty(WorldCheck.Problems(new GameContent { Maps = maps, Dialogue = book, Characters = characters, Enemies = enemies, Techs = techs, Quests = quests, Legends = legends, Items = items, Shops = shops }));
+        Assert.Empty(WorldCheck.Problems(new GameContent { Maps = maps, Dialogue = book, Characters = characters, Enemies = enemies, Techs = techs, Quests = quests, Legends = legends, Items = items, Shops = shops, World = world }));
     }
 
     static string RepoRoot()

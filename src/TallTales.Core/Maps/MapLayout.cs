@@ -35,9 +35,14 @@ public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string 
     public IReadOnlyList<DialogueBranch> When { get; init; } = When ?? [];
 }
 
-/// <summary>A strip of cells that moves the party to another map's spawn point.</summary>
+/// <summary>
+/// A strip of cells that moves the party to another map's spawn point, or opens the world map
+/// when it leads to <see cref="World.WorldAtlas.ExitId"/>.
+/// </summary>
 public sealed record MapExit(GridPoint At, int Width, int Height, string ToMap, string ToSpawn)
 {
+    public bool ToWorld => ToMap == World.WorldAtlas.ExitId;
+
     public bool Contains(GridPoint p) => p.X >= At.X && p.X < At.X + Width && p.Y >= At.Y && p.Y < At.Y + Height;
 }
 
@@ -196,7 +201,8 @@ public sealed class MapLayout
         var to = Required(e.To, $"exits[].to in '{mapId}'");
         var size = e.Size ?? [1, 1];
         if (size.Length != 2) throw new MapFormatException($"Map '{mapId}' exit to '{to}' needs a size of [width, height].");
-        return new MapExit(Point(e.At, $"exit to '{to}'", mapId), size[0], size[1], to, Required(e.Spawn, $"spawn of exit to '{to}' in '{mapId}'"));
+        var spawn = to == World.WorldAtlas.ExitId ? e.Spawn ?? "" : Required(e.Spawn, $"spawn of exit to '{to}' in '{mapId}'");
+        return new MapExit(Point(e.At, $"exit to '{to}'", mapId), size[0], size[1], to, spawn);
     }
 
     static GridPoint Point(int[]? xy, string what, string mapId) =>

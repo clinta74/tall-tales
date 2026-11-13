@@ -72,6 +72,23 @@ public static class WorldCheck
                 problems.Add($"Item '{item.Id}' is for '{user}', which isn't a character.");
         }
 
+        foreach (var region in content.World.Regions)
+        {
+            if (region.EntryMap is { } entry)
+            {
+                if (!byId.TryGetValue(entry, out var map)) problems.Add($"Region '{region.Id}' is entered at map '{entry}', which doesn't exist.");
+                else if (region.EntrySpawn is not { } spawn || !map.Spawns.ContainsKey(spawn))
+                    problems.Add($"Region '{region.Id}' is entered at '{entry}' spawn '{region.EntrySpawn}', which '{entry}' doesn't have.");
+            }
+            foreach (var mapId in region.Maps.Where(m => !byId.ContainsKey(m)))
+                problems.Add($"Region '{region.Id}' lists map '{mapId}', which doesn't exist.");
+        }
+        foreach (var (from, to) in content.World.Roads)
+        {
+            foreach (var end in new[] { from, to }.Where(r => !content.World.Contains(r)))
+                problems.Add($"A road on the world map goes to '{end}', which isn't a region.");
+        }
+
         foreach (var legend in content.Legends.All)
         {
             if (!content.Quests.Contains(legend.Quest)) problems.Add($"Legend '{legend.Id}' is earned by quest '{legend.Quest}', which doesn't exist.");
@@ -81,6 +98,7 @@ public static class WorldCheck
         {
             foreach (var exit in map.Exits)
             {
+                if (exit.ToWorld) continue;
                 if (!byId.TryGetValue(exit.ToMap, out var target))
                     problems.Add($"Map '{map.Id}' has an exit to '{exit.ToMap}', which doesn't exist.");
                 else if (!target.Spawns.ContainsKey(exit.ToSpawn))
