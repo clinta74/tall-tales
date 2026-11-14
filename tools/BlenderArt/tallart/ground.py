@@ -1,0 +1,498 @@
+"""
+Ground tiles, painted with numpy rather than rendered: they must tile seamlessly, which is easier
+to guarantee by hand. Every tile is 32x32. Some kinds come in random variants; others are drawn
+for each of the 16 ways their neighbours can differ from them (the "mask": bit 1 north, 2 east,
+4 south, 8 west), so paths get grassy verges, water gets banks and roofs get ridges and eaves.
+"""
+import numpy as np
+
+N, E, S, W = 1, 2, 4, 8
+SIZE = 32
+
+
+def hexes(*colours):
+    return [np.array([int(c.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)], np.float32) for c in colours]
+
+
+GRASS = hexes("#3d7a2c", "#4c8e36", "#5ca23f", "#78b84e")
+DIRT = hexes("#9a7444", "#b48a54", "#c8a066", "#dcb87c")
+WATER = hexes("#24548c", "#2e68a6", "#3c7cba", "#8cc0e4")
+STONE = hexes("#4a4640", "#5e5a52", "#726c62", "#8a8478")
+WOOD = hexes("#5a3a20", "#7a5030", "#96683c", "#b4844e")
+ROOF = hexes("#5a2a22", "#7e3a2c", "#9a4a34", "#b8644a")
+INK = hexes("#1e1612")[0]
+
+
+class Tile:
+    def __init__(self, base, seed):
+        self.px = np.tile(base, (SIZE, SIZE, 1)).astype(np.float32)
+        self.rng = np.random.default_rng(seed)
+
+    def put(self, x, y, colour):
+        self.px[y % SIZE, x % SIZE] = colour
+
+    def rect(self, x, y, w, h, colour):
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                self.put(xx, yy, colour)
+
+    def speckle(self, palette, amount, sizes=(1, 2)):
+        """Sprinkles small dabs of the palette's colours, wrapping round the edges."""
+        for _ in range(amount):
+            x, y = self.rng.integers(0, SIZE, 2)
+            c = palette[self.rng.integers(0, len(palette))]
+            size = self.rng.choice(sizes)
+            self.rect(int(x), int(y), int(size), 1, c)
+
+    def image(self):
+        out = np.zeros((SIZE, SIZE, 4), np.uint8)
+        out[..., :3] = np.clip(self.px + 0.5, 0, 255)
+        out[..., 3] = 255
+        return out
+
+
+# ---- Plain ground --------------------------------------------------------------------------
+
+def _tufts(t, palette, count):
+    """Little clumps of grass blades: a lit tip over a darker base."""
+    dark, mid, light, high = palette
+    for _ in range(count):
+        x, y = (int(v) for v in t.rng.integers(0, SIZE, 2))
+        for dx, h in ((0, 3), (1, 2), (-1, 2)):
+            if t.rng.random() < 0.8:
+                t.put(x + dx, y, dark)
+                for k in range(1, h):
+                    t.put(x + dx, y - k, light if k == h - 1 else mid)
+                if h == 3 and t.rng.random() < 0.5:
+                    t.put(x + dx, y - h, high)
+
+
+def _patch(t, colour, count, radius, margin):
+    """Soft-edged blobs of a colour, kept off the tile's edges so neighbours still line up."""
+    for _ in range(count):
+        cx, cy = (float(v) for v in t.rng.uniform(margin, SIZE - margin, 2))
+        rx, ry = radius * t.rng.uniform(0.7, 1.3), radius * t.rng.uniform(0.5, 0.9)
+        for y in range(SIZE):
+            for x in range(SIZE):
+                d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
+                if d < 1 and t.rng.random() < 1.15 - d:
+                    t.px[y, x] = colour
+
+
+def grass(seed):
+    t = Tile(GRASS[1], seed)
+    # Darker clumps and sunlit patches break up the field; tufts and speckle on top.
+    if seed % 4 != 3:
+        _patch(t, GRASS[0] * 0.55 + GRASS[1] * 0.45, 1, 7, 9)
+    _patch(t, GRASS[2] * 0.6 + GRASS[1] * 0.4, 1, 6, 8)
+    t.speckle([GRASS[0], GRASS[2]], 80)
+    _tufts(t, GRASS, 12)
+    return t
+
+
+def flowers(seed):
+    t = grass(seed)
+    colours = hexes("#f4f0e0", "#f0d050", "#e888b0", "#b8a0f0")
+    for _ in range(7):
+        x, y = (int(v) for v in t.rng.integers(0, SIZE, 2))
+        c = colours[t.rng.integers(0, len(colours))]
+        t.put(x, y + 1, GRASS[0])
+        t.put(x, y, c)
+        t.put(x + 1, y, c * 0.8)
+        t.put(x, y - 1, c * 0.9 + 25)
+    return t
+
+
+def dirt(seed):
+    t = Tile(DIRT[1], seed)
+    t.speckle([DIRT[0], DIRT[2]], 90)
+    for _ in range(5):  # pebbles
+        x, y = (int(v) for v in t.rng.integers(0, SIZE, 2))
+        t.rect(x, y, 2, 1, DIRT[3])
+        t.rect(x, y + 1, 2, 1, DIRT[0])
+    return t
+
+
+def _cells(rng, count, stretch=(1.0, 1.0)):
+    """A wrapping Voronoi field: for each pixel, the nearest point and the distance to the edge."""
+    pts = rng.random((count, 2)) * SIZE
+    yy, xx = np.mgrid[0:SIZE, 0:SIZE] + 0.5
+    best = np.full((SIZE, SIZE), 1e9)
+    second = np.full((SIZE, SIZE), 1e9)
+    owner = np.zeros((SIZE, SIZE), int)
+    for i, (px, py) in enumerate(pts):
+        for ox in (-SIZE, 0, SIZE):
+            for oy in (-SIZE, 0, SIZE):
+                d = np.hypot((xx - px - ox) * stretch[0], (yy - py - oy) * stretch[1])
+                closer = d < best
+                second = np.where(closer, best, np.minimum(second, d))
+                owner = np.where(closer, i, owner)
+                best = np.where(closer, d, best)
+    return owner, second - best
+
+
+def stone(seed):
+    """Cobbled stone floor: rounded stones with lit tops and dark gaps."""
+    t = Tile(STONE[1], seed)
+    owner, edge = _cells(t.rng, 9)
+    shades = t.rng.integers(1, 3, 9)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            c = STONE[shades[owner[y, x]]]
+            if edge[y, x] < 1.2:
+                c = STONE[0]
+            elif edge[y, x] < 2.4 and edge[(y + 1) % SIZE, x] < edge[y, x]:
+                c = STONE[3] if shades[owner[y, x]] == 2 else STONE[2]
+            t.px[y, x] = c
+    t.speckle([STONE[0]], 12, sizes=(1,))
+    return t
+
+
+def bridge(mask, seed):
+    """
+    A plank bridge: boards laid across the way it runs, with a rail along each side over water.
+    It runs east-west when the water is to its north or south.
+    """
+    east_west = bool(mask & (N | S))
+    t = planks(seed, across=not east_west)
+    for side in (N, E, S, W):
+        if mask & side:
+            for x, y, k in _side_cells(side, np.full(SIZE, 4)):
+                t.px[y, x] = WOOD[3] if k == 1 else WOOD[1] if k < 3 else WOOD[0]
+            for a in range(0, SIZE, 16):  # posts
+                for x, y, k in _side_cells(side, np.full(SIZE, 5)):
+                    if (x if side in (N, S) else y) in range(a, a + 3):
+                        t.px[y, x] = WOOD[0]
+    return t
+
+
+def planks(seed, palette=WOOD, across=False, rails=False):
+    """Boards: running down the tile, or across it."""
+    t = Tile(palette[2], seed)
+    board = 8
+    for i in range(SIZE // board):
+        shade = palette[2] if i % 2 == 0 else palette[1] * 0.5 + palette[2] * 0.5
+        for a in range(SIZE):
+            for b in range(i * board, (i + 1) * board):
+                x, y = (a, b) if across else (b, a)
+                t.px[y, x] = shade
+        for a in range(SIZE):
+            x, y = (a, i * board) if across else (i * board, a)
+            t.px[y, x] = palette[0]
+            x, y = (a, i * board + 1) if across else (i * board + 1, a)
+            t.px[y, x] = palette[3]
+        # A knot and a couple of nail heads.
+        k = int(t.rng.integers(2, SIZE - 2))
+        x, y = (k, i * board + 4) if across else (i * board + 4, k)
+        t.put(x, y, palette[0])
+        t.put(x + 1, y, palette[1])
+    t.speckle([palette[1]], 25, sizes=(2, 3))
+    if rails:
+        for x0 in (0, SIZE - 4):
+            t.rect(x0, 0, 4, SIZE, WOOD[1])
+            t.rect(x0 + 1, 0, 2, SIZE, WOOD[3])
+            for y in range(0, SIZE, 16):
+                t.rect(x0, y, 4, 3, WOOD[0])
+    return t
+
+
+def rail(seed, across=False):
+    """Steel rails on wooden ties, bedded in gravel."""
+    gravel = hexes("#6e665c", "#857c70", "#9a9084", "#b0a698")
+    t = Tile(gravel[1], seed)
+    t.speckle(gravel, 220)
+    tie = hexes("#4a3222", "#6a4a30")
+    steel = hexes("#3a3c44", "#8a8e98", "#d0d4dc")
+
+    def at(a, b, colour):  # a along the track, b across it
+        t.put(*((a, b) if across else (b, a)), colour)
+
+    for start in (2, 18):
+        for a in range(start, start + 7):
+            for b in range(3, 29):
+                at(a, b, tie[1] if a < start + 6 else tie[0])
+        for b in range(3, 29):
+            at(start, b, tie[1] * 1.2)
+    for b0 in (8, 22):
+        for a in range(SIZE):
+            at(a, b0 - 1, steel[0])
+            at(a, b0, steel[1])
+            at(a, b0 + 1, steel[2])
+            at(a, b0 + 2, steel[0])
+    return t
+
+
+# ---- Masked kinds --------------------------------------------------------------------------
+
+def _wobble(rng, base, spread, n=SIZE):
+    """A wavy edge depth along a side; it starts and ends at ``base`` so neighbours line up."""
+    d = np.full(n, float(base))
+    for _ in range(3):
+        c, w, a = rng.integers(4, n - 4), rng.integers(3, 8), rng.integers(-spread, spread + 1)
+        d += a * np.exp(-((np.arange(n) - c) / w) ** 2)
+    return np.clip(np.round(d), 1, None).astype(int)
+
+
+def _side_cells(side, depth):
+    """Yields (x, y, inset) for the cells within a wavy band along one side."""
+    for a in range(SIZE):
+        for k in range(depth[a]):
+            if side == N:
+                yield a, k, k
+            elif side == S:
+                yield a, SIZE - 1 - k, k
+            elif side == W:
+                yield k, a, k
+            else:
+                yield SIZE - 1 - k, a, k
+
+
+def path(mask, seed):
+    """Dirt, with grass creeping in over each side that borders grass."""
+    t = dirt(seed)
+    blades = grass(seed + 100)
+    for side in (N, E, S, W):
+        if not mask & side:
+            continue
+        depth = _wobble(t.rng, 4, 2)
+        for x, y, k in _side_cells(side, depth):
+            t.px[y, x] = blades.px[y, x]
+        # The grass's edge: a lit rim, and its shadow on the dirt below it.
+        for a in range(SIZE):
+            d = depth[a]
+            if side == N:
+                t.put(a, d, DIRT[0]); t.put(a, d - 1, GRASS[2])
+            elif side == S:
+                t.put(a, SIZE - 1 - d, DIRT[0] * 0.5 + DIRT[1] * 0.5); t.put(a, SIZE - d, GRASS[3])
+            elif side == W:
+                t.put(d, a, DIRT[0]); t.put(d - 1, a, GRASS[2])
+            else:
+                t.put(SIZE - 1 - d, a, DIRT[0]); t.put(SIZE - d, a, GRASS[2])
+    return t
+
+
+def water(mask, seed, frame):
+    """Rippling water, with an earth bank and a line of foam wherever it meets land."""
+    t = Tile(WATER[1], seed)
+    rng = np.random.default_rng(seed)
+    for _ in range(7):  # ripples drift a little each frame, wrapping round
+        x, y = (int(v) for v in rng.integers(0, SIZE, 2))
+        x += frame * 2
+        t.rect(x, y, 4, 1, WATER[2])
+        t.rect(x + 1, y - 1, 2, 1, WATER[3] * 0.5 + WATER[2] * 0.5)
+        t.rect(x + 4, y + 1, 2, 1, WATER[0])
+    for _ in range(3):
+        x, y = (int(v) for v in rng.integers(0, SIZE, 2))
+        if (frame + x) % 4 < 2:
+            t.put(x, y, WATER[3])
+    bank = hexes("#5a4430", "#7a5c3c")
+    foam = WATER[3]
+    for side in (N, E, S, W):
+        if not mask & side:
+            continue
+        depth = _wobble(rng, 5 if side == N else 3, 1)
+        for x, y, k in _side_cells(side, depth):
+            if side == N:
+                t.px[y, x] = bank[1] if k < depth[x] - 2 else bank[0]
+            else:
+                t.px[y, x] = bank[0] if k < depth[x if side == S else y] - 1 else WATER[0]
+        for a in range(SIZE):
+            d = depth[a]
+            lap = (a + frame * 3) % 9 < 6
+            if side == N and lap:
+                t.put(a, d, foam)
+            elif side == S and lap:
+                t.put(a, SIZE - 1 - d, foam)
+            elif side == W and lap:
+                t.put(d, a, foam)
+            elif side == E and lap:
+                t.put(SIZE - 1 - d, a, foam)
+    return t
+
+
+def cliff(mask, seed):
+    """A rock face of tall blocks; a mossy ledge on top, shadow and rubble at its foot."""
+    rock = hexes("#4e4840", "#625a50", "#776e62", "#958a7a")
+    t = Tile(rock[1], seed)
+    owner, edge = _cells(t.rng, 7, stretch=(1.0, 0.45))
+    shades = t.rng.integers(1, 3, 7)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            c = rock[shades[owner[y, x]]]
+            if edge[y, x] < 1.0:
+                c = rock[0] * 0.8
+            elif edge[y, x] < 2.0 and edge[y, (x + 1) % SIZE] < edge[y, x]:
+                c = rock[3]
+            t.px[y, x] = c
+    # Ledges across the face, lit on top and shadowed beneath.
+    for ledge in (10, 23):
+        start, length = int(t.rng.integers(0, SIZE)), int(t.rng.integers(10, 22))
+        for i in range(length):
+            x = (start + i) % SIZE
+            t.put(x, ledge, rock[3])
+            t.put(x, ledge + 1, rock[0] * 0.75)
+    moss = hexes("#4a6a3a", "#5e8046", "#789a54")
+    if mask & N:
+        depth = _wobble(t.rng, 6, 2)
+        for x, y, k in _side_cells(N, depth):
+            t.px[y, x] = moss[1] if k < depth[x] - 2 else (moss[0] if k == depth[x] - 1 else moss[2])
+        t.speckle([moss[2]], 0)
+    if mask & S:
+        # Darker toward the foot, then the shadow line where it meets the ground.
+        for y in range(SIZE - 10, SIZE):
+            t.px[y] *= 1 - 0.035 * (y - (SIZE - 10))
+        depth = _wobble(t.rng, 3, 1)
+        for x, y, k in _side_cells(S, depth):
+            t.px[y, x] = rock[0] * 0.6
+    for side, shade in ((W, 1.15), (E, 0.75)):
+        if mask & side:
+            for x, y, k in _side_cells(side, np.full(SIZE, 2)):
+                t.px[y, x] = t.px[y, x] * shade
+    return t
+
+
+def roof(mask, seed):
+    """
+    Rows of overlapping wooden shakes, each row lit along its lower lip and shadowed under the
+    row above; a ridge cap along the top, a deep eave along the bottom.
+    """
+    t = Tile(ROOF[2], seed)
+    row = 8
+    for r in range(0, SIZE, row):
+        offset = 0 if (r // row) % 2 == 0 else 5
+        widths = [int(w) for w in t.rng.integers(5, 9, 8)]
+        edges, x = set(), -offset
+        for w in widths:
+            x += w
+            edges.add(x % SIZE)
+        for y in range(r, r + row):
+            k = y - r
+            for x in range(SIZE):
+                shade = ROOF[1] if k < 2 else ROOF[2] if k < 6 else ROOF[3]
+                if k == 7:
+                    shade = ROOF[0] * 0.8
+                if x in edges and k < 7:
+                    shade = ROOF[0]
+                t.put(x, y, shade)
+    t.speckle([ROOF[1]], 14, sizes=(1, 2))
+    if mask & N:
+        t.rect(0, 0, SIZE, 4, ROOF[1])
+        t.rect(0, 0, SIZE, 1, ROOF[3])
+        t.rect(0, 3, SIZE, 1, ROOF[0])
+    if mask & S:
+        t.rect(0, SIZE - 5, SIZE, 3, ROOF[1])
+        t.rect(0, SIZE - 5, SIZE, 1, ROOF[3])
+        t.rect(0, SIZE - 2, SIZE, 2, INK * 0.5 + ROOF[0] * 0.5)
+    if mask & W:
+        t.rect(0, 0, 3, SIZE, WOOD[2])
+        t.rect(0, 0, 1, SIZE, WOOD[3])
+    if mask & E:
+        t.rect(SIZE - 3, 0, 3, SIZE, WOOD[1])
+        t.rect(SIZE - 1, 0, 1, SIZE, WOOD[0])
+    return t
+
+
+def logs(mask, seed, door=False):
+    """A log-cabin wall: stacked, rounded logs, with their cut ends showing at the corners."""
+    t = Tile(WOOD[1], seed)
+    log = 8
+    for r in range(0, SIZE, log):
+        for y in range(r, r + log):
+            k = y - r
+            shade = WOOD[3] if k == 1 else WOOD[2] if k < 4 else WOOD[1] if k < 7 else WOOD[0] * 0.7
+            t.rect(0, y, SIZE, 1, shade)
+        t.speckle([WOOD[1]], 10, sizes=(2, 3))
+    for side in (W, E):
+        if mask & side:
+            x0 = 0 if side == W else SIZE - 7
+            for r in range(0, SIZE, log):
+                for y in range(r, r + log - 1):
+                    for x in range(x0, x0 + 7):
+                        dx, dy = x - (x0 + 3), y - (r + 3)
+                        if dx * dx + dy * dy <= 10:
+                            ring = (dx * dx + dy * dy) in (4, 5)
+                            t.put(x, y, WOOD[1] if ring else hexes("#d0a868")[0])
+                        elif dx * dx + dy * dy <= 13:
+                            t.put(x, y, WOOD[0])
+    if mask & N:
+        t.rect(0, 0, SIZE, 3, INK * 0.6 + WOOD[0] * 0.4)  # the shadow under the eave
+    if door:
+        frame, panel = WOOD[0], hexes("#8a5a32")[0]
+        t.rect(6, 4, 20, 28, frame)
+        t.rect(8, 6, 16, 26, panel)
+        for x in (12, 18):
+            t.rect(x, 6, 1, 26, WOOD[0])
+        t.rect(9, 6, 14, 1, WOOD[3])
+        t.rect(20, 19, 2, 2, hexes("#e0c050")[0])
+    if mask & S:
+        t.rect(0, SIZE - 1, SIZE, 1, INK)
+    return t
+
+
+def cliff_top(mask, seed, lip):
+    """
+    The top of a rock mass, seen from above: dark, rough rock with a lit rim where it drops away.
+    With ``lip``, the cliff face starts just below, so the bottom edge gets the rim too.
+    """
+    top = hexes("#2c2924", "#36322c", "#423d35", "#5a5448")
+    t = Tile(top[1], seed)
+    t.speckle([top[0], top[2]], 160, sizes=(1, 2, 3))
+    moss = hexes("#3a4a30")[0]
+    t.speckle([moss], 25, sizes=(1, 2))
+    rims = mask | (S if lip else 0)
+    for side in (N, E, S, W):
+        if rims & side:
+            for x, y, k in _side_cells(side, np.full(SIZE, 2)):
+                t.px[y, x] = top[3] if k == 0 else top[2]
+    return t
+
+
+# ---- The atlas -----------------------------------------------------------------------------
+
+# How each kind is drawn: masked kinds take the mask of neighbours that are *different* (in the
+# sense given), random kinds take a seed.
+KINDS = {
+    "Grass": dict(variants=4, make=lambda v, m, f: grass(10 + v)),
+    "Path": dict(variants=2, mask="edgeWhen", kinds=["Grass", "Flowers"], make=lambda v, m, f: path(m, 20 + v)),
+    "Flowers": dict(variants=4, make=lambda v, m, f: flowers(30 + v)),
+    "Water": dict(variants=1, frames=4, mask="edgeWhenNot", kinds=["Water", "Bridge"],
+                  make=lambda v, m, f: water(m, 40 + v, f)),
+    "Bridge": dict(variants=1, mask="edgeWhen", kinds=["Water"], make=lambda v, m, f: bridge(m, 50 + v)),
+    "Floor": dict(variants=2, make=lambda v, m, f: planks(60 + v)),
+    "Wall": dict(variants=1, mask="edgeWhenNot", kinds=["Wall", "Door"], make=lambda v, m, f: logs(m, 70 + v)),
+    "Roof": dict(variants=1, mask="edgeWhenNot", kinds=["Roof"], make=lambda v, m, f: roof(m, 80 + v)),
+    "Door": dict(variants=1, mask="edgeWhenNot", kinds=["Wall", "Door"], make=lambda v, m, f: logs(m & (N | S), 90, door=True)),
+    "Rail": dict(variants=2, make=lambda v, m, f: rail(100 + v)),
+    "RailSide": dict(variants=2, make=lambda v, m, f: rail(110 + v, across=True)),
+    "Stone": dict(variants=4, make=lambda v, m, f: stone(120 + v)),
+    # Cliffs: variant 0 is the face (the bottom two rows of a rock mass), 1 the rock's top seen
+    # from above, 2 the top just above the face, with a rim along that edge.
+    "Cliff": dict(variants=3, tops=True, mask="edgeWhenNot", kinds=["Cliff"],
+                  make=lambda v, m, f: cliff(m, 130) if v == 0 else cliff_top(m, 131, lip=v == 2)),
+}
+
+
+def atlas(order):
+    """
+    Draws every kind into one atlas, a row per kind in ``order``. A row holds, for each animation
+    frame, each variant's tiles (16 of them for a masked kind). Returns the image and the manifest
+    the game reads to find tiles.
+    """
+    rows, manifest = [], {}
+    for row, name in enumerate(order):
+        spec = KINDS[name]
+        masks = 16 if "mask" in spec else 1
+        variants, frames = spec["variants"], spec.get("frames", 1)
+        tiles = [spec["make"](v, m, f).image()
+                 for f in range(frames) for v in range(variants) for m in range(masks)]
+        rows.append(tiles)
+        entry = dict(row=row, variants=variants, frames=frames, masked=masks == 16, tops=spec.get("tops", False))
+        if "mask" in spec:
+            entry[spec["mask"]] = spec["kinds"]
+        manifest[name] = entry
+    width = max(len(r) for r in rows)
+    img = np.zeros((len(rows) * SIZE, width * SIZE, 4), np.uint8)
+    for r, tiles in enumerate(rows):
+        for c, tile in enumerate(tiles):
+            img[r * SIZE:(r + 1) * SIZE, c * SIZE:(c + 1) * SIZE] = tile
+    return img, manifest

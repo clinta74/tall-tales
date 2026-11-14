@@ -1,6 +1,7 @@
 using Godot;
 using TallTales.Core.Legends;
 using TallTales.Core.Maps;
+using TallTales.Core.Movement;
 
 namespace TallTales.Game;
 
@@ -12,8 +13,6 @@ namespace TallTales.Game;
 /// </summary>
 public partial class GreatFeat : CanvasLayer
 {
-    static readonly Texture2D Tiles = GD.Load<Texture2D>("res://assets/tilesets/field.png");
-
     public bool IsPlaying { get; private set; }
 
     public override void _Ready()
@@ -76,12 +75,13 @@ public partial class GreatFeat : CanvasLayer
         {
             var tree = new TextureRect
             {
-                Texture = new AtlasTexture { Atlas = Tiles, Region = new Rect2((int)TileKind.Tree * TileKinds.Size, 0, TileKinds.Size, TileKinds.Size) },
+                // A pine or an oak (the objects atlas has them in that order after the first two oaks).
+                Texture = FieldTileSet.ObjectTexture(TileKind.Tree, i % 2 == 0 ? 2 : 0),
                 StretchMode = TextureRect.StretchModeEnum.Scale,
                 TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
-                Size = new Vector2(72, 72),
-                PivotOffset = new Vector2(36, 70),
-                Position = new Vector2(150 + i * 66, 40 + random.Next(0, 70)),
+                Size = new Vector2(64, 96),
+                PivotOffset = new Vector2(32, 86),
+                Position = new Vector2(140 + i * 66, 10 + random.Next(0, 70)),
             };
             root.AddChild(tree);
             trees.Add(tree);
@@ -163,13 +163,16 @@ public partial class GreatFeat : CanvasLayer
         await Pause(0.3);
     }
 
-    /// <summary>A character from their sheet, standing and facing right, blown up for the feat.</summary>
+    /// <summary>
+    /// A character from their sheet, standing and facing right, blown up for the feat to
+    /// <paramref name="scale"/> times their 16x24 size on the field.
+    /// </summary>
     static TextureRect Figure(string look, int scale, Vector2 at)
     {
         var sheet = GD.Load<Texture2D>(CharacterSprite.SheetPath(look));
         return new TextureRect
         {
-            Texture = new AtlasTexture { Atlas = sheet, Region = new Rect2(0, 3 * 24, 16, 24) },
+            Texture = CharacterSprite.Still(sheet, Facing.Right),
             StretchMode = TextureRect.StretchModeEnum.Scale,
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
             Size = new Vector2(16, 24) * scale,

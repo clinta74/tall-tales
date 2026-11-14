@@ -1,6 +1,6 @@
 {
   "id": "hodag_den",
-  "name": "Hodag's Den",
+  "name": "Hodag's Den", "ambient": "#8a90a8",
   "rows": [
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

@@ -95,9 +95,9 @@ public partial class PartyHud : CanvasLayer
         row.AddChild(new TextureRect
         {
             // Head and shoulders from the first (standing, facing down) frame.
-            Texture = new AtlasTexture { Atlas = sheet, Region = new Rect2(0, 1, 16, 16) },
+            Texture = new AtlasTexture { Atlas = sheet, Region = Face(sheet) },
             StretchMode = TextureRect.StretchModeEnum.KeepCentered,
-            CustomMinimumSize = new Vector2(16, 16),
+            CustomMinimumSize = new Vector2(24, 24),
             SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
         });
 
@@ -116,5 +116,12 @@ public partial class PartyHud : CanvasLayer
         stats.AddChild(energy);
         rows.Add((member, hp, energy));
         return panel;
+    }
+
+    /// <summary>The head of the first frame: the top three quarters of its width, square.</summary>
+    static Rect2 Face(Texture2D sheet)
+    {
+        var w = sheet.GetWidth() / 4f;
+        return new Rect2(w / 8, 0, w * 3 / 4, w * 3 / 4);
     }
 }

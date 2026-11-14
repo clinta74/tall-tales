@@ -1,0 +1,74 @@
+"""
+Renders the game's art in Blender and writes it into game/assets.
+
+    blender -b --factory-startup -P tools/BlenderArt/render.py -- <assets dir> [only=a,b] [preview]
+
+or just run tools/BlenderArt/render.cmd. ``only`` limits it to some subjects (by sheet or tile
+name); ``preview`` writes every subject as a loose PNG into the given folder instead.
+"""
+import json
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from tallart import stage, people, critters, things, ground  # noqa: E402
+
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+out_dir = argv[0] if argv else os.path.join("game", "assets")
+only = next((a[5:].split(",") for a in argv if a.startswith("only=")), None)
+preview = "preview" in argv
+
+
+def wanted(name):
+    return only is None or name in only
+
+
+started = time.time()
+stage.reset()
+shown = []
+
+# Sheets for things drawn bigger in game are rendered bigger, so they stay one texel per pixel.
+SCALES = {"paul": 2, "babe": 2, "hodag": 2, "steam_drill": 2}
+for name in list(people.LOOKS) + list(critters.BUILDERS):
+    if wanted(name):
+        make = people.sheet if name in people.LOOKS else critters.sheet
+        img = make(name, SCALES.get(name, 1))
+        shown.append(img)
+        stage.save_png(img, os.path.join(out_dir, "sprites", "characters", f"{name}.png"))
+
+# The order of the ground rows doesn't matter to the game (the manifest says where each kind is).
+GROUND = ["Grass", "Path", "Flowers", "Water", "Bridge", "Floor", "Wall", "Roof", "Door", "Rail", "RailSide",
+          "Stone", "Cliff"]
+
+
+def write_json(data, path):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, indent=1)
+        f.write("\n")
+
+
+if not preview and wanted("ground"):
+    img, manifest = ground.atlas(GROUND)
+    stage.save_png(img, os.path.join(out_dir, "tilesets", "ground.png"))
+    write_json(manifest, os.path.join(out_dir, "tilesets", "ground.json"))
+if not preview and wanted("objects"):
+    img, manifest = things.objects_atlas()
+    stage.save_png(img, os.path.join(out_dir, "tilesets", "objects.png"))
+    write_json(manifest, os.path.join(out_dir, "tilesets", "objects.json"))
+if not preview and wanted("props"):
+    stage.save_png(things.props_sheet(), os.path.join(out_dir, "sprites", "props", "props.png"))
+
+if preview:
+    for name, make in [("oak", things.oak), ("pine", things.pine), ("bush", things.bush), ("stump", things.stump),
+                       ("rock", things.rock), ("fence", lambda: things.fence(10)), ("boulders", things.boulders),
+                       ("sign", things.sign), ("chest", lambda: things.chest(False)),
+                       ("chest_open", lambda: things.chest(True)), ("campfire", things.campfire)]:
+        if wanted(name):
+            img, _ = make()
+            shown.append(img)
+            stage.save_png(img, os.path.join(out_dir, f"{name}.png"))
+    stage.save_png(stage.contact(shown), os.path.join(out_dir, "contact.png"))
+
+print(f"done in {time.time() - started:.0f}s")

@@ -82,6 +82,8 @@ The first command opens the editor, and `.\tales --` runs the game.
 - **Items:** `game/data/items.json` (consumables and gear); **shops:** `game/data/shops.json`. A chest
   with `"gives"` holds an item; an NPC with `"shop"` opens that shop after speaking. Characters have
   `"growth"` per level and `"starts"` gear; enemies have `"xp"`, `"money"` and a `"drop"`.
+- **Light:** a map can have an `"ambient"` colour (`"#3e3c58"` for a tunnel); campfires glow, and on a
+  dark map the party carries a lantern.
 - **World map:** `game/data/world.json` (regions, where they sit, how they open, roads). A map exit
   with `"to": "world"` opens it.
 - **Saves** go in `user://saves/slot1.json` to `slot3.json` (on Windows,
@@ -91,10 +93,23 @@ The first command opens the editor, and `.\tales --` runs the game.
 
 ## Tools
 
-Redraw the placeholder art (tileset, character sheets, props):
+All the art is made by `tools/BlenderArt`, which runs in Blender (4.2 or later) without opening a
+window. Characters, critters, trees, rocks and props are modelled from simple shapes in code, toon-shaded
+and rendered at the game's camera angle, then turned into pixel art (each texel takes the commonest
+colour in its block, with a dark outline). Ground tiles are painted with numpy so they tile seamlessly.
+It writes the character sheets, `tilesets/ground.png` and `objects.png` with JSON manifests the game
+reads, and `sprites/props/props.png`:
 
 ```bash
-dotnet run --project tools/PlaceholderArt -- game/assets
+tools/BlenderArt/render.cmd
+```
+
+Add `only=lead,ground` to redo just some sheets or atlases (`ground`, `objects`, `props`, or a look's
+name). Set `BLENDER` if Blender isn't in the usual place. To try changes without touching the game, render
+loose images and a blown-up contact sheet into a folder:
+
+```bash
+blender -b --factory-startup -P tools/BlenderArt/render.py -- some/folder preview only=lead,oak
 ```
 
 Drive the game with scripted input and take screenshots. Steps are `action:seconds` (hold),

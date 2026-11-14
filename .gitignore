@@ -26,3 +26,6 @@ exports/
 # Godot
 .godot/
 /android/
+
+# Python
+__pycache__/

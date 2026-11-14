@@ -147,7 +147,8 @@ Core and gets a test. Godot code reads input, moves bodies, plays animations and
 happens.
 
 **Display:** 640×360 base resolution, scaled up by whole numbers to the window (1920×1080 by
-default), nearest-neighbour filtering, pixel snapping. Top-down 2D with 16×16 tiles.
+default), nearest-neighbour filtering, pixel snapping. Top-down 2D with 16×16-unit tiles, seen
+through a 2× camera, with art drawn at 32 texels a tile (so one texel is one pixel).
 
 ---
 
@@ -272,6 +273,17 @@ Goal: the wider country, one region and legend at a time.
 - [ ] New England coast: Old Stormalong (*Tidal Wave*)
 - [ ] Great Plains: Febold Feboldson (*Weather-Maker*)
 
+### Art pass ✅
+Done between the two halves of Phase 8, before building more regions.
+- [x] `tools/BlenderArt` replaces the placeholder drawings: Blender, run headless, models every character, critter, tree, rock and prop in code, toon-shades it in three bands with cool shadows, renders it at the camera's angle and reduces it to outlined pixel art. One command (`render.cmd`) rebuilds all of it in under half a minute
+- [x] People get a chibi body with a real four-frame walk in all four facings; looks add hats (brim, straw, toque, chef's), beards, long hair, plaid, aprons, skirts and a headscarf. Critters walk, hop or trot on their own rigs; the steam drill's wheels turn and it puffs steam
+- [x] Bosses and giants (Paul, Babe, the hodag, the steam drill) are rendered at double size so they stay one texel per pixel
+- [x] Camera zoomed in 2×; art is 32 texels a tile, so twice the detail, while maps, physics and tuning are unchanged
+- [x] Ground tiles in numpy, with variants and edges from neighbours: grass with clumps and tufts, paths with grass verges, water with banks and animated foam, bridges with rails over the water, log walls with cut ends, shake roofs with ridge and eave, track, cobbles, and cliffs that show a face at the bottom of a rock mass and dark rock tops above it
+- [x] Trees are two tiles wide and three tall (oaks and pines), so forests overlap into canopy; fences join up in any direction
+- [x] Soft shadows under everyone's feet; objects have baked ground shadows
+- [x] Light: maps can set an ambient colour, campfires glow and flicker, and the party carries a lantern on dark maps (Big Bend Tunnel, the hodag's den)
+
 ### Phase 9: Presentation
 - [ ] Final art direction, character portraits (and the portrait slot in the dialogue box)
 - [ ] Pixel font for UI text (the default font blurs at 640×360)
@@ -288,6 +300,9 @@ Goal: the wider country, one region and legend at a time.
 | 2026-11-10 | Real-time combat on the map, no battle transition | Core pillar from the brief |
 | 2026-11-10 | Active party of 3, switchable leader | One lead and two companions on screen; switching is a core pillar |
 | 2026-11-10 | 640×360 base, integer scaling, 16×16 tiles | Pixel-art look that scales cleanly to 1080p/1440p/4K |
+| 2026-11-13 | Art is rendered from 3D in Blender (headless), then reduced to pixel art; ground is painted in numpy | Characters and things get real volume, shading and a walk cycle from one model each; one script rebuilds everything |
+| 2026-11-13 | Camera zoomed 2× with art at 32 texels a tile; game logic stays in 16-unit tiles | Closer framing like the 16-bit games the brief points to, twice the detail, and no change to maps, physics or tuning |
+| 2026-11-13 | Tiles pick variants from their neighbours (paths get verges, water banks, cliffs faces and tops) | Maps stay plain text grids; the art works out its own edges |
 | 2026-11-10 | Maps are text grids in JSON, built into TileMapLayers at runtime | Readable and diffable, checked in Core tests; tile collision comes from one table (`TileKinds.Blocker`). Can switch to painting in the editor later if maps outgrow it |
 | 2026-11-10 | Default input bindings defined in code (`Controls`) | Hand-writing InputEvent objects in `project.godot` is error-prone; any action set in the editor's Input Map wins |
 | 2026-11-10 | Tall things collide only across their base | Characters can walk up behind trees and be hidden by the canopy, the usual top-down depth trick |
@@ -373,3 +388,9 @@ Goal: the wider country, one region and legend at a time.
   Steam Drill boss, John Henry's quest, Hammer Drive for Pete, and the *Steel-Drivin'* quake feat.
   Checked in the running game: world map travel, meeting John Henry, the tunnel and boss, the race
   and rewards, and the feat. 155 Core tests. The other six regions are still to build.
+- **2026-11-13**: Art pass. All art now comes from `tools/BlenderArt`: characters, critters, trees and
+  props modelled and rendered in Blender, ground painted in numpy, at twice the detail with the camera
+  zoomed in 2×. Edge-aware tiles (verges, banks, cliff faces and tops), soft shadows, map lighting,
+  campfire glow and a lantern in the tunnel. `tools/PlaceholderArt` is gone. Checked in the running
+  game on every map: walking, fighting, Paul and Babe, the hodag, the tech menu and Paul's feat.
+  157 Core tests.

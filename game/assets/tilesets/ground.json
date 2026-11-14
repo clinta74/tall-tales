@@ -1,0 +1,118 @@
+{
+ "Grass": {
+  "row": 0,
+  "variants": 4,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Path": {
+  "row": 1,
+  "variants": 2,
+  "frames": 1,
+  "masked": true,
+  "tops": false,
+  "edgeWhen": [
+   "Grass",
+   "Flowers"
+  ]
+ },
+ "Flowers": {
+  "row": 2,
+  "variants": 4,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Water": {
+  "row": 3,
+  "variants": 1,
+  "frames": 4,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Water",
+   "Bridge"
+  ]
+ },
+ "Bridge": {
+  "row": 4,
+  "variants": 1,
+  "frames": 1,
+  "masked": true,
+  "tops": false,
+  "edgeWhen": [
+   "Water"
+  ]
+ },
+ "Floor": {
+  "row": 5,
+  "variants": 2,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Wall": {
+  "row": 6,
+  "variants": 1,
+  "frames": 1,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Wall",
+   "Door"
+  ]
+ },
+ "Roof": {
+  "row": 7,
+  "variants": 1,
+  "frames": 1,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Roof"
+  ]
+ },
+ "Door": {
+  "row": 8,
+  "variants": 1,
+  "frames": 1,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Wall",
+   "Door"
+  ]
+ },
+ "Rail": {
+  "row": 9,
+  "variants": 2,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "RailSide": {
+  "row": 10,
+  "variants": 2,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Stone": {
+  "row": 11,
+  "variants": 4,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Cliff": {
+  "row": 12,
+  "variants": 3,
+  "frames": 1,
+  "masked": true,
+  "tops": true,
+  "edgeWhenNot": [
+   "Cliff"
+  ]
+ }
+}

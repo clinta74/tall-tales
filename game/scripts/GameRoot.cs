@@ -31,6 +31,7 @@ public partial class GameRoot : Node
     GreatFeat feat = null!;
     ShopScreen shop = null!;
     WorldMapScreen worldMap = null!;
+    readonly Lantern lantern = new() { Name = "Lantern" };
     SaveScreen saves = null!;
     readonly Random luck = new();
 
@@ -59,6 +60,8 @@ public partial class GameRoot : Node
         saves = GetNode<SaveScreen>("SaveScreen");
 
         party.Start(GameData.Characters.Lead, camera);
+        lantern.Follow = () => party.Leader;
+        GetNode<Node2D>("MapHost").AddSibling(lantern);
         party.Wiped += () => Run(PartyWiped());
         gameOver.Retry += () => Run(TryAgain());
 
@@ -137,6 +140,7 @@ public partial class GameRoot : Node
         checkpoint = (layout.Id, spawn, arrival, facing);
         camera.SetBounds(map.Bounds);
         camera.SnapToTarget();
+        lantern.Lit = map.IsDark;
         banner.Announce(layout.Name);
     }
 
@@ -318,7 +322,7 @@ public partial class GameRoot : Node
     {
         if (feat.IsPlaying || !party.Gauge.Spend()) return;
         var centre = camera.GetScreenCenterPosition();
-        var half = GetViewport().GetVisibleRect().Size / 2 + new Vector2(16, 16);
+        var half = GetViewport().GetVisibleRect().Size / camera.Zoom / 2 + new Vector2(16, 16);
         var view = new Rect2(centre - half, half * 2);
         var targets = (map?.Enemies ?? []).Where(e => IsInstanceValid(e) && !e.IsDown && view.HasPoint(e.GlobalPosition)).ToList();
         await feat.Play(legend, targets);

@@ -42,6 +42,27 @@ public class MapLayoutTests
     }
 
     [Fact]
+    public void Neighbour_mask_sets_a_bit_per_side_and_treats_the_edge_as_matching()
+    {
+        var map = MapLayout.Parse(Valid);
+        bool Grassy(TileLegend.Cell c) => c.Ground == TileKind.Grass;
+
+        // The path at (2, 1): trees' ground is grass above, grass either side, water below.
+        Assert.Equal(1 | 2 | 8, map.NeighbourMask(new(2, 1), Grassy));
+        // A corner tree: the two sides off the map count, and its neighbours are grass.
+        Assert.Equal(15, map.NeighbourMask(new(0, 0), Grassy));
+        Assert.Equal(0, map.NeighbourMask(new(2, 2), c => c.Ground == TileKind.Stone));
+    }
+
+    [Fact]
+    public void Ambient_light_is_optional_and_must_be_a_colour()
+    {
+        Assert.Null(MapLayout.Parse(Valid).Ambient);
+        Assert.Equal("#203040", MapLayout.Parse(Valid.Replace("\"name\"", "\"ambient\": \"#203040\", \"name\"")).Ambient);
+        Assert.Throws<MapFormatException>(() => MapLayout.Parse(Valid.Replace("\"name\"", "\"ambient\": \"dark\", \"name\"")));
+    }
+
+    [Fact]
     public void Trees_water_and_bounds_block_walking()
     {
         var map = MapLayout.Parse(Valid);

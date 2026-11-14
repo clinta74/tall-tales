@@ -5,8 +5,8 @@ namespace TallTales.Game;
 /// <summary>A chest that shows open once its contents are taken.</summary>
 public partial class Chest : FieldEntity
 {
-    static readonly Rect2 ClosedRegion = new(16, 0, 16, 16);
-    static readonly Rect2 OpenRegion = new(32, 0, 16, 16);
+    static readonly Rect2 ClosedRegion = new(32, 0, 32, 32);
+    static readonly Rect2 OpenRegion = new(64, 0, 32, 32);
 
     bool opened;
 

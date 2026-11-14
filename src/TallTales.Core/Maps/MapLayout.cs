@@ -65,6 +65,12 @@ public sealed class MapLayout
     public IReadOnlyList<MapExit> Exits { get; }
     public IReadOnlyList<EnemySpawn> Enemies { get; }
 
+    /// <summary>
+    /// The light over the whole map as <c>#rrggbb</c> (dusk in a deep wood, the dark of a tunnel),
+    /// or null for plain daylight. Lights (campfires, the party's lantern) show up against it.
+    /// </summary>
+    public string? Ambient { get; private init; }
+
     readonly TileLegend.Cell[,] cells;
 
     MapLayout(string id, string name, TileLegend.Cell[,] cells, IReadOnlyDictionary<string, GridPoint> spawns,
@@ -120,7 +126,12 @@ public sealed class MapLayout
             (file.Spawns ?? []).ToDictionary(s => s.Key, s => Point(s.Value, $"spawn '{s.Key}'", id)),
             (file.Entities ?? []).Select(e => Entity(e, id)).ToList(),
             (file.Exits ?? []).Select(e => Exit(e, id)).ToList(),
-            (file.Enemies ?? []).Select(e => Enemy(e, id)).ToList());
+            (file.Enemies ?? []).Select(e => Enemy(e, id)).ToList())
+        {
+            Ambient = file.Ambient is null ? null
+                : IsColour(file.Ambient) ? file.Ambient
+                : throw new MapFormatException($"Map '{id}' has an \"ambient\" of '{file.Ambient}'; it should be a colour like \"#8090b0\"."),
+        };
         map.Validate();
         return map;
     }
@@ -205,6 +216,26 @@ public sealed class MapLayout
         return new MapExit(Point(e.At, $"exit to '{to}'", mapId), size[0], size[1], to, spawn);
     }
 
+    static bool IsColour(string text) =>
+        text.Length == 7 && text[0] == '#' && text.Skip(1).All(Uri.IsHexDigit);
+
+    /// <summary>
+    /// Which of a cell's four neighbours pass a test, as bits: 1 north, 2 east, 4 south, 8 west.
+    /// Cells off the map count as <paramref name="offMap"/>: by default passing, so the edges of
+    /// the map don't draw borders.
+    /// </summary>
+    public int NeighbourMask(GridPoint p, Func<TileLegend.Cell, bool> test, bool offMap = true)
+    {
+        var mask = 0;
+        (int Dx, int Dy, int Bit)[] sides = [(0, -1, 1), (1, 0, 2), (0, 1, 4), (-1, 0, 8)];
+        foreach (var (dx, dy, bit) in sides)
+        {
+            var n = new GridPoint(p.X + dx, p.Y + dy);
+            if (InBounds(n) ? test(CellAt(n)) : offMap) mask |= bit;
+        }
+        return mask;
+    }
+
     static GridPoint Point(int[]? xy, string what, string mapId) =>
         xy is [var x, var y] ? new GridPoint(x, y) : throw new MapFormatException($"Map '{mapId}' {what} needs a position of [x, y].");
 
@@ -219,7 +250,7 @@ public sealed class MapLayout
     };
 
     sealed record MapFile(string? Id, string? Name, List<string>? Rows, Dictionary<string, int[]>? Spawns,
-        List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies);
+        List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies, string? Ambient);
 
     sealed record EnemyFile(string? Kind, int[]? At, string? Flag, string? Dialogue);
 

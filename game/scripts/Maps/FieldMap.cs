@@ -33,6 +33,9 @@ public partial class FieldMap : Node2D
     /// <summary>The enemies put on the map when it was built (some may since have been beaten).</summary>
     public IReadOnlyList<Enemy> Enemies => enemies;
 
+    /// <summary>Whether the map is dark enough that the party carries a lantern.</summary>
+    public bool IsDark => Layout.Ambient is { } a && new Color(a).Luminance < 0.5f;
+
     public Rect2I Bounds => new(0, 0, Layout.Width * Tile, Layout.Height * Tile);
 
     /// <summary>The controlled party member stepped onto an exit. Raised after physics, so it's safe to change maps.</summary>
@@ -46,20 +49,24 @@ public partial class FieldMap : Node2D
         Name = layout.Id;
 
         var tiles = FieldTileSet.Get();
-        var ground = new TileMapLayer { Name = "Ground", TileSet = tiles };
+        var half = Vector2.One * FieldTileSet.LayerScale;
+        var ground = new TileMapLayer { Name = "Ground", TileSet = tiles, Scale = half };
         AddChild(ground);
         Actors = new Node2D { Name = "Actors", YSortEnabled = true };
         AddChild(Actors);
-        var objects = new TileMapLayer { Name = "Objects", TileSet = tiles, YSortEnabled = true };
+        var objects = new TileMapLayer { Name = "Objects", TileSet = tiles, YSortEnabled = true, Scale = half };
         Actors.AddChild(objects);
 
         for (var y = 0; y < layout.Height; y++)
             for (var x = 0; x < layout.Width; x++)
             {
-                var cell = layout.CellAt(new GridPoint(x, y));
-                ground.SetCell(new Vector2I(x, y), FieldTileSet.SourceId, FieldTileSet.AtlasCoords(cell.Ground));
-                if (cell.Object is { } obj) objects.SetCell(new Vector2I(x, y), FieldTileSet.SourceId, FieldTileSet.AtlasCoords(obj));
+                var at = new GridPoint(x, y);
+                var cell = layout.CellAt(at);
+                ground.SetCell(new Vector2I(x, y), FieldTileSet.GroundSource, FieldTileSet.GroundTile(layout, at));
+                if (cell.Object is { } obj)
+                    objects.SetCell(new Vector2I(x, y), FieldTileSet.ObjectSource, FieldTileSet.ObjectTile(layout, at, obj));
             }
+        if (layout.Ambient is { } ambient) AddChild(new CanvasModulate { Name = "Ambient", Color = new Color(ambient) });
 
         foreach (var entity in layout.Entities.Where(e => EntityInteraction.IsPresent(e, party, flags))) AddEntity(entity, flags);
         foreach (var spawn in layout.Enemies.Where(e => EntityInteraction.IsPresent(e, flags))) AddEnemy(spawn, enemyBook);

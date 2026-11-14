@@ -18,6 +18,8 @@ public partial class PartyCamera : Camera2D
         // Follow on the physics tick, in step with the character; physics interpolation smooths
         // both between ticks, so the character doesn't shimmer against the camera on fast screens.
         ProcessCallback = Camera2DProcessCallback.Physics;
+        // World art is drawn at two texels per world unit; this shows it one texel per pixel.
+        Zoom = new Vector2(2, 2);
         PositionSmoothingEnabled = true;
         PositionSmoothingSpeed = 7;
     }
@@ -29,7 +31,7 @@ public partial class PartyCamera : Camera2D
 
     public void SetBounds(Rect2I bounds)
     {
-        var view = GetViewportRect().Size;
+        var view = GetViewportRect().Size / Zoom;
         (LimitLeft, LimitRight) = Fit(bounds.Position.X, bounds.End.X, view.X);
         (LimitTop, LimitBottom) = Fit(bounds.Position.Y, bounds.End.Y, view.Y);
     }
