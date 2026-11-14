@@ -176,7 +176,7 @@ Goal: walk one character around a small hand-built map with proper collision and
 - [x] Pause menu shell (resume / quit)
 - [x] Load-time checks: every map, exit, spawn, conversation and NPC look is checked on startup and in a unit test
 - [x] `DevTools`: scripted input and screenshots (`tales -- --steps=…`) for checking changes without playing by hand
-- [-] Dialogue portrait slot: moved to Phase 9; there are no portraits to show yet
+- [-] Dialogue portrait slot: moved to Phase 14 (Presentation); there are no portraits to show yet
 
 ### Phase 2: Party & leader switching ✅
 Goal: a companion joins and walks with you, and you can take control of either of you at any time.
@@ -203,7 +203,7 @@ Goal: fight jackalopes in the woods: hit, get hit, dodge, fall, get back up, los
 - [x] Campfires: interact to rest (full HP and energy, everyone back up). One at the woods entrance
 - [x] Tutorial fight: four jackalopes in Whisperpine Woods (two past the bridge, two in Pete's clearing), plus a sign explaining attack, combo, dodge and helping up
 - [x] DevTools steps `ko:` and `wipe` for testing
-- [-] Attack animation frames: swings show an arc over the standing sprite until real art (Phase 9)
+- [-] Attack animation frames: swings showed an arc over the standing sprite until the art pass added attack frames
 - [-] Companions fighting back: they follow (and can be hit) until companion AI in Phase 4
 
 ### Phase 4: Companion AI & tactics screen ✅
@@ -254,12 +254,11 @@ Goal: the party grows stronger, gears up, shops, and can save and come back.
 - [x] HUD shows each member's level
 - [x] DevTools steps `give:`, `money:`, `xp:`, and `--save-dir=` to keep test saves out of the real save folder
 - [-] Selling to shops: later
-- [-] Title screen with Continue: Phase 9
+- [-] Title screen with Continue: Phase 14 (Presentation)
 
-### Phase 8: World ← **in progress**
-Goal: the wider country, one region and legend at a time. **The story outline
-([`docs/story.md`](story.md)) decides which regions we build and in what order; the unchecked
-regions below wait on it.**
+### Phase 8: World ✅
+Goal: the wider country, one region and legend at a time. The rest of the regions moved into the
+act-by-act phases below, which follow the story outline ([`docs/story.md`](story.md)).
 - [x] World map (`game/data/world.json`, `WorldAtlas` in Core + tests): ten regions placed on a rough map of the country, roads between them, each opened by a flag (or marked as not built yet). Walking onto a road marked `"to": "world"` opens it; arrows hop between regions, interact travels to an open one, Esc steps back off the road
 - [x] Crossroads gets a road south to the world map; the Northwoods opens once the rockfall is cleared, the Appalachian Rail once Paul's axe is back
 - [x] New tiles: north–south and east–west railroad track (`+`, `-`), stone floor (`:`), cliff (`^`), and rock on stone (`O`)
@@ -268,12 +267,7 @@ regions below wait on it.**
 - [x] Great Feat *Steel-Drivin'*: a new "quake" style: two hammer blows crack the ground across the screen and throw up rocks
 - [x] New gear at the commissary: Spike Knife (Wren), Spike Maul (Pete), Steel-Toed Boots
 - [x] DevTools step `where` (prints the leader's map, position and whether controls are locked)
-- [ ] Ohio Valley: Johnny Appleseed (*Orchard Bloom*: heals and shields the party)
-- [ ] Southwest: Pecos Bill (*Rides the Cyclone*)
-- [ ] Steel Valley: Joe Magarac (*Molten Pour*)
-- [ ] Mississippi Delta: Annie Christmas (*River Rush*)
-- [ ] New England coast: Old Stormalong (*Tidal Wave*)
-- [ ] Great Plains: Febold Feboldson (*Weather-Maker*)
+- [-] The other six regions: moved into Phases 10 to 13, in story order
 
 ### Art pass ✅
 Done between the two halves of Phase 8, before building more regions.
@@ -292,7 +286,49 @@ Done between the two halves of Phase 8, before building more regions.
 - [x] Soft shadows under everyone's feet; objects have baked ground shadows
 - [x] Light: maps can set an ambient colour, campfires glow and flicker, and the party carries a lantern on dark maps (Big Bend Tunnel, the hodag's den)
 
-### Phase 9: Presentation
+### Phase 9: Act I, Gran's Trail (discovery, no legends)
+Goal: the opening act as the outline has it. Wren arrives, Gran is gone, and the evidence piles up
+until Wren can't explain it away. Pete joins.
+- [ ] Naming: the player can rename Wren at the start (default "Wren"); Wren is they/them
+- [ ] Act cards: Tess narrating over a campfire between acts, starting with the opening
+- [ ] Gran's house: the first interior map, with the notebook and its torn-out pages
+- [ ] Gran's notebook screen: Gran's tale and Wren's truth for each region, filled in from flags
+- [ ] Crossroads and Whisperpine rewritten as discovery: Hollis and the townsfolk worried about Gran, Pete's claim Wren doubts, Quill's posters, the blue hair, the flat-cut clearing, the hidebehind just behind you
+- [ ] The Wranglers' Camp (dungeon) with Q.A.A. cages and Gran's torn pages
+- [ ] Boss: Boss Grady and the Critter Wagon (throws nets); freeing the critters
+- [ ] The Telling: the plain / tall / taller choice at the campfire, stored as flags, with townsfolk repeating your version
+- [ ] The act's end: the north road cleared, and a giant's shape on the horizon
+
+### Phase 10: Act II, The Woods and the Rails
+Goal: the first legends (built) woven into the story.
+- [ ] Paul's camp: Gran's initials in a pine; Paul's and Babe's lines about her; a Q.A.A. cage in the hodag's den
+- [ ] Big Bend: the Marvel Works nameplate on the steam drill; John Henry remembers "a girl with a lantern"
+- [ ] Polly Ann joins after the race (character, techs, gear)
+- [ ] Crossroads at night: the show has come and gone, Tess has left with it, the rest of Gran's letter
+- [ ] Gran's tales and truths for both regions in the notebook
+
+### Phase 11: Act III, Down the River
+- [ ] Ohio Valley: Johnny Appleseed (*Orchard Bloom*): Orchard, Blight Rows, Grafting House; planting; boss the Grafted Tree
+- [ ] Flashback 1: young Ada and Silas by the fire (a temporary party swap)
+- [ ] The Mississippi: Annie Christmas (*River Rush*): the Landing, the River Run, *The Marvelous*; river currents; boss the calliope engine
+- [ ] Mike Fink: the keelboat race, then he joins
+- [ ] Tess rescued
+
+### Phase 12: Act IV, Out West
+- [ ] Great Plains: Febold Feboldson (*Weather-Maker*): Sod House Station, the Dust Bowl, the Almanac Press; weather on the field; boss the Printed Storm
+- [ ] Pecos Country: Pecos Bill (*Rides the Cyclone*): Rio Grande camp, the Mesas, the Cyclone Corral; boss the Corralled Cyclone
+- [ ] Sluefoot Sue joins (lasso: pulls, swings over gaps)
+- [ ] Flashback 2: Ada and Silas part over the printing press
+
+### Phase 13: Act V, The Authentic Account
+- [ ] Steel Valley: Joe Magarac (*Molten Pour*): Mill Town, the Marvel Works; boss the Press
+- [ ] The Flying Canoe (*La Chasse-galerie*): the flight east over Canada
+- [ ] New England Coast: Old Stormalong (*Tidal Wave*): the Harbour, the Fogbanks, the Hall of Authentic Americana with a wing per legend
+- [ ] Gran freed and joins (techs that change shape each use)
+- [ ] Bosses: Quill, then the Hidebehind (seen only by party members facing away)
+- [ ] The Great Telling: Wren's Tall Tale feat built from the Telling, the gathering at the Crossroads, and Tess's epilogue
+
+### Phase 14: Presentation
 - [ ] Final art direction, character portraits (and the portrait slot in the dialogue box)
 - [ ] Pixel font for UI text (the default font blurs at 640×360)
 - [ ] Music and SFX
@@ -314,6 +350,7 @@ Done between the two halves of Phase 8, before building more regions.
 | 2026-11-13 | Sheets are 8 columns, a row per animation and facing; frames are sized by height (24 world units) | One layout for people and critters; wider critter frames fit long bodies and lunges |
 | 2026-11-13 | The country is all of North America, drawn as an 1800 engraved map; regions are placed by longitude and latitude | Old shapes and names suit tall tales, and Canada and New Spain are open to the story; the projection lives with the picture so markers always line up |
 | 2026-11-13 | Five acts, Act I without legends, one new playable character per act (see `docs/story.md`) | Discovery first, so meeting the legends lands; a steady party build-up ending with Gran |
+| 2026-11-13 | Story choices settled: Gran missing and playable in Act V; Quill as the villain; Wren renamable, they/them; eight legends plus the Flying Canoe as travel; the Telling kept | The recommendations in `docs/story.md`; the act phases (9 to 13) follow them |
 | 2026-11-13 | Buildings stay roof/wall tiles in the map text, and the art tool renders a whole building for each shape it finds | Maps stay easy to write; buildings get real depth; a new shape falls back to tiles until the art is re-rendered |
 | 2026-11-10 | Maps are text grids in JSON, built into TileMapLayers at runtime | Readable and diffable, checked in Core tests; tile collision comes from one table (`TileKinds.Blocker`). Can switch to painting in the editor later if maps outgrow it |
 | 2026-11-10 | Default input bindings defined in code (`Controls`) | Hand-writing InputEvent objects in `project.godot` is error-prone; any action set in the editor's Input Map wins |
@@ -417,3 +454,5 @@ Done between the two halves of Phase 8, before building more regions.
 - **2026-11-13**: The engraved world map of North America, regions by longitude and latitude, and
   story outline draft 2 (five acts, Act I as discovery, one playable character per act, candidates
   from Canada and New Spain). Checked the map in the running game. 163 Core tests.
+- **2026-11-13**: Story choices settled (see `docs/story.md`). The plan now runs act by act:
+  Phases 9 to 13 are Acts I to V, and Presentation moves to Phase 14.

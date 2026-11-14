@@ -28,12 +28,12 @@
                "at": [-79.9, 40.9], "coming": true },
     "coast": { "name": "New England Coast", "text": "Fog, gales and Old Stormalong's great ship.",
                "at": [-70.4, 42.6], "coming": true },
-    "delta": { "name": "Mississippi Delta", "text": "The great river's mouth, where Annie Christmas poles her keelboat.",
-               "at": [-90.8, 32.4], "coming": true }
+    "river": { "name": "The Mississippi", "text": "The big river, all the way down to New Orleans. Annie Christmas poles her keelboat here, and Mike Fink says he's the king of it.",
+               "at": [-90.6, 36.2], "coming": true }
   },
   "roads": [
     ["crossroads", "northwoods"], ["crossroads", "appalachia"], ["crossroads", "plains"], ["crossroads", "ohio"],
-    ["ohio", "steel"], ["appalachia", "steel"], ["steel", "coast"], ["crossroads", "delta"],
-    ["plains", "southwest"], ["southwest", "delta"]
+    ["ohio", "steel"], ["appalachia", "steel"], ["steel", "coast"], ["ohio", "river"],
+    ["plains", "southwest"], ["southwest", "river"]
   ]
 }

@@ -1,8 +1,8 @@
 # Tall Tales: Story Outline
 
-Draft 2, 2026-11-13. This decides which regions, zones, companions and bosses we build, and in
-what order. The choices still open are listed at the end; until they're settled, treat everything
-here as a proposal.
+Draft 2, 2026-11-13, with the open choices settled (see Decisions at the end). This decides which
+regions, zones, companions and bosses we build, and in what order; the plan's phases follow it
+act by act.
 
 **What changed from draft 1:**
 - **Five acts.** Act I is about discovery and has no legends in it; the heroes arrive in Act II.
@@ -65,7 +65,7 @@ Crossroads because Gran sent a letter: *"Come quick. The stories are going quiet
 Wren arrives, Gran is gone. Wren starts out polite, a bit embarrassed by Gran, and doubtful.
 Wren ends up as a teller.
 
-The name and pronouns are open (see the end); the dialogue already uses `{lead}`.
+The player can rename Wren at the start; Wren is they/them (see Decisions).
 
 ### Gran (Ada)
 A storyteller who travelled the whole continent when she was young and met every legend on it. She
@@ -255,6 +255,10 @@ can't own isn't lost, it's loose.
 - **Zones:** the Harbour (hub), the Fogbanks (sea crossing), the Hall of Authentic Americana (final
   dungeon, with a wing for each legend's exhibit).
 
+**Getting there:** the Flying Canoe (*La Chasse-galerie*) carries the party east over Canada from
+Steel Valley to the coast. In the tale, the canoe is bought with a bargain you mustn't break, and
+that becomes the rule of the flight.
+
 **Joins:** Gran, freed from her case halfway through the Hall. She fights the rest of the way.
 
 **The bosses:**
@@ -333,18 +337,17 @@ Mississippi region moves upriver from the Delta, because the show goes down the 
 
 ---
 
-## Choices for you
-1. **Gran's fate.** I suggest she's *missing*: gone after Quill, found in Act V pinned as THE LAST
-   TELLER, and then playable. Other options:
-   - she's losing her memory, and you're bringing her stories back to her (touching, needs care)
-   - she has died, and the notebook is what she left (but then she can't join in Act V)
-2. **The antagonist.** I suggest Quill the showman-publisher, a person with reasons. The
-   alternative is "the Quiet", a faceless forgetting with no villain. I'd keep the Hidebehind as
-   the last boss either way.
-3. **Wren.** Keep the name or let the player choose one? And which pronouns? (The dialogue already
-   swaps in `{lead}`.)
-4. **Scope.** Ten legends would be too many. If we add one from beyond the States, I'd make it
-   Pedro de Urdemalas in Act IV and use the Flying Canoe as Act V's travel rather than a region.
-   If we need to cut, Steel Valley folds into the Hall.
-5. **The Telling.** It's in this outline as the main personal mechanic. Keep it, simplify it to
-   flavour dialogue, or drop it?
+## Decisions (settled 2026-11-13)
+1. **Gran is missing.** She went after Quill on her own; Act V finds her pinned in the Hall as
+   THE LAST TELLER, and she joins the party from there to the end.
+2. **The antagonist is Professor Silas Quill,** a person with reasons, not a faceless forgetting.
+   The Hidebehind is the last boss.
+3. **Wren is the default name, and the player can change it** at the start. Wren's pronouns are
+   they/them: Tess's narration and other characters' lines use them, and most lines just use the
+   name (`{lead}`).
+4. **Scope: the eight legends above.** La Chasse-galerie (the Flying Canoe) comes in as the
+   travel set piece that carries the party east over Canada in Act V, not as a region of its own.
+   Pedro de Urdemalas and Big Joe Mufferaw stay candidates for later. If we have to cut, Steel
+   Valley folds into the Hall.
+5. **The Telling stays** as the main personal mechanic: a plain, tall or taller choice at the
+   campfire after each big deed, townsfolk repeating your version, and Wren's Tall Tale at the end.
