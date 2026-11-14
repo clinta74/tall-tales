@@ -257,7 +257,9 @@ Goal: the party grows stronger, gears up, shops, and can save and come back.
 - [-] Title screen with Continue: Phase 9
 
 ### Phase 8: World ← **in progress**
-Goal: the wider country, one region and legend at a time.
+Goal: the wider country, one region and legend at a time. **The story outline
+([`docs/story.md`](story.md)) decides which regions we build and in what order; the unchecked
+regions below wait on it.**
 - [x] World map (`game/data/world.json`, `WorldAtlas` in Core + tests): ten regions placed on a rough map of the country, roads between them, each opened by a flag (or marked as not built yet). Walking onto a road marked `"to": "world"` opens it; arrows hop between regions, interact travels to an open one, Esc steps back off the road
 - [x] Crossroads gets a road south to the world map; the Northwoods opens once the rockfall is cleared, the Appalachian Rail once Paul's axe is back
 - [x] New tiles: north–south and east–west railroad track (`+`, `-`), stone floor (`:`), cliff (`^`), and rock on stone (`O`)
