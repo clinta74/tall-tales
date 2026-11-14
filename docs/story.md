@@ -1,8 +1,14 @@
 # Tall Tales: Story Outline
 
-Draft 1, 2026-11-13. This decides which regions, zones, companions and bosses we build, and in
+Draft 2, 2026-11-13. This decides which regions, zones, companions and bosses we build, and in
 what order. The choices still open are listed at the end; until they're settled, treat everything
 here as a proposal.
+
+**What changed from draft 1:**
+- **Five acts.** Act I is about discovery and has no legends in it; the heroes arrive in Act II.
+- **One new playable character per act,** ending with Gran herself.
+- **The country is all of North America,** drawn as the engraved maps of about 1800 drew it. That
+  means Canada and New Spain are open to us as well as the States.
 
 ---
 
@@ -23,15 +29,21 @@ game is built on three ideas that come from that:
    Blue Ox across Lake Superior"). Wren finds out what really happened, which is always different
    from what Gran said, and usually bigger. The notebook fills in as you play, so it works as a
    quest log, a story log and a keepsake all at once.
-2. **The Telling.** After each legend's quest, the party sits at a campfire and Wren tells what
-   happened. You choose how to tell it: **plain**, **tall** or **taller**. People along the road
-   then repeat your version, stretched a little further each time. At the end Wren gets a Great
-   Feat of their own, built from the deeds you told tallest. Your choices make your legend.
+2. **The Telling.** After each big deed, the party sits at a campfire and Wren tells what happened.
+   You choose how to tell it: **plain**, **tall** or **taller**. People along the road then repeat
+   your version, stretched a little further each time. At the end Wren gets a Great Feat of their
+   own, built from the deeds you told tallest. Your choices make your legend.
 3. **The villain wants one true version.** The antagonist writes the legends down, nails the
    stories in place and sells them. A story that can't change goes tired, and so do the legends in
    it. Gran's way, where a story is retold and changed and belongs to whoever tells it, is the cure.
 
 **The theme line:** *"Gran made it all up. And every word of it was true."*
+
+**How the five acts move:**
+- **Act I: discovery.** Wren doesn't believe, and the world is strange but explainable.
+- **Acts II and III:** Wren meets the legends and believes.
+- **Act IV:** Wren learns Gran's past and why Quill does what he does.
+- **Act V:** Wren tells the story, and becomes part of it.
 
 ## Framing: the story is being told
 
@@ -39,7 +51,7 @@ The game opens at a campfire, years later. An old woman is telling children a st
 won't believe this one…" She is Tess, the little girl at the Crossroads who wanted to go north and
 find Paul Bunyan. The game is her telling of Wren's story. Now and then she butts in, which gives
 us:
-- a voice for chapter openings and closings
+- a voice for act cards
 - a reason for anything game-like ("and the jackalopes came right back, because jackalopes always do")
 - an ending that comes back round: in the epilogue Wren is the one telling it
 
@@ -50,16 +62,17 @@ us:
 ### Wren (the lead)
 Gran's grandchild, grown up on her stories and grown out of believing them. Wren comes to the
 Crossroads because Gran sent a letter: *"Come quick. The stories are going quiet."* By the time
-Wren arrives, Gran is gone. She has gone after the man who is doing it. Wren starts out polite,
-a bit embarrassed by Gran, and doubtful. Wren ends up as a teller.
+Wren arrives, Gran is gone. Wren starts out polite, a bit embarrassed by Gran, and doubtful.
+Wren ends up as a teller.
 
 The name and pronouns are open (see the end); the dialogue already uses `{lead}`.
 
 ### Gran (Ada)
-A storyteller who travelled the whole country when she was young and met every legend in it. She
-is warm, contrary and never wrong, even when she's lying. We mostly know her through the notebook,
-in what the legends say about her ("a girl with a lantern, about yay high, who argued with
-everything") and in two short playable flashbacks where you play young Ada.
+A storyteller who travelled the whole continent when she was young and met every legend on it. She
+is warm, contrary and never wrong, even when she's lying. Until Act V we know her through the
+notebook, through what the legends say about her ("a girl with a lantern, about yay high, who
+argued with everything") and through two short playable flashbacks as young Ada. In Act V she is
+rescued and **joins the party**, the last playable character, an old woman who fights with stories.
 
 ### The antagonist: Professor Silas Quill
 A showman and publisher who runs **Quill's Authentic Americana**: dime novels, a travelling show,
@@ -79,103 +92,158 @@ whatever was in it goes feral. That is why critters are pouring out everywhere (
 coincidence"). It also means the hidebehind, the critter you can never see because it's always
 behind you, is the scariest thing in the game. It is every story nobody tells any more.
 
-### Companions (the party roster)
-| Companion | Joins | Fights with | Why they come |
+### The party: one new playable character per act
+| Act | Joins | Fights with | Who they are |
 |---|---|---|---|
-| **Cordwood Pete** (built) | Act I, Whisperpine Woods | Axe, heavy hitter | His brother Paul has gone quiet. Afterwards he stays because he likes Wren |
-| **Polly Ann** | End of Act I, Big Bend | Hammer, armour-breaking | In some versions she drives steel herself. She wants the people who sabotaged the drill |
-| **Mike Fink** | Act II, the river | Pole and fists, a brawler | "King of the keelboaters." He starts as a rival who races and fights you, and is won over |
-| **Sluefoot Sue** | Act III, Pecos Country | Lasso, pulls and knockdowns | Pecos Bill's bride, who rode a catfish down the Rio Grande. Bill is busy holding the cyclone |
+| I | **Cordwood Pete** (built) | Axe, heavy hitter | A lumberjack in Whisperpine Woods who says his big brother is Paul Bunyan. Wren doesn't believe him either |
+| II | **Polly Ann** | Hammer, armour-breaking | John Henry's wife; in some versions she drives steel herself. She wants the people who sabotaged the drill |
+| III | **Mike Fink** | Pole and fists, a brawler | "King of the keelboaters." He starts as a rival who races and fights you, and is won over |
+| IV | **Sluefoot Sue** | Lasso, pulls and knockdowns | Pecos Bill's bride, who rode a catfish down the Rio Grande. Bill is busy holding the cyclone |
+| V | **Gran (Ada)** | Stories: techs that change shape every time you use them | Rescued from Quill's Hall. She has never told a tale the same way twice, and her techs don't repeat either |
 
-Tess is in the story but doesn't fight. She ends up as the narrator.
+Wren is the lead from the start. Tess is in the story but doesn't fight; she ends up as the
+narrator.
 
 ---
 
-## The acts
+## Act I: Gran's Trail *(discovery; no legends)*
 
-Four acts and an ending. Each region has one legend and one of Gran's tales, plus a piece of
-Quill's plot and something new to play.
+*Tess: "Now, Wren didn't believe a word of it. Not at first."*
 
-### Act I: The Road Goes Strange *(mostly built)*
+Wren reaches the Crossroads and finds Gran's house empty: the door open, the kettle cold, the
+notebook on the table with pages torn out. Everybody in town has a Gran story, and every one is
+ridiculous. The act is about the evidence piling up until Wren can't explain it away. Nothing in
+it is impossible yet, just very odd.
 
-| | Northwoods: Paul Bunyan | Appalachian Rail: John Henry |
+**What Wren discovers, in order:**
+- **The pond shaped like a footprint.** Tess says Paul Bunyan stepped there. Wren says it's a pond.
+- **Jackalopes.** Amos's fence keeps getting cleared by "a rabbit with antlers". There is one.
+  Several. Wren decides they must be a kind of deer.
+- **Gran's house.** The notebook, with Gran's version of all of this. Wren finds the first entry is
+  about the Crossroads itself, and some of it checks out.
+- **Whisperpine Woods.** A clearing cut flat in one stroke. A tuft of blue hair caught on a branch,
+  far too high up. A sign: "Hidebehinds sighted. Don't look back." Something keeps moving just
+  behind you.
+- **Cordwood Pete.** He swears his brother is Paul Bunyan, and he joins Wren.
+- **Quill's posters,** nailed over the town's own notices: *COMING SOON: THE AUTHENTIC PAUL BUNYAN,
+  AS HE TRULY WAS. ONE NIGHT ONLY.*
+- **The wranglers' camp,** deep in the woods: cages, nets, a branded crate (Q.A.A.), and the torn
+  pages from Gran's notebook nailed to a board as "research". Gran was here, and she was arguing
+  with someone.
+
+**Gran's tale for the act:** "The night the jackalopes ate the Fourth of July." Wren finds out it's
+true: they ate the fireworks. There are scorch marks.
+
+**The boss:** Boss Grady, Quill's head wrangler, and his Critter Wagon, a cage on wheels from the
+Marvel Works that throws nets. You beat him and let the critters go. Grady drops Gran's letter to
+Quill, which Wren reads: *"Silas, you're pinning them down like butterflies. Stop, or I'll come and
+stop you."*
+
+**The end of the act:** Pete and Wren clear the rockfall off the north road (built). At the top of
+the road, at dusk, a shape bigger than the pines stands up on the horizon and walks away. Wren
+finally says it: "…Gran?"
+
+**Zones:**
+- **Crossroads** (built): add Gran's house as an interior.
+- **Whisperpine Woods** (built).
+- **The Wranglers' Camp** (new): a small dungeon of tents, pens and wagons.
+- **The North Road** (the rockfall, built).
+
+**Changes to what's built:**
+- Hollis's lines become rumour and worry about Gran, not a lecture about legends.
+- Pete's lines are a claim Wren doubts.
+- Gran's house, the posters and the wranglers' camp are new.
+
+## Act II: The Woods and the Rails *(the first legends)*
+
+*Tess: "And then the stories started standing up and shaking hands."*
+
+| | Northwoods: Paul Bunyan (built) | Appalachian Rail: John Henry (built) |
 |---|---|---|
 | **Gran's tale** | "I rode Babe across a frozen Lake Superior to fetch Paul his breakfast" | "I held the lantern the night John Henry beat the mountain" |
-| **What really happened** | She did ride Babe, but she fell off. Paul carved her initials in a pine to mark where she landed; Wren finds them | She held the lantern, and she was nine. John Henry still remembers "a girl who argued with everything" |
-| **Quill thread** | A broken cage in the hodag's den: PROPERTY OF Q.A.A. His wranglers drove the hodag out, and it grabbed the axe | The steam drill's nameplate reads QUILL MARVEL WORKS. Its governor was cut, to stage "Man vs. Machine, nightly" |
-| **Built** | Crossroads, Whisperpine Woods, Northwoods Edge, Hodag's Den | Big Bend Rail Camp, Big Bend Tunnel |
-| **Still to do** | Gran's carving, the cage and a few lines of dialogue | The nameplate, John Henry's memory of Gran, and Polly Ann joining |
+| **What really happened** | She did ride Babe, but she fell off. Paul carved her initials in a pine to mark where she landed | She held the lantern, and she was nine. John Henry still remembers "a girl who argued with everything" |
+| **Quill thread** | A Q.A.A. cage in the hodag's den: the wranglers drove the hodag out and it grabbed the axe | The steam drill's nameplate reads QUILL MARVEL WORKS. Its governor was cut, to stage "Man vs. Machine, nightly" |
+| **Still to add** | Gran's initials and Paul's lines about her | The nameplate and John Henry's memory of Gran |
 
-**Act I ending (new):** back at the Crossroads, Quill's medicine show has passed through, and
-Tess has run off with it to see the legends. Hollis gives Wren the rest of Gran's letter: she went
-after Quill down the Ohio. The world map opens the Ohio Valley.
+**Joins:** Polly Ann, after the race. She wants the people who cut the drill's governor.
 
-New zone: **Crossroads at night**, when the show wagon has gone, its posters are still up, and
-the town is quieter than it should be.
+**The end of the act:** back at the Crossroads at night. Quill's medicine show has come and gone,
+its posters are still up, and Tess has run off with it to see the legends. Hollis gives Wren the
+rest of Gran's letter: she went after Quill down the Ohio.
 
-### Act II: Down the River
+**New zone:** Crossroads at night.
+
+## Act III: Down the River
+
+*Tess: "That's the part where I come in. I'd like to say I was brave."*
 
 **Ohio Valley: Johnny Appleseed** (*Orchard Bloom*, which heals and shields the party)
 - **Gran's tale:** "Johnny Appleseed planted the tree in our yard."
 - **What really happened:** he did. Gran was born in this valley, and the orchard is where her
   stories started.
 - **Quill thread:** Quill is grafting every tree to a single "authentic" apple, and the orchard is
-  sickening into one kind of fruit. Johnny can't keep up.
+  sickening into one kind of fruit.
 - **Set piece:** the first flashback. Eat an apple from Gran's tree and play young Ada and young
   Silas telling stories by a fire, as friends.
 - **New play:** planting seeds to grow cover, bridges and healing patches.
-- **Zones:** Appleseed Orchard (hub, with Johnny's camp), the Blight Rows (field), the
-  Grafting House (dungeon).
-- **Boss:** the Grafted Tree, all one kind of apple and furious about it.
+- **Zones:** Appleseed Orchard (hub), the Blight Rows (field), the Grafting House (dungeon).
+- **Boss:** the Grafted Tree.
 
-**Mississippi: Annie Christmas and Mike Fink** (*River Rush*, a keelboat flood across the field)
+**The Mississippi: Annie Christmas and Mike Fink** (*River Rush*, a keelboat flood across the field)
 - **Gran's tale:** "Annie Christmas once carried me and a piano across the Mississippi."
 - **What really happened:** it was a mule, and Annie was carrying both of them.
 - **Quill thread:** Quill's showboat, *The Marvelous*, has critters in cages below decks, and Tess
   on stage as "The Girl Who Has Seen Paul Bunyan".
-- **Set piece:** the keelboat race against Mike Fink. Win and he joins you.
+- **Set piece:** the keelboat race against Mike Fink.
 - **New play:** river travel, and currents that push in fights.
-- **Zones:** the Landing (river town and hub), the River Run (keelboat route), *The Marvelous*
-  (showboat dungeon on three decks).
-- **Boss:** the Showboat's calliope machine, or a big catfish let loose from the hold.
-- **Act II ending:** Tess is rescued. She heard Quill's plan: he's going west to catch "the
-  biggest story there is", a cyclone. Tess goes home to Hollis with a story of her own.
+- **Zones:** the Landing (hub), the River Run (keelboat route), *The Marvelous* (a showboat dungeon
+  on three decks).
+- **Boss:** the showboat's calliope engine.
 
-### Act III: Out West
+**Joins:** Mike Fink, once you've beaten him in the race.
 
-**Great Plains: Febold Feboldson** (*Weather-Maker*: fog, rain or drought, as the fight needs)
+**The end of the act:** Tess is rescued. She heard Quill's plan: he's going west to catch "the
+biggest story there is", a cyclone. Tess goes home to Hollis with a story of her own.
+
+## Act IV: Out West
+
+*Tess: "Out there the sky's so big a story has room to stretch."*
+
+**Great Plains: Febold Feboldson** (*Weather-Maker*)
 - **Gran's tale:** "Febold taught me to fold a fog and keep it in my pocket."
 - **What really happened:** she did. Febold has been missing that fog for fifty years.
-- **Quill thread:** Quill's Almanac printed the weather, and now the weather has to follow it.
-  The plains have been stuck in the same dust storm for a year because it's written down.
+- **Quill thread:** Quill's Almanac printed the weather, and now the weather has to follow it. The
+  plains have been stuck in the same dust storm for a year.
 - **New play:** the weather changes the field. Fog hides you, rain slows everyone, wind pushes.
 - **Zones:** Sod House Station (hub), the Dust Bowl (field), the Almanac Press (dungeon).
 - **Boss:** the Printed Storm.
-- **Option:** Johnny Kaw instead of Febold, for Kansas.
 
 **Pecos Country: Pecos Bill and Sluefoot Sue** (*Rides the Cyclone*)
 - **Gran's tale:** "Pecos Bill gave me a ride on his cyclone, and I steered."
 - **What really happened:** she did steer, badly. Bill has a scar to prove it.
 - **Quill thread:** Quill's wranglers have lassoed a cyclone into a steel corral, as the big finale
-  for his show. Bill is holding it back by himself, so Sue rides with you.
+  for his show. Bill is holding it back by himself.
 - **New play:** lassoing (Sue): pulling enemies, swinging over gaps.
-- **Zones:** the Rio Grande camp (hub), the Mesas (field), the Cyclone Corral (dungeon in the
-  wind).
+- **Zones:** Rio Grande camp (hub), the Mesas (field), the Cyclone Corral (dungeon).
 - **Boss:** the Corralled Cyclone. You don't beat it, you set it free.
-- **Act III ending:** the second flashback, from Bill's memory. Young Ada and Silas split up
-  over a printing press. He wants to save the stories by fixing them in place. She tells him a
-  story you can't own isn't lost, it's loose.
 
-### Act IV: The Authentic Account
+**Joins:** Sluefoot Sue.
+
+**The end of the act:** the second flashback, from Bill's memory. Young Ada and Silas split up over
+a printing press. He wants to save the stories by fixing them in place. She tells him a story you
+can't own isn't lost, it's loose.
+
+## Act V: The Authentic Account
+
+*Tess: "And that's when Wren started telling it themself."*
 
 **Steel Valley: Joe Magarac** (*Molten Pour*)
 - **Gran's tale:** "Joe Magarac made me a needle out of his little finger."
 - **What really happened:** a thimble, and it's in the notebook's spine.
-- **Quill thread:** the Marvel Works is here. Quill is casting the One True Account of every
-  legend in iron type for the Definitive Edition. Once it's printed, the legends will only ever
-  be that.
+- **Quill thread:** the Marvel Works is here. Quill is casting the One True Account of every legend
+  in iron type for the Definitive Edition.
 - **New play:** heat and molten steel; Joe bends bars into shields and bridges.
-- **Zones:** Mill Town (hub), the Marvel Works (dungeon), the Type Foundry (boss).
+- **Zones:** Mill Town (hub), the Marvel Works (dungeon).
 - **Boss:** the Press.
 
 **New England Coast: Old Stormalong** (*Tidal Wave*)
@@ -184,20 +252,23 @@ the town is quieter than it should be.
 - **Quill thread:** Quill's Hall of Authentic Americana sits on a fogbound island, with every
   legend's story pinned under glass, and Gran pinned in a case labelled THE LAST TELLER.
   Stormalong's ship *Courser* is the only one big enough to get through the fog.
-- **Zones:** the Harbour (hub), the Fogbanks (sea crossing), the Hall of Authentic Americana
-  (final dungeon, with a wing for each legend's exhibit, revisiting every region).
-- **Bosses:**
-  - **Quill** himself, in the Hall.
-  - Then **the Hidebehind**: every story Quill pinned down and nobody tells any more, grown huge.
-    You can't see it when you face it. It only shows to the party members whose backs are turned,
-    so you have to keep switching who you steer to fight it. That puts the switching pillar at
-    the centre of the last fight.
+- **Zones:** the Harbour (hub), the Fogbanks (sea crossing), the Hall of Authentic Americana (final
+  dungeon, with a wing for each legend's exhibit).
 
-### Ending: The Great Telling
-- Gran is freed. Quill isn't destroyed. Gran makes him tell a story badly, out loud, and he
-  laughs for the first time in fifty years.
-- Everyone comes to the Crossroads: legends, companions, townsfolk. Around the biggest campfire in
-  the country, the stories are told again, each a little different.
+**Joins:** Gran, freed from her case halfway through the Hall. She fights the rest of the way.
+
+**The bosses:**
+- **Quill** himself, in the Hall.
+- Then **the Hidebehind**: every story Quill pinned down and nobody tells any more, grown huge. You
+  can't see it when you face it. It only shows to the party members whose backs are turned, so you
+  have to keep switching who you steer to fight it. That puts the switching pillar at the centre
+  of the last fight.
+
+**Ending: The Great Telling**
+- Quill isn't destroyed. Gran makes him tell a story badly, out loud, and he laughs for the first
+  time in fifty years.
+- Everyone comes to the Crossroads: legends, the party, townsfolk. Around the biggest campfire on
+  the continent, the stories are told again, each a little different.
 - Wren's Great Feat, **Wren's Tall Tale**, is put together from the deeds you told tallest.
 - Wren reads Gran a tale from the notebook. Gran tells Wren it's wrong: it was bigger.
 - **Epilogue:** we're back at Tess's campfire, years on. One of the children asks, "Is any of it
@@ -205,57 +276,75 @@ the town is quieter than it should be.
 
 ---
 
+## The whole continent
+
+The world map is now an engraved map of North America from about 1800: Russian America, Canada,
+Labrador, Louisiana, New Spain and the islands, with old names like Quivira and New Albion. That
+gives us places beyond the States without changing the story. These are candidates, not decisions:
+
+| Figure | Where | Hook | How we could use them |
+|---|---|---|---|
+| **La Chasse-galerie** (the Flying Canoe) | Canada (Québec) | Lumberjacks paddle a canoe through the sky to get home for New Year's | **A travel set piece:** the canoe flies the party east over Canada to the coast in Act V. In the tale the canoe is bought with a bargain you mustn't break; that becomes the rule of the flight |
+| **Big Joe Mufferaw** | Ottawa Valley, Canada | A giant French-Canadian logger, Paul Bunyan's rival in the tales | A rival or cameo for Paul in Act II, or a side region in Canada |
+| **Ti-Jean** | Québec | The clever youngest son of French-Canadian folk tales | A trickster companion candidate, or a side quest |
+| **Pedro de Urdemalas** | New Spain | The trickster of Spanish and Mexican folk tales, always conning the conman | **Perfect against Quill:** he out-cons the showman. A legend for a New Spain region in Act IV, south of Pecos Country |
+| **Bigfoot (Sasquatch)** | The Pacific Northwest | A modern cryptid with deep roots | A boss or an optional hunt in a Pacific Northwest side region. The name comes from Indigenous sources, so use the popular cryptid, not sacred figures |
+
+**Sensitivity:** keep to tall tales and settler folklore, as before. Don't use sacred Indigenous
+figures. Where a figure belongs to a living tradition (Anansi in the Caribbean, for example),
+leave them out unless we can do it properly.
+
+---
+
 ## What this means for the build
 
 ### Regions and zones, in play order
-| # | Region | Zones (map count) | Legend | Companion | Boss |
+| Act | Region | Zones | Legend | Joins | Boss |
 |---|---|---|---|---|---|
-| 0 | Crossroads | Town, Whisperpine Woods, Crossroads at night (+1) | None | Pete | None |
-| 1 | Northwoods | Edge, Hodag's Den | Paul Bunyan | None | Hodag |
-| 2 | Appalachian Rail | Rail Camp, Big Bend Tunnel | John Henry | Polly Ann | Steam Drill |
-| 3 | Ohio Valley | Orchard, Blight Rows, Grafting House (3) | Johnny Appleseed | None | Grafted Tree |
-| 4 | Mississippi | Landing, River Run, *The Marvelous* (3) | Annie Christmas | Mike Fink | Calliope / catfish |
-| 5 | Great Plains | Sod House Station, Dust Bowl, Almanac Press (3) | Febold Feboldson | None | Printed Storm |
-| 6 | Pecos Country | Rio Grande camp, Mesas, Cyclone Corral (3) | Pecos Bill | Sluefoot Sue | Corralled Cyclone |
-| 7 | Steel Valley | Mill Town, Marvel Works, Type Foundry (3) | Joe Magarac | None | The Press |
-| 8 | New England Coast | Harbour, Fogbanks, Hall of Authentic Americana (3+) | Stormalong | None | Quill, the Hidebehind |
-| 9 | Crossroads | The Great Telling (ending) | All | All | None |
+| I | Crossroads | Town (built), Gran's house (new) | None | None | None |
+| I | Whisperpine Woods | Woods (built), the Wranglers' Camp (new), the North Road (built) | None | Pete | Boss Grady and the Critter Wagon |
+| II | Northwoods | Edge, Hodag's Den (built) | Paul Bunyan | None | Hodag |
+| II | Appalachian Rail | Rail Camp, Big Bend Tunnel (built) | John Henry | Polly Ann | Steam Drill |
+| II | Crossroads at night | 1 new | None | None | None |
+| III | Ohio Valley | Orchard, Blight Rows, Grafting House | Johnny Appleseed | None | Grafted Tree |
+| III | The Mississippi | Landing, River Run, *The Marvelous* | Annie Christmas | Mike Fink | Calliope engine |
+| IV | Great Plains | Sod House Station, Dust Bowl, Almanac Press | Febold Feboldson | None | Printed Storm |
+| IV | Pecos Country | Rio Grande camp, Mesas, Cyclone Corral | Pecos Bill | Sluefoot Sue | Corralled Cyclone |
+| V | Steel Valley | Mill Town, Marvel Works | Joe Magarac | None | The Press |
+| V | New England Coast | Harbour, Fogbanks, Hall of Authentic Americana | Stormalong | Gran | Quill, the Hidebehind |
+| V | Crossroads | The Great Telling | All | None | None |
 
-The world map today puts the Mississippi at the Delta. This outline moves it upriver and joins it
-to the Ohio, because the show goes down the river. The Delta can still be its southern end.
+That's 22 new maps on top of the 7 built, plus the Hall's wings. On the world map, the
+Mississippi region moves upriver from the Delta, because the show goes down the river.
 
 ### New systems the story needs
 - **Gran's notebook:** a screen with Gran's tale and Wren's truth for each region, filled in from
   flags. It can take over from the quest screen or sit beside it.
-- **The Telling:** a three-way choice at the campfire after each legend's quest, stored as a flag.
+- **The Telling:** a three-way choice at the campfire after each big deed, stored as a flag.
   Townsfolk dialogue branches on those flags (we already branch dialogue with `"when"`). Wren's
   Great Feat is assembled from them at the end.
-- **Narration:** Tess's voice for chapter cards. A text card over a campfire scene is enough.
-- **Flashbacks:** play as young Ada with a stand-in party for a scene. The party roster gets a
-  temporary swap, then everything goes back.
+- **Act cards:** Tess's voice over a campfire scene between acts.
+- **Interiors:** Gran's house is the first indoor map.
+- **Flashbacks:** play as young Ada with a stand-in party for a scene. The roster gets a temporary
+  swap, then everything goes back.
+- **Gran's shape-changing techs:** each use rolls one of a few versions of the same tale.
 - **A new feat style per legend** (orchard, flood, weather, cyclone, pour, wave), as data, like
   "timber" and "quake".
-
-### Changes to what's already built
-- Hollis's opening lines mention Gran and her letter, and Hollis becomes Gran's old friend.
-- Gran's initials carved in a pine at Paul's camp, and Paul's and John Henry's lines about her.
-- The Q.A.A. cage in the hodag's den and the Marvel Works nameplate on the steam drill.
-- Polly Ann joins at the end of the John Henry quest.
-- Quill's show posters around the Crossroads, and the Act I ending scene.
 
 ---
 
 ## Choices for you
-1. **Gran's fate.** I suggest she's *missing*: gone after Quill, and found at the end pinned as THE
-   LAST TELLER. That keeps it warm, with stakes. Other options:
+1. **Gran's fate.** I suggest she's *missing*: gone after Quill, found in Act V pinned as THE LAST
+   TELLER, and then playable. Other options:
    - she's losing her memory, and you're bringing her stories back to her (touching, needs care)
-   - she has died, and the notebook is what she left (bittersweet)
+   - she has died, and the notebook is what she left (but then she can't join in Act V)
 2. **The antagonist.** I suggest Quill the showman-publisher, a person with reasons. The
    alternative is "the Quiet", a faceless forgetting with no villain. I'd keep the Hidebehind as
    the last boss either way.
 3. **Wren.** Keep the name or let the player choose one? And which pronouns? (The dialogue already
    swaps in `{lead}`.)
-4. **Scope.** Eight legends is a lot. If we need to cut, I'd fold Steel Valley into Act IV as the
-   first half of the Hall, and give Febold's plains to Johnny Kaw or drop them.
+4. **Scope.** Ten legends would be too many. If we add one from beyond the States, I'd make it
+   Pedro de Urdemalas in Act IV and use the Flying Canoe as Act V's travel rather than a region.
+   If we need to cut, Steel Valley folds into the Hall.
 5. **The Telling.** It's in this outline as the main personal mechanic. Keep it, simplify it to
    flavour dialogue, or drop it?

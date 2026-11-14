@@ -10,9 +10,9 @@ public class WorldMapTests
     const string Atlas = """
         {
           "regions": {
-            "town": { "name": "Town", "text": "t", "at": [0.5, 0.4], "entry": ["town", "s"], "maps": ["town"] },
-            "north": { "name": "North", "text": "t", "at": [0.5, 0.2], "entry": ["north", "s"], "opensWith": "road_cleared", "maps": ["north", "den"] },
-            "south": { "name": "South", "text": "t", "at": [0.5, 0.8], "coming": true },
+            "town": { "name": "Town", "text": "t", "at": [-93, 40], "entry": ["town", "s"], "maps": ["town"] },
+            "north": { "name": "North", "text": "t", "at": [-92, 47], "entry": ["north", "s"], "opensWith": "road_cleared", "maps": ["north", "den"] },
+            "south": { "name": "South", "text": "t", "at": [-90, 30], "coming": true },
           },
           "roads": [ ["town", "north"], ["town", "south"] ]
         }
@@ -52,9 +52,9 @@ public class WorldMapTests
     }
 
     [Theory]
-    [InlineData("""{ "regions": { "x": { "name": "X", "text": "t", "at": [2, 0], "entry": ["m", "s"] } } }""", "\"at\"")]
-    [InlineData("""{ "regions": { "x": { "name": "X", "text": "t", "at": [0, 0] } } }""", "entry")]
-    [InlineData("""{ "regions": { "x": { "name": "X", "at": [0, 0], "coming": true } } }""", "text")]
+    [InlineData("""{ "regions": { "x": { "name": "X", "text": "t", "at": [10, 40], "entry": ["m", "s"] } } }""", "\"at\"")]
+    [InlineData("""{ "regions": { "x": { "name": "X", "text": "t", "at": [-90, 40] } } }""", "entry")]
+    [InlineData("""{ "regions": { "x": { "name": "X", "at": [-90, 40], "coming": true } } }""", "text")]
     [InlineData("""{ "roads": [] }""", "regions")]
     public void Rejects_broken_atlases(string json, string reason)
     {
@@ -75,8 +75,8 @@ public class WorldMapTests
     {
         var atlas = new WorldAtlas();
         atlas.Load("""
-            { "regions": { "a": { "name": "A", "text": "t", "at": [0, 0], "entry": ["town", "nope"], "maps": ["ghost"] },
-                           "b": { "name": "B", "text": "t", "at": [0, 0], "entry": ["missing", "s"] } },
+            { "regions": { "a": { "name": "A", "text": "t", "at": [-90, 40], "entry": ["town", "nope"], "maps": ["ghost"] },
+                           "b": { "name": "B", "text": "t", "at": [-90, 40], "entry": ["missing", "s"] } },
               "roads": [ ["a", "z"] ] }
             """, "test");
         var town = Map("town", """[ { "at": [3, 0], "to": "world" } ]""");
@@ -112,5 +112,37 @@ public class WorldMapTests
         Assert.Equal(("timber", "quake"), (legends["a"].Style, legends["b"].Style));
         Assert.Throws<FormatException>(() => new LegendBook().Load(
             """{ "c": { "name": "C", "feat": "F", "featText": "t", "quest": "q", "attack": 1, "power": 1, "look": "x", "style": "fireworks" } }""", "test"));
+    }
+}
+
+public class MapProjectionTests
+{
+    static readonly MapProjection Projection = new(-100, 45, -1, 1, 1, -1);
+
+    [Fact]
+    public void The_central_meridian_runs_straight_down_the_middle()
+    {
+        var (x1, _) = Projection.Project(-100, 30);
+        var (x2, _) = Projection.Project(-100, 60);
+        Assert.Equal(0.5, x1, 6);
+        Assert.Equal(0.5, x2, 6);
+    }
+
+    [Fact]
+    public void North_is_up_and_east_is_right()
+    {
+        var (_, south) = Projection.Project(-100, 30);
+        var (_, north) = Projection.Project(-100, 60);
+        Assert.True(north < south);
+        var (west, _) = Projection.Project(-120, 45);
+        var (east, _) = Projection.Project(-80, 45);
+        Assert.True(west < 0.5 && east > 0.5);
+    }
+
+    [Fact]
+    public void Reads_the_settings_the_art_tool_writes()
+    {
+        var p = MapProjection.Parse("""{ "centralMeridian": -100, "standardParallel": 45, "left": -0.9, "top": 0.6, "right": 0.9, "bottom": -0.5 }""");
+        Assert.Equal(new MapProjection(-100, 45, -0.9, 0.6, 0.9, -0.5), p);
     }
 }

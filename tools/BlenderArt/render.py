@@ -13,7 +13,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from tallart import stage, people, critters, things, ground, buildings  # noqa: E402
+from tallart import stage, people, critters, things, ground, buildings, worldmap  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 out_dir = argv[0] if argv else os.path.join("game", "assets")
@@ -70,6 +70,11 @@ if wanted("buildings"):
         stage.save_png(img, os.path.join(out_dir, "sprites", "buildings", f"{name}.png"))
     if not preview:
         write_json(anchors, os.path.join(out_dir, "sprites", "buildings", "buildings.json"))
+
+if wanted("worldmap"):
+    img = worldmap.paint()
+    stage.save_png(img, os.path.join(out_dir, "worldmap", "worldmap.png"))
+    write_json(worldmap.projection(), os.path.join(out_dir, "worldmap", "worldmap.json"))
 
 if preview:
     for name, make in [("oak", things.oak), ("pine", things.pine), ("bush", things.bush), ("stump", things.stump),

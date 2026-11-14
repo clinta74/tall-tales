@@ -286,6 +286,7 @@ Done between the two halves of Phase 8, before building more regions.
 - [x] Buildings drawn whole: the art tool finds each roof-over-wall shape in the maps (`Buildings` in Core + tests) and renders a log cabin to fill it, with a shake roof, stone footing, chimney, door and step, and shuttered windows; the game stands it on grass as one y-sorted sprite with a solid footprint
 - [x] Tunnel mouths (`%`): dark inside, framed in timber where they meet rock, the floor fading out of the dark; Big Bend Rail Camp uses one
 - [x] The wampus cat made readable: bigger, a pale muzzle and chest, bigger glowing eyes
+- [x] The world map is an engraved map of all of North America from about 1800, painted by the art tool: parchment with foxing and folds, water-lined coasts, rivers, hill-sign mountains, a curved graticule, old names (Quivira, New Albion, Louisiana, New Spain), a cartouche and a compass rose. It scrolls to the picked region; regions sit by longitude and latitude (`MapProjection` in Core + tests), and names steer clear of each other
 - [x] Animation: people are rigged at the hips, waist, neck, shoulders, elbows and knees; critters get heads, legs and tails. Sheets hold a breathing idle (NPCs no longer stand frozen), an 8-frame walk with knee bend, arm swing, waist twist and head bob, a 4-frame attack with the fighter's weapon showing (Wren's knife, Pete's and Paul's axes, John Henry's hammer), a cast with a light gathering overhead, a flinch, and lying down, in all four facings. Four-legged critters trot (the jackalope hops), look about, crouch and lunge, rear up, and lie on their side; the steam drill's wheels and bit spin
 - [x] `CharacterSprite` plays them: idle and walk loop, `Perform` runs an attack, cast or flinch once, `Hold` freezes a wind-up; party swings, techs, enemy wind-ups and lunges, hits and knockouts all use them
 - [x] Soft shadows under everyone's feet; objects have baked ground shadows
@@ -311,6 +312,8 @@ Done between the two halves of Phase 8, before building more regions.
 | 2026-11-13 | Camera zoomed 2× with art at 32 texels a tile; game logic stays in 16-unit tiles | Closer framing like the 16-bit games the brief points to, twice the detail, and no change to maps, physics or tuning |
 | 2026-11-13 | Tiles pick variants from their neighbours (paths get verges, water banks, cliffs faces and tops) | Maps stay plain text grids; the art works out its own edges |
 | 2026-11-13 | Sheets are 8 columns, a row per animation and facing; frames are sized by height (24 world units) | One layout for people and critters; wider critter frames fit long bodies and lunges |
+| 2026-11-13 | The country is all of North America, drawn as an 1800 engraved map; regions are placed by longitude and latitude | Old shapes and names suit tall tales, and Canada and New Spain are open to the story; the projection lives with the picture so markers always line up |
+| 2026-11-13 | Five acts, Act I without legends, one new playable character per act (see `docs/story.md`) | Discovery first, so meeting the legends lands; a steady party build-up ending with Gran |
 | 2026-11-13 | Buildings stay roof/wall tiles in the map text, and the art tool renders a whole building for each shape it finds | Maps stay easy to write; buildings get real depth; a new shape falls back to tiles until the art is re-rendered |
 | 2026-11-10 | Maps are text grids in JSON, built into TileMapLayers at runtime | Readable and diffable, checked in Core tests; tile collision comes from one table (`TileKinds.Blocker`). Can switch to painting in the editor later if maps outgrow it |
 | 2026-11-10 | Default input bindings defined in code (`Controls`) | Hand-writing InputEvent objects in `project.godot` is error-prone; any action set in the editor's Input Map wins |
@@ -411,3 +414,6 @@ Done between the two halves of Phase 8, before building more regions.
   down animations rendered for every look, played by the game for swings, techs, enemy wind-ups and
   lunges, hits and knockouts. Checked in the running game: walking, Wren's and Pete's swings, Pete
   knocked out, and the hodag's lunge. 160 Core tests.
+- **2026-11-13**: The engraved world map of North America, regions by longitude and latitude, and
+  story outline draft 2 (five acts, Act I as discovery, one playable character per act, candidates
+  from Canada and New Spain). Checked the map in the running game. 163 Core tests.

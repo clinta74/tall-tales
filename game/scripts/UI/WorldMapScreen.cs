@@ -33,7 +33,7 @@ public partial class WorldMapScreen : CanvasLayer
         (column.OffsetLeft, column.OffsetTop, column.OffsetRight, column.OffsetBottom) = (24, 10, -24, -10);
         shade.AddChild(column);
 
-        var title = Ui.Label("The Country", 13, Ui.Accent);
+        var title = Ui.Label("The Tall Country", 13, Ui.Accent);
         title.HorizontalAlignment = HorizontalAlignment.Center;
         column.AddChild(title);
         view = new WorldMapView { SizeFlagsVertical = Control.SizeFlags.ExpandFill };
@@ -68,6 +68,7 @@ public partial class WorldMapScreen : CanvasLayer
         cancelled = onCancel;
         shade.Visible = true;
         GetTree().Paused = true;
+        view.Snap();
         Describe();
     }
 

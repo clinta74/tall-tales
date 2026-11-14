@@ -5,15 +5,15 @@ namespace TallTales.Core.World;
 
 /// <summary>A region of the mythical country, as a stop on the world map.</summary>
 /// <param name="Text">A line about it for the map.</param>
-/// <param name="X">Where its marker sits on the map, from 0 (west) to 1 (east).</param>
-/// <param name="Y">From 0 (north) to 1 (south).</param>
+/// <param name="Longitude">Where its marker sits on the map, in degrees (west is negative).</param>
+/// <param name="Latitude">In degrees north.</param>
 /// <param name="EntryMap">The map travel to the region arrives on.</param>
 /// <param name="EntrySpawn">The spawn point it arrives at.</param>
 /// <param name="Maps">Every map in the region, for marking where the party is.</param>
 /// <param name="OpensWith">A flag the road there needs; null for always open.</param>
 /// <param name="Coming">Not built yet: shown on the map, but the road stays closed.</param>
 public sealed record RegionDef(
-    string Id, string Name, string Text, float X, float Y, string? EntryMap, string? EntrySpawn,
+    string Id, string Name, string Text, double Longitude, double Latitude, string? EntryMap, string? EntrySpawn,
     IReadOnlyList<string> Maps, string? OpensWith, bool Coming);
 
 /// <summary>
@@ -89,10 +89,11 @@ public sealed class WorldAtlas
         string? Optional(string name) =>
             e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
 
-        if (!e.TryGetProperty("at", out var at) || at.ValueKind != JsonValueKind.Array || at.GetArrayLength() != 2)
-            Fail<bool>("needs an \"at\" of [x, y], each from 0 to 1");
-        var xy = at.EnumerateArray().Select(v => v.GetSingle()).ToArray();
-        if (xy.Any(v => v is < 0 or > 1)) Fail<bool>("needs an \"at\" of [x, y], each from 0 to 1");
+        const string at = "needs an \"at\" of [longitude, latitude] in degrees, west negative, inside North America";
+        if (!e.TryGetProperty("at", out var place) || place.ValueKind != JsonValueKind.Array || place.GetArrayLength() != 2)
+            Fail<bool>(at);
+        var xy = place.EnumerateArray().Select(v => v.GetDouble()).ToArray();
+        if (xy[0] is < -180 or > -40 || xy[1] is < 0 or > 85) Fail<bool>(at);
 
         var coming = e.TryGetProperty("coming", out var c) && c.ValueKind == JsonValueKind.True;
         var entry = e.TryGetProperty("entry", out var en) && en.ValueKind == JsonValueKind.Array && en.GetArrayLength() == 2

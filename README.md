@@ -110,8 +110,12 @@ reads, `sprites/props/props.png`, and a cabin for every building shape in the ma
 tools/BlenderArt/render.cmd
 ```
 
+It also paints the world map (`worldmap/worldmap.png`), an engraved map of North America from about
+1800, and writes the projection it used (`worldmap.json`); regions in `world.json` are placed by
+longitude and latitude through it.
+
 Add `only=lead,ground` to redo just some sheets or atlases (`ground`, `objects`, `props`, `buildings`,
-or a look's name). Set `BLENDER` if Blender isn't in the usual place. To try changes without touching the game, render
+`worldmap`, or a look's name). Set `BLENDER` if Blender isn't in the usual place. To try changes without touching the game, render
 loose images and a blown-up contact sheet into a folder:
 
 ```bash
