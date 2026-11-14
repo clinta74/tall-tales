@@ -48,6 +48,15 @@ public static class TileLegend
         ['Y'] = new(TileKind.Blight, TileKind.Tree),
         ['a'] = new(TileKind.Grass, TileKind.AppleTree),
         ['y'] = new(TileKind.Blight, TileKind.BlightTree),
+        ['u'] = new(TileKind.Dust, null),
+        ['w'] = new(TileKind.Wheat, null),
+        ['n'] = new(TileKind.Sand, null),
+        ['V'] = new(TileKind.Chasm, null),
+        ['M'] = new(TileKind.Mesa, null),
+        ['k'] = new(TileKind.Sand, TileKind.Cactus),
+        ['q'] = new(TileKind.Sand, TileKind.Rock),
+        ['f'] = new(TileKind.Dust, TileKind.Fence),
+        ['g'] = new(TileKind.Sand, TileKind.Fence),
     };
 
     public static bool TryGet(char symbol, out Cell cell) => Cells.TryGetValue(symbol, out cell);

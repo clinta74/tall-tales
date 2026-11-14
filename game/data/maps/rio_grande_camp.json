@@ -1,0 +1,62 @@
+{
+  "id": "rio_grande_camp",
+  "name": "Rio Grande Camp",
+  "rows": [
+    "MMMMMMMMMMMMMMMMMMMMMM,,MMMMMMMMMMMMMvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnknnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnknnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnnnn,,nnnnnnnknnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnqnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnqnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnnnn,,nnnnnnnnnknnnvv~~~~~~~",
+    "MMnnknnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnggggnggggnnnnn,,,,nnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnngnnnnnnngnnnnn,,nnnnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnngnnnnnnngnnnnn,,nnnnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnngnnnnnnngnnnnn,,nnnnnnnnqnnnnnnvv~~~~~~~",
+    "MMnnnngnnnnnnngnnnnn,,nnnnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnngnnnnnnngnnnnn,,nnnnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnngggggggggnnnnn,,nnnnnnnnnnnnknnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnknnknnnnnqnnnn,,nnnnnnnnnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnn,,nnnnnnknnnnnnnnvv~~~~~~~",
+    "MMnnnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnnnvv~~~~~~~",
+    "MMMMMMMMMMMMMMMMMMMM,,MMMMMMMMMMMMMMMvv~~~~~~~"
+  ],
+  "spawns": {"from_world": [20, 27], "from_mesas": [22, 2], "bills_fire": [17, 14]},
+  "scenes": [
+    {"dialogue": "arrive_rio", "flag": "seen:rio"},
+    {"dialogue": "back_from_press", "flag": "seen:after_press", "after": "flashback_press_done"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "sue", "at": [18, 9], "look": "sue", "dialogue": "sue_intro", "joins": "sue", "afterJoin": "sue_joined"},
+    {"kind": "npc", "id": "dusty", "at": [29, 11], "look": "cowhand", "dialogue": "dusty_hello", "shop": "chuckwagon"},
+    {"kind": "thing", "id": "chuckwagon", "at": [31, 10], "look": "chuckwagon", "dialogue": "chuckwagon"},
+    {"kind": "thing", "id": "catfish", "at": [40, 16], "look": "catfish", "dialogue": "catfish"},
+    {"kind": "thing", "id": "longhorn_1", "at": [9, 21], "look": "longhorn", "dialogue": "longhorn"},
+    {"kind": "thing", "id": "longhorn_2", "at": [12, 22], "look": "longhorn", "dialogue": "longhorn"},
+    {"kind": "thing", "id": "skull_rio", "at": [27, 4], "look": "cow_skull", "dialogue": "cow_skull"},
+    {"kind": "thing", "id": "poster_cyclone", "at": [24, 16], "look": "poster", "dialogue": "poster_cyclone", "repeat": "poster_cyclone_again"},
+    {"kind": "camp", "id": "camp_rio", "at": [16, 12], "dialogue": "camp_rest"},
+    {"kind": "npc", "id": "bill_camp", "at": [15, 14], "look": "pecos_bill", "dialogue": "bill_story", "showIf": "pecos_blessing", "sets": "bill_remembers", "when": [{"flag": "flashback_press_done", "dialogue": "bill_after"}]},
+    {"kind": "sign", "id": "sign_rio", "at": [19, 24], "dialogue": "sign_rio"}
+  ],
+  "exits": [
+    {"at": [20, 29], "size": [2, 1], "to": "world"},
+    {"at": [22, 0], "size": [2, 1], "to": "the_mesas", "spawn": "from_camp"}
+  ],
+  "enemies": [
+    {"kind": "hoop_snake", "at": [6, 11]},
+    {"kind": "hoop_snake", "at": [32, 25]}
+  ]
+}

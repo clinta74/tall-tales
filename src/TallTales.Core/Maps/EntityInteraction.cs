@@ -10,8 +10,9 @@ namespace TallTales.Core.Maps;
 /// <param name="Sets">Another flag to set when the conversation ends, from a <see cref="DialogueBranch"/> or the entity's first conversation.</param>
 /// <param name="Gives">An item to hand over (a chest's contents, the first time).</param>
 /// <param name="Shop">A shop to open once the conversation ends.</param>
+/// <param name="SwingTo">Where the party swings across to, with no conversation at all (a lasso post, with Sue along).</param>
 public readonly record struct InteractionResult(string Dialogue, string Flag, string? Joins = null, bool Rests = false, string? Sets = null,
-    string? Gives = null, string? Shop = null);
+    string? Gives = null, string? Shop = null, GridPoint? SwingTo = null);
 
 public static class EntityInteraction
 {
@@ -27,6 +28,8 @@ public static class EntityInteraction
     public static InteractionResult Resolve(string mapId, MapEntity entity, WorldFlags flags, PartyRoster party)
     {
         var flag = FlagFor(mapId, entity);
+        if (entity.Swing is { } landing && entity.SwingWith is { } roper && party.Has(roper))
+            return new InteractionResult(entity.Dialogue, flag, SwingTo: landing);
         var joins = entity.Joins is { } id && !party.Has(id) && (entity.JoinsAfter is null || flags.Has(entity.JoinsAfter)) ? id : null;
         var rests = entity.Kind == EntityKind.Camp;
         var gives = flags.Has(flag) ? null : entity.Gives;

@@ -20,5 +20,14 @@
   "landing": {
     "name": "The Landing Store",
     "items": ["tonic", "elixir", "coffee", "salts", "apple_butter", "iron_pole", "nine_pound", "oilskin"]
+  },
+
+  "sod_store": {
+    "name": "Sod House Station Store",
+    "items": ["tonic", "elixir", "coffee", "salts", "jerky", "apple_butter", "slicker", "horseshoe"]
+  },
+  "chuckwagon": {
+    "name": "The Chuckwagon",
+    "items": ["jerky", "sarsaparilla", "elixir", "salts", "reata", "iron_pole", "slicker", "horseshoe"]
   }
 }

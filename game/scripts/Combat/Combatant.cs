@@ -1,5 +1,6 @@
 using Godot;
 using TallTales.Core.Combat;
+using TallTales.Core.Techs;
 
 namespace TallTales.Game;
 
@@ -75,25 +76,33 @@ public abstract partial class Combatant : CharacterBody2D
         Sprite.Perform(Act.Hurt, 0.28);
         var away = GlobalPosition - hit.From;
         Knockback = (away == Vector2.Zero ? Vector2.Down : away.Normalized()) * hit.Knockback;
+        // A pull hauls it in, to slide to a stop just in front of whoever pulled.
+        if (hit.Pulls && !ResistsPull && away != Vector2.Zero)
+            Knockback = -away.Normalized() * TechRules.PullSpeed(away.Length(), KnockbackFriction);
         OnHit(hit, damage);
         return true;
     }
 
     protected abstract void LoseHp(int amount);
 
+    /// <summary>Too big to haul about with a rope.</summary>
+    protected virtual bool ResistsPull => false;
+
     /// <summary>Can't be hurt for a while (Johnny Appleseed's orchard round the party).</summary>
     public void Shield(double seconds) => Invulnerable = Math.Max(Invulnerable, seconds);
 
     /// <summary>
-    /// Moves with the body's velocity plus the push of any current it's standing in, without the
-    /// push building up in the velocity it keeps.
+    /// Moves with the body's velocity, slowed by rain, plus the push of any current (or of the wind, while moving), without
+    /// either building up in the velocity it keeps.
     /// </summary>
     protected void Slide()
     {
-        var push = GetParent()?.GetParent() is FieldMap field ? field.PushAt(GlobalPosition) : Vector2.Zero;
-        Velocity += push;
+        var field = GetParent()?.GetParent() as FieldMap;
+        var push = field?.PushAt(GlobalPosition, moving: Velocity != Vector2.Zero) ?? Vector2.Zero;
+        var scale = field?.Weather.SpeedScale ?? 1;
+        Velocity = Velocity * scale + push;
         MoveAndSlide();
-        Velocity -= push;
+        Velocity = (Velocity - push) / scale;
     }
 
     /// <summary>React to a hit that landed: stun, cancel attacks, fall if out of HP.</summary>

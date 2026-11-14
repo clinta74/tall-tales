@@ -58,15 +58,34 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
     /// <summary>Heading home after giving up a chase; it doesn't look for trouble until it's there.</summary>
     bool returning;
 
+    /// <summary>Seconds left unable to see anyone.</summary>
+    float blind;
+
+    /// <summary>How far it sees as a share of its usual sight: less in fog or dust (see <see cref="Maps.Weather.SightScale"/>).</summary>
+    public float SightScale { get; set; } = 1;
+
+    /// <summary>Whether it's blinded just now.</summary>
+    public bool IsBlind => blind > 0;
+
+    /// <summary>
+    /// Can't see anyone for a while: it loses whoever it was after and wanders off home, and won't
+    /// notice anyone until it can see again.
+    /// </summary>
+    public void Blind(float seconds) => blind = MathF.Max(blind, seconds);
+
     public EnemyIntent Think(Senses senses, float delta)
     {
         timer -= delta;
+        blind = MathF.Max(0, blind - delta);
         var toTarget = senses.Target is { } t ? t - senses.Self : (Vector2?)null;
         var distance = toTarget?.Length() ?? float.PositiveInfinity;
+        var sight = blind > 0 ? 0 : Def.Sight * SightScale;
+        // Once it's after someone it keeps track of them a good way further, though fog cuts that too.
+        var loseSight = blind > 0 ? 0 : Def.LoseSight * SightScale;
 
         switch (Mood)
         {
-            case EnemyMood.Idle or EnemyMood.Wander when distance <= Def.Sight && !returning:
+            case EnemyMood.Idle or EnemyMood.Wander when distance <= sight && !returning:
                 Enter(EnemyMood.Notice, NoticeTime);
                 return Stand(toTarget!.Value);
 
@@ -91,13 +110,13 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
             }
 
             case EnemyMood.Notice:
-                if (toTarget is null) return GoHome(senses);
+                if (toTarget is null || blind > 0) return GoHome(senses);
                 if (timer > 0) return Stand(toTarget.Value);
                 Mood = EnemyMood.Chase;
                 return Think(senses, 0);
 
             case EnemyMood.Chase:
-                if (toTarget is null || distance > Def.LoseSight || Vector2.Distance(senses.Self, senses.Home) > Def.Leash)
+                if (toTarget is null || distance > loseSight || Vector2.Distance(senses.Self, senses.Home) > Def.Leash)
                     return GoHome(senses);
                 if (distance <= Def.AttackRange || distance <= Def.SweepRange)
                 {
@@ -120,7 +139,7 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
 
             case EnemyMood.Recover or EnemyMood.Hurt:
                 if (timer > 0) return Stand(Vector2.Zero);
-                if (toTarget is null || distance > Def.LoseSight) return GoHome(senses);
+                if (toTarget is null || distance > loseSight) return GoHome(senses);
                 Mood = EnemyMood.Chase;
                 return Think(senses, 0);
 

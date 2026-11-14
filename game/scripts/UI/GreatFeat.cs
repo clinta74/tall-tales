@@ -10,7 +10,9 @@ namespace TallTales.Game;
 /// then either a stand of pines comes crashing down across the field and Babe stampedes through
 /// ("timber"), a hammer comes down twice and the ground heaves ("quake"), an orchard springs up
 /// round the party, healing and shielding them ("orchard"), or a flood comes down the field with a
-/// keelboat riding it ("flood"). Each blow hits every enemy on screen.
+/// keelboat riding it ("flood"), a storm brings lightning down on every enemy then smothers the
+/// field in fog ("weather"), or a cyclone is dragged across the field with the legend riding it
+/// ("cyclone"). Each blow hits every enemy on screen.
 /// </summary>
 public partial class GreatFeat : CanvasLayer
 {
@@ -61,15 +63,19 @@ public partial class GreatFeat : CanvasLayer
         await ToSignal(stride, Tween.SignalName.Finished);
         await Pause(0.25);
 
-        if (legend.Style is "quake" or "orchard" or "flood")
+        if (legend.Style is "quake" or "orchard" or "flood" or "weather" or "cyclone")
         {
             await (legend.Style switch
             {
                 "quake" => Quake(root, giant, screen, targets, legend),
                 "orchard" => Orchard(root, giant, screen, targets, legend),
+                "weather" => Storm(root, shade, giant, screen, targets, legend),
+                "cyclone" => Cyclone(root, giant, screen, targets, legend),
                 _ => Flood(root, giant, screen, targets, legend),
             });
             if (legend.Heal > 0 || legend.Shield > 0) Bless?.Invoke(legend.Heal, legend.Shield);
+            if (legend.Blind > 0)
+                foreach (var enemy in targets.Where(e => IsInstanceValid(e) && !e.IsDown)) enemy.Blind(legend.Blind);
             await Finish(root);
             return;
         }
@@ -270,6 +276,118 @@ public partial class GreatFeat : CanvasLayer
             await Shake(root, 0.25);
         }
         await ToSignal(back, Tween.SignalName.Finished);
+    }
+
+    /// <summary>
+    /// Clouds roll in and it pours; lightning comes down on each enemy in turn, twice over; then a
+    /// fog bank rolls across the whole field.
+    /// </summary>
+    async Task Storm(Control root, ColorRect shade, TextureRect giant, Vector2 screen, IReadOnlyList<Enemy> targets, LegendDef legend)
+    {
+        var random = new Random();
+        var dark = CreateTween();
+        dark.TweenProperty(shade, "color", new Color(0.04f, 0.05f, 0.1f, 0.72f), 0.4);
+        // Rain: streaks falling across the screen the whole time.
+        var rain = new Control { Size = screen };
+        root.AddChild(rain);
+        for (var i = 0; i < 70; i++)
+        {
+            var x = random.Next(-40, (int)screen.X);
+            var drop = new Line2D { Points = [Vector2.Zero, new Vector2(-4, 14)], Width = 1, DefaultColor = new Color(0.72f, 0.82f, 1f, 0.7f) };
+            drop.Position = new Vector2(x, random.Next(-200, 0));
+            rain.AddChild(drop);
+            var fall = CreateTween().SetLoops(6);
+            fall.TweenProperty(drop, "position:y", screen.Y + 20, 0.4 + random.NextDouble() * 0.3).From((float)random.Next(-60, 0));
+        }
+        await Pause(0.45);
+
+        foreach (var power in new[] { legend.Power, legend.FollowUp })
+        {
+            if (power <= 0) continue;
+            var flash = new ColorRect { Color = new Color(1, 1, 0.9f, 0.85f), Size = screen, MouseFilter = Control.MouseFilterEnum.Ignore };
+            root.AddChild(flash);
+            foreach (var enemy in targets.Where(e => IsInstanceValid(e) && !e.IsDown))
+                root.AddChild(Bolt(enemy.GetGlobalTransformWithCanvas().Origin + new Vector2(0, -10), random));
+            var fade = CreateTween();
+            fade.TweenProperty(flash, "color:a", 0f, 0.3);
+            Blow(targets, power, legend.Attack);
+            await Shake(root, 0.3);
+            foreach (var bolt in root.GetChildren().OfType<Line2D>().ToList()) bolt.QueueFree();
+            await Pause(0.35);
+        }
+
+        // Then the fog: a white bank rolls in over everything.
+        var fog = new ColorRect { Color = new Color(0.9f, 0.92f, 0.95f, 0), Size = screen, MouseFilter = Control.MouseFilterEnum.Ignore };
+        root.AddChild(fog);
+        var away = CreateTween().SetParallel();
+        away.TweenProperty(fog, "color:a", 0.85f, 0.6);
+        away.TweenProperty(giant, "modulate:a", 0f, 0.6);
+        await ToSignal(away, Tween.SignalName.Finished);
+        await Pause(0.4);
+    }
+
+    /// <summary>A jagged bolt from the top of the screen down to a spot.</summary>
+    static Line2D Bolt(Vector2 at, Random random)
+    {
+        var points = new List<Vector2>();
+        for (var y = 0f; y < at.Y; y += 18) points.Add(new Vector2(at.X + random.Next(-10, 11), y));
+        points.Add(at);
+        return new Line2D { Points = points.ToArray(), Width = 3, DefaultColor = new Color(1, 0.96f, 0.6f) };
+    }
+
+    /// <summary>A twister crosses the field from left to right with the legend riding on top, hitting everything twice.</summary>
+    async Task Cyclone(Control root, TextureRect giant, Vector2 screen, IReadOnlyList<Enemy> targets, LegendDef legend)
+    {
+        // The funnel: a stack of spinning grey rings, widest at the top.
+        var twister = new Node2D { Position = new Vector2(-160, screen.Y - 30) };
+        root.AddChild(twister);
+        var rings = new List<Line2D>();
+        for (var i = 0; i < 12; i++)
+        {
+            var width = 14 + i * i * 1.1f;
+            var ring = new Line2D { Width = 6, DefaultColor = new Color(0.55f, 0.52f, 0.48f, 0.85f) };
+            var points = new List<Vector2>();
+            for (var a = 0; a <= 24; a++)
+            {
+                var angle = a * Mathf.Tau / 24;
+                points.Add(new Vector2(Mathf.Cos(angle) * width, Mathf.Sin(angle) * width * 0.25f));
+            }
+            ring.Points = points.ToArray();
+            ring.Position = new Vector2(0, -i * 14);
+            twister.AddChild(ring);
+            rings.Add(ring);
+        }
+        // The legend jumps on and rides it across.
+        var ride = CreateTween().SetParallel();
+        ride.TweenProperty(giant, "position", new Vector2(-60, screen.Y - 12 * 14 - 190), 0.4);
+        await ToSignal(ride, Tween.SignalName.Finished);
+        giant.Reparent(twister);
+        giant.Position = new Vector2(-giant.Size.X / 2, -11 * 14 - giant.Size.Y + 30);
+
+        var cross = CreateTween();
+        cross.TweenProperty(twister, "position:x", screen.X + 200, 1.6).SetTrans(Tween.TransitionType.Sine);
+        var hits = new[] { (0.55, legend.Power), (0.55, legend.FollowUp) };
+        var spin = 0.0;
+        var elapsed = 0.0;
+        var next = 0;
+        while (cross.IsRunning())
+        {
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            var dt = GetProcessDeltaTime();
+            elapsed += dt;
+            spin += dt * 14;
+            for (var i = 0; i < rings.Count; i++)
+                rings[i].Position = new Vector2(Mathf.Sin((float)spin + i * 0.6f) * (4 + i), -i * 14);
+            if (next < hits.Length && elapsed >= hits.Take(next + 1).Sum(h => h.Item1))
+            {
+                if (hits[next].Item2 > 0)
+                {
+                    Blow(targets, hits[next].Item2, legend.Attack);
+                    _ = Shake(root, 0.25);
+                }
+                next++;
+            }
+        }
     }
 
     /// <summary>

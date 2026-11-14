@@ -60,6 +60,15 @@ public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string 
     string? Gives = null, string? Shop = null, string? Sets = null, string? JoinsAfter = null, string? ShowIf = null, int Heals = 0)
 {
     public IReadOnlyList<DialogueBranch> When { get; init; } = When ?? [];
+
+    /// <summary>
+    /// For a post to swing from: the cell the party lands on across the gap. Only someone with a
+    /// rope can do it (<see cref="SwingWith"/>); without them it's just talk.
+    /// </summary>
+    public GridPoint? Swing { get; init; }
+
+    /// <summary>The party member who has to be along to swing from the post (Sluefoot Sue and her lasso).</summary>
+    public string? SwingWith { get; init; }
 }
 
 /// <summary>
@@ -101,6 +110,13 @@ public sealed class MapLayout
     /// <summary>Conversations that play by themselves on arrival, the first one due.</summary>
     public IReadOnlyList<MapScene> Scenes { get; private init; } = [];
 
+    /// <summary>The weather the story brings, checked in order by <see cref="WeatherFor"/>.</summary>
+    public IReadOnlyList<MapWeather> WeatherChanges { get; private init; } = [];
+
+    /// <summary>The weather over the map now: the first of its <see cref="WeatherChanges"/> that holds, otherwise clear.</summary>
+    public Weather WeatherFor(Quests.WorldFlags flags) =>
+        WeatherChanges.FirstOrDefault(w => (w.Flag is null || flags.Has(w.Flag)) && (w.Until is null || !flags.Has(w.Until)))?.Weather ?? Weather.Clear;
+
     /// <summary>Patches of the map that change with the story, applied in order by <see cref="Patched"/>.</summary>
     public IReadOnlyList<MapChange> Changes { get; private init; } = [];
 
@@ -122,7 +138,7 @@ public sealed class MapLayout
                 }
         return new MapLayout(Id, Name, patched, Spawns, Entities, Exits, Enemies)
         {
-            Ambient = Ambient, Scenes = Scenes, Lighting = Lighting, Changes = Changes,
+            Ambient = Ambient, Scenes = Scenes, Lighting = Lighting, Changes = Changes, WeatherChanges = WeatherChanges,
         };
     }
 
@@ -203,6 +219,7 @@ public sealed class MapLayout
                 l.Ambient is { } colour && IsColour(colour) ? colour
                     : throw new MapFormatException($"Map '{id}' lighting[{i}] needs an \"ambient\" colour like \"#8090b0\"."))).ToList(),
             Changes = (file.Changes ?? []).Select((c, i) => Change(c, i, id, cells)).ToList(),
+            WeatherChanges = (file.Weather ?? []).Select((w, i) => Sky(w, i, id)).ToList(),
         };
         map.Validate();
         return map;
@@ -225,6 +242,8 @@ public sealed class MapLayout
                 throw new MapFormatException($"Map '{Id}' entity '{entity.Id}' at ({entity.At.X}, {entity.At.Y}) isn't on walkable ground.");
             if (!InBounds(entity.At))
                 throw new MapFormatException($"Map '{Id}' entity '{entity.Id}' at ({entity.At.X}, {entity.At.Y}) is off the map.");
+            if (entity.Swing is { } landing && !IsWalkable(landing))
+                throw new MapFormatException($"Map '{Id}' entity '{entity.Id}' swings to ({landing.X}, {landing.Y}), which isn't walkable ground.");
         }
 
         foreach (var enemy in Enemies)
@@ -265,6 +284,19 @@ public sealed class MapLayout
         return new MapChange(flag, at, c.Rows);
     }
 
+    static MapWeather Sky(WeatherFile w, int i, string mapId)
+    {
+        if (!Weather.TryParse(w.Kind, out var kind))
+            throw new MapFormatException($"Map '{mapId}' weather[{i}] has a \"kind\" of '{w.Kind}'; it should be clear, dust, fog, rain or wind.");
+        var wind = w.Wind switch
+        {
+            null => (0f, 0f),
+            [var x, var y] => (x, y),
+            _ => throw new MapFormatException($"Map '{mapId}' weather[{i}] needs a \"wind\" of [x, y] in pixels a second."),
+        };
+        return new MapWeather(w.Flag, w.Until, new Weather(kind, wind.Item1, wind.Item2));
+    }
+
     static MapEntity Entity(EntityFile e, string mapId)
     {
         var id = Required(e.Id, $"entities[].id in '{mapId}'");
@@ -292,12 +324,20 @@ public sealed class MapLayout
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can't give items; only chests can.");
         if (e.Shop is not null && kind != EntityKind.Npc)
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can't keep a shop; only NPCs can.");
+        if ((e.Swing is null) != (e.SwingWith is null))
+            throw new MapFormatException($"Map '{mapId}' entity '{id}' needs both a \"swing\" landing and who \"swingWith\", or neither.");
+        if (e.Swing is not null && kind != EntityKind.Thing)
+            throw new MapFormatException($"Map '{mapId}' entity '{id}' can't be swung from; only things (a post) can.");
         var when = (e.When ?? []).Select((w, i) => new DialogueBranch(
             Required(w.Flag, $"when[{i}].flag of entity '{id}' in '{mapId}'"),
             Required(w.Dialogue, $"when[{i}].dialogue of entity '{id}' in '{mapId}'"), w.Sets)).ToList();
         return new MapEntity(kind, id, Point(e.At, $"entity '{id}'", mapId),
             Required(e.Dialogue, $"dialogue of entity '{id}' in '{mapId}'"), e.Repeat, e.Look, e.Joins, e.AfterJoin,
-            when.Count > 0 ? when : null, e.HiddenIf, e.Scale ?? 1, e.Gives, e.Shop, e.Sets, e.JoinsAfter, e.ShowIf, e.Heals ?? 0);
+            when.Count > 0 ? when : null, e.HiddenIf, e.Scale ?? 1, e.Gives, e.Shop, e.Sets, e.JoinsAfter, e.ShowIf, e.Heals ?? 0)
+        {
+            Swing = e.Swing is null ? null : Point(e.Swing, $"entity '{id}' swing", mapId),
+            SwingWith = e.SwingWith,
+        };
     }
 
     static EnemySpawn Enemy(EnemyFile e, string mapId)
@@ -350,7 +390,9 @@ public sealed class MapLayout
 
     sealed record MapFile(string? Id, string? Name, List<string>? Rows, Dictionary<string, int[]>? Spawns,
         List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies, string? Ambient, List<SceneFile>? Scenes,
-        List<LightingFile>? Lighting, List<ChangeFile>? Changes);
+        List<LightingFile>? Lighting, List<ChangeFile>? Changes, List<WeatherFile>? Weather);
+
+    sealed record WeatherFile(string? Kind, string? Flag, string? Until, float[]? Wind);
 
     sealed record ChangeFile(string? Flag, int[]? At, List<string>? Rows);
 
@@ -364,7 +406,7 @@ public sealed class MapLayout
 
     sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look, string? Joins, string? AfterJoin,
         List<BranchFile>? When, string? HiddenIf, float? Scale, string? Gives, string? Shop, string? Sets,
-        string? JoinsAfter, string? ShowIf, int? Heals);
+        string? JoinsAfter, string? ShowIf, int? Heals, int[]? Swing, string? SwingWith);
 
     sealed record ExitFile(int[]? At, int[]? Size, string? To, string? Spawn);
 }

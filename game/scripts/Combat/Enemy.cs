@@ -43,6 +43,7 @@ public partial class Enemy : Combatant
     public override int Attack => Def.Attack;
     public override int Defense => Def.Defense;
     public override bool IsDown => hp <= 0;
+    protected override bool ResistsPull => Def.Boss;
     protected override uint HurtLayer => PhysicsLayers.EnemyHurt;
     protected override uint TargetLayer => PhysicsLayers.PartyHurt;
     protected override Color DamageColor => DamageNumber.Dealt;
@@ -84,6 +85,8 @@ public partial class Enemy : Combatant
             return;
         }
 
+        // Fog and dust cut how far it sees.
+        brain.SightScale = GetParent()?.GetParent() is FieldMap field ? field.Weather.SightScale : 1;
         var target = Targets().Where(m => !m.IsDown && m.IsInsideTree()).MinBy(m => m.GlobalPosition.DistanceSquaredTo(GlobalPosition));
         var intent = brain.Think(new Senses(ToCore(GlobalPosition), ToCore(Home), target is null ? null : ToCore(target.GlobalPosition)), dt);
         // Only counts as after someone once it has noticed them.
@@ -132,9 +135,20 @@ public partial class Enemy : Combatant
 
     protected override void LoseHp(int amount) => hp = Math.Max(0, hp - amount);
 
+    /// <summary>Can't see the party for a while: it loses track of them and wanders off.</summary>
+    public void Blind(float seconds)
+    {
+        if (IsDown || seconds <= 0) return;
+        if (!brain.IsBlind) DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -34 * Def.Scale), "?", new Color("c8d0dc"));
+        brain.Blind(seconds);
+        Target = null;
+    }
+
     protected override void OnHit(Hit hit, int damage)
     {
-        brain.Hurt(HurtStun);
+        brain.Hurt(Math.Max(HurtStun, hit.Stuns));
+        if (hit.Stuns > HurtStun && hp > 0) DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -32 * Def.Scale), "TIED", new Color("e0c080"));
+        if (hit.Blinds > 0) Blind(hit.Blinds);
         if (hp > 0) return;
 
         brain.Down();

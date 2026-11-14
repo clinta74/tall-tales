@@ -213,5 +213,46 @@
   "frames": 1,
   "masked": false,
   "tops": false
+ },
+ "Dust": {
+  "row": 21,
+  "variants": 4,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Wheat": {
+  "row": 22,
+  "variants": 2,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Sand": {
+  "row": 23,
+  "variants": 4,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Chasm": {
+  "row": 24,
+  "variants": 1,
+  "frames": 1,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Chasm"
+  ]
+ },
+ "Mesa": {
+  "row": 25,
+  "variants": 3,
+  "frames": 1,
+  "masked": true,
+  "tops": true,
+  "edgeWhenNot": [
+   "Mesa"
+  ]
  }
 }

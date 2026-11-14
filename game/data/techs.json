@@ -89,6 +89,46 @@
     "windUp": 0.3, "active": 0.05, "recover": 0.3
   },
 
+  // Sluefoot Sue: the lasso. It pulls things in, ties them up, and (on a post) swings her over gaps.
+  "lasso": {
+    "name": "Lasso", "text": "Rope whatever's out ahead and haul it in close.",
+    "users": ["sue"], "cost": 6, "cooldown": 3,
+    "effect": "damage", "area": "front", "power": 8, "reach": 96, "width": 14, "pulls": true,
+    "windUp": 0.2, "active": 0.15, "recover": 0.3
+  },
+  "hogtie": {
+    "name": "Hogtie", "text": "Truss up whatever's in front so it can't move for a few seconds.",
+    "users": ["sue"], "cost": 9, "cooldown": 6,
+    "effect": "damage", "area": "front", "power": 12, "reach": 26, "width": 22, "stuns": 2.5,
+    "windUp": 0.3, "active": 0.12, "recover": 0.3
+  },
+
+  // The second flashback's party.
+  "tall_one": {
+    "name": "A Tall One", "text": "Ada tells one so tall it falls on them.",
+    "users": ["ada_west"], "cost": 8, "cooldown": 4,
+    "effect": "damage", "area": "front", "power": 18, "knockback": 300, "reach": 30, "width": 28,
+    "windUp": 0.3, "active": 0.12, "recover": 0.3
+  },
+  "smooth_talk": {
+    "name": "Smooth Talk", "text": "Silas talks everyone close back onto their feet. 40 HP.",
+    "users": ["silas_west"], "cost": 10, "cooldown": 7,
+    "effect": "heal", "area": "around", "power": 40, "reach": 56,
+    "windUp": 0.3, "active": 0.05, "recover": 0.3
+  },
+  "fold_fog": {
+    "name": "Fold of Fog", "text": "Ada shakes out a pocketful of fog. Nothing close can see you for a while.",
+    "users": ["ada_west"], "cost": 10, "cooldown": 8,
+    "effect": "damage", "area": "around", "power": 4, "reach": 64, "blinds": 4,
+    "windUp": 0.3, "active": 0.1, "recover": 0.3
+  },
+  "hard_sell": {
+    "name": "Hard Sell", "text": "Silas talks at it until it falls over.",
+    "users": ["silas_west"], "cost": 9, "cooldown": 5,
+    "effect": "damage", "area": "front", "power": 16, "knockback": 200, "reach": 30, "width": 24, "stuns": 1.5,
+    "windUp": 0.35, "active": 0.12, "recover": 0.3
+  },
+
   // Combo techs.
   "crosscut": {
     "name": "Crosscut Saw", "text": "{lead} and Pete work a two-man saw between them, cutting through everything in the line.",
@@ -113,6 +153,24 @@
     "users": ["pete", "mike"], "cost": 12, "cooldown": 7,
     "effect": "damage", "area": "between", "power": 24, "knockback": 120, "width": 18, "partnerRange": 96,
     "windUp": 0.3, "active": 0.3, "recover": 0.35
+  },
+  "fog_bank": {
+    "name": "Fog Bank", "text": "Febold's trick: shake out a bank of fog. Everything close loses sight of the party.",
+    "users": ["lead"], "cost": 12, "cooldown": 9,
+    "effect": "damage", "area": "around", "power": 5, "reach": 72, "blinds": 5,
+    "windUp": 0.3, "active": 0.1, "recover": 0.3
+  },
+  "rattler_whip": {
+    "name": "Rattler Whip", "text": "Pecos Bill's way with a rope: crack it like a rattlesnake down the line.",
+    "users": ["sue"], "cost": 11, "cooldown": 5,
+    "effect": "damage", "area": "front", "power": 22, "knockback": 240, "reach": 60, "width": 18,
+    "windUp": 0.25, "active": 0.15, "recover": 0.35
+  },
+  "rope_and_hammer": {
+    "name": "Rope and Hammer", "text": "Sue ropes everything between her and Polly Ann, and Polly swings.",
+    "users": ["sue", "polly"], "cost": 12, "cooldown": 7,
+    "effect": "damage", "area": "between", "power": 26, "knockback": 160, "width": 18, "partnerRange": 100, "stuns": 1.5, "breaks": 3,
+    "windUp": 0.35, "active": 0.3, "recover": 0.35
   },
   "rail_line": {
     "name": "Lay the Line", "text": "{lead} sets the spikes and Polly drives them home, cracking everything along the line between them.",

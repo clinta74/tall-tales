@@ -36,6 +36,15 @@ public sealed record TechDef(
     /// <summary>Seconds the armour of anything it hits stays cracked (see <see cref="Combat.Damage.Cracked"/>); 0 for none.</summary>
     public float Breaks { get; init; }
 
+    /// <summary>Hauls whatever it hits in to the user instead of knocking it away (Sue's lasso).</summary>
+    public bool Pulls { get; init; }
+
+    /// <summary>Seconds whatever it hits is held off its feet, if longer than a hit usually stuns; 0 for the usual.</summary>
+    public float Stuns { get; init; }
+
+    /// <summary>Seconds whatever it hits can't see the party (fog in its eyes); 0 for none.</summary>
+    public float Blinds { get; init; }
+
     public float Duration => WindUp + Active + Recover;
 
     /// <summary>Whether it's one the character uses, alone or as part of a combo.</summary>
@@ -121,7 +130,11 @@ public sealed class TechBook
             Number("windUp"), Number("active"), Number("recover"), Number("lunge", 0), Number("partnerRange", 0))
         {
             Breaks = Number("breaks", 0),
+            Pulls = e.TryGetProperty("pulls", out var pulls) && pulls.ValueKind == JsonValueKind.True,
+            Stuns = Number("stuns", 0),
+            Blinds = Number("blinds", 0),
         };
+        if (tech.Pulls && tech.Effect != TechEffect.Damage) Fail<bool>("can only pull if it does damage");
 
         if (tech.IsCombo != (area == TechArea.Between)) Fail<bool>("must use the \"between\" area if and only if it's a combo");
         if (tech.IsCombo && tech.PartnerRange <= 0) Fail<bool>("is a combo and needs a \"partnerRange\"");

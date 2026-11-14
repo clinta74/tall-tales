@@ -52,6 +52,9 @@ public partial class FieldMap : Node2D
     /// <summary>How fast a current tile carries whoever's in it, in pixels per second.</summary>
     const float CurrentSpeed = 55;
 
+    /// <summary>The weather over the map now (see <see cref="MapLayout.WeatherFor"/>).</summary>
+    public Weather Weather { get; private set; } = Weather.Clear;
+
     TileMapLayer ground = null!;
     TileMapLayer objects = null!;
     List<Building> buildings = [];
@@ -81,6 +84,7 @@ public partial class FieldMap : Node2D
         }
         PaintTiles();
         appliedFlags = layout.Changes.Where(c => flags.Has(c.Flag)).Select(c => c.Flag).ToHashSet();
+        Weather = layout.WeatherFor(flags);
         ambient = new CanvasModulate { Name = "Ambient", Color = Light(flags) };
         AddChild(ambient);
 
@@ -108,12 +112,18 @@ public partial class FieldMap : Node2D
             }
     }
 
-    /// <summary>The push of the current under a spot on the map, if it's in one.</summary>
-    public Vector2 PushAt(Vector2 position)
+    /// <summary>
+    /// The push on a spot on the map: the current if it's in one, plus the wind on anyone
+    /// <paramref name="moving"/> (it speeds you along or holds you back, but doesn't blow anyone
+    /// standing still off the map). Nothing pushes while the party is held still (talking, say).
+    /// </summary>
+    public Vector2 PushAt(Vector2 position, bool moving)
     {
+        if (Controls.IsLocked) return Vector2.Zero;
+        var wind = moving ? new Vector2(Weather.WindX, Weather.WindY) : Vector2.Zero;
         var at = new GridPoint((int)Mathf.Floor(position.X / Tile), (int)Mathf.Floor(position.Y / Tile));
-        if (!Layout.InBounds(at) || TileKinds.Current(Layout.CellAt(at).Ground) is not var (dx, dy)) return Vector2.Zero;
-        return new Vector2(dx, dy) * CurrentSpeed;
+        if (!Layout.InBounds(at) || TileKinds.Current(Layout.CellAt(at).Ground) is not var (dx, dy)) return wind;
+        return new Vector2(dx, dy) * CurrentSpeed + wind;
     }
 
     Color Light(WorldFlags flags) => Layout.AmbientFor(flags) is { } colour ? new Color(colour) : Colors.White;
@@ -132,6 +142,7 @@ public partial class FieldMap : Node2D
             appliedFlags = due;
             PaintTiles();
         }
+        Weather = Layout.WeatherFor(flags);
         var light = Light(flags);
         if (!ambient.Color.IsEqualApprox(light)) ambient.CreateTween().TweenProperty(ambient, "color", light, 1.5);
         var here = entities.Where(IsInstanceValid).Select(e => e.Data).ToHashSet();

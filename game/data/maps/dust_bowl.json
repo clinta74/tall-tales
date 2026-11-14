@@ -1,0 +1,66 @@
+{
+  "id": "dust_bowl",
+  "name": "The Dust Bowl",
+  "rows": [
+    "ffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuf",
+    "uuuuuuuuuuuuuuuuuuwwwwwwwwuuuuuuuuuuuuRRRRRRRRRRuf",
+    "uuuuuuuuuuuuuuuuuuwwwwwwwwuuuuuuuuuuuuRRRRRRRRRRuf",
+    "uuuufffffffffuuuuuwwwwwwwwuuuuuuuuuuuuRRRRRRRRRRuf",
+    "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuWWWWWWWWWWuf",
+    "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuWWWWWWWWWWuf",
+    "uuuuuuuuuuuuuu,,,,,,,,,,,,,,,,,,uuuuuuWWWWWWWWWWuf",
+    "uuuuuuuuuuuuuu,,,,,,,,,,,,,,,,,,uuuuuuWWWWWDWWWWuf",
+    "uuuuuuuuuuuuuu,,uuuuuuuuuuuuuu,,uuuuuuuuuuu,uuuuuf",
+    "uuuuuuuuuuuuuu,,uuuuuuuuuuuuuu,,uuuuuuuuuuu,uuuuuf",
+    "uuuuuuuuuuuuuu,,uuuuuuuuuuuuuu,,,,,,,,,,,,,,uuuuuf",
+    "uuuuuuuuuuuuuu,,uuuuuuuuuuuuuu,,,,,,,,,,,,,,uuuuuf",
+    ",,,,,,,,,,,,,,,,uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuf",
+    ",,,,,,,,,,,,,,,,uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuf",
+    "uuuuuuuuuuuuuuuuuuuuuunnnnuuuuuuuuuuuuuuuuuuuuuuuf",
+    "uuuuwwwwwwwwwuuuuuuuuunnnnuuuuuuuuuuuuuuuuuuuuuuuf",
+    "uuuuwwwwwwwwwuuuuuuuuunqnnnnnqnuuuuuuuuuuuuuuuuuuf",
+    "uuuuwwwwwwwwwuuuuuuuuunnnnnqnnnuuuuuuuuuuuuuuuuuuf",
+    "uuuuwwwwwwwwwuuuuuuuuunnnnnnnnnuuuuuffffffffffuuuf",
+    "uuuuuuuuuuuuuuuuuuuuuunnnnuuuuuuuuuuuuuuuuuuuuuuuf",
+    "uuuufffffffffuuuuuuuuunnnnuuuuuuuuuuwwwwwwwwwuuuuf",
+    "uuuuuuuuuuuuuuuuuuuuuunnnnuuuuuuuuuuwwwwwwwwwuuuuf",
+    "uuuuuuuuuuuuuuuuuuuuuunnqnuuuuuuuuuuwwwwwwwwwuuuuf",
+    "uuuuuuuuuuuuuuuuuuuuuunnnnuuuuuuuuuuwwwwwwwwwuuuuf",
+    "uuuuuuuuuuuuuuuuuuuuuuqnnnuuuuuuuuuuuuuuuuuuuuuuuf",
+    "uuuuuuuuuuuuuuuuuuuuuunnnnuuuuuuuuuuuuuuuuuuuuuuuf",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffffffffffffffffffffffffffffffff"
+  ],
+  "spawns": {"from_station": [1, 14], "from_press": [43, 12]},
+  "weather": [
+    {"kind": "dust", "wind": [18, 0], "until": "fog_loosed"},
+    {"kind": "fog", "flag": "fog_loosed", "until": "defeated:printed_storm"},
+    {"kind": "rain", "flag": "defeated:printed_storm", "until": "febold_blessing"}
+  ],
+  "scenes": [
+    {"dialogue": "arrive_bowl", "flag": "seen:dust_bowl"}
+  ],
+  "entities": [
+    {"kind": "thing", "id": "almanac_post_1", "at": [17, 11], "look": "almanac_post", "dialogue": "almanac_post", "when": [{"flag": "defeated:printed_storm", "dialogue": "almanac_post_after"}]},
+    {"kind": "thing", "id": "almanac_post_2", "at": [33, 15], "look": "almanac_post", "dialogue": "almanac_post", "when": [{"flag": "defeated:printed_storm", "dialogue": "almanac_post_after"}]},
+    {"kind": "thing", "id": "buried_wagon", "at": [7, 9], "look": "crate", "dialogue": "buried_wagon"},
+    {"kind": "thing", "id": "skull_bowl", "at": [27, 23], "look": "cow_skull", "dialogue": "cow_skull"},
+    {"kind": "chest", "id": "chest_bowl", "at": [40, 24], "dialogue": "chest_bowl", "repeat": "chest_empty", "gives": "slicker"},
+    {"kind": "sign", "id": "sign_bowl", "at": [3, 12], "dialogue": "sign_bowl"}
+  ],
+  "exits": [
+    {"at": [0, 14], "size": [1, 2], "to": "sod_house_station", "spawn": "from_bowl"},
+    {"at": [43, 10], "size": [1, 1], "to": "almanac_press", "spawn": "door"}
+  ],
+  "enemies": [
+    {"kind": "hoop_snake", "at": [9, 11]},
+    {"kind": "dust_devil", "at": [20, 13]},
+    {"kind": "hoop_snake", "at": [26, 6]},
+    {"kind": "dust_devil", "at": [35, 17]},
+    {"kind": "rustler", "at": [38, 12]},
+    {"kind": "rustler", "at": [44, 15]},
+    {"kind": "dust_devil", "at": [10, 24]}
+  ]
+}

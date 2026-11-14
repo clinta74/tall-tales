@@ -509,8 +509,9 @@ def objects_atlas():
         "Stove": dict(variants=[stove()]),
         "Chair": dict(variants=[chair()]),
     }
-    from . import act3
+    from . import act3, act4
     kinds.update(act3.objects())
+    kinds.update(act4.objects())
     columns = 16
     placed, manifest = [], {}
     x = y = shelf = 0
@@ -544,8 +545,9 @@ def props_sheet():
     """
     fixed = [("sign", sign()), ("chest", chest(False)), ("chest_open", chest(True)), ("campfire", campfire()),
              ("boulders", boulders())]
-    from . import act3
-    extra = [(name, globals()[name]()) for name in PROPS] + [(name, getattr(act3, name)()) for name in act3.PROPS]
+    from . import act3, act4
+    extra = ([(name, globals()[name]()) for name in PROPS] + [(name, getattr(act3, name)()) for name in act3.PROPS]
+             + [(name, getattr(act4, name)()) for name in act4.PROPS])
     width = 256
     placed, manifest = [], {}
     x = 0

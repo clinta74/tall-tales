@@ -1,0 +1,243 @@
+{
+  // Act IV: the Great Plains and Pecos country.
+  "arrive_station": [
+    "The Great Plains. The sky is enormous, and every inch of it is brown.",
+    "The wind hasn't stopped since you got off the stage. It doesn't sound like it means to.",
+    { "speaker": "Cordwood Pete", "text": "Dust in my teeth. Dust in my beard. I think there's dust in my axe." },
+    { "speaker": "Polly Ann", "text": "Look at the weathervane. It's nailed in place, pointing east." }
+  ],
+  "sign_station": [
+    "SOD HOUSE STATION. POP. 31. RAINFALL: SEE ALMANAC."
+  ],
+  "febold_intro": [
+    { "speaker": "Febold Feboldson", "text": "Ja, ja, come in out of it. Not that in is much better. Febold Feboldson." },
+    { "speaker": "Febold Feboldson", "text": "I make the weather here. Made. Rain when the wheat wants it, snow at Christmas, fog for courting. A little of everything, so nobody gets bored." },
+    { "speaker": "Febold Feboldson", "text": "Then Silas Quill sets up a press in the Dust Bowl and prints an almanac. Quill's Authentic Almanac. Every day for a year, it says DUST." },
+    { "speaker": "Febold Feboldson", "text": "And the weather reads it, and does what it's told. You can't argue with print. I tried. I lost my voice." },
+    { "speaker": "{lead}", "text": "My gran's notebook says you taught her to fold a fog." },
+    { "speaker": "Febold Feboldson", "text": "...Ada? Little Ada with the lantern? Ja. I taught her. She folded my best one, from the summer of the big fog, and walked off with it." },
+    { "speaker": "Febold Feboldson", "text": "Fifty years I've been missing that fog." },
+    "There's a pocket inside the back cover of Gran's notebook. You've never looked in it.",
+    "Something's folded in there, small as a handkerchief. It's grey, and damp, and cold to the touch.",
+    { "speaker": "Febold Feboldson", "text": "That's it. That's my fog!" },
+    { "speaker": "Febold Feboldson", "text": "And it's older than that almanac, so it's not in it. Nobody printed it. It can go wherever it likes." },
+    "Febold takes the fog out on the step, shakes it out by the corners like a tablecloth, and lets the wind have it.",
+    "It rolls away east over the Dust Bowl, thick and white and quiet.",
+    { "speaker": "Febold Feboldson", "text": "There. Now nobody at that press sees you coming. Go east, through the Dust Bowl, and stop that press." }
+  ],
+  "febold_waiting": [
+    { "speaker": "Febold Feboldson", "text": "The press is east, through the Dust Bowl. While the fog holds, Quill's men can't see past their own noses." }
+  ],
+  "febold_blessing": [
+    "It's raining at Sod House Station. Everybody in town is standing out in it with their mouths open.",
+    { "speaker": "Febold Feboldson", "text": "Rain! Rain nobody printed! I didn't even ask for it. It just came, because it wanted to." },
+    { "speaker": "Febold Feboldson", "text": "That's how weather ought to be. Like a story. It changes its mind." },
+    { "speaker": "Febold Feboldson", "text": "Ada came through, you know. A month back. She said Silas had gone on to Pecos country to catch a cyclone, and she was going to stop him or die laughing." },
+    { "speaker": "Febold Feboldson", "text": "Here. When things crowd you, shake out a fog bank and let them look for you a while." },
+    { "speaker": "Febold Feboldson", "text": "And when you're in a real fix, call on me. I'll bring you whatever weather the fight wants." }
+  ],
+  "febold_after": [
+    { "speaker": "Febold Feboldson", "text": "Fill your legend gauge and call. I'll bring lightning. Maybe a little hail, for fun." }
+  ],
+  "olga_hello": [
+    { "speaker": "Olga", "text": "A year of dust. I sweep the house in the morning and by supper I could plant potatoes on the table." },
+    { "speaker": "Olga", "text": "The almanac man says it's authentic. It's authentic all right. It's authentically in my bread." }
+  ],
+  "olga_after": [
+    { "speaker": "Olga", "text": "Rain! I put every bucket I own out in the yard. Then I put out the soup pot. Then I danced." }
+  ],
+  "station_store": [
+    { "speaker": "Clerk", "text": "Jerky, slickers, a lucky horseshoe. Can't sell you any weather, though. Quill's got the rights." }
+  ],
+  "windmill": [
+    "A windmill, spinning flat out in the dust wind. The pump under it brings up nothing but a dry cough."
+  ],
+  "weathervane": [
+    "The weathervane on Febold's roof is nailed in place, pointing east, the way the almanac says the wind blows."
+  ],
+  "weathervane_after": [
+    "Somebody has pulled the nails out of the weathervane. It swings about happily, as if it can't decide."
+  ],
+  "poster_almanac": [
+    "QUILL'S AUTHENTIC ALMANAC. THE ONE TRUE WEATHER, PRINTED A YEAR AHEAD. NO MORE SURPRISES!",
+    "Under it, in small print: Tomorrow: dust. The day after: dust."
+  ],
+  "poster_almanac_again": [
+    "QUILL'S AUTHENTIC ALMANAC. Somebody has written CHANCE OF FEBOLD across it in chalk."
+  ],
+  "arrive_bowl": [
+    "The Dust Bowl. Fences stick up out of drifts of dust like the ribs of something buried.",
+    { "speaker": "Mike Fink", "text": "Wind's at our backs, anyhow. Like poling downstream." },
+    { "speaker": "Polly Ann", "text": "Something's moving out there. Something round." }
+  ],
+  "sign_bowl": [
+    "THE DUST BOWL. WAS: THE WHEAT BOWL. QUILL'S ALMANAC PRESS, EAST."
+  ],
+  "almanac_post": [
+    "A post with a page of the almanac nailed to it, so the weather can read it.",
+    "TODAY: DUST. WIND FROM THE WEST. AUTHENTIC.",
+    { "speaker": "Cordwood Pete", "text": "Weather can't read." },
+    { "speaker": "{lead}", "text": "Then why's it doing what it says?" }
+  ],
+  "almanac_post_after": [
+    "The almanac page has gone soggy in the rain. You can't read a word of it, and neither can the weather."
+  ],
+  "buried_wagon": [
+    "A wagon, buried up to its seat in dust. Painted on the side, under the drift: OLGA AND SVEN, MARRIED 1847."
+  ],
+  "cow_skull": [
+    "A cow's skull, bleached white. It looks like it's seen things."
+  ],
+  "chest_bowl": [
+    "In a box under the drift, wrapped in oilcloth: a Rain Slicker! Somebody was hoping."
+  ],
+  "arrive_press": [
+    "Inside, it's raining. On the presses, on the paper, on you.",
+    "Above the biggest press, the storm the almanac's been printing hangs in the rafters, stuck there, thundering in short, authentic bursts.",
+    { "speaker": "Polly Ann", "text": "He printed a storm, and it's raining indoors. That man ought to be stopped on principle." }
+  ],
+  "press_machine": [
+    "A printing press, thumping away by itself. Every sheet that comes off it says the same thing: DUST."
+  ],
+  "paper_stack": [
+    "A stack of almanacs as tall as Pete, every one identical. The ink's still wet."
+  ],
+  "proofs_desk": [
+    "Quill's proofs, marked up in red. Next year's almanac: DUST, JANUARY TO DECEMBER.",
+    "In the margin, in his hand: Weather that keeps changing is weather nobody can sell. Fix it in place.",
+    "In the margin under that, in a different, much angrier hand: SILAS. — A."
+  ],
+  "printed_storm_beaten": [
+    "The storm tears loose from the press with a crack like a sheet of tin.",
+    "Pages go everywhere: thousands of them, and as they fly they change. RAIN. SNOW. FOG. A LITTLE OF EVERYTHING. WHO KNOWS?",
+    "The roof's rattling. Outside, for the first time in a year, it's raining on the plains."
+  ],
+  "arrive_rio": [
+    "Pecos country. Red rock, prickly pear, and the Rio Grande running brown and quick along the camp.",
+    "North, over the mesas, a dark funnel stands up into the sky and doesn't move. It's held there, somehow.",
+    { "speaker": "Cordwood Pete", "text": "Is that... a cyclone?" },
+    { "speaker": "Mike Fink", "text": "It's standing still. Cyclones don't stand still." }
+  ],
+  "sign_rio": [
+    "RIO GRANDE CAMP. THE MESAS, NORTH. CYCLONE CORRAL, NORTH OF THAT. KEEP OUT. (BY ORDER OF Q.A.A.)"
+  ],
+  "sue_intro": [
+    { "speaker": "Sluefoot Sue", "text": "Hold it right there. You're not Quill's. Quill's men don't look that worried." },
+    { "speaker": "Sluefoot Sue", "text": "Sluefoot Sue. You'll have heard of me. Rode a catfish down the Rio Grande. That's him in the river, the big fella. Don't feed him." },
+    { "speaker": "{lead}", "text": "I'm Ada's grandkid. Gran's notebook says she rode with you." },
+    { "speaker": "Sluefoot Sue", "text": "Ada? Ada held on round my middle and screamed from El Paso to the Gulf. Best day of her life, she said. Then she asked to go again." },
+    { "speaker": "Sluefoot Sue", "text": "She came through two weeks back. Lit out north after Quill." },
+    { "speaker": "Sluefoot Sue", "text": "Quill's wranglers lassoed a whole cyclone and penned it in a steel corral up past the mesas, for the finale of his show. And my Bill's up there holding it back by himself, so it won't tear loose and flatten the camp." },
+    { "speaker": "Sluefoot Sue", "text": "Three days he's been holding on. He won't let go, and he won't come home for supper. So I'm going up there." },
+    { "speaker": "Sluefoot Sue", "text": "You coming? There's drops between the mesas you can't walk. Lucky for you I've got a rope." }
+  ],
+  "sue_joined": [
+    { "speaker": "Sluefoot Sue", "text": "Here's how I work. My lasso hauls anything out there right up to me, so your friends can pound on it." },
+    { "speaker": "Sluefoot Sue", "text": "And a hogtie keeps it still a good long while." },
+    { "speaker": "Sluefoot Sue", "text": "When we come to a drop, find a post on the edge and give it a tug. I'll get a loop on the far side and swing us over. All of us, if you hang on tight." },
+    "(If the party's full, Sue waits in reserve. You can still swing from posts while she's in reserve, and you can swap her in from the pause menu.)"
+  ],
+  "dusty_hello": [
+    { "speaker": "Dusty", "text": "Chuck's on! Beans, jerky, sarsaparilla. And a good reata, if you've got the money and the arms for it." }
+  ],
+  "chuckwagon": [
+    "The chuckwagon: pots, pans, a coffee grinder bolted to the side, and a sign: NO SINGING AT THE COOK."
+  ],
+  "catfish": [
+    "A catfish the size of a rowboat lies in the shallows with its mouth open. It looks at you with one wise, muddy eye.",
+    { "speaker": "Sluefoot Sue", "text": "That's Whiskers. Don't let him fool you, he's a show-off." }
+  ],
+  "longhorn": [
+    "A longhorn steer, chewing, with horns wider than a door. It doesn't care about you at all."
+  ],
+  "poster_cyclone": [
+    "QUILL'S AUTHENTIC AMERICANA PRESENTS THE GRAND FINALE: A REAL CYCLONE, CORRALLED! SEE IT SPIN! NIGHTLY!"
+  ],
+  "poster_cyclone_again": [
+    "THE CORRALLED CYCLONE. Somebody has added a drawing of a cowboy hanging on to it by his fingernails."
+  ],
+  "bill_story": [
+    { "speaker": "Pecos Bill", "text": "Sit down, sit down. Coffee? It's mostly coffee." },
+    { "speaker": "Pecos Bill", "text": "You want to know about your gran. Ada steered my cyclone once, did she tell you? Steered it right into a church steeple in Amarillo. I've still got the scar." },
+    { "speaker": "Pecos Bill", "text": "But you want the other story. The one about her and Silas. I was there for that one." },
+    { "speaker": "Pecos Bill", "text": "It was right out here, on the plains, fifty years back. A night just like this..." }
+  ],
+  "bill_after": [
+    { "speaker": "Pecos Bill", "text": "She went west. He went east. They both said they were saving the stories." },
+    { "speaker": "Pecos Bill", "text": "Only one of them was right, and I think you know which." },
+    { "speaker": "Pecos Bill", "text": "Fill your gauge and call me. I'll bring a cyclone, and this time I'll do the steering." }
+  ],
+  "back_from_press": [
+    "The fire's burned down to coals. Pecos Bill is looking at it as if it might say something.",
+    { "speaker": "Sluefoot Sue", "text": "Well. That's the first time I ever heard Bill tell a story without making it bigger." },
+    { "speaker": "Pecos Bill", "text": "Didn't need to." },
+    { "speaker": "{lead}", "text": "Quill's still out there. With his press, and a whole show full of stories nailed down." },
+    { "speaker": "Sluefoot Sue", "text": "Then we'd better go and pry them up." }
+  ],
+  "arrive_mesas": [
+    "The Mesas. Red rock stands up all round like giant tables, and the ground between them just stops in places.",
+    "The wind blows north, toward the cyclone, hard enough to lean on."
+  ],
+  "sign_mesas": [
+    "SPLIT ROCK MESAS. MIND THE DROPS. NO ROPE, NO CROSSING."
+  ],
+  "post_no_rope": [
+    "A cedar post driven deep into the rock at the edge of the drop, worn smooth by ropes.",
+    "With a lasso, you could get a loop on the post across the way and swing over. You haven't got a lasso."
+  ],
+  "chest_mesas": [
+    "Wedged in the rock on the ledge: a Rawhide Reata! Somebody swung over here to hide it and never came back for it."
+  ],
+  "arrive_corral": [
+    "The Cyclone Corral. Steel fence, steel posts, and chains as thick as your arm run in to a cyclone that fills the sky.",
+    "It's pulling at the chains like a dog on a leash. Every time it does, the ground shakes.",
+    "Off to one side a cowboy is dug in up to his ankles, hanging on to a rope that runs up into the funnel."
+  ],
+  "bill_holding": [
+    { "speaker": "Pecos Bill", "text": "Can't talk! Busy! Holding a cyclone!" },
+    { "speaker": "Sluefoot Sue", "text": "Bill! I brought help!" },
+    { "speaker": "Pecos Bill", "text": "Sue! Don't hurt it! It's not the cyclone's fault! Bust the corral, and I'll take her from there!" },
+    { "speaker": "Pecos Bill", "text": "Pecos Bill, pleased to meet you, I'd shake your hand but I'm using both!" }
+  ],
+  "chain_anchor": [
+    "A steel anchor sunk in concrete, with a chain running from it up into the storm. It's stamped Q.A.A. MARVEL WORKS."
+  ],
+  "cyclone_beaten": [
+    "The last chain snaps with a sound like the end of the world.",
+    "The cyclone shakes itself like a dog out of a river, all the way up into the sky. Then it goes off over the mesas, free, kicking up dust for the joy of it.",
+    { "speaker": "Pecos Bill", "text": "Yee-HAW! Look at her go!" }
+  ],
+  "bill_thanks": [
+    { "speaker": "Pecos Bill", "text": "Whoo! Three days. My arms feel like wet rope." },
+    { "speaker": "Sluefoot Sue", "text": "You could have let go, you big lummox." },
+    { "speaker": "Pecos Bill", "text": "And let it flatten the camp? Not with you in it." },
+    { "speaker": "Pecos Bill", "text": "You're Ada's kin. I can tell. She'd have come at that corral the same way, all elbows." },
+    { "speaker": "Pecos Bill", "text": "Quill's long gone east, to his Marvel Works in Steel Valley. He was hoping that cyclone'd blow every other story off the map." },
+    { "speaker": "Pecos Bill", "text": "Sue, go with them. I can tell you want to. And take my rattlesnake trick along." },
+    { "speaker": "Pecos Bill", "text": "Come back to camp, the lot of you. I'll tell you about Ada and Silas, and the night they split. I owe you that much." },
+    "Pecos Bill whistles. Something that might be a horse comes over the mesa in a cloud of dust, and he's gone."
+  ],
+  "press_long_ago_start": [
+    "The plains, fifty years ago, at night. A wagon with a printing press roped down in the back.",
+    { "speaker": "Tess", "text": "This is how Pecos Bill told it. I've told it a few times since, but I've tried to keep it how he said it." },
+    { "speaker": "Silas", "text": "Ada! Hoop snakes, rolling straight for the wagon!" },
+    { "speaker": "Ada", "text": "Then mind the press, since you love it so much. I'll mind the snakes." },
+    "(You're Ada again, grown now, with Silas beside you. See off what's after the wagon, then go to it.)"
+  ],
+  "press_fire": [
+    "A small fire. Two coffee cups, both cold. Nobody's been sitting by it."
+  ],
+  "the_parting": [
+    { "speaker": "Silas", "text": "Look at her, Ada. The latest thing from Philadelphia. Every story we've ever heard, set in iron type. Fixed. Safe." },
+    { "speaker": "Ada", "text": "You spent every cent we had on it." },
+    { "speaker": "Silas", "text": "Every story we've heard is going! Half the old men in Ohio are dead, and nobody tells the jackalope one like they used to. If we don't write them down, they're lost." },
+    { "speaker": "Ada", "text": "So write them down. But you don't want to write them down, Silas. You want to write them down once, the right way, and never let anybody tell them any other way." },
+    { "speaker": "Silas", "text": "Because they keep changing! The ox is blue, the ox is white. A story you can't sell is a story wasted, and a story that won't keep still can't be sold." },
+    { "speaker": "Ada", "text": "A story you can't own isn't lost, Silas. It's loose." },
+    "For a long moment nobody says anything. Somewhere out on the plains, a coyote tries a song and gets the words wrong.",
+    { "speaker": "Silas", "text": "I'm going east. I'll print them right. One day you'll thank me." },
+    { "speaker": "Ada", "text": "I'm going west. I'll tell them wrong. One day you'll laugh." },
+    "He drives off in the dark with the press. She watches until she can't hear the wheels. Then she sits down by the fire, alone, and tells herself a story.",
+    "It's a different one every time."
+  ]
+}

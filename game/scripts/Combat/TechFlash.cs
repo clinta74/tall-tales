@@ -5,7 +5,7 @@ namespace TallTales.Game;
 /// <summary>The look of a tech going off: a ring for things that hit all round, a saw between two combo partners.</summary>
 public partial class TechFlash : Node2D
 {
-    public enum Kind { Ring, HealRing, Saw }
+    public enum Kind { Ring, HealRing, Saw, Rope }
 
     Kind kind;
     float radius;
@@ -19,6 +19,10 @@ public partial class TechFlash : Node2D
     /// <summary>A saw blade working back and forth between two spots.</summary>
     public static void Saw(Node parent, Vector2 from, Vector2 to, double seconds) =>
         Spawn(parent, from, Kind.Saw, 0, to - from, seconds);
+
+    /// <summary>A lasso thrown from one spot out to another, and hauled back.</summary>
+    public static void Rope(Node parent, Vector2 from, Vector2 to, double seconds) =>
+        Spawn(parent, from, Kind.Rope, 0, to - from, seconds);
 
     static void Spawn(Node parent, Vector2 at, Kind kind, float radius, Vector2 to, double seconds)
     {
@@ -53,6 +57,17 @@ public partial class TechFlash : Node2D
                     DrawRect(new Rect2(p - Vector2.One, new Vector2(2, 2)), new Color(0.75f, 1, 0.75f, fade));
                 }
                 break;
+            case Kind.Rope:
+            {
+                // Out to its full length in the first half, back in the second.
+                var reach = t < 0.5f ? t * 2 : 2 - t * 2;
+                var end = to * reach;
+                var rope = new Color("6a4422");
+                var sag = new Vector2(0, 4 * Mathf.Sin(reach * Mathf.Pi));
+                DrawPolyline([Vector2.Zero, end / 2 + sag, end], rope, 2);
+                DrawArc(end, 5, 0, Mathf.Tau, 12, rope, 2);
+                break;
+            }
             case Kind.Saw:
                 // A toothed blade between the two, its teeth running back and forth.
                 var a2 = new Vector2(0, -8);

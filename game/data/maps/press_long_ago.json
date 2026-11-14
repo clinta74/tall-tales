@@ -1,0 +1,43 @@
+{
+  "id": "press_long_ago",
+  "name": "The Plains, Long Ago",
+  "ambient": "#6a6a98",
+  "rows": [
+    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+    "wwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuwwwwwwwwuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuwwwwwwwwuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuwwwwwwwwuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuwwwwwwwwuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuuuuuuuuuuuuuuuuuuuwwwwwwwuuuww",
+    "ww,,,,,,,,,,,,,,,,,,,,,,,,wwwuuuww",
+    "ww,,,,,,,,,,,,,,,,,,,,,,,,wwwuuuww",
+    "wwuuuuuuuuuuuuuuuuuuuuwwwwwwwuuuww",
+    "wwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuww",
+    "wwuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuww",
+    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+    "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawns": {"start": [5, 16]},
+  "scenes": [
+    {"dialogue": "press_long_ago_start", "flag": "seen:press_long_ago"}
+  ],
+  "entities": [
+    {"kind": "thing", "id": "long_ago_campfire", "at": [24, 9], "look": "campfire", "dialogue": "press_fire"},
+    {"kind": "thing", "id": "press_wagon", "at": [27, 8], "look": "press_wagon", "dialogue": "the_parting", "sets": "flashback_press_done"}
+  ],
+  "exits": [],
+  "enemies": [
+    {"kind": "hoop_snake", "at": [14, 11]},
+    {"kind": "dust_devil", "at": [19, 18]},
+    {"kind": "hoop_snake", "at": [9, 10]}
+  ]
+}

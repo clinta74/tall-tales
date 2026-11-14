@@ -232,6 +232,11 @@ biggest story there is", a cyclone. Tess goes home to Hollis with a story of her
 
 **Joins:** Sluefoot Sue.
 
+*Built in Phase 12.* Gran's fog was in a pocket inside the notebook's back cover all along; Febold
+shakes it out over the Dust Bowl, and since it's older than the almanac, nobody printed it. The
+flashback finishes the line torn from the notebook: "...and I said a story you can't own isn't lost,
+Silas. It's loose."
+
 **The end of the act:** the second flashback, from Bill's memory. Young Ada and Silas split up over
 a printing press. He wants to save the stories by fixing them in place. She tells him a story you
 can't own isn't lost, it's loose.

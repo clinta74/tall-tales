@@ -61,6 +61,21 @@ LOOKS = {
                         waistcoat="#6a3a5a", build=(0.88, 0.86), weapon="book"),
     "quill": dict(skin="#e8c0a0", hair="#d8d4cc", shirt="#c83a3a", pants="#f0ece0", shoes="#2a1a10",
                   coat="#f4f0e6", hat=("top", "#f4f0e6"), moustache="#d8d4cc", build=(1.0, 1.06), weapon="cane"),
+    # Act IV.
+    "febold": dict(skin="#f0c8a0", hair="#e8d08a", shirt="#5a7ab0", pants="#3a4a6a", shoes="#2a1a10",
+                   hat=("brim", "#6a6050"), beard="#e8d08a", plaid="#3a4a7a", overalls="#4a5a3a", build=(1.06, 1.14),
+                   weapon="umbrella"),
+    "pecos_bill": dict(skin="#e0a070", hair="#8a5a2a", shirt="#c8a060", pants="#5a3a24", shoes="#4a2a14",
+                       hat=("ten", "#ece4d0"), scarf="#c83a2a", moustache="#8a5a2a", vest="#5a3a2a", build=(1.1, 1.08),
+                       weapon="lasso"),
+    "sue": dict(skin="#f0c49a", hair="#c8602a", shirt="#e8d4a8", pants="#7a4a8a", shoes="#4a2a14",
+                long_hair=True, skirt=True, hat=("ten", "#a86a3a"), scarf="#3a8a8a", vest="#8a5a3a", weapon="lasso"),
+    "cowhand": dict(skin="#c98b5a", hair="#3a2414", shirt="#8a9ac0", pants="#4a3a2a", shoes="#3a2010",
+                    hat=("ten", "#8a6a4a"), scarf="#d8a040", moustache="#3a2414", vest="#3a3a3a"),
+    "ada_west": dict(skin="#e8b88a", hair="#6b3e1f", shirt="#7a9ad0", pants="#5a5a7a", shoes="#3a2616",
+                     long_hair=True, skirt=True, hat=("brim", "#8a6a4a"), scarf="#c8483a", build=(0.96, 0.96), weapon="lantern"),
+    "silas_west": dict(skin="#f0c49a", hair="#2a2a2a", shirt="#e8e4dc", pants="#3a3a4a", shoes="#2a1a10",
+                       waistcoat="#6a3a5a", hat=("top", "#3a3a42"), build=(0.98, 1.02), weapon="book"),
     # Tess, grown old, telling the story.
     "old_tess": dict(skin="#f0c49a", hair="#d8d4cc", shirt="#5a6a8a", pants="#4a3a5a", shoes="#2a1a10",
                      skirt=True, bun=True, scarf="#8a4a6a", build=(0.96, 0.92), stoop=0.1),
@@ -280,6 +295,11 @@ def build(look):
     if "necklace" in look:
         for i, a in enumerate(np.linspace(-1.1, 1.1, 9)):
             s.ball((0.13 * math.sin(a), -0.13 * math.cos(a), 0.83 - 0.05 * math.cos(a)), 0.025, s.material(look["necklace"]), waist)
+    if "vest" in look:
+        # An open vest: two panels down the front and the back.
+        vest = s.material(look["vest"])
+        s.ball((0, 0.02, 0.66), (0.22, 0.16, 0.21), vest, waist)
+        s.box((0, -0.15, 0.66), (0.08, 0.04, 0.3), shirt, waist)
     if "satchel" in look:
         bag = s.material(look["satchel"])
         s.limb((-0.17, -0.1, 0.82), (0.2, -0.12, 0.5), 0.02, bag, waist)
@@ -367,6 +387,14 @@ def build(look):
         elif style == "derby":
             s.cylinder((0, 0, top), 0.3, 0.03, mat, neck, segments=24)
             s.ball((0, 0, top + 0.06), (0.21, 0.21, 0.17), mat, neck, segments=20)
+        elif style == "ten":
+            # A cowboy hat: a wide brim turned up at the sides, a tall creased crown.
+            s.cylinder((0, 0, top), 0.42, 0.03, mat, neck, segments=24)
+            for x in (-1, 1):
+                s.ball((0.36 * x, 0, top + 0.05), (0.07, 0.3, 0.05), mat, neck)
+            s.cylinder((0, 0, top + 0.12), 0.21, 0.24, mat, neck, radius_top=0.17, segments=20)
+            s.ball((0, 0, top + 0.25), (0.15, 0.17, 0.05), s.material("#2a1c14"), neck)  # the crease
+            s.cylinder((0, 0, top + 0.04), 0.22, 0.04, s.material("#3a2618"), neck, segments=20)
         elif style == "pot":
             # Johnny's cooking pot, worn for a hat, handle out the back.
             s.cylinder((0, 0, top + 0.05), 0.25, 0.2, mat, neck, segments=18)
@@ -413,6 +441,17 @@ def _weapon(kind, hand):
     elif kind == "cane":
         s.limb((x, -0.02, z), (x, -0.06, z - 0.45), 0.018, s.material("#1a1210"), hand)
         s.ball((x, -0.02, z + 0.02), 0.035, s.material("#e0b848"), hand)
+    elif kind == "lasso":
+        # A coiled rope in the fist, a loop of it trailing.
+        rope = s.material("#d0b480")
+        s.cylinder((x, -0.08, z), 0.13, 0.04, rope, hand, rotation=(math.pi / 2, 0, 0), segments=16)
+        s.cylinder((x, -0.08, z), 0.085, 0.045, s.material("#7a5a3a"), hand, rotation=(math.pi / 2, 0, 0), segments=16)
+        s.limb((x, -0.1, z - 0.12), (x + 0.02, -0.14, z - 0.32), 0.015, rope, hand)
+    elif kind == "umbrella":
+        # Febold's umbrella, furled: he likes to be ready for anything.
+        s.limb((x, -0.02, z + 0.05), (x, -0.06, z - 0.5), 0.015, s.material("#2a2a30"), hand)
+        s.cylinder((x, -0.05, z - 0.22), 0.06, 0.4, s.material("#2a3a5a"), hand, radius_top=0.02, segments=10)
+        s.ball((x, -0.02, z + 0.06), 0.03, s.material("#c8a040"), hand)
     elif kind == "hammer":
         s.limb((x, 0.05, z), (x, -0.5, z), 0.025, wood, hand)
         s.box((x, -0.5, z), (0.12, 0.12, 0.26), s.material("#4a4a52"), hand)

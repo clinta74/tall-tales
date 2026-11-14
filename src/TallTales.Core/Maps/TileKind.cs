@@ -50,6 +50,18 @@ public enum TileKind
     AppleTree,
     /// <summary>An apple tree Quill has grafted: grey, bound up, every apple the same.</summary>
     BlightTree,
+    /// <summary>Dry, cracked plains earth, blown bare.</summary>
+    Dust,
+    /// <summary>Standing wheat you can wade through.</summary>
+    Wheat,
+    /// <summary>Desert sand.</summary>
+    Sand,
+    /// <summary>A drop between the mesas: nobody walks it, but you can swing across on a rope.</summary>
+    Chasm,
+    /// <summary>The red rock of a mesa, piled up like a cliff.</summary>
+    Mesa,
+    /// <summary>A saguaro, standing on the sand.</summary>
+    Cactus,
 }
 
 /// <summary>The solid part of a tile in tile pixels, from (Left, Top) up to but not including (Right, Bottom).</summary>
@@ -68,7 +80,9 @@ public static class TileKinds
     /// </summary>
     public static TileBox? Blocker(TileKind kind) => kind switch
     {
-        TileKind.Water or TileKind.Wall or TileKind.Roof or TileKind.Door or TileKind.Cliff or TileKind.Void => Full,
+        TileKind.Water or TileKind.Wall or TileKind.Roof or TileKind.Door or TileKind.Cliff or TileKind.Void
+            or TileKind.Chasm or TileKind.Mesa => Full,
+        TileKind.Cactus => new(4, 8, 12, 16),
         TileKind.Bed => new(1, 2, 15, 16),
         TileKind.Shelf => new(0, 6, 16, 16),
         TileKind.Stove => new(2, 6, 14, 16),
@@ -100,5 +114,5 @@ public static class TileKinds
     /// </summary>
     public static bool IsObject(TileKind kind) => kind is TileKind.Tree or TileKind.AppleTree or TileKind.BlightTree or TileKind.Bush or TileKind.Stump
         or TileKind.Bed or TileKind.Shelf or TileKind.Stove or TileKind.Chair
-        or TileKind.Fence or TileKind.Rock;
+        or TileKind.Fence or TileKind.Rock or TileKind.Cactus;
 }

@@ -127,6 +127,13 @@
           "I ate an apple off Gran's tree and I was there: Ada at eleven, and Silas Quill, her best friend, telling stories by the fire in the orchard.",
           "He wanted to write them all down so nobody would forget one. She made him promise to tell them out loud too. I don't think he kept it."
         ]
+      },
+      {
+        "found": "flashback_press_done",
+        "truth": [
+          "Pecos Bill remembered the night they parted, out on the plains. Silas had bought a printing press with every cent they had, to set the stories down right, once and for all.",
+          "The torn line ends like this: \"...and I said a story you can't own isn't lost, Silas. It's loose.\" He went east with the press. She went on west without him."
+        ]
       }
     ],
     "shows": "has_notebook",
@@ -167,5 +174,42 @@
     ],
     "shows": "has_notebook",
     "found": "beat_mike_race"
+  },
+  {
+    "id": "fog",
+    "title": "How Febold Taught Me to Fold a Fog",
+    "gran": [
+      "Febold Feboldson taught me to fold a fog and keep it in my pocket, for days when I didn't want to be found."
+    ],
+    "truth": [
+      "She did. It was in the pocket inside the back cover of this notebook the whole time, folded small as a handkerchief, still damp.",
+      "Febold had been missing it for fifty years. He shook it out over the Dust Bowl and had to blow his nose."
+    ],
+    "shows": "has_notebook",
+    "found": "talked:sod_house_station/febold"
+  },
+  {
+    "id": "catfish",
+    "title": "Down the Rio Grande on a Catfish",
+    "gran": [
+      "Sluefoot Sue rode a catfish down the Rio Grande, and I held the reins."
+    ],
+    "truth": [
+      "There aren't any reins on a catfish. Gran held on to Sue. Sue says Gran screamed the whole way down, and then asked to go again."
+    ],
+    "shows": "has_notebook",
+    "found": "joined:sue"
+  },
+  {
+    "id": "cyclone",
+    "title": "The Day I Steered Pecos Bill's Cyclone",
+    "gran": [
+      "Pecos Bill gave me a ride on his cyclone, and I steered."
+    ],
+    "truth": [
+      "She did steer. Badly. Bill has a scar on his chin from a church steeple in Amarillo, and he shows it to everyone he meets."
+    ],
+    "shows": "has_notebook",
+    "found": "pecos_blessing"
   }
 ]

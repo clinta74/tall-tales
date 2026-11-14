@@ -75,6 +75,9 @@ The first command opens the editor, and `.\tales --` runs the game.
 - **Techs:** `game/data/techs.json` (cost, cooldown, area, effect, timings). Characters list the
   techs they know under `"techs"` in `characters.json`; a tech with two `"users"` is a combo.
   `"breaks"` (seconds) cracks the armour of whatever it hits: its defense counts half until it mends.
+  `"pulls": true` hauls what it hits in to the user (Sue's lasso; bosses are too big), `"stuns"`
+  (seconds) holds it still longer than a hit usually does, and `"blinds"` (seconds) leaves it
+  unable to see the party, so it loses track of them and wanders off.
 - **Quests:** `game/data/quests.json`. A quest starts on a flag and each stage is done by a flag;
   rewards can teach techs. Flags come from talking (`talked:map/id`), opening (`opened:map/id`),
   joining (`joined:id`), beating one-off enemies, and `"sets"` on conversations.
@@ -94,6 +97,15 @@ The first command opens the editor, and `.\tales --` runs the game.
   blight lifting off a field.
 - **Currents:** the tiles `A` `>` `v` `<` are shallow water you can wade, flowing north, east,
   south and west; anyone standing in them, party or enemy, is carried along.
+- **Weather:** a map's `"weather"` is a list of `{"kind", "flag", "until", "wind"}`, the first that
+  holds winning (no `"flag"` means from the start). `"dust"` (enemies see less, and the screen goes
+  brown), `"fog"` (enemies hardly see at all), `"rain"` (everyone moves slower) and `"wind"`; a
+  `"wind"` of `[x, y]` pixels a second speeds up or holds back anyone walking with or against it.
+- **Swinging:** a thing with `"swing": [x, y]` and `"swingWith": "<character>"` is a post: with
+  that character in the party (Sue, even in reserve) using it swings everyone across to that cell;
+  without them it just says its dialogue.
+- **Plains and desert tiles:** `u` dust, `w` wheat, `n` sand, `V` a drop (blocks; swing across it),
+  `M` mesa rock, `k` a saguaro on sand, `q` a rock on sand, `f` a fence on dust, `g` a fence on sand.
 - **Set pieces:** `game/data/setpieces.json`. A `"flashback"` puts the party away and plays the
   story as other characters (the first needs `"standIn": true` in `characters.json` to lead) until
   its `"ends"` flag is set; a `"race"` runs the keelboat race (interact to pole, left and right to
@@ -107,8 +119,10 @@ The first command opens the editor, and `.\tales --` runs the game.
 - **Items:** `game/data/items.json` (consumables and gear); **shops:** `game/data/shops.json`. A chest
   with `"gives"` holds an item; an NPC with `"shop"` opens that shop after speaking. Characters have
   `"growth"` per level and `"starts"` gear; enemies have `"xp"`, `"money"` and a `"drop"`.
-- **Legends:** a feat's `"style"` is `"timber"`, `"quake"`, `"orchard"` or `"flood"`; `"heal"` and
-  `"shield"` (seconds) look after the party as well as, or instead of, hitting the enemies.
+- **Legends:** a feat's `"style"` is `"timber"`, `"quake"`, `"orchard"`, `"flood"`, `"weather"`
+  (lightning twice, then fog) or `"cyclone"` (a twister ridden across the field); `"heal"` and
+  `"shield"` (seconds) look after the party as well as, or instead of, hitting the enemies, and
+  `"blind"` (seconds) leaves every enemy it hit unable to see the party.
 - **Light:** a map can have an `"ambient"` colour (`"#3e3c58"` for a tunnel), and `"lighting"`
   changes it while a story flag holds (`{"flag", "until", "ambient"}`: night over the Crossroads); campfires glow, and on a
   dark map the party carries a lantern.

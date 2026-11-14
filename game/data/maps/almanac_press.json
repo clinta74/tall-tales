@@ -1,0 +1,54 @@
+{
+  "id": "almanac_press",
+  "name": "Quill's Almanac Press",
+  "ambient": "#a8a4b4",
+  "rows": [
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "XWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWX",
+    "XWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWX",
+    "X___________W______________________X",
+    "X__hhh_hhh__W______________________X",
+    "X___________W______________________X",
+    "X___________W______________________X",
+    "X___________W______________________X",
+    "X__________________________________X",
+    "X__________________________________X",
+    "X___________W______________________X",
+    "X___________W______________________X",
+    "X___________W______________________X",
+    "X___________W______________________X",
+    "XWWWWW__WWWWW______________________X",
+    "X__________________________________X",
+    "X__________________________________X",
+    "X__________________________________X",
+    "X__________________________________X",
+    "X__________________________________X",
+    "XXXXXXXXXXXXXXXX____XXXXXXXXXXXXXXXX",
+    "XXXXXXXXXXXXXXXX____XXXXXXXXXXXXXXXX"
+  ],
+  "spawns": {"door": [17, 19]},
+  "weather": [
+    {"kind": "rain", "until": "defeated:printed_storm"}
+  ],
+  "scenes": [
+    {"dialogue": "arrive_press", "flag": "seen:almanac_press"}
+  ],
+  "entities": [
+    {"kind": "thing", "id": "press_1", "at": [17, 6], "look": "printing_press", "dialogue": "press_machine"},
+    {"kind": "thing", "id": "press_2", "at": [30, 6], "look": "printing_press", "dialogue": "press_machine"},
+    {"kind": "thing", "id": "paper_1", "at": [4, 9], "look": "paper_stack", "dialogue": "paper_stack"},
+    {"kind": "thing", "id": "paper_2", "at": [33, 16], "look": "paper_stack", "dialogue": "paper_stack"},
+    {"kind": "thing", "id": "proofs", "at": [8, 11], "look": "paper_stack", "dialogue": "proofs_desk"},
+    {"kind": "thing", "id": "poster_press", "at": [27, 17], "look": "poster", "dialogue": "poster_almanac", "repeat": "poster_almanac_again"}
+  ],
+  "exits": [
+    {"at": [16, 21], "size": [4, 1], "to": "dust_bowl", "spawn": "from_press"}
+  ],
+  "enemies": [
+    {"kind": "rustler", "at": [6, 7]},
+    {"kind": "dust_devil", "at": [5, 17]},
+    {"kind": "rustler", "at": [16, 13]},
+    {"kind": "dust_devil", "at": [24, 15]},
+    {"kind": "printed_storm", "at": [24, 8], "flag": "defeated:printed_storm", "dialogue": "printed_storm_beaten"}
+  ]
+}

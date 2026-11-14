@@ -1,0 +1,65 @@
+{
+  "id": "cyclone_corral",
+  "name": "The Cyclone Corral",
+  "ambient": "#b8ac98",
+  "rows": [
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "MMMnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnMMM",
+    "MMMnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnMMM",
+    "MMMnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnMMM",
+    "MMMnnnnnggggggggggggggggggggggggnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnknngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnknnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnknnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnngnnnnnnnnnnnnnnnnnnnnnngnnnnnMMM",
+    "MMMnnnnnggggggggggnnnnggggggggggnnnnnMMM",
+    "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM",
+    "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM",
+    "MMMnnknnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM",
+    "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM",
+    "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnknMMM",
+    "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM",
+    "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM",
+    "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM"
+  ],
+  "spawns": {"from_mesas": [20, 27]},
+  "lighting": [
+    {"flag": "defeated:corralled_cyclone", "ambient": "#ffffff"}
+  ],
+  "weather": [
+    {"kind": "wind", "wind": [0, -32], "until": "defeated:corralled_cyclone"}
+  ],
+  "scenes": [
+    {"dialogue": "arrive_corral", "flag": "seen:cyclone_corral"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "bill_corral", "at": [16, 24], "look": "pecos_bill", "dialogue": "bill_holding", "hiddenIf": "pecos_blessing", "when": [{"flag": "defeated:corralled_cyclone", "dialogue": "bill_thanks", "sets": "pecos_blessing"}]},
+    {"kind": "thing", "id": "anchor_1", "at": [8, 5], "look": "chain_anchor", "dialogue": "chain_anchor", "hiddenIf": "defeated:corralled_cyclone"},
+    {"kind": "thing", "id": "anchor_2", "at": [31, 5], "look": "chain_anchor", "dialogue": "chain_anchor", "hiddenIf": "defeated:corralled_cyclone"},
+    {"kind": "thing", "id": "anchor_3", "at": [8, 21], "look": "chain_anchor", "dialogue": "chain_anchor", "hiddenIf": "defeated:corralled_cyclone"},
+    {"kind": "thing", "id": "anchor_4", "at": [31, 21], "look": "chain_anchor", "dialogue": "chain_anchor", "hiddenIf": "defeated:corralled_cyclone"},
+    {"kind": "thing", "id": "poster_corral", "at": [24, 24], "look": "poster", "dialogue": "poster_cyclone", "repeat": "poster_cyclone_again"}
+  ],
+  "exits": [
+    {"at": [18, 29], "size": [4, 1], "to": "the_mesas", "spawn": "from_corral"}
+  ],
+  "enemies": [
+    {"kind": "rustler", "at": [12, 24]},
+    {"kind": "rustler", "at": [27, 25]},
+    {"kind": "rustler", "at": [14, 17]},
+    {"kind": "rustler", "at": [26, 9]},
+    {"kind": "corralled_cyclone", "at": [20, 12], "flag": "defeated:corralled_cyclone", "dialogue": "cyclone_beaten"}
+  ]
+}

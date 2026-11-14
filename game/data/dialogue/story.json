@@ -98,5 +98,11 @@
   ],
   "bent_post_again": [
     "A hitching post, bent nearly flat. Probably a wagon."
+  ],
+
+  "act5_card": [
+    { "speaker": "Tess", "text": "That was the last we heard of the two of them together, Ada and Silas, till the very end." },
+    { "speaker": "Tess", "text": "Quill went east, to Steel Valley, where his Marvel Works was casting every legend in iron type." },
+    { "speaker": "Tess", "text": "And {lead} went after him. Not to beat him, exactly. To tell him a story." }
   ]
 }

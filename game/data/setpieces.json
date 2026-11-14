@@ -7,6 +7,10 @@
     "kind": "flashback", "on": "ate_grans_apple", "party": ["young_ada", "young_silas"],
     "to": ["orchard_long_ago", "start"], "ends": "flashback_orchard_done", "back": ["appleseed_orchard", "grans_tree"]
   },
+  "press_flashback": {
+    "kind": "flashback", "on": "bill_remembers", "party": ["ada_west", "silas_west"],
+    "to": ["press_long_ago", "start"], "ends": "flashback_press_done", "back": ["rio_grande_camp", "bills_fire"]
+  },
   "mike_race": {
     "kind": "race", "on": "race_mike", "rival": "mike_fink", "rivalName": "Mike Fink", "length": 5200, "seed": 11,
     "won": "beat_mike_race", "lost": "lost_mike_race", "to": ["marvelous_deck", "gangway"]

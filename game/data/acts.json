@@ -25,5 +25,12 @@
     "title": "Out West",
     "start": "tess_rescued",
     "dialogue": "act4_card"
+  },
+  {
+    "id": "act5",
+    "number": "V",
+    "title": "The Authentic Account",
+    "start": "seen:after_press",
+    "dialogue": "act5_card"
   }
 ]

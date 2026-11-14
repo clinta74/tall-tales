@@ -385,3 +385,5 @@ BUILDERS = {
 # Act III critters live in their own module.
 from . import act3  # noqa: E402
 BUILDERS.update(act3.BUILDERS)
+from . import act4  # noqa: E402
+BUILDERS.update(act4.BUILDERS)

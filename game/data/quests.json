@@ -54,6 +54,27 @@
     ],
     "rewards": { "techs": { "polly": ["annies_heave"] } }
   },
+  "febold": {
+    "name": "The Weather-Maker",
+    "start": "seen:sod_house",
+    "stages": [
+      { "id": "meet", "goal": "Find Febold Feboldson at Sod House Station.", "done": "talked:sod_house_station/febold" },
+      { "id": "press", "goal": "Cross the Dust Bowl, east, to Quill's Almanac Press.", "done": "seen:almanac_press" },
+      { "id": "storm", "goal": "Stop the press printing the weather.", "done": "defeated:printed_storm" },
+      { "id": "back", "goal": "Tell Febold his weather's his own again.", "done": "febold_blessing" }
+    ],
+    "rewards": { "techs": { "lead": ["fog_bank"] } }
+  },
+  "pecos": {
+    "name": "The Corralled Cyclone",
+    "start": "talked:rio_grande_camp/sue",
+    "stages": [
+      { "id": "mesas", "goal": "Cross the Mesas, north, to the Cyclone Corral. Sue can rope a post and swing you over a drop.", "done": "seen:cyclone_corral" },
+      { "id": "corral", "goal": "Break the corral and set the cyclone loose.", "done": "defeated:corralled_cyclone" },
+      { "id": "bill", "goal": "See to Pecos Bill.", "done": "pecos_blessing" }
+    ],
+    "rewards": { "techs": { "sue": ["rattler_whip"] } }
+  },
   "show_came": {
     "name": "The Show Came Through",
     "start": "john_henry_raced",

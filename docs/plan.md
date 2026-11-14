@@ -318,11 +318,12 @@ Goal: the first legends (built) woven into the story.
 - [x] Tess rescued
 - [ ] Still to do: planting cover (a hedge to hide behind); a second look at race difficulty once someone plays it by hand
 
-### Phase 12: Act IV, Out West
-- [ ] Great Plains: Febold Feboldson (*Weather-Maker*): Sod House Station, the Dust Bowl, the Almanac Press; weather on the field; boss the Printed Storm
-- [ ] Pecos Country: Pecos Bill (*Rides the Cyclone*): Rio Grande camp, the Mesas, the Cyclone Corral; boss the Corralled Cyclone
-- [ ] Sluefoot Sue joins (lasso: pulls, swings over gaps)
-- [ ] Flashback 2: Ada and Silas part over the printing press
+### Phase 12: Act IV, Out West ✅
+- [x] Great Plains: Febold Feboldson (*Weather-Maker*): Sod House Station, the Dust Bowl, the Almanac Press; weather on the field (dust, fog, rain, wind); boss the Printed Storm
+- [x] Pecos Country: Pecos Bill (*Rides the Cyclone*): Rio Grande camp, the Mesas, the Cyclone Corral; boss the Corralled Cyclone
+- [x] Sluefoot Sue joins (lasso: pulls, hogties, swings over gaps)
+- [x] Flashback 2: Ada and Silas part over the printing press
+- [ ] Still to do: sod-house art for the plains buildings (they're drawn as log cabins); a look at the bosses' difficulty once someone fights them by hand
 
 ### Phase 13: Act V, The Authentic Account
 - [ ] Steel Valley: Joe Magarac (*Molten Pour*): Mill Town, the Marvel Works; boss the Press
@@ -399,6 +400,10 @@ Goal: the first legends (built) woven into the story.
 | 2026-11-14 | A flashback swaps the whole party (stand-in lead, own pack) and swaps it back | Young Ada and Silas play like a real party; nothing of Wren's party leaks in or out |
 | 2026-11-14 | The keelboat race is its own screen, with the race logic in Core | It can be tested without the engine, and tuned by numbers |
 | 2026-11-14 | Things (props) may stand on any tile | Boats on the river, things on a wall |
+| 2026-11-14 | Weather is map data that changes with flags, like light; its effects (sight, speed, wind) are in Core | One storm can turn to fog then rain as the story moves, and the rules can be tested without the engine |
+| 2026-11-14 | Wind only pushes people who are moving; currents push everyone | A party standing still in a gale was blown out of the map; walking with or against it still feels like wind |
+| 2026-11-14 | Nothing pushes while the controls are held (talking, cut scenes) | Nobody drifts off mid-conversation |
+| 2026-11-14 | Swinging is a thing on the map with a landing and who has to be along | Any gap can get a rope without new code; Sue in reserve still counts |
 
 ## Open questions
 - Final game name?
@@ -497,3 +502,15 @@ Goal: the first legends (built) woven into the story.
   rescued with news of Quill's cyclone. Mike joins; Johnny's Orchard Bloom heals and shields,
   Annie's River Rush floods the field; Tess is home at the Crossroads; the Act IV card. New
   characters, critters, props and tiles from the art tool. Checked in the running game. 188 Core tests.
+- **2026-11-14**: Phase 12 done: Act IV, Out West. The Great Plains: Sod House Station in a dust
+  storm Quill's Almanac printed a year ahead, Febold Feboldson, and Gran's fog, found folded in the
+  notebook's back cover and shaken out over the Dust Bowl; the weather changes the field (dust cuts
+  how far enemies see and the wind leans on you, fog all but blinds them, rain slows everyone), and
+  it follows the story from dust to fog to rain to clear. The Almanac Press, raining indoors, and the
+  Printed Storm. Pecos country: the Rio Grande camp, Sluefoot Sue joining with her lasso (pull,
+  hogtie, and posts to swing the party over the drops between the Mesas), the Cyclone Corral, and
+  the Corralled Cyclone set free while Pecos Bill holds the rope. The second flashback: Bill tells
+  how Ada and Silas parted over his printing press ("a story you can't own isn't lost, Silas. It's
+  loose"), finishing the line torn out of Gran's notebook. Febold's Weather-Maker and Bill's Rides the
+  Cyclone feats; Fog Bank for Wren, Rattler Whip for Sue, a Sue and Polly combo; the Act V card. New
+  people, critters, props and tiles from the art tool. Checked in the running game. 198 Core tests.

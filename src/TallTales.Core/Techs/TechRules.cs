@@ -50,6 +50,14 @@ public static class TechRules
         user.StartCooldown(tech.Id, tech.Cooldown);
     }
 
+    /// <summary>
+    /// How fast to haul something a <paramref name="distance"/> away so it slides to a stop just short of
+    /// the user, given how fast a push dies away (<paramref name="friction"/>, in pixels per second per second).
+    /// </summary>
+    /// <param name="stopShort">How far from the user it should come to rest.</param>
+    public static float PullSpeed(float distance, float friction, float stopShort = 16) =>
+        MathF.Sqrt(2 * friction * MathF.Max(0, distance - stopShort));
+
     /// <summary>A short reason for the menu, or null when ready.</summary>
     public static string? Describe(TechReadiness readiness, float cooldownLeft, string? partnerName) => readiness switch
     {

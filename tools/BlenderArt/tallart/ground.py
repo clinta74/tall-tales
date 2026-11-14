@@ -310,9 +310,14 @@ def water(mask, seed, frame):
     return t
 
 
-def cliff(mask, seed):
+MESA = hexes("#7a3624", "#984630", "#b45a3a", "#d07a50")
+MESA_TOP = hexes("#8a4430", "#9c5238", "#ae6242", "#cc8458")
+DESERT_EDGE = hexes("#b88a58", "#cca06a", "#dcb47c")
+
+
+def cliff(mask, seed, rock=None, moss=None):
     """A rock face of tall blocks; a mossy ledge on top, shadow and rubble at its foot."""
-    rock = hexes("#4e4840", "#625a50", "#776e62", "#958a7a")
+    rock = rock or hexes("#4e4840", "#625a50", "#776e62", "#958a7a")
     t = Tile(rock[1], seed)
     owner, edge = _cells(t.rng, 7, stretch=(1.0, 0.45))
     shades = t.rng.integers(1, 3, 7)
@@ -331,7 +336,7 @@ def cliff(mask, seed):
             x = (start + i) % SIZE
             t.put(x, ledge, rock[3])
             t.put(x, ledge + 1, rock[0] * 0.75)
-    moss = hexes("#4a6a3a", "#5e8046", "#789a54")
+    moss = moss or hexes("#4a6a3a", "#5e8046", "#789a54")
     if mask & N:
         depth = _wobble(t.rng, 6, 2)
         for x, y, k in _side_cells(N, depth):
@@ -429,15 +434,15 @@ def logs(mask, seed, door=False):
     return t
 
 
-def cliff_top(mask, seed, lip):
+def cliff_top(mask, seed, lip, top=None, moss=None):
     """
     The top of a rock mass, seen from above: dark, rough rock with a lit rim where it drops away.
     With ``lip``, the cliff face starts just below, so the bottom edge gets the rim too.
     """
-    top = hexes("#2c2924", "#36322c", "#423d35", "#5a5448")
+    top = top or hexes("#2c2924", "#36322c", "#423d35", "#5a5448")
     t = Tile(top[1], seed)
     t.speckle([top[0], top[2]], 160, sizes=(1, 2, 3))
-    moss = hexes("#3a4a30")[0]
+    moss = hexes("#3a4a30")[0] if moss is None else moss
     t.speckle([moss], 25, sizes=(1, 2))
     rims = mask | (S if lip else 0)
     for side in (N, E, S, W):
@@ -530,6 +535,79 @@ def blight(seed):
     return t
 
 
+DUST = hexes("#8a6e4c", "#a08058", "#b49468", "#c8aa7c")
+SAND = hexes("#c09a62", "#d2ae74", "#e0c088", "#ecd4a4")
+WHEAT = hexes("#9a7a3a", "#b8963e", "#d4b050", "#ecd078")
+
+
+def dust(seed):
+    """Dry plains earth blown bare: pale, cracked in plates, with ripples where the wind's laid dust down."""
+    t = Tile(DUST[1], seed)
+    owner, edge = _cells(t.rng, 6)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            if edge[y, x] < 0.8:
+                t.px[y, x] = DUST[0] * 0.85
+    t.speckle([DUST[0], DUST[2]], 60)
+    for _ in range(3):  # wind ripples
+        y, x0 = (int(v) for v in t.rng.integers(0, SIZE, 2))
+        for i in range(int(t.rng.integers(6, 12))):
+            t.put(x0 + i, y, DUST[3])
+            t.put(x0 + i, y + 1, DUST[2])
+    return t
+
+
+def sand(seed):
+    """Desert sand, with scattered pebbles and the odd dry tuft."""
+    t = Tile(SAND[1], seed)
+    _patch(t, SAND[2], 1, 7, 9)
+    t.speckle([SAND[0], SAND[2], SAND[3]], 90)
+    for _ in range(4):
+        x, y = (int(v) for v in t.rng.integers(0, SIZE, 2))
+        t.rect(x, y, 2, 1, hexes("#9a7a58")[0])
+    if seed % 3 == 0:
+        _tufts(t, hexes("#6a6a3a", "#8a8a48", "#a8a458", "#c0bc70"), 3)
+    return t
+
+
+def wheat(seed):
+    """Standing wheat, close-planted: rows of stalks with their heads lit gold."""
+    t = Tile(WHEAT[0], seed)
+    for x in range(0, SIZE, 2):
+        sway = int(t.rng.integers(-1, 2))
+        for y in range(SIZE):
+            t.put(x, y, WHEAT[1] if (y + x) % 7 else WHEAT[0])
+        for k in range(0, SIZE, int(t.rng.integers(5, 8))):
+            y = (k + int(t.rng.integers(0, 4))) % SIZE
+            t.put(x + sway, y, WHEAT[3])
+            t.put(x + sway, y + 1, WHEAT[2])
+            t.put(x + 1 + sway, y + 1, WHEAT[2])
+    return t
+
+
+def chasm(mask, seed):
+    """
+    A drop between the mesas: deep shadow, the far wall's red rock glimpsed going down, and a lit
+    lip of rock wherever it meets the ground.
+    """
+    t = Tile(hexes("#1a0e0c")[0], seed)
+    for y in range(SIZE):
+        t.px[y] = t.px[y] * 0.6 + hexes("#3a1a14")[0] * 0.4 * (1 - y / SIZE)
+    t.speckle(hexes("#2a1410", "#3a1c16"), 50)
+    for side in (N, E, S, W):
+        if not mask & side:
+            continue
+        depth = _wobble(t.rng, 7 if side == N else 3, 2)
+        for x, y, k in _side_cells(side, depth):
+            d = depth[x if side in (N, S) else y]
+            if side == N:
+                # The far wall, falling away below the lip.
+                t.px[y, x] = MESA[2] if k < 2 else (MESA[1] if k < d - 2 else MESA[0] * 0.7)
+            else:
+                t.px[y, x] = MESA[3] if k == 0 else MESA[2]
+    return t
+
+
 KINDS = {
     "Grass": dict(variants=4, make=lambda v, m, f: grass(10 + v)),
     "Path": dict(variants=2, mask="edgeWhen", kinds=["Grass", "Flowers"], make=lambda v, m, f: path(m, 20 + v)),
@@ -556,6 +634,13 @@ KINDS = {
     "Mouth": dict(variants=1, mask="edgeWhenNot", kinds=["Mouth"], make=lambda v, m, f: mouth(m, 140)),
     "Cliff": dict(variants=3, tops=True, mask="edgeWhenNot", kinds=["Cliff"],
                   make=lambda v, m, f: cliff(m, 130) if v == 0 else cliff_top(m, 131, lip=v == 2)),
+    "Dust": dict(variants=4, make=lambda v, m, f: dust(190 + v)),
+    "Wheat": dict(variants=2, make=lambda v, m, f: wheat(200 + v)),
+    "Sand": dict(variants=4, make=lambda v, m, f: sand(210 + v)),
+    "Chasm": dict(variants=1, mask="edgeWhenNot", kinds=["Chasm"], make=lambda v, m, f: chasm(m, 220)),
+    "Mesa": dict(variants=3, tops=True, mask="edgeWhenNot", kinds=["Mesa"],
+                 make=lambda v, m, f: cliff(m, 230, rock=MESA, moss=DESERT_EDGE) if v == 0
+                 else cliff_top(m, 231, lip=v == 2, top=MESA_TOP, moss=MESA[0])),
 }
 
 

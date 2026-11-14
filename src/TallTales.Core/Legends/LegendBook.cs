@@ -15,10 +15,12 @@ namespace TallTales.Core.Legends;
 /// heaves), "orchard" (an orchard springs up round the party) or "flood" (a wave and a keelboat sweep the field).</param>
 /// <param name="Heal">HP every party member on the field gets back; 0 for none.</param>
 /// <param name="Shield">Seconds the party can't be hurt afterwards; 0 for none.</param>
+/// <param name="Blind">Seconds every enemy it hits can't see the party (Febold's fog); 0 for none.</param>
 public sealed record LegendDef(string Id, string Name, string Feat, string FeatText, string Quest, int Attack, int Power, int FollowUp, string Look,
-    string? FollowUpLook = null, string Style = "timber", int Heal = 0, float Shield = 0)
+    string? FollowUpLook = null, string Style = "timber", int Heal = 0, float Shield = 0, float Blind = 0)
 {
-    public static readonly IReadOnlyList<string> Styles = ["timber", "quake", "orchard", "flood"];
+    /// <summary>"weather" brings lightning then fog over the field; "cyclone" drags a twister across it.</summary>
+    public static readonly IReadOnlyList<string> Styles = ["timber", "quake", "orchard", "flood", "weather", "cyclone"];
 }
 
 /// <summary>Every legend, loaded from <c>game/data/legends.json</c>.</summary>
@@ -71,7 +73,8 @@ public sealed class LegendBook
                         ? LegendDef.Styles.Contains(style) ? style : Fail<string>($"has an unknown style '{style}'")
                         : "timber",
                     Number("heal", 0),
-                    e.TryGetProperty("shield", out var sh) && sh.TryGetSingle(out var shield) && shield >= 0 ? shield : 0);
+                    e.TryGetProperty("shield", out var sh) && sh.TryGetSingle(out var shield) && shield >= 0 ? shield : 0,
+                    e.TryGetProperty("blind", out var bl) && bl.TryGetSingle(out var blind) && blind >= 0 ? blind : 0);
             }
         }
     }

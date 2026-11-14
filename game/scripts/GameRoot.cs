@@ -71,6 +71,7 @@ public partial class GameRoot : Node
         nameScreen = GetNode<NameScreen>("NameScreen");
         raceScreen = new RaceScreen { Name = "RaceScreen" };
         AddChild(raceScreen);
+        AddChild(new WeatherLayer { Name = "Weather", Source = () => map?.Weather ?? Weather.Clear });
         feat.Bless = (heal, shield) =>
         {
             foreach (var member in party.OnField.Where(m => !m.IsDown))
@@ -258,6 +259,12 @@ public partial class GameRoot : Node
     void OnEntityInteracted(FieldEntity entity, PartyMember who)
     {
         var result = EntityInteraction.Resolve(map!.Layout.Id, entity.Data, GameData.Flags, party.Roster);
+        if (result.SwingTo is { } landing)
+        {
+            SetFlag(result.Flag);
+            Run(Swing(entity, landing));
+            return;
+        }
         if (entity is Chest chest) chest.Opened = true;
         if (result.Rests) party.RestoreAll();
         Say(GameData.Dialogue[result.Dialogue], () =>
@@ -271,6 +278,55 @@ public partial class GameRoot : Node
             // Campfires are where the journey gets written down.
             if (result.Rests) saves.OpenToSave(Save);
         });
+    }
+
+    /// <summary>
+    /// Over a drop on a rope: Sue's lasso goes out to the far side, the leader swings across on it,
+    /// and the rest of the party comes over behind.
+    /// </summary>
+    async Task Swing(FieldEntity post, GridPoint landing)
+    {
+        if (map is null) return;
+        Controls.Lock(this);
+        var members = party.OnField.ToList();
+        var masks = members.ToDictionary(m => m, m => m.CollisionMask);
+        try
+        {
+            var lead = party.Leader;
+            var from = lead.GlobalPosition;
+            var to = FieldMap.StandingSpot(landing);
+            var way = to - from;
+            foreach (var m in members)
+            {
+                m.CollisionMask = 0;
+                if (m != lead) m.Visible = false;
+            }
+            var rope = new Line2D { Width = 2, DefaultColor = new Color("6a4422"), ZIndex = 8 };
+            map.AddChild(rope);
+            // The loop catches high on the far side, past where they'll land.
+            var anchor = to + way.Normalized() * 10 + new Vector2(0, -34);
+            const double time = 0.75;
+            for (var t = 0.0; t < time; t += GetPhysicsProcessDeltaTime())
+            {
+                var k = (float)(t / time);
+                var at = from.Lerp(to, k) + new Vector2(0, -Mathf.Sin(k * Mathf.Pi) * 20);
+                lead.GlobalPosition = at;
+                rope.Points = [rope.ToLocal(anchor), rope.ToLocal(at + new Vector2(0, -16))];
+                await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+            }
+            rope.QueueFree();
+            party.Teleport(to, FacingRules.FromMovement(way.X, way.Y, Facing.Down));
+        }
+        finally
+        {
+            foreach (var m in members)
+            {
+                if (!IsInstanceValid(m)) continue;
+                m.CollisionMask = masks[m];
+                m.Visible = true;
+            }
+            Controls.Unlock(this);
+        }
     }
 
     /// <summary>An NPC steps out of the scenery and into the party, right where they stood.</summary>
@@ -526,7 +582,7 @@ public partial class GameRoot : Node
                 Rename(arg);
                 break;
             case "where":
-                GD.Print($"[dev] {map?.Layout.Id} leader at {party.Leader.Position} (tile {(int)party.Leader.Position.X / 16}, {(int)party.Leader.Position.Y / 16}), locked={Controls.IsLocked}, paused={GetTree().Paused}");
+                GD.Print($"[dev] {map?.Layout.Id} leader at {party.Leader.Position} (tile {(int)party.Leader.Position.X / 16}, {(int)party.Leader.Position.Y / 16}), locked={Controls.IsLocked}, paused={GetTree().Paused}, weather={map?.Weather.Kind}");
                 break;
             case "gauge" when int.TryParse(arg, out var value):
                 party.Gauge.Value = value;

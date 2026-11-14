@@ -1,0 +1,71 @@
+{
+  "id": "the_mesas",
+  "name": "The Mesas",
+  "rows": [
+    "MMMMMMMMnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnn,,nnnnnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnn,,nnnnnnnqnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnknnnnnnnnnMMMMnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnMMMMnnnnnnnnknnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnMMMMnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnknnnnnnnnnnnnnnMMMMnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnnnnnnnnknnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMMMMMMMM",
+    "MMMMMMMMVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnnnnnnnnnVVnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnnnnnnnnnVVnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnMMMnnnnnMMMnnnnnnnnnnnnVVnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnMMMnnnnnMMMnnnnnnnnnnnnVVnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnMMMnnnnnMMMnnnnnnnnknnnVVnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnMMMnnnknnnnnnnnnnnnnnnnVVnnnnnMMMMMMMM",
+    "MMMMMMMMnnqnnnnnnnnnnnnnnnnnknnnnnnVVnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnnnnnnnnnVVnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnnnnnnnnnVVnnnnnMMMMMMMM",
+    "MMMMMMMMVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMMMMMMMM",
+    "MMMMMMMMVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnknnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnknnnMMMMMMMM",
+    "MMMMMMMMnnnnMMMMnnnnnnnnnnnnnnnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnMMMMnnnqnnnnnnnnnnMMMMMnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnMMMMnnnnnnnnnnnnnnMMMMMnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnn,,,,nnnnMMMMMnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnnMMMMMMMM",
+    "MMMMMMMMnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnnMMMMMMMM"
+  ],
+  "spawns": {"from_camp": [23, 31], "from_corral": [24, 2]},
+  "weather": [
+    {"kind": "wind", "wind": [0, -22], "until": "defeated:corralled_cyclone"}
+  ],
+  "scenes": [
+    {"dialogue": "arrive_mesas", "flag": "seen:mesas"}
+  ],
+  "entities": [
+    {"kind": "thing", "id": "post_1s", "at": [19, 25], "look": "lasso_post", "dialogue": "post_no_rope", "swing": [19, 20], "swingWith": "sue"},
+    {"kind": "thing", "id": "post_1n", "at": [26, 20], "look": "lasso_post", "dialogue": "post_no_rope", "swing": [26, 25], "swingWith": "sue"},
+    {"kind": "thing", "id": "post_2s", "at": [29, 14], "look": "lasso_post", "dialogue": "post_no_rope", "swing": [29, 9], "swingWith": "sue"},
+    {"kind": "thing", "id": "post_2n", "at": [15, 9], "look": "lasso_post", "dialogue": "post_no_rope", "swing": [15, 14], "swingWith": "sue"},
+    {"kind": "thing", "id": "post_ledge", "at": [33, 17], "look": "lasso_post", "dialogue": "post_no_rope", "swing": [39, 17], "swingWith": "sue"},
+    {"kind": "thing", "id": "post_ledge_back", "at": [38, 16], "look": "lasso_post", "dialogue": "post_no_rope", "swing": [33, 16], "swingWith": "sue"},
+    {"kind": "chest", "id": "chest_mesas", "at": [40, 14], "dialogue": "chest_mesas", "repeat": "chest_empty", "gives": "reata"},
+    {"kind": "thing", "id": "skull_mesas", "at": [36, 30], "look": "cow_skull", "dialogue": "cow_skull"},
+    {"kind": "sign", "id": "sign_mesas", "at": [21, 29], "dialogue": "sign_mesas"}
+  ],
+  "exits": [
+    {"at": [22, 33], "size": [4, 1], "to": "rio_grande_camp", "spawn": "from_mesas"},
+    {"at": [24, 0], "size": [2, 1], "to": "cyclone_corral", "spawn": "from_mesas"}
+  ],
+  "enemies": [
+    {"kind": "sidehill_gouger", "at": [33, 27]},
+    {"kind": "hoop_snake", "at": [12, 25]},
+    {"kind": "rustler", "at": [17, 17]},
+    {"kind": "sidehill_gouger", "at": [27, 16]},
+    {"kind": "rustler", "at": [20, 6]},
+    {"kind": "sidehill_gouger", "at": [33, 5]},
+    {"kind": "hoop_snake", "at": [12, 4]}
+  ]
+}

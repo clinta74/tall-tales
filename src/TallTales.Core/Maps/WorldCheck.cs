@@ -124,6 +124,8 @@ public static class WorldCheck
                         problems.Add($"Map '{map.Id}' entity '{entity.Id}' uses dialogue '{id}', which doesn't exist.");
                 }
                 if (entity.Gives is { } gives) CheckItem($"Map '{map.Id}' entity '{entity.Id}' gives", gives);
+                if (entity.SwingWith is { } roper && !characters.Contains(roper))
+                    problems.Add($"Map '{map.Id}' entity '{entity.Id}' swings with '{roper}', who isn't a character.");
                 if (entity.Shop is { } shopId && !content.Shops.Contains(shopId))
                     problems.Add($"Map '{map.Id}' entity '{entity.Id}' keeps shop '{shopId}', which doesn't exist.");
                 if (entity.Joins is { } joins)

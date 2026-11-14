@@ -86,7 +86,7 @@ public partial class PartyMember
             return;
         }
 
-        Hit Hitting(Vector2 from) => new(tech.Power, Attack, tech.Knockback, from, tech.Breaks);
+        Hit Hitting(Vector2 from) => new(tech.Power, Attack, tech.Knockback, from, tech.Breaks, tech.Pulls, tech.Stuns, tech.Blinds);
         switch (tech.Area)
         {
             case TechArea.Around:
@@ -96,7 +96,9 @@ public partial class PartyMember
             case TechArea.Front:
                 var size = FacingVector.X != 0 ? new Vector2(tech.Reach, tech.Width) : new Vector2(tech.Width, tech.Reach);
                 Hitbox.Begin(new RectangleShape2D { Size = size }, new Transform2D(0, chest + FacingVector * (tech.Reach / 2 + 4)), () => Hitting(GlobalPosition));
-                swing.Play(FacingVector, tech.Active + 0.15, heavy: true, reach: Math.Max(16, tech.Reach * 0.7f));
+                // A lasso goes out as a rope; anything else is a swing.
+                if (tech.Pulls) TechFlash.Rope(GetParent(), GlobalPosition + chest, GlobalPosition + chest + FacingVector * tech.Reach, tech.Active + 0.15);
+                else swing.Play(FacingVector, tech.Active + 0.15, heavy: true, reach: Math.Max(16, tech.Reach * 0.7f));
                 break;
             case TechArea.Between when castPartner is { } partner && IsInstanceValid(partner):
                 var span = partner.GlobalPosition - GlobalPosition;

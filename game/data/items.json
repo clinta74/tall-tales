@@ -20,6 +20,11 @@
   "apple_butter": { "name": "Apple Butter", "kind": "consumable", "heal": 90, "energy": 15, "price": 40,
                     "text": "A crock of it, dark and spiced. Heals 90 HP and 15 energy." },
 
+  "jerky": { "name": "Trail Jerky", "kind": "consumable", "heal": 70, "price": 26,
+             "text": "Tough as a boot and about as tasty. Heals 70 HP." },
+  "sarsaparilla": { "name": "Sarsaparilla", "kind": "consumable", "heal": 30, "energy": 25, "price": 34,
+                    "text": "Fizzy, sweet, and it goes straight to your head. Heals 30 HP and 25 energy." },
+
   // Weapons.
   "pocketknife": { "name": "Pocketknife", "kind": "weapon", "attack": 2, "users": ["lead"],
                    "text": "Small, sharp, and always handy." },
@@ -44,6 +49,11 @@
   "iron_pole": { "name": "Iron-Shod Pole", "kind": "weapon", "attack": 9, "price": 230, "users": ["mike"],
                  "text": "Heavier at the business end. Mike says it's 'for snags'. It is not for snags." },
 
+  "lariat": { "name": "Lariat", "kind": "weapon", "attack": 3, "users": ["sue"],
+              "text": "Sue's own rope. She can put a loop round a jackrabbit at forty paces, and has, to make a point." },
+  "reata": { "name": "Rawhide Reata", "kind": "weapon", "attack": 10, "price": 280, "users": ["sue"],
+             "text": "Sixty feet of braided rawhide, heavy enough to stop a steer." },
+
   // Armor.
   "flannel": { "name": "Flannel Shirt", "kind": "armor", "defense": 1,
                "text": "Warm, soft, and better than nothing." },
@@ -60,9 +70,16 @@
   "oilskin": { "name": "Oilskin Coat", "kind": "armor", "defense": 6, "hp": 25, "price": 240,
                "text": "A rivermen's coat, waxed against the wet. Turns teeth and the odd spike. +25 max HP." },
 
+  "riding_vest": { "name": "Riding Vest", "kind": "armor", "defense": 2, "users": ["sue"],
+                   "text": "Fringed, and dusty from the catfish ride. She won't have it cleaned." },
+  "slicker": { "name": "Rain Slicker", "kind": "armor", "defense": 8, "hp": 30, "price": 320,
+               "text": "A drover's oilcloth coat, for weather that can't make up its mind. +30 max HP." },
+
   // Charms.
   "whetstone": { "name": "Whetstone", "kind": "charm", "attack": 2,
                  "text": "Keeps an edge keen. Carried, it adds a little bite to every swing." },
   "rabbit_foot": { "name": "Lucky Rabbit's Foot", "kind": "charm", "defense": 1, "maxEnergy": 5, "price": 60,
-                   "text": "Lucky for you, anyway. A little defense and 5 more energy." }
+                   "text": "Lucky for you, anyway. A little defense and 5 more energy." },
+  "horseshoe": { "name": "Lucky Horseshoe", "kind": "charm", "attack": 2, "defense": 2, "price": 180,
+                 "text": "Hung points up, so the luck can't run out. A little attack and a little defense." }
 }

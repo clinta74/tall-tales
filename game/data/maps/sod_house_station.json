@@ -1,0 +1,63 @@
+{
+  "id": "sod_house_station",
+  "name": "Sod House Station",
+  "rows": [
+    "ffffffffffffffffffffffffffffffffffffffffffff",
+    "ffffffffffffffffffffffffffffffffffffffffffff",
+    "fuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuf",
+    "fuuuRRRRRRRRuuuuuuuuuuuuuuuuRRRRRRRRRRuuuuuf",
+    "fuuuRRRRRRRRuuuRRRRRRuuuuuuuRRRRRRRRRRuuuuuf",
+    "fuuuWWWWWWWWuuuRRRRRRuuuuuuuWWWWWWWWWWuuuuuf",
+    "fuuuWWWDWWWWuuuWWWWWWuuuuuuuWWWWDWWWWWuuuuuf",
+    "fuuuuuu,uuuuuuuWWDWWWuuuuuuuuuuu,uuuuuuuuuuf",
+    "fuuuuuu,uuuuuuuuu,uuuuuuuuuuuuuu,uuuuuuuuuuf",
+    "fuuuuuu,uuuuuuuuu,uuuuuuuuuuuuuu,uuuuuuuuuuf",
+    "fuuuuuu,uuuuuuuuu,uuuuuuuuuuuuuu,uuuuuuuuuuf",
+    "fuuuuuu,uuuuuuuuu,uuuuuuuuuuuuuu,uuuuuuuuuuf",
+    "fuuuuuu,uuuuuuuuu,uuuuuuuuuuuuuu,uuuuuuuuuuf",
+    "fuuuuuu,uuuuuuuuu,uuuuuuuuuuuuuu,uuuuuuuuuuf",
+    "f,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+    "f,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+    "fuuuuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuuuuuuuuf",
+    "fufffffffuffffffffuu,,uufffffffufffffffffuuf",
+    "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
+    "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
+    "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
+    "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
+    "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
+    "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
+    "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
+    "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
+    "fuuuuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuuuuuuuuf",
+    "wwwwwwwwwwwwwwwwwwww,,wwwwwwwwwwwwwwwwwwwwww",
+    "wwwwwwwwwwwwwwwwwwww,,wwwwwwwwwwwwwwwwwwwwww"
+  ],
+  "spawns": {"from_world": [20, 26], "from_bowl": [41, 14]},
+  "weather": [
+    {"kind": "dust", "until": "fog_loosed"},
+    {"kind": "fog", "flag": "fog_loosed", "until": "defeated:printed_storm"},
+    {"kind": "rain", "flag": "defeated:printed_storm", "until": "febold_blessing"}
+  ],
+  "scenes": [
+    {"dialogue": "arrive_station", "flag": "seen:sod_house"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "febold", "at": [9, 10], "look": "febold", "dialogue": "febold_intro", "repeat": "febold_waiting", "sets": "fog_loosed", "when": [{"flag": "febold_blessing", "dialogue": "febold_after"}, {"flag": "defeated:printed_storm", "dialogue": "febold_blessing", "sets": "febold_blessing"}]},
+    {"kind": "npc", "id": "olga", "at": [15, 11], "look": "farmer", "dialogue": "olga_hello", "when": [{"flag": "febold_blessing", "dialogue": "olga_after"}]},
+    {"kind": "npc", "id": "station_clerk", "at": [33, 10], "look": "clerk", "dialogue": "station_store", "shop": "sod_store"},
+    {"kind": "thing", "id": "windmill", "at": [25, 9], "look": "windmill", "dialogue": "windmill"},
+    {"kind": "thing", "id": "weathervane", "at": [12, 8], "look": "weathervane", "dialogue": "weathervane", "when": [{"flag": "febold_blessing", "dialogue": "weathervane_after"}]},
+    {"kind": "thing", "id": "poster_almanac", "at": [19, 12], "look": "poster", "dialogue": "poster_almanac", "repeat": "poster_almanac_again"},
+    {"kind": "camp", "id": "camp_station", "at": [24, 12], "dialogue": "camp_rest"},
+    {"kind": "sign", "id": "sign_station", "at": [22, 24], "dialogue": "sign_station"}
+  ],
+  "exits": [
+    {"at": [20, 29], "size": [2, 1], "to": "world"},
+    {"at": [43, 14], "size": [1, 2], "to": "dust_bowl", "spawn": "from_station"}
+  ],
+  "enemies": [
+    {"kind": "hoop_snake", "at": [8, 22]},
+    {"kind": "dust_devil", "at": [33, 21]}
+  ]
+}

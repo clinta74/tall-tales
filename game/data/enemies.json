@@ -28,6 +28,15 @@
     "xp": 10, "money": 9, "drop": "tonic", "dropChance": 0.15
   },
 
+  // Act IV. Quill's men out west are tougher than the wranglers back east.
+  "rustler": {
+    "name": "Rustler", "look": "wrangler",
+    "hp": 120, "attack": 22, "defense": 11, "power": 15,
+    "speed": 46, "chaseSpeed": 84, "sight": 104, "attackRange": 40, "attackSpeed": 230,
+    "windUp": 0.45, "attackTime": 0.3, "recover": 0.75,
+    "xp": 30, "money": 20, "drop": "jerky", "dropChance": 0.2
+  },
+
   // Bosses. "sweepRange" swaps the lunge for a sweep all round when someone is that close;
   // "scale" draws (and sizes) it bigger; "boss" shows its health bar on screen.
   "critter_wagon": {
@@ -87,5 +96,46 @@
     "windUp": 0.75, "attackTime": 0.45, "recover": 1.1,
     "sweepRange": 40, "sweepPower": 18,
     "xp": 420, "money": 220
+  },
+
+  // Act IV. Hoop snakes take their tails in their mouths and roll at you; dust devils are little
+  // whirlwinds the stuck storm keeps spinning off; sidehill gougers have legs shorter on one side.
+  "hoop_snake": {
+    "name": "Hoop Snake", "look": "hoop_snake",
+    "hp": 105, "attack": 22, "defense": 10, "power": 16,
+    "speed": 40, "chaseSpeed": 115, "sight": 120, "attackRange": 60, "attackSpeed": 340,
+    "windUp": 0.45, "attackTime": 0.3, "recover": 0.85,
+    "xp": 30, "money": 15, "drop": "jerky", "dropChance": 0.18
+  },
+  "dust_devil": {
+    "name": "Dust Devil", "look": "dust_devil",
+    "hp": 80, "attack": 21, "defense": 9, "power": 13,
+    "speed": 62, "chaseSpeed": 92, "sight": 110, "attackRange": 30, "attackSpeed": 160,
+    "windUp": 0.4, "attackTime": 0.4, "recover": 0.8,
+    "sweepRange": 30, "sweepPower": 14,
+    "xp": 26, "money": 12, "drop": "sarsaparilla", "dropChance": 0.12
+  },
+  "sidehill_gouger": {
+    "name": "Sidehill Gouger", "look": "sidehill_gouger",
+    "hp": 135, "attack": 24, "defense": 13, "power": 18,
+    "speed": 30, "chaseSpeed": 76, "sight": 110, "attackRange": 44, "attackSpeed": 260,
+    "windUp": 0.55, "attackTime": 0.3, "recover": 0.85,
+    "xp": 36, "money": 18, "drop": "sarsaparilla", "dropChance": 0.15
+  },
+  "printed_storm": {
+    "name": "The Printed Storm", "look": "printed_storm", "boss": true, "scale": 2,
+    "hp": 1000, "attack": 26, "defense": 18, "power": 24,
+    "speed": 30, "chaseSpeed": 60, "sight": 190, "attackRange": 90, "attackSpeed": 280,
+    "windUp": 0.75, "attackTime": 0.45, "recover": 1.0,
+    "sweepRange": 46, "sweepPower": 20,
+    "xp": 480, "money": 260
+  },
+  "corralled_cyclone": {
+    "name": "The Corralled Cyclone", "look": "corralled_cyclone", "boss": true, "scale": 2,
+    "hp": 1150, "attack": 28, "defense": 20, "power": 26,
+    "speed": 22, "chaseSpeed": 48, "sight": 200, "attackRange": 84, "attackSpeed": 300,
+    "windUp": 0.8, "attackTime": 0.5, "recover": 1.0,
+    "sweepRange": 52, "sweepPower": 22,
+    "xp": 540, "money": 300
   }
 }

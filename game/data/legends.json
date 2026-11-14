@@ -1,7 +1,9 @@
 {
   // Legends the party can summon with a full legend gauge, once their quest is done.
   // "power" is the feat's first blow against every enemy on screen, "followUp" a second one.
-  // "style" is how it plays out: "timber" (a stand of pines comes down) or "quake" (the ground heaves).
+  // "style" is how it plays out: "timber" (a stand of pines comes down), "quake" (the ground heaves),
+  // "orchard", "flood", "weather" (lightning, then fog) or "cyclone" (a twister dragged across).
+  // "heal" and "shield" look after the party; "blind" (seconds) leaves the enemies unable to see it.
   "paul": {
     "name": "Paul Bunyan", "feat": "Timber!",
     "featText": "Paul fells a stand of pines across the field, then Babe the Blue Ox stampedes through.",
@@ -22,5 +24,16 @@
     "name": "Annie Christmas", "feat": "River Rush",
     "featText": "Annie brings the Mississippi down the field in a flood, poling her keelboat on the crest of it.",
     "quest": "annie", "attack": 38, "power": 50, "followUp": 30, "look": "annie", "followUpLook": "keelboat_blue", "style": "flood"
+  },
+
+  "febold": {
+    "name": "Febold Feboldson", "feat": "Weather-Maker",
+    "featText": "Febold brews up a storm: lightning on every enemy on the field, then a fog so thick they can't find you for a while.",
+    "quest": "febold", "attack": 36, "power": 30, "followUp": 26, "look": "febold", "style": "weather", "blind": 6
+  },
+  "pecos": {
+    "name": "Pecos Bill", "feat": "Rides the Cyclone",
+    "featText": "Pecos Bill lassos a cyclone and rides it clean across the field, and everything in its way goes up with it.",
+    "quest": "pecos", "attack": 40, "power": 55, "followUp": 25, "look": "pecos_bill", "style": "cyclone"
   }
 }
