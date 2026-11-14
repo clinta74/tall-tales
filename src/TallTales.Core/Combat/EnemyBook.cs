@@ -33,6 +33,9 @@ public sealed record EnemyDef(
 
     /// <summary>It gives up a chase this far from where it started.</summary>
     public float Leash => Sight * 2.5f;
+
+    /// <summary>Stalks whoever's being steered from behind, hidden while it's at their back (the Hidebehind; see <see cref="Lurker"/>).</summary>
+    public bool Lurks { get; init; }
 }
 
 /// <summary>Every kind of enemy, loaded from <c>game/data/enemies.json</c>: an object of id → enemy.</summary>
@@ -79,7 +82,10 @@ public sealed class EnemyBook
                     e.TryGetProperty("boss", out var boss) && boss.ValueKind == JsonValueKind.True,
                     (int)read.Number("xp", 0), (int)read.Number("money", 0),
                     e.TryGetProperty("drop", out var drop) && drop.ValueKind == JsonValueKind.String ? drop.GetString() : null,
-                    Math.Min(1, read.Number("dropChance", 0)));
+                    Math.Min(1, read.Number("dropChance", 0)))
+                {
+                    Lurks = e.TryGetProperty("lurks", out var lurks) && lurks.ValueKind == JsonValueKind.True,
+                };
             }
         }
     }

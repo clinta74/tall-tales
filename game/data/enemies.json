@@ -137,5 +137,84 @@
     "windUp": 0.8, "attackTime": 0.5, "recover": 1.0,
     "sweepRange": 52, "sweepPower": 22,
     "xp": 540, "money": 300
+  },
+
+  // Act V. In Steel Valley: Quill's foremen, teakettlers (critters that whistle steam out of their
+  // noses), snallygasters (half bird, half dragon, all beak) and type men, iron automatons from the
+  // Marvel Works built to set type. On the coast: glawackuses, squonks (so ugly they weep themselves
+  // away), and the Hall's ushers.
+  "foreman": {
+    "name": "Works Foreman", "look": "foreman",
+    "hp": 150, "attack": 25, "defense": 13, "power": 18,
+    "speed": 44, "chaseSpeed": 84, "sight": 104, "attackRange": 40, "attackSpeed": 240,
+    "windUp": 0.45, "attackTime": 0.3, "recover": 0.75,
+    "xp": 38, "money": 24, "drop": "pierogi", "dropChance": 0.18
+  },
+  "teakettler": {
+    "name": "Teakettler", "look": "teakettler",
+    "hp": 115, "attack": 24, "defense": 12, "power": 16,
+    "speed": 50, "chaseSpeed": 88, "sight": 110, "attackRange": 30, "attackSpeed": 160,
+    "windUp": 0.45, "attackTime": 0.4, "recover": 0.8,
+    "sweepRange": 34, "sweepPower": 17,
+    "xp": 36, "money": 15, "drop": "coffee", "dropChance": 0.2
+  },
+  "snallygaster": {
+    "name": "Snallygaster", "look": "snallygaster",
+    "hp": 135, "attack": 26, "defense": 12, "power": 19,
+    "speed": 48, "chaseSpeed": 118, "sight": 130, "attackRange": 70, "attackSpeed": 360,
+    "windUp": 0.5, "attackTime": 0.3, "recover": 0.9,
+    "xp": 40, "money": 18, "drop": "sarsaparilla", "dropChance": 0.15
+  },
+  "type_man": {
+    "name": "Type Man", "look": "type_man",
+    "hp": 175, "attack": 26, "defense": 17, "power": 19,
+    "speed": 30, "chaseSpeed": 66, "sight": 100, "attackRange": 40, "attackSpeed": 220,
+    "windUp": 0.6, "attackTime": 0.3, "recover": 0.8,
+    "xp": 44, "money": 22, "drop": "elixir", "dropChance": 0.12
+  },
+  "glawackus": {
+    "name": "Glawackus", "look": "glawackus",
+    "hp": 165, "attack": 28, "defense": 14, "power": 21,
+    "speed": 42, "chaseSpeed": 104, "sight": 120, "attackRange": 50, "attackSpeed": 300,
+    "windUp": 0.5, "attackTime": 0.3, "recover": 0.85,
+    "xp": 46, "money": 20, "drop": "chowder", "dropChance": 0.15
+  },
+  "squonk": {
+    "name": "Squonk", "look": "squonk",
+    "hp": 120, "attack": 25, "defense": 12, "power": 16,
+    "speed": 34, "chaseSpeed": 70, "sight": 100, "attackRange": 30, "attackSpeed": 150,
+    "windUp": 0.5, "attackTime": 0.45, "recover": 0.9,
+    "sweepRange": 38, "sweepPower": 18,
+    "xp": 40, "money": 16, "drop": "chowder", "dropChance": 0.15
+  },
+  "usher": {
+    "name": "Hall Usher", "look": "usher",
+    "hp": 160, "attack": 28, "defense": 15, "power": 20,
+    "speed": 46, "chaseSpeed": 90, "sight": 110, "attackRange": 42, "attackSpeed": 250,
+    "windUp": 0.45, "attackTime": 0.3, "recover": 0.7,
+    "xp": 46, "money": 28, "drop": "elixir", "dropChance": 0.15
+  },
+  "the_press": {
+    "name": "The Press", "look": "the_press", "boss": true, "scale": 2,
+    "hp": 1350, "attack": 30, "defense": 22, "power": 28,
+    "speed": 20, "chaseSpeed": 44, "sight": 200, "attackRange": 80, "attackSpeed": 300,
+    "windUp": 0.85, "attackTime": 0.45, "recover": 1.0,
+    "sweepRange": 50, "sweepPower": 24,
+    "xp": 620, "money": 340
+  },
+  "quill": {
+    "name": "Professor Silas Quill", "look": "quill_boss", "boss": true, "scale": 2,
+    "hp": 1250, "attack": 31, "defense": 20, "power": 26,
+    "speed": 46, "chaseSpeed": 92, "sight": 220, "attackRange": 70, "attackSpeed": 330,
+    "windUp": 0.6, "attackTime": 0.3, "recover": 0.8,
+    "sweepRange": 40, "sweepPower": 22,
+    "xp": 700, "money": 500
+  },
+  "hidebehind": {
+    "name": "The Hidebehind", "look": "hidebehind", "boss": true, "scale": 2, "lurks": true,
+    "hp": 1100, "attack": 32, "defense": 18, "power": 26,
+    "speed": 60, "chaseSpeed": 110, "sight": 400, "attackRange": 46, "attackSpeed": 260,
+    "windUp": 0.7, "attackTime": 0.3, "recover": 0.9,
+    "xp": 900
   }
 }

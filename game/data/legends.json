@@ -2,7 +2,9 @@
   // Legends the party can summon with a full legend gauge, once their quest is done.
   // "power" is the feat's first blow against every enemy on screen, "followUp" a second one.
   // "style" is how it plays out: "timber" (a stand of pines comes down), "quake" (the ground heaves),
-  // "orchard", "flood", "weather" (lightning, then fog) or "cyclone" (a twister dragged across).
+  // "orchard", "flood", "weather" (lightning, then fog), "cyclone" (a twister dragged across),
+  // "pour" (molten steel, then a wall of bent bars), "wave" (a tidal wave off the sea) or "tale"
+  // (Wren's own, made from how the party's deeds were told at the campfires: see tellings.json).
   // "heal" and "shield" look after the party; "blind" (seconds) leaves the enemies unable to see it.
   "paul": {
     "name": "Paul Bunyan", "feat": "Timber!",
@@ -35,5 +37,21 @@
     "name": "Pecos Bill", "feat": "Rides the Cyclone",
     "featText": "Pecos Bill lassos a cyclone and rides it clean across the field, and everything in its way goes up with it.",
     "quest": "pecos", "attack": 40, "power": 55, "followUp": 25, "look": "pecos_bill", "style": "cyclone"
+  },
+
+  "joe": {
+    "name": "Joe Magarac", "feat": "Molten Pour",
+    "featText": "Joe tips a ladle of molten steel across the field, then bends the bars into a wall round the party. A shield for 5 seconds.",
+    "quest": "joe", "attack": 42, "power": 58, "look": "joe_magarac", "style": "pour", "shield": 5
+  },
+  "stormalong": {
+    "name": "Old Stormalong", "feat": "Tidal Wave",
+    "featText": "Stormalong brings the sea in: a wave the size of a town, with the Courser riding it, and back out again.",
+    "quest": "stormalong", "attack": 44, "power": 54, "followUp": 34, "look": "stormalong", "style": "wave"
+  },
+  "wren": {
+    "name": "{lead}", "feat": "{lead}'s Tall Tale",
+    "featText": "{lead} tells it: every deed as tall as it was told round the campfires, one after another. The taller you told them, the harder they hit.",
+    "quest": "great_telling", "attack": 46, "power": 34, "look": "lead", "style": "tale"
   }
 }

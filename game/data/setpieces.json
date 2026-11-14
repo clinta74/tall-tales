@@ -2,7 +2,9 @@
   // Set pieces the story starts with a flag. A "flashback" puts the party away and plays "party"
   // (the first leads, and needs "standIn") on the map at "to"; setting "ends" brings the real party
   // back at "back". A "race" is the keelboat race: winning sets "won" and goes on to "to", losing
-  // sets "lost", and the "on" flag is cleared either way so it can be run again.
+  // sets "lost", and the "on" flag is cleared either way so it can be run again. A "flight" is the
+  // flying canoe: "length" to fly before "dawn" seconds are up, round the steeples; it's won and lost
+  // like a race. "travel" just carries the party to "to" once "on" is set.
   "orchard_flashback": {
     "kind": "flashback", "on": "ate_grans_apple", "party": ["young_ada", "young_silas"],
     "to": ["orchard_long_ago", "start"], "ends": "flashback_orchard_done", "back": ["appleseed_orchard", "grans_tree"]
@@ -10,6 +12,13 @@
   "press_flashback": {
     "kind": "flashback", "on": "bill_remembers", "party": ["ada_west", "silas_west"],
     "to": ["press_long_ago", "start"], "ends": "flashback_press_done", "back": ["rio_grande_camp", "bills_fire"]
+  },
+  "canoe_flight": {
+    "kind": "flight", "on": "canoe_bargain", "length": 7000, "dawn": 62, "seed": 13,
+    "won": "canoe_landed", "lost": "canoe_fell", "to": ["harbour", "canoe"]
+  },
+  "home_to_tell": {
+    "kind": "travel", "on": "quill_laughed", "to": ["tutorial_town", "telling"]
   },
   "mike_race": {
     "kind": "race", "on": "race_mike", "rival": "mike_fink", "rivalName": "Mike Fink", "length": 5200, "seed": 11,

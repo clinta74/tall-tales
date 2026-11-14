@@ -19,8 +19,12 @@ namespace TallTales.Core.Legends;
 public sealed record LegendDef(string Id, string Name, string Feat, string FeatText, string Quest, int Attack, int Power, int FollowUp, string Look,
     string? FollowUpLook = null, string Style = "timber", int Heal = 0, float Shield = 0, float Blind = 0)
 {
-    /// <summary>"weather" brings lightning then fog over the field; "cyclone" drags a twister across it.</summary>
-    public static readonly IReadOnlyList<string> Styles = ["timber", "quake", "orchard", "flood", "weather", "cyclone"];
+    /// <summary>
+    /// "weather" brings lightning then fog over the field; "cyclone" drags a twister across it; "pour"
+    /// tips molten steel over it; "wave" brings a tidal wave in off the sea; "tale" is Wren's Tall Tale,
+    /// made from how the party's deeds were told (see <see cref="Story.TallTale"/>).
+    /// </summary>
+    public static readonly IReadOnlyList<string> Styles = ["timber", "quake", "orchard", "flood", "weather", "cyclone", "pour", "wave", "tale"];
 }
 
 /// <summary>Every legend, loaded from <c>game/data/legends.json</c>.</summary>

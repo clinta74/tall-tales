@@ -608,6 +608,132 @@ def chasm(mask, seed):
     return t
 
 
+MOLTEN = hexes("#c83a10", "#f0701c", "#ffb030", "#fff0a0")
+SLAG = hexes("#2a2426", "#3a3436", "#4e484a")
+IRON = hexes("#3e434c", "#4e545e", "#626a76", "#828c98")
+COBBLE = hexes("#5a5048", "#706458", "#867868", "#a49480")
+MARBLE = hexes("#b8b4b8", "#d4d0d2", "#e6e2e2", "#f6f4f2")
+
+
+def molten(mask, seed, frame):
+    """Molten steel running in a channel: bright and churning, crusted dark at the edges where it cools."""
+    t = Tile(MOLTEN[1], seed)
+    rng = np.random.default_rng(seed)
+    for _ in range(9):  # swirls drift along with the flow each frame
+        x, y = (int(v) for v in rng.integers(0, SIZE, 2))
+        x += frame * 3
+        t.rect(x, y, 5, 1, MOLTEN[2])
+        t.rect(x + 1, y - 1, 3, 1, MOLTEN[3])
+        t.rect(x + 5, y + 1, 3, 1, MOLTEN[0])
+    for _ in range(4):
+        x, y = (int(v) for v in rng.integers(0, SIZE, 2))
+        if (frame + x + y) % 4 < 2:
+            t.put(x, y, MOLTEN[3])
+    # A crust of slag along any side that meets the floor.
+    for side in (N, E, S, W):
+        if not mask & side:
+            continue
+        depth = _wobble(rng, 4 if side == N else 3, 1)
+        for x, y, k in _side_cells(side, depth):
+            d = depth[x if side in (N, S) else y]
+            t.px[y, x] = SLAG[1] if k < d - 1 else MOLTEN[0] * 0.7 + SLAG[0] * 0.3
+    return t
+
+
+def iron(seed):
+    """Riveted iron plate: four plates to a tile, worn bright along the seams, a rivet at each corner."""
+    t = Tile(IRON[1], seed)
+    for py in (0, 16):
+        for px in (0, 16):
+            shade = IRON[1] if (px + py + seed) % 32 else IRON[1] * 0.6 + IRON[2] * 0.4
+            t.rect(px + 1, py + 1, 14, 14, shade)
+            t.rect(px, py, 16, 1, IRON[0])
+            t.rect(px, py, 1, 16, IRON[0])
+            t.rect(px + 1, py + 1, 14, 1, IRON[2])
+            for rx, ry in ((2, 2), (13, 2), (2, 13), (13, 13)):
+                t.put(px + rx, py + ry, IRON[3])
+                t.put(px + rx + 1, py + ry + 1, IRON[0])
+    t.speckle([IRON[0], IRON[2]], 30, sizes=(1,))
+    return t
+
+
+def cobble(seed):
+    """A cobbled street: rounded setts, lit on top, with dark gaps between."""
+    t = Tile(COBBLE[1], seed)
+    owner, edge = _cells(t.rng, 10)
+    shades = t.rng.integers(1, 3, 10)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            c = COBBLE[shades[owner[y, x]]]
+            if edge[y, x] < 1.2:
+                c = COBBLE[0] * 0.8
+            elif edge[y, x] < 2.4 and edge[(y + 1) % SIZE, x] < edge[y, x]:
+                c = COBBLE[3]
+            t.px[y, x] = c
+    t.speckle([COBBLE[0]], 14, sizes=(1,))
+    return t
+
+
+def marble(seed):
+    """A polished marble floor: big squares with a fine grey vein through them, and a shine."""
+    t = Tile(MARBLE[2], seed)
+    rng = np.random.default_rng(seed)
+    for _ in range(2):  # veins wander across
+        x, y = (int(v) for v in rng.integers(0, SIZE, 2))
+        for i in range(SIZE):
+            x += int(rng.integers(-1, 2))
+            t.put(x, y + i // 2, MARBLE[0])
+    t.speckle([MARBLE[1]], 24, sizes=(1, 2))
+    t.rect(0, 0, SIZE, 1, MARBLE[0] * 0.9)
+    t.rect(0, 0, 1, SIZE, MARBLE[0] * 0.9)
+    t.rect(1, 1, SIZE - 1, 1, MARBLE[3])
+    t.rect(4, 4, 3, 1, MARBLE[3])
+    return t
+
+
+PLASTER = hexes("#c8bca8", "#ddd2be", "#ece4d4")
+PANEL = hexes("#3a2018", "#4e2c20", "#6a3e2c")
+BRICK = hexes("#4a2a22", "#6a3a2c", "#7e4a36", "#94604a")
+
+
+def plaster(mask, seed):
+    """
+    A grand wall: cream plaster above dark wood panelling. Where the wall's top shows (nothing above
+    it is wall), a moulding runs along it; the panelling shows at its foot (nothing below is wall).
+    """
+    t = Tile(PLASTER[1], seed)
+    t.speckle([PLASTER[0], PLASTER[2]], 30, sizes=(1,))
+    if mask & N:
+        t.rect(0, 0, SIZE, 3, PANEL[1])
+        t.rect(0, 3, SIZE, 1, PLASTER[2])
+    if mask & S:
+        t.rect(0, 14, SIZE, SIZE - 14, PANEL[1])
+        t.rect(0, 14, SIZE, 2, PANEL[2])
+        for x in range(0, SIZE, 8):
+            t.rect(x, 17, 1, SIZE - 17, PANEL[0])
+        t.rect(0, SIZE - 1, SIZE, 1, PANEL[0])
+    return t
+
+
+def brick(mask, seed):
+    """Sooty brick in running bond, darker at the foot where the wall meets the floor."""
+    t = Tile(BRICK[1], seed)
+    rng = np.random.default_rng(seed)
+    for row in range(SIZE // 4):
+        y = row * 4
+        offset = 0 if row % 2 == 0 else 4
+        for x0 in range(-8 + offset, SIZE, 8):
+            shade = BRICK[int(rng.integers(1, 4))]
+            t.rect(x0 + 1, y + 1, 7, 3, shade)
+        t.rect(0, y, SIZE, 1, BRICK[0])
+        for x0 in range(-8 + offset, SIZE, 8):
+            t.rect(x0, y, 1, 4, BRICK[0])
+    t.speckle([BRICK[0]], 30, sizes=(1, 2))
+    if mask & S:
+        t.rect(0, SIZE - 3, SIZE, 3, BRICK[0])
+    return t
+
+
 KINDS = {
     "Grass": dict(variants=4, make=lambda v, m, f: grass(10 + v)),
     "Path": dict(variants=2, mask="edgeWhen", kinds=["Grass", "Flowers"], make=lambda v, m, f: path(m, 20 + v)),
@@ -638,6 +764,12 @@ KINDS = {
     "Wheat": dict(variants=2, make=lambda v, m, f: wheat(200 + v)),
     "Sand": dict(variants=4, make=lambda v, m, f: sand(210 + v)),
     "Chasm": dict(variants=1, mask="edgeWhenNot", kinds=["Chasm"], make=lambda v, m, f: chasm(m, 220)),
+    "Molten": dict(variants=1, frames=4, mask="edgeWhenNot", kinds=["Molten"], make=lambda v, m, f: molten(m, 240, f)),
+    "Iron": dict(variants=2, make=lambda v, m, f: iron(250 + v)),
+    "Cobble": dict(variants=4, make=lambda v, m, f: cobble(260 + v)),
+    "Marble": dict(variants=2, make=lambda v, m, f: marble(270 + v)),
+    "Plaster": dict(variants=1, mask="edgeWhenNot", kinds=["Plaster"], make=lambda v, m, f: plaster(m, 280)),
+    "Brick": dict(variants=1, mask="edgeWhenNot", kinds=["Brick"], make=lambda v, m, f: brick(m, 290)),
     "Mesa": dict(variants=3, tops=True, mask="edgeWhenNot", kinds=["Mesa"],
                  make=lambda v, m, f: cliff(m, 230, rock=MESA, moss=DESERT_EDGE) if v == 0
                  else cliff_top(m, 231, lip=v == 2, top=MESA_TOP, moss=MESA[0])),

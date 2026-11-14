@@ -1,0 +1,557 @@
+{
+  // Act V: Steel Valley, the flying canoe, the New England coast and the Hall.
+  "arrive_mill": [
+    "Mill Town. Smokestacks stand along the river like a row of chimneys on one enormous house, and none of them is smoking.",
+    "Up on the hill to the east, one building is lit up and roaring: QUILL MARVEL WORKS.",
+    { "speaker": "Polly Ann", "text": "Every mill shut but his. He's bought the lot." },
+    { "speaker": "Cordwood Pete", "text": "It's quiet. A mill town's not meant to be quiet." }
+  ],
+  "sign_mill": [
+    "MILL TOWN. HOME OF JOE MAGARAC. Under it, on a newer board: PROPERTY OF THE QUILL MARVEL WORKS."
+  ],
+  "joe_intro": [
+    "In the cold mill yard a man is sitting on an upturned ladle with his chin in his hands. He's made of steel. All of him.",
+    { "speaker": "Joe Magarac", "text": "Hello. I'm Joe Magarac. Magarac means donkey, you know? Because all I do is eat and work. Only now there's no work." },
+    { "speaker": "Joe Magarac", "text": "Mr. Quill bought every mill on the river and let the furnaces go cold. All the steel goes up the hill to his Works now." },
+    { "speaker": "Joe Magarac", "text": "He's casting a Definitive Edition. Every story there is, set in iron type, one true way, so nobody can ever tell it different." },
+    { "speaker": "{lead}", "text": "My gran's notebook says you made her a needle out of your little finger." },
+    { "speaker": "Joe Magarac", "text": "...Ada? Ada with the lantern? Ha! A needle. Sure, I made her a needle. She lost it in a week." },
+    { "speaker": "Joe Magarac", "text": "So I made her a thimble instead, that she couldn't lose. Pinched it off my little finger. Did she tell you about the thimble?" },
+    "She didn't. But the spine of the notebook has always been stiff, and something round in it clicks when you bend it.",
+    "You work it out of the binding. A steel thimble, no bigger than a hazelnut, with a thumbprint pressed in the top.",
+    { "speaker": "Joe Magarac", "text": "That's it! Look at that. You keep it. My finger grew back by Thursday." },
+    { "speaker": "Joe Magarac", "text": "Now. The Works. There's molten steel in channels right across the floor in there, and no bridges. Mr. Quill doesn't like visitors." },
+    { "speaker": "Joe Magarac", "text": "But steel listens to me. Go on in, east, and I'll be there before you. I'll bend you a bridge." }
+  ],
+  "joe_waiting": [
+    { "speaker": "Joe Magarac", "text": "The Works is east, up the hill. I'll meet you at the steel." }
+  ],
+  "joe_blessing": [
+    "Somebody's lit the furnace in the mill yard. The whole town has come out to stand in the warm.",
+    { "speaker": "Joe Magarac", "text": "You did it! The press is broke, the type's all melted, and look: the furnaces are lit again. Our furnaces." },
+    { "speaker": "{lead}", "text": "Quill wasn't there. His ledger says he's shipped something to his Hall on the coast. Something called the Last Teller." },
+    { "speaker": "Joe Magarac", "text": "The Last Teller. That's Ada. That's got to be Ada." },
+    { "speaker": "Joe Magarac", "text": "The coast is a long way. Two weeks on the road, and Old Stormalong's the only one with a ship that can get through that fog of Quill's." },
+    { "speaker": "Joe Magarac", "text": "But there's fellows came down from Canada with Quill's ore, and they've got a way of getting places fast. Go and talk to Baptiste, by the canoe." },
+    { "speaker": "Joe Magarac", "text": "And when there's trouble, call me. I'll pour you a river of steel and bend it into a wall round you." }
+  ],
+  "joe_after": [
+    { "speaker": "Joe Magarac", "text": "Fill your gauge and call. I'll bring the ladle." }
+  ],
+  "furnace_cold": [
+    "Joe Magarac's furnace, cold for a month. There's a handprint on the door, pressed right into the iron."
+  ],
+  "furnace_lit": [
+    "The furnace is roaring again. Joe reaches in now and then and stirs it with his arm."
+  ],
+  "crucible": [
+    "A ladle as big as a cart, for pouring steel. It's empty. Someone has left a lunch pail in it."
+  ],
+  "steel_bars": [
+    "A stack of steel bars as thick as your wrist. One of them has been tied in a knot, neatly, like a shoelace."
+  ],
+  "smokestack": [
+    "A smokestack, tall as a pine. No smoke. A bird has built a nest on the top."
+  ],
+  "stanko_hello": [
+    { "speaker": "Stanko", "text": "Laid off. All of us. Mr. Quill says the Works don't need men, it's got machines that set type by themselves." },
+    { "speaker": "Stanko", "text": "Joe says a mill's not a mill without people in it. Joe's right." }
+  ],
+  "stanko_after": [
+    { "speaker": "Stanko", "text": "Back on shift tomorrow! Joe's going to tell the story about the time he jumped in the furnace. He tells it different every time." }
+  ],
+  "mary_hello": [
+    { "speaker": "Mary", "text": "My boy's been reading the Definitive Edition. Paul Bunyan, Authentic. He says it's boring." },
+    { "speaker": "Mary", "text": "Paul Bunyan! Boring! I didn't know you could make Paul Bunyan boring." }
+  ],
+  "mary_after": [
+    { "speaker": "Mary", "text": "We used the Definitive Edition to light the stove. It burned beautifully. Best thing it ever did." }
+  ],
+  "company_store": [
+    { "speaker": "Katarina", "text": "The Company Store. Company's gone broke, but the store's still here. Pierogi's fresh." }
+  ],
+  "poster_definitive": [
+    "QUILL'S DEFINITIVE EDITION. EVERY LEGEND, ONE TRUE WAY, CAST IN IRON TYPE FOR ALL TIME. NEVER RETOLD! NEVER CHANGED!",
+    { "speaker": "{lead}", "text": "Never changed. That's the whole problem." }
+  ],
+  "poster_definitive_again": [
+    "QUILL'S DEFINITIVE EDITION. Somebody has crossed out NEVER CHANGED and written: AND NEVER READ."
+  ],
+  "canoe_waiting": [
+    "A birchbark canoe, long enough for a dozen paddlers. It's lying in the mill yard a good way from any water.",
+    "Its paddles are tied to the thwarts with red ribbon, and there's frost on the hull though it isn't cold."
+  ],
+  "baptiste_bargain": [
+    { "speaker": "Baptiste", "text": "Bonjour! Baptiste, of the Ottawa. We brought Quill's ore down the river, and Quill paid us in Definitive Editions. Bah." },
+    { "speaker": "Baptiste", "text": "Joe says you must get to the sea, tonight. Bon. There is one way: la chasse-galerie. The canoe that flies." },
+    { "speaker": "Cordwood Pete", "text": "Flies?" },
+    { "speaker": "Baptiste", "text": "Flies. Over the forest, over the snow, all the way east by morning. But it flies on a bargain, and you must keep the bargain." },
+    { "speaker": "Baptiste", "text": "Don't touch a church steeple, not with the canoe, not with a paddle, not with your little finger. And be down before the sun is up." },
+    { "speaker": "Baptiste", "text": "And no swearing in the canoe. Not one word. Who made the bargain, it's better you don't ask." },
+    { "speaker": "Cordwood Pete", "text": "Dang." },
+    { "speaker": "Baptiste", "text": "...That one I allow." },
+    "(Press interact as fast as you can to paddle, and left and right to steer round the steeples. Gliding won't get you there before dawn.)",
+    { "speaker": "Baptiste", "text": "So. You strike the bargain?", "choices": [{ "text": "We'll keep it.", "sets": "canoe_bargain" }, { "text": "Not yet." }] }
+  ],
+  "baptiste_again": [
+    { "speaker": "Baptiste", "text": "Ah, we came down in a snowbank in Québec, and walked the canoe back. It happens. The bargain is still good." },
+    { "speaker": "Baptiste", "text": "Again?", "choices": [{ "text": "Again.", "sets": "canoe_bargain" }, { "text": "Not yet." }] }
+  ],
+
+  "arrive_works": [
+    "The Quill Marvel Works. It's hot enough in here to make your eyes water, and the light is all orange.",
+    "Channels of molten steel run right across the floor. Beyond them, at the back, something enormous is stamping up and down. THUNK. THUNK.",
+    "Joe Magarac is already here, standing at the edge of the first channel and rolling up his sleeves."
+  ],
+  "joe_bend_1": [
+    { "speaker": "Joe Magarac", "text": "See? No bridge. Mr. Quill doesn't want anybody walking about in here but his type men." },
+    "Joe picks up a steel bar, holds it in the molten stream till it glows, and bends it over the channel like a hairpin. Then another, and another.",
+    { "speaker": "Joe Magarac", "text": "There. Go on, it's cool enough. Mostly. I'll do the next one." }
+  ],
+  "joe_bend_2": [
+    { "speaker": "Joe Magarac", "text": "Another one. Mr. Quill likes his rivers of steel." },
+    "Joe bends three bars into a bridge without looking, the way someone else might tie a shoe.",
+    { "speaker": "Joe Magarac", "text": "When I was poured, they said I'd be a rail, or a girder. I said, why not both? Why not a bridge? A story should be able to change its shape." }
+  ],
+  "joe_bend_3": [
+    { "speaker": "Joe Magarac", "text": "The last one. Past it is the Press. It's stamping the Definitive Edition, every page in iron." },
+    "Joe bends the bridge over the last channel. His hands are shaking a little, and it isn't the heat.",
+    { "speaker": "Joe Magarac", "text": "They cast my story in there too, you know. Joe Magarac, Authentic. In it I jump in the furnace and I'm gone, the end. One way only." },
+    { "speaker": "Joe Magarac", "text": "Break it. Please." }
+  ],
+  "joe_bent": [
+    { "speaker": "Joe Magarac", "text": "Go on, go on. I'll keep the steel hot for you." }
+  ],
+  "type_rack": [
+    "A rack of iron type, every letter cast as big as a brick. The forme in it reads: PAUL BUNYAN WAS SIXTY-THREE AX HANDLES TALL. EXACTLY.",
+    { "speaker": "{lead}", "text": "Exactly. Gran always said sixty-three and a bit." }
+  ],
+  "iron_plates": [
+    "Iron printing plates, stacked to the roof. THE DEFINITIVE JOHN HENRY. THE DEFINITIVE ANNIE CHRISTMAS. Each one stamped: AUTHENTIC. NOT TO BE RETOLD."
+  ],
+  "crucible_works": [
+    "A crucible as big as a house, half full of something that was a story once. It's gone grey and it doesn't move."
+  ],
+  "ledger": [
+    "A desk with a big ledger on it, open. Columns of figures: Paul Bunyan, 10,000 copies. John Henry, 10,000 copies. Babe the Blue Ox, see Bunyan.",
+    "The THUNK of the Press is so loud you can feel it in the desk."
+  ],
+  "ledger_after": [
+    "Quill's ledger, with the last entry in his neat hand:",
+    "\"SHIPPED: one (1) THE LAST TELLER, to the Hall of Authentic Americana, by fog. Handle with care. She bites.\"",
+    { "speaker": "{lead}", "text": "The Last Teller. That's Gran." },
+    { "speaker": "Sluefoot Sue", "text": "Biting sounds like her." }
+  ],
+  "chest_works": [
+    "In a locker behind the furnaces: a Mill Coat, heavy enough to stand up by itself."
+  ],
+  "press_beaten": [
+    "The Press gives a last enormous THUNK, and stops. Steam pours out of every joint.",
+    "All round the Works, iron type comes loose from the formes and slides into the channels. PAUL BUNYAN WAS EXACTLY melts and runs away like butter.",
+    "Somewhere under the floor, something that sounds like a whole crowd of people sighs with relief.",
+    { "speaker": "Polly Ann", "text": "That's for John Henry's drill." }
+  ],
+
+  "arrive_harbour": [
+    "The canoe comes down out of the dark like a goose, skims the harbour, and runs up the beach in a spray of sand.",
+    "Behind you, the sun's just coming up out of the sea.",
+    { "speaker": "Baptiste", "text": "Ha! Just in time. The sea! Nobody touched a steeple, and nobody swore. Well. Hardly." },
+    "A grey little harbour town, salt and fish and fog. Out past the pier, the fog stands up off the water like a wall.",
+    "And tied up at the end of the pier is a ship so big that the town looks like it's tied up to it."
+  ],
+  "sign_harbour": [
+    "STORMALONG HARBOUR. FERRY TO THE HALL OF AUTHENTIC AMERICANA: SUSPENDED (FOG)."
+  ],
+  "stormalong_intro": [
+    "A sailor as tall as a two-storey house is coiling a rope the size of a tree trunk.",
+    { "speaker": "Old Stormalong", "text": "Ahoy. Alfred Bulltop Stormalong, Old Stormy to anyone I like. And that's my Courser." },
+    { "speaker": "{lead}", "text": "Gran's notebook says the Courser's so big the mast has to be hinged to let the moon go past." },
+    { "speaker": "Old Stormalong", "text": "It does. Ada say that? Then she never changed it. That's the only one she never changed, you know. Couldn't make it any bigger." },
+    { "speaker": "Old Stormalong", "text": "Quill took her out to his Hall on the island a month gone. Then he hired a fog, a store-bought one, and sat it down round the island so nobody could follow." },
+    { "speaker": "Old Stormalong", "text": "No boat in this harbour can get through it. Except mine. The Courser's too big to get lost in a fog. The fog gets lost in her." },
+    { "speaker": "Old Stormalong", "text": "Come aboard, at the end of the pier. I'll steer. You keep the critters off the deck, the fog's full of them." }
+  ],
+  "stormalong_waiting": [
+    { "speaker": "Old Stormalong", "text": "End of the pier. I'll be at the wheel." }
+  ],
+  "courser": [
+    "The Courser. Her bowsprit is over the end of the pier and her stern is somewhere out in the fog.",
+    "The mast goes up past the clouds. There's a hinge in it, halfway, the size of a millwheel."
+  ],
+  "baptiste_landed": [
+    { "speaker": "Baptiste", "text": "We go home now, before the bargain notices we're still flying. Bonne chance!" },
+    { "speaker": "Baptiste", "text": "And if you see Ada, tell her the voyageurs remember. She flew with us once, for New Year's. She steered. Badly." }
+  ],
+  "canoe_beached": [
+    "The flying canoe, run up on the beach. The frost has melted off it. It looks like any other canoe now."
+  ],
+  "hepzibah_hello": [
+    { "speaker": "Hepzibah", "text": "Quill bought the ferry to the island, and then he bought the fog. Imagine buying fog. We used to get it free." }
+  ],
+  "chandlery": [
+    { "speaker": "Chandler", "text": "Rope, line, chowder, pea coats. Everything a body needs to go to sea, and a few things nobody needs at all." }
+  ],
+  "old_salt": [
+    { "speaker": "Old Salt", "text": "I sailed with Stormalong once. He sneezed and blew us clear round Cape Horn. I tell it every Sunday." },
+    { "speaker": "Old Salt", "text": "Quill's book says he never sneezed at all. Says it's a fabrication. Well, I was there, and I got wet." }
+  ],
+  "lobster_pots": [
+    "A stack of lobster pots. One of them has a lobster in it the size of a dog, reading a newspaper. You look again. It's just a lobster."
+  ],
+  "anchor": [
+    "A spare anchor off the Courser, lying on the beach. It's the size of a cottage. Children are using it as a fort."
+  ],
+  "poster_hall": [
+    "THE HALL OF AUTHENTIC AMERICANA. EVERY LEGEND UNDER GLASS, AS IT TRULY WAS! FEATURING: THE LAST TELLER, ONLY ONE IN CAPTIVITY."
+  ],
+  "poster_hall_again": [
+    "THE HALL OF AUTHENTIC AMERICANA. THE LAST TELLER, ONLY ONE IN CAPTIVITY.",
+    { "speaker": "{lead}", "text": "Not for long." }
+  ],
+
+  "arrive_fogbanks": [
+    "The Courser slips her moorings and slides out into the fog. Inside a minute you can't see the harbour, or the sea, or much of the deck.",
+    "Things are climbing up the sides out of the fog. Wet things, weeping things.",
+    { "speaker": "Old Stormalong", "text": "I'll hold her straight. You get to the bow and sing out when you see the island!" }
+  ],
+  "stormalong_wheel": [
+    { "speaker": "Old Stormalong", "text": "Go on, to the bow! The critters out here are bits of stories that drowned in the fog. Don't let them aboard!" }
+  ],
+  "stormalong_landed": [
+    { "speaker": "Old Stormalong", "text": "We're through! The island's off the bow. There's a plank down; go and get Ada." },
+    { "speaker": "Old Stormalong", "text": "And when Quill's men come at you, call. I'll bring you the whole sea." }
+  ],
+  "mast": [
+    "The Courser's mast, as thick as a lighthouse. A hinge the size of a millwheel is set in it, just above your head."
+  ],
+  "barrels": [
+    "Barrels of salt pork, barrels of hard tack, and one barrel labelled MOON (SPARE)."
+  ],
+  "chest_fog": [
+    "In a sea chest lashed to the deck: a piece of Scrimshaw, carved with this very ship."
+  ],
+  "the_bow": [
+    "At the bow, the fog is so thick it's like looking into milk.",
+    "Then it thins. The moon is coming up ahead, huge and low, and right in the way of the mast.",
+    { "speaker": "Old Stormalong", "text": "Moon on the bow! Hinge her down, lads!" },
+    "Far back along the deck, the great mast creaks, leans, and folds down flat with a sound like a forest falling over.",
+    "The moon goes by overhead, close enough to read by. Then the mast swings back up, and the fog goes with it, and there's the island.",
+    "A grand white building stands on it, all columns and steps: the Hall of Authentic Americana.",
+    { "speaker": "{lead}", "text": "It's true. Every word of it." },
+    { "speaker": "{lead}", "text": "Land ho!" }
+  ],
+  "the_bow_after": [
+    "The bow of the Courser. The Hall is just across the plank. The fog's gone; it's a clear night."
+  ],
+
+  "arrive_hall": [
+    "The Hall of Authentic Americana. Marble floors, gold rope, glass cases. It's very quiet, and very clean, and it smells of nothing at all.",
+    "Every case has a legend's story pinned inside it: set in iron type, nailed to velvet, labelled. Some of them are still moving, a little.",
+    "In the middle of the Rotunda, in a tall glass case by herself, an old woman with a lantern is sitting on a stool, glaring at the glass.",
+    { "speaker": "{lead}", "text": "Gran!" },
+    "She can't hear you through the glass. She's mouthing something at a guard. It doesn't look polite.",
+    { "speaker": "Sluefoot Sue", "text": "That case is locked tight. The stories in this place are keeping it shut. Look: they're all wired to it." },
+    { "speaker": "Polly Ann", "text": "Then we pry the stories loose, one wing at a time, till there's nothing holding her in." }
+  ],
+  "gran_behind_glass": [
+    "Gran sees you. Her whole face changes. She puts her hand flat on the glass.",
+    "Then she points at the wings of the Hall, firmly, the way she used to point at the dishes.",
+    { "speaker": "{lead}", "text": "Yes, Gran. Going." }
+  ],
+  "gran_case": [
+    "A tall glass case, wired shut. Wires run off from it across the floor to the exhibits in the wings, as if every pinned story in the place is holding it closed."
+  ],
+  "gran_case_opens": [
+    "The last of the wires goes slack. The case gives a click, like a held breath let out.",
+    "The glass swings open."
+  ],
+  "gran_joins": [
+    { "speaker": "Gran", "text": "Well. Took you long enough." },
+    "Then she's got hold of you, lantern and all, and she doesn't let go for a long time.",
+    { "speaker": "Gran", "text": "Look at you. Look at you! You came all this way. You flew? In the voyageurs' canoe? Did anybody swear?" },
+    { "speaker": "Cordwood Pete", "text": "Hardly." },
+    { "speaker": "Gran", "text": "And you read the notebook. I can tell. You've got that look. The one where you can't decide if I'm a liar." },
+    { "speaker": "{lead}", "text": "You are a liar, Gran. It was a thimble, not a needle. And you fell off Babe." },
+    { "speaker": "Gran", "text": "Course I did. And every word of it was true. Now. Where's Silas? I've got a few things to say to Silas." }
+  ],
+  "gran_joined": [
+    "(Gran never tells a tale the same way twice. Every time she uses A Yarn or A Remedy, it comes out different.)",
+    { "speaker": "Gran", "text": "The north gallery. He keeps the big ones up there, and his office past it. Come on." }
+  ],
+  "plaque_gran": [
+    "THE LAST TELLER. ADA MARSH, OF THE OHIO VALLEY. THE LAST OF A DYING BREED: ONE WHO TELLS THE OLD TALES WRONG.",
+    "PRESERVED FOR POSTERITY. PLEASE DO NOT TAP ON THE GLASS. DO NOT FEED."
+  ],
+  "hall_directory": [
+    "WEST WING: THE NORTH WOODS AND THE RAILS. EAST WING: THE RIVER. NORTH GALLERY: THE WEST, THE STEEL AND THE SEA.",
+    "BEYOND: THE OFFICE OF THE CURATOR. STAFF ONLY."
+  ],
+  "case_woods": [
+    "The big case of the west wing. Inside, pinned to velvet: PAUL BUNYAN AND BABE THE BLUE OX, THE AUTHENTIC ACCOUNT. Every line is nailed down in iron.",
+    "It's very still. It looks tired.",
+    { "speaker": "{lead}", "text": "That's not how it goes. Gran fell off Babe on the ice, and Paul carved her initials in a pine, and it was sixty-three ax handles and a bit." },
+    "As you say it, the nails start to wriggle. One pops out, then another. The story shakes itself, like a dog, and walks right out through the glass.",
+    "A wire runs from the case off toward the Rotunda. It goes slack."
+  ],
+  "case_woods_loose": [
+    "An empty case, with a hole in the glass shaped like an ox."
+  ],
+  "exhibit_babe": [
+    "BABE THE BLUE OX. EXACTLY FORTY-TWO AX HANDLES AND A PLUG OF TOBACCO BETWEEN THE EYES. COLOUR: BLUE (SEE CHART)."
+  ],
+  "exhibit_john": [
+    "JOHN HENRY, STEEL-DRIVING MAN. HE DIED WITH HIS HAMMER IN HIS HAND. THE END. NO OTHER ENDINGS ACCEPTED.",
+    { "speaker": "Polly Ann", "text": "He's fine. He's at home eating supper." }
+  ],
+  "exhibit_hodag": [
+    "THE HODAG (STUFFED). Someone has stuffed a hodag. It's looking at you. It's definitely looking at you."
+  ],
+  "case_river": [
+    "The big case of the east wing: THE MISSISSIPPI, AUTHENTIC. Annie Christmas, Mike Fink, the river itself, all nailed flat.",
+    { "speaker": "Mike Fink", "text": "Who wrote this? It says I lost a race. I never lost a race. Except the one. To you." },
+    { "speaker": "{lead}", "text": "Annie carried Gran and a mule across the river. Not a piano. And it was Mike who started the fight." },
+    { "speaker": "Mike Fink", "text": "...That's fair." },
+    "The river in the case starts to run. It runs right out of the case and down the hall, and the nails go with it.",
+    "Another wire goes slack. Back in the Rotunda, Gran's case clicks."
+  ],
+  "case_river_loose": [
+    "An empty case, wet all over, with a muddy footprint in it the size of a skillet."
+  ],
+  "exhibit_johnny": [
+    "JOHNNY APPLESEED. PLANTED APPLES. ONE KIND ONLY: THE AUTHENTIC. WORE A POT ON HIS HEAD (REPLICA POT)."
+  ],
+  "exhibit_annie": [
+    "ANNIE CHRISTMAS. SIX FEET TALL. Someone has scratched out SIX and written SEVEN, then EIGHT, then TEN."
+  ],
+  "exhibit_mike": [
+    "MIKE FINK, BOATMAN. A BRAGGART. NOT VERY GOOD AT RACING.",
+    { "speaker": "Mike Fink", "text": "I'm going to break this one personally." }
+  ],
+  "case_frontier": [
+    "The great case of the north gallery: THE WEST, THE STEEL AND THE SEA. Febold's weather, Pecos Bill's cyclone, Joe's steel, Stormalong's ship.",
+    "All of them pinned flat. The cyclone is the size of a teacup and turning very slowly.",
+    { "speaker": "Gran", "text": "Oh, Silas. Look what you've done to them." },
+    { "speaker": "Gran", "text": "Febold folded fog. Bill rode a cyclone and I steered, badly, and he's got the scar. Joe's finger grew back by Thursday. And the Courser's mast is hinged." },
+    { "speaker": "Gran", "text": "That last one's true word for word. The rest are true too. Just not the same way twice." },
+    "The teacup cyclone spins up, bigger and bigger, and blows every nail out of the case. The whole gallery fills with weather.",
+    "Up at the end of the hall, a door that said STAFF ONLY swings open."
+  ],
+  "case_frontier_loose": [
+    "An empty case. There's a little rain falling inside it, by itself."
+  ],
+  "exhibit_febold": [
+    "FEBOLD FEBOLDSON. WEATHER: DUST (AUTHENTIC). A small brass plate under it: SEE ALSO: ALMANAC."
+  ],
+  "exhibit_pecos": [
+    "PECOS BILL. RAISED BY COYOTES. RODE A CYCLONE ONCE (ONCE ONLY).",
+    { "speaker": "Sluefoot Sue", "text": "Once! He rides one every Tuesday." }
+  ],
+  "exhibit_joe": [
+    "JOE MAGARAC, MAN OF STEEL. JUMPED IN THE FURNACE. MELTED. THE END."
+  ],
+  "exhibit_stormalong": [
+    "OLD STORMALONG AND THE COURSER. A model of the ship, very small, with a model mast. The model mast is hinged.",
+    "This is the only exhibit in the Hall that's got it right."
+  ],
+  "exhibit_wren": [
+    "An empty case, new, with a card in it: RESERVED. THE GRANDCHILD (ACQUISITION PENDING).",
+    { "speaker": "{lead}", "text": "...He was going to put me in here." },
+    { "speaker": "Gran", "text": "Over my dead body. And I'm not dead. So." }
+  ],
+  "chest_hall": [
+    "In a case marked LIGHTING, HISTORIC: a Lantern Staff. Gran takes one look at it and says it's hers."
+  ],
+  "poster_hall_inside": [
+    "WELCOME TO THE HALL OF AUTHENTIC AMERICANA. PLEASE DO NOT TOUCH THE EXHIBITS. PLEASE DO NOT RETELL THE EXHIBITS."
+  ],
+
+  "arrive_office": [
+    "A tall room lined with books, every one of them the same book. Behind a big desk, a tall man in a black coat is writing with a steel pen.",
+    "He finishes his sentence before he looks up. Then he sees Gran, and the pen stops.",
+    { "speaker": "Professor Quill", "text": "Ada." },
+    { "speaker": "Gran", "text": "Silas." },
+    { "speaker": "Professor Quill", "text": "And this must be the grandchild. You have her chin. I was going to have a case made for you." },
+    { "speaker": "Professor Quill", "text": "Do you know how many stories die every year, child? Every time an old woman like this one goes, a hundred tales go with her. Lost." },
+    { "speaker": "Professor Quill", "text": "I've saved them. Every one, set down exactly, the one true way, so nothing can ever happen to them again." },
+    { "speaker": "{lead}", "text": "Nothing can ever happen to them again. That's what's killing them." },
+    { "speaker": "Gran", "text": "A story you can't own isn't lost, Silas. It's loose. I told you that fifty years ago." },
+    { "speaker": "Professor Quill", "text": "And I wrote it down. Word for word. It's on page four hundred and twelve." },
+    { "speaker": "Professor Quill", "text": "Enough. You've made a mess of my Hall. Let me show you how a story ends when it's told properly. Once." }
+  ],
+  "quills_desk": [
+    "Quill's desk. A manuscript on it, unfinished: THE AUTHENTIC ADA MARSH. It's only one page long.",
+    "Under it, in a drawer that isn't quite shut, a bundle of letters in Gran's loopy hand, every one opened and read many times."
+  ],
+  "the_definitive_edition": [
+    "A whole wall of the Definitive Edition, bound in black. Every spine is the same. Every book is the same width, to the hair."
+  ],
+  "office_portrait": [
+    "A portrait of a young man and a young woman by a campfire, telling stories. Someone has painted over the woman. Not very well. You can still see her lantern."
+  ],
+  "quill_beaten": [
+    "Quill goes down on one knee, his steel pen skittering across the floor.",
+    { "speaker": "Professor Quill", "text": "You don't understand. You don't. If you let them go, they'll be forgotten. They'll end up in the Stacks with the rest." },
+    { "speaker": "Gran", "text": "What's in the Stacks, Silas?" },
+    "He doesn't answer. He doesn't have to. Behind his desk, the door to the back room creaks open, all by itself.",
+    "Something comes out of it, and stands behind you. You can feel it there. When you turn round, it isn't."
+  ],
+
+  "arrive_stacks": [
+    "The Stacks. Shelf after shelf of stories nobody reads any more, pinned and boxed and forgotten. Dust lies on them like snow.",
+    "There's something in here with you. It's behind you. It's always behind you.",
+    { "speaker": "Gran", "text": "The Hidebehind. Every story that nobody tells any more, all grown together into one big hungry thing." },
+    { "speaker": "Gran", "text": "You can't see it if you look at it. It only shows itself to someone whose back is turned. So don't all look the same way!" },
+    "(The Hidebehind hides at the back of whoever you're steering, where they can't see it or hit it. Switch who you're steering and it's caught in the open for a moment while it gets round behind the new one. Then everyone can hit it.)"
+  ],
+  "story_stack": [
+    "A box of stories nobody has told in years: THE WHIRLING WHIMPUS. THE GUMBEROO. THE SQUONK WHO STOPPED CRYING.",
+    "You blow the dust off. The squonk one is actually quite good."
+  ],
+  "hidebehind_beaten": [
+    "Caught out one last time, the Hidebehind turns round to look at all of you at once, and it can't. There are too many of you, looking every way.",
+    "It comes apart like a dandelion clock. Bits of it drift up out of the Stacks: a gumberoo, a whimpus, a squonk, every one of them a story somebody used to tell.",
+    "They float off through the walls. Going home, probably. Going to be told.",
+    "When it's over, Quill is standing in the doorway behind you. He's seen everything."
+  ],
+  "quill_tells": [
+    { "speaker": "Professor Quill", "text": "They're gone. All of them. Loose. Do you know what you've done?" },
+    { "speaker": "Gran", "text": "Yes. Now you're going to tell me a story." },
+    { "speaker": "Professor Quill", "text": "I beg your pardon?" },
+    { "speaker": "Gran", "text": "Out loud. Any one you like. Not off a page. And you're going to get it wrong, because everyone does, and that's how it stays alive." },
+    "Quill opens his mouth. Shuts it. Opens it again.",
+    { "speaker": "Professor Quill", "text": "There was... once there was a lumberjack. Named Paul. Who was large. Sixty-three ax handles. And... a bit." },
+    { "speaker": "Professor Quill", "text": "And he had an ox, which was blue, because of the winter, and the winter was so cold that... that the words froze when you said them, and in spring..." },
+    { "speaker": "Professor Quill", "text": "In spring they all thawed out at once and nobody could hear themselves think, and the ox ate the..." },
+    { "speaker": "Professor Quill", "text": "No. No, that's not right. That's the wrong one. The ox ate the—" },
+    "And Professor Silas Quill, curator of the Hall of Authentic Americana, starts to laugh.",
+    "It starts small, in his chest, as if it's been stuck in there a long time. Then it gets out, and it's enormous. He laughs till he has to sit down on a box of forgotten stories.",
+    { "speaker": "Gran", "text": "There he is. There's the boy I used to know." },
+    { "speaker": "Professor Quill", "text": "The ox ate the frozen words. I don't know why. I've no idea why. Ada, that's a terrible story." },
+    { "speaker": "Gran", "text": "It's a wonderful story. You'll tell it better next time. Come on. Everybody's going home." }
+  ],
+
+  "great_telling_arrive": [
+    "The Crossroads, that night. It looks like every road in the country really does meet here, because everyone has come down them.",
+    "Paul Bunyan is sitting on the north road with his boots in the pond. John Henry and Polly Ann's neighbours have brought the commissary's whole pantry. Febold has brought a little light rain, for atmosphere.",
+    "In the middle of the meadow, someone has built the biggest campfire on the continent.",
+    { "speaker": "Tess", "text": "{lead}! You're back! Everybody's waiting! Grandpa says you have to tell it. All of it. From the beginning." }
+  ],
+  "great_telling": [
+    "Everyone's round the fire: the legends, the party, the whole of the Crossroads, and Professor Quill, on the end of a log, looking as if he's never been to a party before.",
+    "Gran sits down right at the front, with her arms folded, the way she does when she means to catch you out.",
+    { "speaker": "Tess", "text": "Tell it, {lead}! Tell the whole thing! Start with the hodag!" },
+    { "speaker": "{lead}", "text": "All right. All right. So.", "choices": [{ "text": "(Begin.)", "then": "telling_hodag" }, { "text": "(Not just yet.)" }] }
+  ],
+  "telling_hodag": [
+    { "speaker": "Paul Bunyan", "text": "Tell 'em about the hodag. Go on. Tell 'em how you got my axe back." },
+    { "speaker": "{lead}", "text": "Well...", "choices": [
+      { "text": "Plainly. We got Paul's axe back off a hodag.", "sets": "told:hodag/plain", "then": "telling_drill" },
+      { "text": "Taller. It had a hundred horns, and every one was sharp.", "sets": "told:hodag/tall", "then": "telling_drill" },
+      { "text": "Taller still. I swung it round by the tail till it let go!", "sets": "told:hodag/taller", "then": "telling_drill" }
+    ] }
+  ],
+  "telling_drill": [
+    { "speaker": "John Henry", "text": "Now the drill. Tell them about the drill in my tunnel." },
+    { "speaker": "{lead}", "text": "The drill...", "choices": [
+      { "text": "Plainly. Somebody cut its governor, and we stopped it.", "sets": "told:drill/plain", "then": "telling_tree" },
+      { "text": "Taller. It was as big as a locomotive, coming right at us.", "sets": "told:drill/tall", "then": "telling_tree" },
+      { "text": "Taller still. I drove it back into the mountain with my bare hands!", "sets": "told:drill/taller", "then": "telling_tree" }
+    ] }
+  ],
+  "telling_tree": [
+    { "speaker": "Johnny Appleseed", "text": "And my orchard. The poor tree. Tell them about the tree." },
+    { "speaker": "{lead}", "text": "The tree...", "choices": [
+      { "text": "Plainly. We cut the grafts off a sick apple tree.", "sets": "told:tree/plain", "then": "telling_calliope" },
+      { "text": "Taller. It pulled up its roots and walked at us.", "sets": "told:tree/tall", "then": "telling_calliope" },
+      { "text": "Taller still. I talked it into growing every apple there is, all at once!", "sets": "told:tree/taller", "then": "telling_calliope" }
+    ] }
+  ],
+  "telling_calliope": [
+    { "speaker": "Tess", "text": "Now the Marvelous! The part where you came and got me!" },
+    { "speaker": "{lead}", "text": "The Marvelous...", "choices": [
+      { "text": "Plainly. We stopped the showboat's engine and got Tess back.", "sets": "told:calliope/plain", "then": "telling_storm" },
+      { "text": "Taller. The calliope played so loud the river ran backwards.", "sets": "told:calliope/tall", "then": "telling_storm" },
+      { "text": "Taller still. I played it back at it, louder, till every pipe burst!", "sets": "told:calliope/taller", "then": "telling_storm" }
+    ] }
+  ],
+  "telling_storm": [
+    { "speaker": "Febold Feboldson", "text": "Ja, and the storm! The printed storm. Tell them, tell them." },
+    { "speaker": "{lead}", "text": "The storm...", "choices": [
+      { "text": "Plainly. We stopped a press printing the weather.", "sets": "told:storm/plain", "then": "telling_cyclone" },
+      { "text": "Taller. It rained ink for an hour, and the storm was made of newspaper.", "sets": "told:storm/tall", "then": "telling_cyclone" },
+      { "text": "Taller still. I wrung it out like a dishrag and hung it on Febold's line!", "sets": "told:storm/taller", "then": "telling_cyclone" }
+    ] }
+  ],
+  "telling_cyclone": [
+    { "speaker": "Pecos Bill", "text": "And my girl, the cyclone. Don't you leave out the cyclone." },
+    { "speaker": "{lead}", "text": "The cyclone...", "choices": [
+      { "text": "Plainly. We broke a corral and let a cyclone go.", "sets": "told:cyclone/plain", "then": "telling_press" },
+      { "text": "Taller. It was as tall as the sky, chained up like a dog.", "sets": "told:cyclone/tall", "then": "telling_press" },
+      { "text": "Taller still. I bit through the last chain, and it said thank you!", "sets": "told:cyclone/taller", "then": "telling_press" }
+    ] }
+  ],
+  "telling_press": [
+    { "speaker": "Joe Magarac", "text": "The Press. Tell them how the type ran away like butter." },
+    { "speaker": "{lead}", "text": "The Press...", "choices": [
+      { "text": "Plainly. We broke Quill's big press in the Marvel Works.", "sets": "told:press/plain", "then": "telling_hall" },
+      { "text": "Taller. It could stamp a mountain flat, and it tried to stamp us.", "sets": "told:press/tall", "then": "telling_hall" },
+      { "text": "Taller still. I held it up with one hand while Joe poured!", "sets": "told:press/taller", "then": "telling_hall" }
+    ] }
+  ],
+  "telling_hall": [
+    { "speaker": "Professor Quill", "text": "And the Hall. Tell them about the... the thing in the Stacks. I'd like to hear how it comes out." },
+    { "speaker": "{lead}", "text": "The Hidebehind...", "choices": [
+      { "text": "Plainly. We got Gran back, and saw off something nobody could look at.", "sets": "told:hall/plain", "then": "great_telling_end" },
+      { "text": "Taller. It was every forgotten story there ever was, right behind us.", "sets": "told:hall/tall", "then": "great_telling_end" },
+      { "text": "Taller still. I turned round and looked it in the eye, and it blinked first!", "sets": "told:hall/taller", "then": "great_telling_end" }
+    ] }
+  ],
+  "great_telling_end": [
+    "And then it's told. All of it. The fire's burned down, and nobody has said a word for a while.",
+    "Then Tess starts telling it back, and it's bigger already, and Paul corrects her, and John Henry corrects Paul, and Pecos Bill says it was two cyclones.",
+    "Everyone's telling it now, all at once, each one a little different. It sounds like a river.",
+    "You take out Gran's notebook, and turn to the first page, and read it to her out loud: the one about the Crossroads, and the elephant who tipped.",
+    { "speaker": "Gran", "text": "That's wrong." },
+    { "speaker": "{lead}", "text": "It's what you wrote!" },
+    { "speaker": "Gran", "text": "Then I wrote it wrong. It was two elephants. And the President tipped as well. It was bigger. It's always bigger." },
+    { "speaker": "Gran", "text": "You'll see. You tell that one enough times, it'll grow. They do, if you let them." },
+    "Somewhere in the middle of all that telling, something has happened to you. You can feel it, the way you feel a song you know is coming.",
+    "Every deed you told tall is still out there, getting taller. And it'll come when you call it.",
+    { "speaker": "Gran", "text": "Go on. Write it down. Then tell it different.", "choices": [{ "text": "(Write it down.)", "sets": "great_telling_done" }, { "text": "(Tell it different.)", "sets": "great_telling_done" }] }
+  ],
+  "great_telling_after": [
+    "The fire's still going. Somebody at it is telling the one about the Courser's hinged mast, the same way, word for word. Nobody minds. You can't make that one any bigger.",
+    "(Fill the legend gauge and call on {lead}'s Tall Tale from the tech menu. It's made of the deeds you told tallest.)"
+  ],
+  "fire_paul": [
+    { "speaker": "Paul Bunyan", "text": "Sixty-three ax handles and a bit. Glad somebody finally said the bit." }
+  ],
+  "fire_john": [
+    { "speaker": "John Henry", "text": "Polly says I died with my hammer in my hand. I keep telling her, I just sat down for a minute." }
+  ],
+  "fire_johnny": [
+    { "speaker": "Johnny Appleseed", "text": "Every apple in my orchard is different again. Some of them are terrible. It's wonderful." }
+  ],
+  "fire_annie": [
+    { "speaker": "Annie Christmas", "text": "Mule, piano, keelboat. Ada changes what I carried every time she tells it. I've stopped minding. I'm strong enough for all of it." }
+  ],
+  "fire_febold": [
+    { "speaker": "Febold Feboldson", "text": "A little rain for the party. Not too much. Ja, maybe a little snow later, for the children." }
+  ],
+  "fire_bill": [
+    { "speaker": "Pecos Bill", "text": "Ada steered my cyclone straight through a church steeple in Amarillo. See this scar? See it? I'll show you again." }
+  ],
+  "fire_joe": [
+    { "speaker": "Joe Magarac", "text": "The mills are all lit. Stanko's telling the one where I jumped in the furnace, only now I jump back out again. I like that one better." }
+  ],
+  "fire_stormalong": [
+    { "speaker": "Old Stormalong", "text": "Everybody keeps telling the one about my mast. Same every time. Can't make it bigger, see. It's as big as it goes." }
+  ],
+  "fire_tess": [
+    { "speaker": "Tess", "text": "When I'm old I'm going to tell this to everybody. And I'm going to make it MUCH bigger." }
+  ],
+  "fire_quill": [
+    { "speaker": "Professor Quill", "text": "I've started a new book. It's blank. I'm going to let other people write in it." },
+    { "speaker": "Professor Quill", "text": "Ada says I'm doing it wrong. She says the trick is not to write it down at all. We'll see." }
+  ]
+}

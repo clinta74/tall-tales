@@ -254,5 +254,56 @@
   "edgeWhenNot": [
    "Mesa"
   ]
+ },
+ "Molten": {
+  "row": 26,
+  "variants": 1,
+  "frames": 4,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Molten"
+  ]
+ },
+ "Iron": {
+  "row": 27,
+  "variants": 2,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Cobble": {
+  "row": 28,
+  "variants": 4,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Marble": {
+  "row": 29,
+  "variants": 2,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Plaster": {
+  "row": 30,
+  "variants": 1,
+  "frames": 1,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Plaster"
+  ]
+ },
+ "Brick": {
+  "row": 31,
+  "variants": 1,
+  "frames": 1,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Brick"
+  ]
  }
 }

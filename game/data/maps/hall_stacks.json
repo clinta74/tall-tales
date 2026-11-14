@@ -1,0 +1,48 @@
+{
+  "id": "hall_stacks",
+  "name": "The Stacks",
+  "ambient": "#6a6480",
+  "rows": [
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "XPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPX",
+    "XPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjhhhhhhhjhhhhhhhjjjhhhhhhhjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjhhhhhhhjhhhhhhhjjjhhhhhhhjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjhhhhhhhjhhhhhhhjjjhhhhhhhjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjX",
+    "XXXXXXXXXXXXXXXXjjXXXXXXXXXXXXXXXX",
+    "XXXXXXXXXXXXXXXXjjXXXXXXXXXXXXXXXX"
+  ],
+  "spawns": {"door": [16, 23]},
+  "scenes": [
+    {"dialogue": "arrive_stacks", "flag": "seen:hall_stacks"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "quill_after", "at": [16, 20], "look": "quill", "dialogue": "quill_tells", "showIf": "defeated:hidebehind", "sets": "quill_laughed"},
+    {"kind": "thing", "id": "stack_1", "at": [8, 9], "look": "story_stack", "dialogue": "story_stack"},
+    {"kind": "thing", "id": "stack_2", "at": [26, 14], "look": "story_stack", "dialogue": "story_stack"}
+  ],
+  "exits": [
+    {"at": [16, 25], "size": [2, 1], "to": "quills_office", "spawn": "from_stacks"}
+  ],
+  "enemies": [
+    {"kind": "hidebehind", "at": [16, 9], "flag": "defeated:hidebehind", "dialogue": "hidebehind_beaten"}
+  ]
+}

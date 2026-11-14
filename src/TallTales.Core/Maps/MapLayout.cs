@@ -320,8 +320,8 @@ public sealed class MapLayout
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can only have a \"scale\" of 1 or more, and only as an NPC.");
         if (kind == EntityKind.Thing && string.IsNullOrWhiteSpace(e.Look))
             throw new MapFormatException($"Map '{mapId}' entity '{id}' is a thing, so it needs a \"look\" from the props sheet.");
-        if (e.Gives is not null && kind != EntityKind.Chest)
-            throw new MapFormatException($"Map '{mapId}' entity '{id}' can't give items; only chests can.");
+        if (e.Gives is not null && kind is not (EntityKind.Chest or EntityKind.Npc))
+            throw new MapFormatException($"Map '{mapId}' entity '{id}' can't give items; only chests and people can.");
         if (e.Shop is not null && kind != EntityKind.Npc)
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can't keep a shop; only NPCs can.");
         if ((e.Swing is null) != (e.SwingWith is null))

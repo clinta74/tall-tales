@@ -38,6 +38,7 @@ public partial class GameData : Node
     public static Notebook Notebook { get; private set; } = new();
     public static ActBook Acts { get; private set; } = new();
     public static SetPieceBook SetPieces { get; private set; } = new();
+    public static TellingBook Tellings { get; private set; } = new();
     public static WorldFlags Flags { get; private set; } = new();
 
     /// <summary>Where every quest stands, worked out from <see cref="Flags"/>.</summary>
@@ -62,6 +63,7 @@ public partial class GameData : Node
         Notebook = new Notebook();
         Acts = new ActBook();
         SetPieces = new SetPieceBook();
+        Tellings = new TellingBook();
 
         LoadFile("characters.json", Characters.Load);
         LoadFile("enemies.json", Enemies.Load);
@@ -74,6 +76,7 @@ public partial class GameData : Node
         LoadFile("notebook.json", Notebook.Load);
         LoadFile("acts.json", Acts.Load);
         LoadFile("setpieces.json", SetPieces.Load);
+        LoadFile("tellings.json", Tellings.Load);
         foreach (var (file, text) in ReadJson(DialogueDir))
             Report(file, () => Dialogue.Load(text, file));
         foreach (var (file, text) in ReadJson(MapsDir))
@@ -87,12 +90,13 @@ public partial class GameData : Node
         var content = new GameContent
         {
             Maps = Maps.Values, Dialogue = Dialogue, Characters = Characters, Enemies = Enemies,
-            Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops, World = World, Notebook = Notebook, Acts = Acts, SetPieces = SetPieces,
+            Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops, World = World, Notebook = Notebook, Acts = Acts, SetPieces = SetPieces, Tellings = Tellings,
         };
         foreach (var problem in WorldCheck.Problems(content))
             GD.PushError(problem);
         var looks = Maps.Values.SelectMany(m => m.Entities).Where(e => e.Kind != EntityKind.Thing).Select(e => e.Look).OfType<string>()
-            .Concat(Characters.All.Select(c => c.Look)).Concat(Enemies.All.Select(e => e.Look)).Concat(Legends.All.Select(l => l.Look));
+            .Concat(Characters.All.Select(c => c.Look)).Concat(Enemies.All.Select(e => e.Look)).Concat(Legends.All.Select(l => l.Look))
+            .Concat(Tellings.All.Select(d => d.Look));
         foreach (var thing in Maps.Values.SelectMany(m => m.Entities).Where(e => e.Kind == EntityKind.Thing))
         {
             if (!Thing.Has(thing.Look!)) GD.PushError($"Entity '{thing.Id}' looks like '{thing.Look}', which isn't on the props sheet.");

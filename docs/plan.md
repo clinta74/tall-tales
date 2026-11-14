@@ -325,13 +325,14 @@ Goal: the first legends (built) woven into the story.
 - [x] Flashback 2: Ada and Silas part over the printing press
 - [ ] Still to do: sod-house art for the plains buildings (they're drawn as log cabins); a look at the bosses' difficulty once someone fights them by hand
 
-### Phase 13: Act V, The Authentic Account
-- [ ] Steel Valley: Joe Magarac (*Molten Pour*): Mill Town, the Marvel Works; boss the Press
-- [ ] The Flying Canoe (*La Chasse-galerie*): the flight east over Canada
-- [ ] New England Coast: Old Stormalong (*Tidal Wave*): the Harbour, the Fogbanks, the Hall of Authentic Americana with a wing per legend
-- [ ] Gran freed and joins (techs that change shape each use)
-- [ ] Bosses: Quill, then the Hidebehind (seen only by party members facing away)
-- [ ] The Great Telling: Wren's Tall Tale feat built from the Telling, the gathering at the Crossroads, and Tess's epilogue
+### Phase 13: Act V, The Authentic Account ✅
+- [x] Steel Valley: Joe Magarac (*Molten Pour*): Mill Town, the Marvel Works (Joe bends bars into bridges over the molten steel); boss the Press
+- [x] The Flying Canoe (*La Chasse-galerie*): the flight east over Canada, on the bargain (no steeples, down by dawn)
+- [x] New England Coast: Old Stormalong (*Tidal Wave*): the Harbour, the Fogbanks (the Courser's deck, with the hinged mast), the Hall of Authentic Americana with a wing per legend
+- [x] Gran freed and joins (techs that change shape each use)
+- [x] Bosses: Quill, then the Hidebehind (hidden at the back of whoever you steer; switching catches it out)
+- [x] The Great Telling: Wren's Tall Tale feat built from the Telling, the gathering at the Crossroads, and Tess's epilogue
+- [ ] Still to do: the Tellings for Acts II to V happen all at once at the Great Telling; they could each come at a campfire after the deed, as the wagon's does. Mill Town and the Harbour's houses are log cabins, like the plains'. The Courser's deck uses the showboat's white boards. A look at the last bosses' difficulty once someone fights them by hand.
 
 ### Phase 14: Presentation
 - [ ] Final art direction, character portraits (and the portrait slot in the dialogue box)
@@ -404,6 +405,11 @@ Goal: the first legends (built) woven into the story.
 | 2026-11-14 | Wind only pushes people who are moving; currents push everyone | A party standing still in a gale was blown out of the map; walking with or against it still feels like wind |
 | 2026-11-14 | Nothing pushes while the controls are held (talking, cut scenes) | Nobody drifts off mid-conversation |
 | 2026-11-14 | Swinging is a thing on the map with a landing and who has to be along | Any gap can get a rope without new code; Sue in reserve still counts |
+| 2026-11-14 | The Hidebehind hides at the back of whoever you steer and is only caught in the open for a moment after you switch | "Seen only by those facing away" made literal would leave nobody able to hit it; this puts switching at the centre of the fight, as the story wants |
+| 2026-11-14 | Gran's techs are ordinary techs with "versions", any but the last told | The tales are data like any other tech, and her companion AI uses them without knowing |
+| 2026-11-14 | The deeds to tell are data (tellings.json), and the tale is the four told tallest | The Great Telling and the feat read the same flags the first campfire set |
+| 2026-11-14 | The flying canoe is its own set piece, built like the keelboat race | Same shape (lanes, paddling, a fail state), different rule: a bargain and a dawn instead of a rival |
+| 2026-11-14 | NPCs can hand over an item the first time you talk to them | Joe's thimble is a gift, not a chest |
 
 ## Open questions
 - Final game name?
@@ -514,3 +520,17 @@ Goal: the first legends (built) woven into the story.
   loose"), finishing the line torn out of Gran's notebook. Febold's Weather-Maker and Bill's Rides the
   Cyclone feats; Fog Bank for Wren, Rattler Whip for Sue, a Sue and Polly combo; the Act V card. New
   people, critters, props and tiles from the art tool. Checked in the running game. 198 Core tests.
+- **2026-11-14**: Phase 13 done: Act V, The Authentic Account. Steel Valley: Mill Town gone quiet,
+  Joe Magarac and the thimble in the notebook's spine, and the Marvel Works, where Joe bends bars
+  into bridges over the molten steel and the Press casts the Definitive Edition. The flying canoe
+  carries the party east over Canada on the bargain: steer round the steeples and land before dawn.
+  The New England coast: Old Stormalong, the Courser through the Fogbanks (the mast folds down to let
+  the moon by), and the Hall of Authentic Americana, a wing at a time, the pinned stories told loose
+  until Gran's case opens and she joins, her techs a different tale every time. Quill in his office,
+  then the Hidebehind in the Stacks, hidden at the back of whoever you steer until switching
+  catches it out. Quill tells a story badly and laughs; everyone comes to the Crossroads for the
+  Great Telling, Wren's Tall Tale is made from the deeds told tallest, and Tess tells the epilogue.
+  Joe's Molten Pour and Stormalong's Tidal Wave feats; Drop Forge for Pete, Hinged Mast for Mike, and
+  Two Tellers for Wren and Gran. New people, critters, props, tiles and walls from the art tool, a
+  dev step that reads conversations through, and quest notices kept on screen. Checked in the
+  running game. 220 Core tests.

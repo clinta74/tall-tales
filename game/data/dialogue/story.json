@@ -104,5 +104,18 @@
     { "speaker": "Tess", "text": "That was the last we heard of the two of them together, Ada and Silas, till the very end." },
     { "speaker": "Tess", "text": "Quill went east, to Steel Valley, where his Marvel Works was casting every legend in iron type." },
     { "speaker": "Tess", "text": "And {lead} went after him. Not to beat him, exactly. To tell him a story." }
+  ],
+
+  "epilogue_card": [
+    { "speaker": "Tess", "text": "And that's the story. Near enough." },
+    "The fire's down to coals. The children have crept closer while she talked, the way children do.",
+    { "speaker": "Tess", "text": "{lead} kept the notebook, and wrote in it, and never once told a tale the same way twice. Their Gran saw to that." },
+    { "speaker": "Tess", "text": "And Professor Quill? He ran a little bookshop on the coast till he was ninety. Every book in it had blank pages at the back, for you to finish it yourself." },
+    "One of the children has been frowning all evening. Now, at last, she puts up her hand.",
+    { "speaker": "A child", "text": "Miss Tess? Is any of it true?" },
+    "Old Tess looks at her a long while. The fire pops. Off in the dark, something big walks past the trees, and the ground shivers, just a little.",
+    { "speaker": "Tess", "text": "Every word. Especially the parts I made up." },
+    "THE END",
+    "(The fire's still going at the Crossroads. Call on your Tall Tale whenever you like.)"
   ]
 }

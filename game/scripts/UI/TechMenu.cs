@@ -114,7 +114,7 @@ public partial class TechMenu : CanvasLayer
                 () => party.UseItem(item, target!.State)));
         }
         var full = party.Gauge.IsFull;
-        list.AddRange(Legends().Select(l => new Entry($"legend:{l.Id}", $"★ {l.Name}: {l.Feat}", full ? "Legend" : "gauge not full",
+        list.AddRange(Legends().Select(l => new Entry($"legend:{l.Id}", Ui.Fill($"★ {l.Name}: {l.Feat}"), full ? "Legend" : "gauge not full",
             full, l.FeatText, () => Summon(l))));
         return list;
     }

@@ -1,0 +1,76 @@
+{
+  "id": "marvel_works",
+  "name": "The Marvel Works",
+  "ambient": "#a08070",
+  "rows": [
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "XKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKX",
+    "XKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmX",
+    "XmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XiiKKKiiiiiiiiiiiiiiiiKKKiiiiiiiiiiiiiiiiiiiKKiiiX",
+    "XiiKKKiiiiiiiiiiiiiiiiKKKiiiiiiiiiiiiiiiiiiiKKiiiX",
+    "XiiiiiiiiiiiiiiiiiiiiiKKKiiiiiiiiiiiiiiiiiiiKKiiiX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmX",
+    "XmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XiiiiiKKKiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiKKKiiiiiiX",
+    "XiiiiiKKKiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiKKKiiiiiiX",
+    "XiiiiiKKKiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiKKKiiiiiiX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmX",
+    "XmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XiiiiiiiiiiiiiiKKiiiiiiiiiiiiiiiiKKiiiiiiiiiiiiiiX",
+    "XiiiiiiiiiiiiiiKKiiiiiiiiiiiiiiiiKKiiiiiiiiiiiiiiX",
+    "XiiiiiiiiiiiiiiKKiiiiiiiiiiiiiiiiKKiiiiiiiiiiiiiiX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiX",
+    "XXXXXXXXXXXXXXXXXXXXXX____XXXXXXXXXXXXXXXXXXXXXXXX",
+    "XXXXXXXXXXXXXXXXXXXXXX____XXXXXXXXXXXXXXXXXXXXXXXX"
+  ],
+  "spawns": {"door": [23, 31]},
+  "changes": [
+    {"flag": "bar_bent_1", "at": [23, 24], "rows": ["iii", "iii"]},
+    {"flag": "bar_bent_2", "at": [10, 16], "rows": ["iii", "iii"]},
+    {"flag": "bar_bent_3", "at": [37, 8], "rows": ["iii", "iii"]}
+  ],
+  "scenes": [
+    {"dialogue": "arrive_works", "flag": "seen:marvel_works"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "joe_bar_1", "at": [25, 27], "look": "joe_magarac", "dialogue": "joe_bend_1", "sets": "bar_bent_1", "repeat": "joe_bent"},
+    {"kind": "npc", "id": "joe_bar_2", "at": [13, 19], "look": "joe_magarac", "dialogue": "joe_bend_2", "showIf": "bar_bent_1", "sets": "bar_bent_2", "repeat": "joe_bent"},
+    {"kind": "npc", "id": "joe_bar_3", "at": [35, 11], "look": "joe_magarac", "dialogue": "joe_bend_3", "showIf": "bar_bent_2", "sets": "bar_bent_3", "repeat": "joe_bent"},
+    {"kind": "thing", "id": "type_rack_1", "at": [4, 4], "look": "type_rack", "dialogue": "type_rack"},
+    {"kind": "thing", "id": "type_rack_2", "at": [45, 4], "look": "type_rack", "dialogue": "type_rack"},
+    {"kind": "thing", "id": "type_rack_3", "at": [9, 13], "look": "type_rack", "dialogue": "type_rack"},
+    {"kind": "thing", "id": "plates", "at": [30, 21], "look": "iron_plates", "dialogue": "iron_plates"},
+    {"kind": "thing", "id": "crucible_works", "at": [10, 29], "look": "crucible", "dialogue": "crucible_works"},
+    {"kind": "thing", "id": "ledger", "at": [16, 5], "look": "quills_desk", "dialogue": "ledger", "when": [{"flag": "defeated:the_press", "dialogue": "ledger_after"}]},
+    {"kind": "chest", "id": "chest_works", "at": [46, 29], "dialogue": "chest_works", "repeat": "chest_empty", "gives": "mill_coat"}
+  ],
+  "exits": [
+    {"at": [22, 33], "size": [4, 1], "to": "mill_town", "spawn": "from_works"}
+  ],
+  "enemies": [
+    {"kind": "foreman", "at": [8, 29]},
+    {"kind": "teakettler", "at": [38, 29]},
+    {"kind": "type_man", "at": [30, 20]},
+    {"kind": "foreman", "at": [18, 21]},
+    {"kind": "snallygaster", "at": [44, 21]},
+    {"kind": "type_man", "at": [14, 12]},
+    {"kind": "teakettler", "at": [30, 13]},
+    {"kind": "foreman", "at": [8, 5]},
+    {"kind": "the_press", "at": [28, 5], "flag": "defeated:the_press", "dialogue": "press_beaten"}
+  ]
+}

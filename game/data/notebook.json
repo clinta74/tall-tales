@@ -211,5 +211,56 @@
     ],
     "shows": "has_notebook",
     "found": "pecos_blessing"
+  },
+  {
+    "id": "thimble",
+    "title": "Joe Magarac's Little Finger",
+    "gran": [
+      "Joe Magarac made me a sewing needle out of his little finger, just pinched it off and rolled it thin. I sewed every patch on this coat with it."
+    ],
+    "truth": [
+      "It was a thimble, not a needle. She'd lost the needle in a week, so he made her something she couldn't lose.",
+      "It was sewn into the spine of this notebook all along. Joe says his little finger grew back by Thursday."
+    ],
+    "shows": "has_notebook",
+    "found": "talked:mill_town/joe"
+  },
+  {
+    "id": "canoe",
+    "title": "The Night the Canoe Flew",
+    "gran": [
+      "Some lumberjacks flew me home for New Year's in a canoe, over the treetops, on a bargain with someone you shouldn't make bargains with."
+    ],
+    "truth": [
+      "There's no telling what Gran told the voyageurs, but they remembered her. They flew us east all night over the snow, and we didn't touch a single steeple."
+    ],
+    "shows": "has_notebook",
+    "found": "canoe_landed"
+  },
+  {
+    "id": "mast",
+    "title": "The Ship With a Hinged Mast",
+    "gran": [
+      "Old Stormalong's ship was so big its mast had to be hinged to let the moon go by."
+    ],
+    "truth": [
+      "It is. I watched them fold it down. The moon went by.",
+      "It's the only tale in the notebook Gran told the same way every time. Stormalong says that's because you can't make that one any bigger."
+    ],
+    "shows": "has_notebook",
+    "found": "courser_through"
+  },
+  {
+    "id": "last_teller",
+    "title": "The Last Teller",
+    "gran": [
+      "(This page was blank. Gran left it for me.)"
+    ],
+    "truth": [
+      "Quill put Gran in a glass case and called her THE LAST TELLER. She'd been arguing with the glass for a month.",
+      "She says she's not the last of anything. She says she was waiting for me to come and prove it."
+    ],
+    "shows": "has_notebook",
+    "found": "joined:gran"
   }
 ]

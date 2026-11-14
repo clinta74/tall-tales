@@ -62,6 +62,18 @@ public enum TileKind
     Mesa,
     /// <summary>A saguaro, standing on the sand.</summary>
     Cactus,
+    /// <summary>Molten steel in a channel: nobody crosses it until Joe bends a bar over it.</summary>
+    Molten,
+    /// <summary>Riveted iron plate, a mill floor or a bar bent into a bridge.</summary>
+    Iron,
+    /// <summary>A cobbled street.</summary>
+    Cobble,
+    /// <summary>A marble floor, polished, in a hall of exhibits.</summary>
+    Marble,
+    /// <summary>A plastered wall over dark panelling, for grand rooms (the Hall).</summary>
+    Plaster,
+    /// <summary>A sooty brick wall, for mills and works.</summary>
+    Brick,
 }
 
 /// <summary>The solid part of a tile in tile pixels, from (Left, Top) up to but not including (Right, Bottom).</summary>
@@ -81,7 +93,7 @@ public static class TileKinds
     public static TileBox? Blocker(TileKind kind) => kind switch
     {
         TileKind.Water or TileKind.Wall or TileKind.Roof or TileKind.Door or TileKind.Cliff or TileKind.Void
-            or TileKind.Chasm or TileKind.Mesa => Full,
+            or TileKind.Chasm or TileKind.Mesa or TileKind.Molten or TileKind.Plaster or TileKind.Brick => Full,
         TileKind.Cactus => new(4, 8, 12, 16),
         TileKind.Bed => new(1, 2, 15, 16),
         TileKind.Shelf => new(0, 6, 16, 16),

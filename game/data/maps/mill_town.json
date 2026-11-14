@@ -1,0 +1,70 @@
+{
+  "id": "mill_town",
+  "name": "Mill Town",
+  "ambient": "#d4c6b8",
+  "rows": [
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^...........................................^",
+    "^^............iiiiiiiiiiiiiiiiii...RRRRRRRRR.^",
+    "^^.RRRRRRRR...iiiiiiiiiiiiiiiiii...RRRRRRRRR.^",
+    "^^.RRRRRRRR...iiiiiiiiiiiiiiiiii...WWWWWWWWW.^",
+    "^^.WWWWWWWW.b.iiiiiiiiiiiiiiiiii...WWWWWWWWW.^",
+    "^^.WWWWWWWW...iiiiiiiiiiiiiiiiii...WWWWDWWWW.^",
+    "^^.WWWWDWWW...iiiiiiiiiiiiiiiiii.......z.....^",
+    "^^.....z......iiiiiiiiiiiiiiiiii.......z.....^",
+    "^^.....z......iiiiiiiiiiiiiiiiii.......z....b^",
+    "^^.....z.............zzz...............z.....^",
+    "^^zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "^^zzzzzzzzzzrzzzzzzzzzzzzzzzzzzzzrzzzzzzzzzzzz",
+    "^^zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "^^...................zzz.....................^",
+    "^^.RRRRRRR.RRRRRRR...zzz..RRRRRRR..RRRRRRRR..^",
+    "^^.RRRRRRR.RRRRRRR...zzz..RRRRRRR..RRRRRRRR..^",
+    "^^.WWWWWWW.WWWWWWW...zzz..WWWWWWW..WWWWWWWW..^",
+    "^^.WWWDWWW.WWWDWWW...zzz..WWWDWWW..WWWDWWWW..^",
+    "^^....z.......z......zzz.....z........z......^",
+    "^^...................zzz.....................^",
+    "^^b................b.zzz.........b.........b.^",
+    "^^...................zzz.....................^",
+    "^^~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~^",
+    "^^~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~^",
+    "^^~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~^",
+    "^^~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~^",
+    "lllllllllllllllllllllzzzlllllllllllllllllllll^",
+    "lllllllllllllllllllllzzzlllllllllllllllllllll^"
+  ],
+  "spawns": {"from_world": [22, 28], "from_works": [44, 13], "canoe_back": [27, 10]},
+  "lighting": [
+    {"flag": "joe_blessing", "ambient": "#ffffff"}
+  ],
+  "scenes": [
+    {"dialogue": "arrive_mill", "flag": "seen:mill_town"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "joe", "at": [22, 6], "look": "joe_magarac", "dialogue": "joe_intro", "repeat": "joe_waiting", "gives": "thimble", "when": [{"flag": "joe_blessing", "dialogue": "joe_after"}, {"flag": "defeated:the_press", "dialogue": "joe_blessing", "sets": "joe_blessing"}]},
+    {"kind": "thing", "id": "furnace", "at": [19, 4], "look": "furnace", "dialogue": "furnace_cold", "when": [{"flag": "joe_blessing", "dialogue": "furnace_lit"}]},
+    {"kind": "thing", "id": "crucible", "at": [27, 5], "look": "crucible", "dialogue": "crucible"},
+    {"kind": "thing", "id": "bars", "at": [16, 8], "look": "steel_bars", "dialogue": "steel_bars"},
+    {"kind": "npc", "id": "stanko", "at": [10, 13], "look": "millhand", "dialogue": "stanko_hello", "when": [{"flag": "joe_blessing", "dialogue": "stanko_after"}]},
+    {"kind": "npc", "id": "mary", "at": [30, 21], "look": "farmer", "dialogue": "mary_hello", "when": [{"flag": "joe_blessing", "dialogue": "mary_after"}]},
+    {"kind": "npc", "id": "katarina", "at": [39, 10], "look": "storekeeper", "dialogue": "company_store", "shop": "company_store"},
+    {"kind": "npc", "id": "baptiste", "at": [27, 9], "look": "voyageur", "dialogue": "baptiste_bargain", "showIf": "joe_blessing", "hiddenIf": "canoe_landed", "when": [{"flag": "canoe_fell", "dialogue": "baptiste_again"}]},
+    {"kind": "thing", "id": "canoe", "at": [29, 9], "look": "flying_canoe", "dialogue": "canoe_waiting", "showIf": "joe_blessing", "hiddenIf": "canoe_landed"},
+    {"kind": "thing", "id": "poster_definitive", "at": [24, 12], "look": "poster", "dialogue": "poster_definitive", "repeat": "poster_definitive_again"},
+    {"kind": "thing", "id": "poster_definitive_2", "at": [34, 14], "look": "poster", "dialogue": "poster_definitive", "repeat": "poster_definitive_again"},
+    {"kind": "thing", "id": "smokestack_1", "at": [15, 3], "look": "smokestack", "dialogue": "smokestack"},
+    {"kind": "thing", "id": "smokestack_2", "at": [30, 3], "look": "smokestack", "dialogue": "smokestack"},
+    {"kind": "camp", "id": "camp_mill", "at": [18, 13], "dialogue": "camp_rest"},
+    {"kind": "sign", "id": "sign_mill", "at": [24, 22], "dialogue": "sign_mill"}
+  ],
+  "exits": [
+    {"at": [21, 29], "size": [3, 1], "to": "world"},
+    {"at": [45, 12], "size": [1, 3], "to": "marvel_works", "spawn": "door"}
+  ],
+  "enemies": [
+    {"kind": "teakettler", "at": [5, 21]},
+    {"kind": "teakettler", "at": [41, 21]},
+    {"kind": "snallygaster", "at": [42, 9]}
+  ]
+}

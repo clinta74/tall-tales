@@ -4,7 +4,7 @@ namespace TallTales.Game;
 
 /// <summary>
 /// Scripted input and screenshots for checking the game without a person at the keyboard. Pass
-/// steps after <c>--</c>, comma-separated:
+/// steps after <c>--</c>, comma-separated (<c>read</c> reads a conversation through):
 /// <code>tales -- --steps=wait:1,move_right:0.8,interact,wait:0.5,shot:C:/tmp/a.png,quit</code>
 /// <list type="bullet">
 /// <item><c>action:seconds</c> holds an input action that long; a bare <c>action</c> taps it</item>
@@ -57,6 +57,18 @@ public partial class DevTools : Node
                         Command?.Invoke(name, arg ?? "");
                         await Wait(0.05);
                         break;
+                    case "read":
+                        // Reads whatever's being said (conversations, act cards, choices with their first answer) until nothing is.
+                        await Wait(0.2);
+                        for (var n = 0; n < 400 && Talking(); n++)
+                        {
+                            Send("interact", pressed: true);
+                            await Wait(0.05);
+                            Send("interact", pressed: false);
+                            await Wait(0.15);
+                        }
+                        await Wait(0.3);
+                        break;
                     case "quit":
                         GetTree().Quit();
                         return;
@@ -79,6 +91,11 @@ public partial class DevTools : Node
             GD.PushError($"[dev] {e}");
         }
     }
+
+    /// <summary>Whether a conversation or an act card is up.</summary>
+    bool Talking() =>
+        GetTree().Root.FindChild("DialogueBox", true, false) is DialogueBox { IsOpen: true }
+        || GetTree().Root.FindChild("ActCard", true, false) is ActCard { IsShowing: true };
 
     static double Seconds(string? arg) =>
         double.TryParse(arg, System.Globalization.CultureInfo.InvariantCulture, out var s) ? s : throw new FormatException($"'{arg}' isn't a number of seconds");

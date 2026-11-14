@@ -201,12 +201,14 @@ public class WorldTests
         acts.Load(File.ReadAllText(Path.Combine(data, "acts.json")), "acts.json");
         var pieces = new Story.SetPieceBook();
         pieces.Load(File.ReadAllText(Path.Combine(data, "setpieces.json")), "setpieces.json");
+        var tellings = new Story.TellingBook();
+        tellings.Load(File.ReadAllText(Path.Combine(data, "tellings.json")), "tellings.json");
 
         Assert.NotEmpty(maps);
         Assert.Empty(WorldCheck.Problems(new GameContent
         {
             Maps = maps, Dialogue = book, Characters = characters, Enemies = enemies, Techs = techs, Quests = quests, Legends = legends,
-            Items = items, Shops = shops, World = world, Notebook = notebook, Acts = acts, SetPieces = pieces,
+            Items = items, Shops = shops, World = world, Notebook = notebook, Acts = acts, SetPieces = pieces, Tellings = tellings,
         }));
     }
 

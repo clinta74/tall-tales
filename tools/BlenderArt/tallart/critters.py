@@ -387,3 +387,5 @@ from . import act3  # noqa: E402
 BUILDERS.update(act3.BUILDERS)
 from . import act4  # noqa: E402
 BUILDERS.update(act4.BUILDERS)
+from . import act5  # noqa: E402
+BUILDERS.update(act5.BUILDERS)

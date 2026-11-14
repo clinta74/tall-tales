@@ -1,0 +1,64 @@
+{
+  "id": "harbour",
+  "name": "Stormalong Harbour",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TT............zzz..........nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.RRRRRRRR...zzz..RRRRRRR.nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.RRRRRRRR.T.zzz..RRRRRRR.nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.WWWWWWWW...zzz..WWWWWWW.nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.WWWWWWWW...zzz..WWWWWWW.nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.WWWWDWWW...zzz..WWWDWWW.nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.....z......zzz.....z....nnn~~~~~~~~~~~~~~~~~~~~",
+    "TTT....z..b...zzz.....z..b.nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.....z......zzz.....z....nnn~~~~~~~~~~~~~~~~~~~~",
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz================~~~~",
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz================~~~~",
+    "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz~~~~~~~~~~~~~~~~~~~~",
+    "TT............zzz..........nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.RRRRRRRR...zzz..........nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.RRRRRRRR...zzz..RRRRRRR.nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.WWWWWWWW...zzz..RRRRRRR.nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.WWWWWWWW...zzz..WWWWWWW.nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.WWWDWWWW...zzzb.WWWWWWW.nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT....z.......zzz..WWWDWWW.nnn=======~~~~~~~~~~~~~",
+    "TT....z.....b.zzz.....z....nnn=======~~~~~~~~~~~~~",
+    "TT....z.......zzz.....z....nnn=======~~~~~~~~~~~~~",
+    "TT....z....T..zzz.....z..T.nnn~~~~~~~~~~~~~~~~~~~~",
+    "TT.T..z.......zzz.....z....nnn~~~~~~~~~~~~~~~~~~~~",
+    "TTnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~",
+    "TTnnnnnnnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  ],
+  "spawns": {"from_world": [1, 12], "canoe": [24, 13], "from_ship": [44, 11]},
+  "scenes": [
+    {"dialogue": "arrive_harbour", "flag": "seen:harbour"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "stormalong", "at": [42, 12], "look": "stormalong", "dialogue": "stormalong_intro", "repeat": "stormalong_waiting", "scale": 2},
+    {"kind": "thing", "id": "courser", "at": [47, 12], "look": "courser", "dialogue": "courser"},
+    {"kind": "npc", "id": "baptiste_harbour", "at": [25, 14], "look": "voyageur", "dialogue": "baptiste_landed", "showIf": "canoe_landed"},
+    {"kind": "thing", "id": "canoe_harbour", "at": [26, 15], "look": "flying_canoe", "dialogue": "canoe_beached"},
+    {"kind": "npc", "id": "hepzibah", "at": [8, 13], "look": "farmer", "dialogue": "hepzibah_hello"},
+    {"kind": "npc", "id": "chandler", "at": [22, 9], "look": "sailor", "dialogue": "chandlery", "shop": "chandlery"},
+    {"kind": "npc", "id": "old_salt", "at": [33, 21], "look": "sailor", "dialogue": "old_salt"},
+    {"kind": "thing", "id": "pots", "at": [35, 22], "look": "lobster_pots", "dialogue": "lobster_pots"},
+    {"kind": "thing", "id": "anchor", "at": [28, 18], "look": "anchor", "dialogue": "anchor"},
+    {"kind": "thing", "id": "poster_hall", "at": [13, 10], "look": "poster", "dialogue": "poster_hall", "repeat": "poster_hall_again"},
+    {"kind": "camp", "id": "camp_harbour", "at": [17, 14], "dialogue": "camp_rest"},
+    {"kind": "sign", "id": "sign_harbour", "at": [3, 10], "dialogue": "sign_harbour"}
+  ],
+  "exits": [
+    {"at": [0, 11], "size": [1, 3], "to": "world"},
+    {"at": [45, 11], "size": [1, 2], "to": "fogbanks", "spawn": "gangway"}
+  ],
+  "enemies": [
+    {"kind": "glawackus", "at": [9, 21]},
+    {"kind": "glawackus", "at": [24, 10]}
+  ]
+}

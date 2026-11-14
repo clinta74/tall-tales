@@ -38,6 +38,7 @@ public partial class GameRoot : Node
     SaveScreen saves = null!;
     ActCard actCard = null!;
     RaceScreen raceScreen = null!;
+    FlightScreen flightScreen = null!;
 
     /// <summary>The real party, put away while a flashback is played; null otherwise.</summary>
     (PartyRoster Roster, Inventory Pack, int Gauge)? present;
@@ -71,6 +72,8 @@ public partial class GameRoot : Node
         nameScreen = GetNode<NameScreen>("NameScreen");
         raceScreen = new RaceScreen { Name = "RaceScreen" };
         AddChild(raceScreen);
+        flightScreen = new FlightScreen { Name = "FlightScreen" };
+        AddChild(flightScreen);
         AddChild(new WeatherLayer { Name = "Weather", Source = () => map?.Weather ?? Weather.Clear });
         feat.Bless = (heal, shield) =>
         {
@@ -214,6 +217,23 @@ public partial class GameRoot : Node
         if (won) await Travel(race.To.Map, race.To.Spawn, Facing.Up);
     }
 
+    /// <summary>The flying canoe: land at the far end before dawn and the party's there; otherwise it can be flown again.</summary>
+    async Task Fly(FlightDef flight)
+    {
+        await Settle();
+        var won = await flightScreen.Run(flight);
+        GameData.Flags.Clear(flight.On);
+        SetFlag(won ? flight.Won : flight.Lost);
+        if (won) await Travel(flight.To.Map, flight.To.Spawn, Facing.Right);
+    }
+
+    /// <summary>The story carries the party on to somewhere else.</summary>
+    async Task Carry(TravelDef travel)
+    {
+        await Settle();
+        await Travel(travel.To.Map, travel.To.Spawn, Facing.Up);
+    }
+
     /// <summary>Shows an act's card once nothing else is on screen.</summary>
     async Task OpenAct(ActDef act)
     {
@@ -235,6 +255,7 @@ public partial class GameRoot : Node
         foreach (var enemy in map.Enemies)
         {
             enemy.Targets = () => party.OnField;
+            enemy.Steered = () => party.Leader;
             enemy.Defeated += OnEnemyDefeated;
         }
         var enemies = map.Enemies;
@@ -446,6 +467,12 @@ public partial class GameRoot : Node
             case RaceDef race:
                 Run(Race(race));
                 break;
+            case FlightDef flight:
+                Run(Fly(flight));
+                break;
+            case TravelDef travel:
+                Run(Carry(travel));
+                break;
         }
         if (GameData.SetPieces.EndedBy(flag) is { } ended && present is not null) Run(EndFlashback(ended));
         if (map is not null)
@@ -485,7 +512,7 @@ public partial class GameRoot : Node
         {
             // The legend's thanks come with a full gauge, so the feat can be tried straight away.
             party.Gauge.Value = LegendGauge.Max;
-            notice.Post($"{legend.Name} will answer your call!", Ui.Accent);
+            notice.Post(Ui.Fill($"{legend.Name} will answer your call!"), Ui.Accent);
             notice.Post("Fill the legend gauge, then call from the tech menu.");
         }
     }

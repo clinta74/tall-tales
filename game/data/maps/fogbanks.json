@@ -1,0 +1,65 @@
+{
+  "id": "fogbanks",
+  "name": "The Fogbanks",
+  "rows": [
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~dddddddddddddddddddddddddddddddddddddddddddddddddddd~~~~~~~~~~~~~~~~",
+    "~~~~ddddddddddddddddddddddddddddddddddddddddddddddddddddd~~~~~~~~~~~~~~~",
+    "~~~~ddddddddddddddddddddddddddWWWddddddddddddddddddddddddd~~~~~~~~~~~~~~",
+    "~~~~ddddddddddddddddddddddddddWWWdddddddddddddddddddddddddd~~~~~~~~~~~~~",
+    "~~~~ddddWWWddddddddddddddddddddddddddddddddddddddddddddddddd~~~~~~~~~~~~",
+    "~~~~ddddWWWdddddddddddddddddddddddddddddddddddddddddddddddddd~~~~~~~~~~~",
+    "~~~~ddddddddddWWWWddddddddddddddddddddddddddWWWddddddddddddddd~~~~~~~~~~",
+    "~~~~ddddddddddWWWWddddddddddddddddddddddddddWWWdddddddddddddddd~~~~~~~~~",
+    "~===ddddddddddWWWWddddddddddddddddddddddddddWWWddddddddddddddddddd~~~~~~",
+    "~===ddddddddddWWWWddddddddddddddddddddddddddWWWddddddddddddddddddd~~~~~~",
+    "~~~~ddddddddddddddddddddddddddddddddddddddddWWWdddddddddddddddd~~~~~~~~~",
+    "~~~~dddddddddddddddddddddddddddddddddddddddddddddddddddddddddd~~~~~~~~~~",
+    "~~~~ddddddddddddddddddddddddddddddddddddddddddddddddddddddddd~~~~~~~~~~~",
+    "~~~~dddddddddddddddddddddddddddddddddddddddddddddddddddddddd~~~~~~~~~~~~",
+    "~~~~ddddddddddddddddddddddddddWWWdddddddddddddddddddddddddd~~~~~~~~~~~~~",
+    "~~~~ddddddddddddddddddddddddddWWWddddddddddddddddddddddddd~~~~~~~~~~~~~~",
+    "~~~~ddddddddddddddddddddddddddddddddddddddddddddddddddddd~~~~~~~~~~~~~~~",
+    "~~~~dddddddddddddddddddddddddddddddddddddddddddddddddddd~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  ],
+  "spawns": {"gangway": [5, 12], "bow": [62, 13]},
+  "weather": [
+    {"kind": "fog", "wind": [0, 0], "until": "courser_through"}
+  ],
+  "changes": [
+    {"flag": "courser_through", "at": [66, 12], "rows": ["======", "======"]}
+  ],
+  "scenes": [
+    {"dialogue": "arrive_fogbanks", "flag": "seen:fogbanks"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "stormalong_wheel", "at": [6, 9], "look": "stormalong", "dialogue": "stormalong_wheel", "scale": 2, "when": [{"flag": "courser_through", "dialogue": "stormalong_landed"}]},
+    {"kind": "thing", "id": "bow", "at": [63, 13], "look": "figurehead", "dialogue": "the_bow", "sets": "courser_through", "repeat": "the_bow_after"},
+    {"kind": "thing", "id": "mast_1", "at": [20, 13], "look": "mast", "dialogue": "mast"},
+    {"kind": "thing", "id": "mast_2", "at": [38, 13], "look": "mast", "dialogue": "mast"},
+    {"kind": "thing", "id": "mast_3", "at": [53, 13], "look": "mast", "dialogue": "mast"},
+    {"kind": "thing", "id": "barrels", "at": [24, 6], "look": "crate", "dialogue": "barrels"},
+    {"kind": "chest", "id": "chest_fog", "at": [48, 19], "dialogue": "chest_fog", "repeat": "chest_empty", "gives": "scrimshaw"},
+    {"kind": "camp", "id": "camp_fog", "at": [10, 16], "dialogue": "camp_rest"}
+  ],
+  "exits": [
+    {"at": [0, 12], "size": [1, 2], "to": "harbour", "spawn": "from_ship"},
+    {"at": [71, 12], "size": [1, 2], "to": "hall_of_americana", "spawn": "landing"}
+  ],
+  "enemies": [
+    {"kind": "squonk", "at": [24, 16]},
+    {"kind": "glawackus", "at": [27, 9]},
+    {"kind": "squonk", "at": [36, 7]},
+    {"kind": "snallygaster", "at": [40, 19]},
+    {"kind": "glawackus", "at": [50, 8]},
+    {"kind": "squonk", "at": [55, 17]},
+    {"kind": "glawackus", "at": [59, 12]}
+  ]
+}

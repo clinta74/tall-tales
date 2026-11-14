@@ -71,13 +71,18 @@ The first command opens the editor, and `.\tales --` runs the game.
   its `"afterJoin"` conversation if it has one; with `"joinsAfter": "<flag>"` they only join once
   that flag is set. Whoever joins comes in at the party's highest level.
 - **Enemies:** `game/data/enemies.json` (stats, speeds, sight, attack timings). Maps place them
-  under `"enemies"`; they come back each time the party enters the map.
+  under `"enemies"`; they come back each time the party enters the map. One with `"lurks": true`
+  (the Hidebehind) stalks whoever you're steering from behind, where nothing can hit it; turn to
+  face it and it slips behind you again, but switch who you steer and it's caught in the open for
+  a moment.
 - **Techs:** `game/data/techs.json` (cost, cooldown, area, effect, timings). Characters list the
   techs they know under `"techs"` in `characters.json`; a tech with two `"users"` is a combo.
   `"breaks"` (seconds) cracks the armour of whatever it hits: its defense counts half until it mends.
   `"pulls": true` hauls what it hits in to the user (Sue's lasso; bosses are too big), `"stuns"`
   (seconds) holds it still longer than a hit usually does, and `"blinds"` (seconds) leaves it
-  unable to see the party, so it loses track of them and wanders off.
+  unable to see the party, so it loses track of them and wanders off. A tech with `"versions"` (a
+  list of other techs) goes off as one of them each time, never the same one twice running (Gran's
+  tales); its own numbers are what a companion goes by in deciding when to use it.
 - **Quests:** `game/data/quests.json`. A quest starts on a flag and each stage is done by a flag;
   rewards can teach techs. Flags come from talking (`talked:map/id`), opening (`opened:map/id`),
   joining (`joined:id`), beating one-off enemies, and `"sets"` on conversations.
@@ -106,10 +111,19 @@ The first command opens the editor, and `.\tales --` runs the game.
   without them it just says its dialogue.
 - **Plains and desert tiles:** `u` dust, `w` wheat, `n` sand, `V` a drop (blocks; swing across it),
   `M` mesa rock, `k` a saguaro on sand, `q` a rock on sand, `f` a fence on dust, `g` a fence on sand.
+- **Mill and coast tiles:** `m` molten steel (blocks; a map change can lay `i` over it for a bridge),
+  `i` iron plate, `z` cobbles, `l` a fence on cobbles, `r` a rock on cobbles, `j` marble, and two walls
+  for indoors: `P` plaster over panelling (grand rooms) and `K` brick (mills).
 - **Set pieces:** `game/data/setpieces.json`. A `"flashback"` puts the party away and plays the
   story as other characters (the first needs `"standIn": true` in `characters.json` to lead) until
   its `"ends"` flag is set; a `"race"` runs the keelboat race (interact to pole, left and right to
-  change lanes) and sets a won or lost flag.
+  change lanes) and sets a won or lost flag; a `"flight"` is the flying canoe (paddle, steer round
+  the steeples, and land before `"dawn"` seconds are up), won or lost the same way; and `"travel"`
+  just carries the party to `"to"` once its flag is set.
+- **The Telling:** `game/data/tellings.json` lists the deeds the party tells at campfires, each told
+  plainly, tall or taller (the flag `told:<deed>/plain`, `/tall`, `/taller`, set by the choices in its
+  `"telling_<deed>"` conversation). The lead's Tall Tale (feat style `"tale"`) is made of the four
+  told tallest, one blow each, harder the taller it was told.
 - **Scenes:** a map's `"scenes"` play once on arrival (`{"dialogue", "flag", "after"}`).
 - **Choices:** a dialogue line can end in `"choices"`: `{"text", "sets", "then"}` each.
 - **Story:** `game/data/acts.json` (act cards: Tess's narration, opened by a flag) and
@@ -117,10 +131,13 @@ The first command opens the editor, and `.\tales --` runs the game.
   adds further pieces of the truth, each with its own `"found"` flag).
 - **Campfires:** a map entity of kind `"camp"`; resting there restores the party and offers to save.
 - **Items:** `game/data/items.json` (consumables and gear); **shops:** `game/data/shops.json`. A chest
-  with `"gives"` holds an item; an NPC with `"shop"` opens that shop after speaking. Characters have
+  with `"gives"` holds an item (an NPC with one hands it over the first time you talk); an NPC with
+  `"shop"` opens that shop after speaking. Characters have
   `"growth"` per level and `"starts"` gear; enemies have `"xp"`, `"money"` and a `"drop"`.
 - **Legends:** a feat's `"style"` is `"timber"`, `"quake"`, `"orchard"`, `"flood"`, `"weather"`
-  (lightning twice, then fog) or `"cyclone"` (a twister ridden across the field); `"heal"` and
+  (lightning twice, then fog), `"cyclone"` (a twister ridden across the field), `"pour"` (molten steel,
+  then a wall of bars), `"wave"` (a tidal wave off the sea) or `"tale"` (see the Telling); a legend's
+  name can be `"{lead}"`; `"heal"` and
   `"shield"` (seconds) look after the party as well as, or instead of, hitting the enemies, and
   `"blind"` (seconds) leaves every enemy it hit unable to see the party.
 - **Light:** a map can have an `"ambient"` colour (`"#3e3c58"` for a tunnel), and `"lighting"`
@@ -165,7 +182,8 @@ Drive the game with scripted input and take screenshots. Steps are `action:secon
 `action` (tap), `wait:seconds`, `shot:path.png`, `join:character`, `goto:map/spawn`,
 `place:x/y` (put the party on a tile), `hurt:character/amount`, `ko:character`, `wipe`,
 `flag:name`, `unflag:name`, `gauge:amount`, `smite:power` (hit every enemy), `give:item`, `money:amount`, `xp:amount`,
-`where` (print the leader's position), `name:Name` (rename the lead) and `quit`. Add `--save-dir=path` to keep test
+`where` (print the leader's position), `name:Name` (rename the lead), `read` (read whatever's being
+said through to the end, taking the first answer to any choice) and `quit`. Add `--save-dir=path` to keep test
 saves out of the real save folder, and `--skip-intro` to skip the opening card and naming:
 
 ```bash

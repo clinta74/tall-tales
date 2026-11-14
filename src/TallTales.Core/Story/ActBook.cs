@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace TallTales.Core.Story;
 
 /// <summary>An act of the story, opened with a card: Tess, by a campfire, telling it.</summary>
-/// <param name="Number">The act's numeral, as shown ("I", "II").</param>
+/// <param name="Number">The act's numeral, as shown ("I", "II"); empty for the epilogue.</param>
 /// <param name="Start">The flag that opens the act; null for the first, which opens a new game.</param>
 /// <param name="Dialogue">Tess's narration on the card.</param>
 public sealed record ActDef(string Id, string Number, string Title, string? Start, string Dialogue);
@@ -42,7 +42,9 @@ public sealed class ActBook
                     e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String && v.GetString() is { Length: > 0 } s
                         ? s : throw new FormatException($"{source}: each act needs a \"{name}\".");
                 var start = e.TryGetProperty("start", out var st) && st.ValueKind == JsonValueKind.String ? st.GetString() : null;
-                var act = new ActDef(Text("id"), Text("number"), Text("title"), start, Text("dialogue"));
+                // An epilogue has no number.
+                var number = e.TryGetProperty("number", out var n) && n.ValueKind == JsonValueKind.String ? n.GetString() ?? "" : "";
+                var act = new ActDef(Text("id"), number, Text("title"), start, Text("dialogue"));
                 if (acts.Any(a => a.Id == act.Id)) throw new FormatException($"{source}: act '{act.Id}' is already defined.");
                 if (start is null && acts.Any(a => a.Start is null))
                     throw new FormatException($"{source}: only the first act can have no \"start\" flag.");

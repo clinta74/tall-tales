@@ -46,6 +46,10 @@ public partial class Notice : CanvasLayer
         label.AddThemeColorOverride("font_color", next.Color);
         // Shrink to fit the new text before showing it.
         panel.ResetSize();
+        // ...and centre it again, or a long message runs off the right of the screen.
+        var width = panel.GetCombinedMinimumSize().X;
+        panel.OffsetLeft = -width / 2;
+        panel.OffsetRight = width / 2;
         var tween = CreateTween();
         tween.TweenProperty(panel, "modulate:a", 1f, 0.2);
         // Linger on a lone message; move along when others are waiting.

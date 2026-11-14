@@ -75,6 +75,45 @@
     ],
     "rewards": { "techs": { "sue": ["rattler_whip"] } }
   },
+  "joe": {
+    "name": "Molten Pour",
+    "start": "talked:mill_town/joe",
+    "stages": [
+      { "id": "works", "goal": "Go east into the Marvel Works. Joe will meet you at the molten steel.", "done": "seen:marvel_works" },
+      { "id": "press", "goal": "Stop the Press casting the Definitive Edition.", "done": "defeated:the_press" },
+      { "id": "back", "goal": "Tell Joe at Mill Town what you found.", "done": "joe_blessing" }
+    ],
+    "rewards": { "techs": { "pete": ["drop_forge"] } }
+  },
+  "stormalong": {
+    "name": "The Courser",
+    "start": "talked:harbour/stormalong",
+    "stages": [
+      { "id": "aboard", "goal": "Go aboard the Courser, at the end of the pier.", "done": "seen:fogbanks" },
+      { "id": "fog", "goal": "Get to the bow, through the Fogbanks. Stormalong will steer.", "done": "courser_through" }
+    ],
+    "rewards": { "techs": { "mike": ["hinged_mast"] } }
+  },
+  "last_teller": {
+    "name": "The Last Teller",
+    "start": "seen:hall",
+    "stages": [
+      { "id": "woods", "goal": "Pry the legends loose: the west wing of the Hall first.", "done": "unpinned:woods" },
+      { "id": "river", "goal": "Now the east wing.", "done": "unpinned:river" },
+      { "id": "case", "goal": "Get Gran out of her case, in the Rotunda.", "done": "joined:gran" },
+      { "id": "frontier", "goal": "The north gallery, with Gran.", "done": "unpinned:frontier" },
+      { "id": "quill", "goal": "Professor Quill's office, at the top of the Hall.", "done": "defeated:quill" },
+      { "id": "stacks", "goal": "Something's behind the office. Something you can't look at.", "done": "defeated:hidebehind" },
+      { "id": "laugh", "goal": "See to Silas.", "done": "quill_laughed" }
+    ]
+  },
+  "great_telling": {
+    "name": "The Great Telling",
+    "start": "seen:great_telling",
+    "stages": [
+      { "id": "tell", "goal": "Everybody's at the Crossroads. Sit down at the big fire and tell it.", "done": "great_telling_done" }
+    ]
+  },
   "show_came": {
     "name": "The Show Came Through",
     "start": "john_henry_raced",

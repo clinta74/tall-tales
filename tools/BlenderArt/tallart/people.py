@@ -76,10 +76,31 @@ LOOKS = {
                      long_hair=True, skirt=True, hat=("brim", "#8a6a4a"), scarf="#c8483a", build=(0.96, 0.96), weapon="lantern"),
     "silas_west": dict(skin="#f0c49a", hair="#2a2a2a", shirt="#e8e4dc", pants="#3a3a4a", shoes="#2a1a10",
                        waistcoat="#6a3a5a", hat=("top", "#3a3a42"), build=(0.98, 1.02), weapon="book"),
+    # Act V.
+    "gran": dict(skin="#f0c49a", hair="#f0eee8", shirt="#7a9ad0", pants="#5a5a7a", shoes="#3a2616",
+                 skirt=True, bun=True, hat=("brim", "#8a6a4a"), scarf="#c8483a", coat="#8a6a9a",
+                 build=(0.94, 0.9), stoop=0.08, weapon="lantern"),
+    "joe_magarac": dict(skin="#a8b0bc", hair="#5a606a", shirt="#7a828e", pants="#3a4250", shoes="#2a2c34",
+                        bald=True, moustache="#5a606a", eye_whites=True, sleeves="short", build=(1.28, 1.16)),
+    "stormalong": dict(skin="#e0a878", hair="#9a9a9a", shirt="#e8e4dc", pants="#2a3a5a", shoes="#2a1a10",
+                       hat=("toque", "#2a3a5a"), beard="#9a9a9a", coat="#24304a", build=(1.18, 1.08)),
+    "millhand": dict(skin="#c98b5a", hair="#3a2414", shirt="#6a7a8a", pants="#3a4a5a", shoes="#2a1a10",
+                     hat=("cap", "#4a4a4a"), overalls="#3a4a5a", moustache="#3a2414"),
+    "sailor": dict(skin="#e0a878", hair="#5a3a1a", shirt="#e8e8f0", pants="#2a3a5a", shoes="#2a1a10",
+                   hat=("toque", "#2a3a5a"), beard="#5a3a1a", coat="#2a3a5a"),
+    "voyageur": dict(skin="#e0a070", hair="#2a1a10", shirt="#c83232", pants="#4a3a2a", shoes="#5a3a1a",
+                     hat=("toque", "#c83232"), plaid="#5a1a14", scarf="#3a6aa0", beard="#2a1a10", weapon="pole"),
+    "usher": dict(skin="#e8c0a0", hair="#3a2a20", shirt="#e8e4dc", pants="#2a2a3a", shoes="#1a1a20",
+                  hat=("cap", "#7a1a2a"), coat="#7a1a2a", build=(1.04, 1.04), weapon="cane"),
+    "foreman": dict(skin="#d8a070", hair="#4a3020", shirt="#c8c0b0", pants="#3a3a3a", shoes="#2a1a10",
+                    hat=("derby", "#2a2a2a"), waistcoat="#4a4a52", moustache="#4a3020", build=(1.12, 1.0), weapon="club"),
     # Tess, grown old, telling the story.
     "old_tess": dict(skin="#f0c49a", hair="#d8d4cc", shirt="#5a6a8a", pants="#4a3a5a", shoes="#2a1a10",
                      skirt=True, bun=True, scarf="#8a4a6a", build=(0.96, 0.92), stoop=0.1),
 }
+
+# Quill, drawn big for his last stand in the Hall.
+LOOKS["quill_boss"] = LOOKS["quill"]
 
 FACINGS = [0.0, math.pi, -math.pi / 2, math.pi / 2]  # Down, Up, Left, Right
 
@@ -384,6 +405,10 @@ def build(look):
             band = s.material("#4a5a7a") if colour == "#2a3a5a" else s.material("#e8e4dc")
             s.cylinder((0, 0.02, top - 0.07), 0.3, 0.07, band, neck)
             s.ball((0, 0.02, top + 0.2), 0.07, s.material("#e8e4dc"), neck)
+        elif style == "cap":
+            # A flat cap, peaked at the front.
+            s.ball((0, 0.02, top - 0.04), (0.27, 0.28, 0.1), mat, neck, segments=20)
+            s.ball((0, -0.22, top - 0.08), (0.16, 0.1, 0.025), mat, neck)
         elif style == "derby":
             s.cylinder((0, 0, top), 0.3, 0.03, mat, neck, segments=24)
             s.ball((0, 0, top + 0.06), (0.21, 0.21, 0.17), mat, neck, segments=20)

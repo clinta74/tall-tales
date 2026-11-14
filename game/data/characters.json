@@ -10,6 +10,8 @@
              "growth": { "hp": 14, "energy": 2, "attack": 2, "defense": 1 }, "starts": ["sledge", "canvas_apron"] },
   "mike": { "name": "Mike Fink", "look": "mike_fink", "hp": 170, "energy": 22, "attack": 16, "defense": 8, "techs": ["pole_vault", "haymaker"],
             "growth": { "hp": 17, "energy": 1, "attack": 2, "defense": 1 }, "starts": ["keel_pole", "river_shirt"] },
+  "gran": { "name": "Gran", "look": "gran", "hp": 160, "energy": 44, "attack": 16, "defense": 9, "techs": ["a_yarn", "a_remedy"],
+            "growth": { "hp": 15, "energy": 3, "attack": 2, "defense": 1 }, "starts": ["walking_stick", "grans_shawl"] },
   "sue": { "name": "Sluefoot Sue", "look": "sue", "hp": 150, "energy": 30, "attack": 15, "defense": 7, "techs": ["lasso", "hogtie"],
            "growth": { "hp": 15, "energy": 2, "attack": 2, "defense": 1 }, "starts": ["lariat", "riding_vest"] },
 

@@ -57,6 +57,14 @@ public static class TileLegend
         ['q'] = new(TileKind.Sand, TileKind.Rock),
         ['f'] = new(TileKind.Dust, TileKind.Fence),
         ['g'] = new(TileKind.Sand, TileKind.Fence),
+        ['m'] = new(TileKind.Molten, null),
+        ['i'] = new(TileKind.Iron, null),
+        ['z'] = new(TileKind.Cobble, null),
+        ['j'] = new(TileKind.Marble, null),
+        ['l'] = new(TileKind.Cobble, TileKind.Fence),
+        ['r'] = new(TileKind.Cobble, TileKind.Rock),
+        ['P'] = new(TileKind.Plaster, null),
+        ['K'] = new(TileKind.Brick, null),
     };
 
     public static bool TryGet(char symbol, out Cell cell) => Cells.TryGetValue(symbol, out cell);

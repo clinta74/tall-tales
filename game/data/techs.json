@@ -129,6 +129,66 @@
     "windUp": 0.35, "active": 0.12, "recover": 0.3
   },
 
+  // Gran: she never tells a tale the same way twice, so neither of her techs ever goes off the same
+  // way twice running. Each use is one of its "versions" (and its own numbers are how a companion
+  // judges when to use it).
+  "a_yarn": {
+    "name": "A Yarn", "text": "Gran spins one. It's never the same yarn twice: a bear, a twister, a blizzard, a fish.",
+    "users": ["gran"], "cost": 10, "cooldown": 4,
+    "effect": "damage", "area": "around", "power": 20, "reach": 48,
+    "windUp": 0.3, "active": 0.12, "recover": 0.3,
+    "versions": ["yarn_bear", "yarn_twister", "yarn_blizzard", "yarn_fish"]
+  },
+  "yarn_bear": {
+    "name": "The Bear That Ate the Stove", "text": "A bear so big it ate a stove, and it comes down on whatever's in front of her.",
+    "users": ["gran"], "cost": 10, "cooldown": 4,
+    "effect": "damage", "area": "front", "power": 34, "knockback": 320, "reach": 34, "width": 32, "breaks": 3,
+    "windUp": 0.3, "active": 0.12, "recover": 0.3
+  },
+  "yarn_twister": {
+    "name": "The Twister That Went Home", "text": "A twister turns up, spins everything round her off its feet, and goes home again.",
+    "users": ["gran"], "cost": 10, "cooldown": 4,
+    "effect": "damage", "area": "around", "power": 22, "knockback": 260, "reach": 62,
+    "windUp": 0.3, "active": 0.15, "recover": 0.3
+  },
+  "yarn_blizzard": {
+    "name": "The Blue Snow Winter", "text": "It snows blue, and everything close freezes where it stands.",
+    "users": ["gran"], "cost": 10, "cooldown": 4,
+    "effect": "damage", "area": "around", "power": 14, "reach": 70, "stuns": 2.5,
+    "windUp": 0.3, "active": 0.12, "recover": 0.3
+  },
+  "yarn_fish": {
+    "name": "The One That Didn't Get Away", "text": "She casts for the biggest fish in the lake and reels in whatever's out ahead.",
+    "users": ["gran"], "cost": 10, "cooldown": 4,
+    "effect": "damage", "area": "front", "power": 18, "reach": 90, "width": 16, "pulls": true,
+    "windUp": 0.25, "active": 0.15, "recover": 0.3
+  },
+  "a_remedy": {
+    "name": "A Remedy", "text": "Gran's cure for what ails you. She can't remember the recipe, so it comes out different every time.",
+    "users": ["gran"], "cost": 12, "cooldown": 7,
+    "effect": "heal", "area": "around", "power": 45, "reach": 60,
+    "windUp": 0.3, "active": 0.05, "recover": 0.3,
+    "versions": ["remedy_soup", "remedy_tonic", "remedy_lie"]
+  },
+  "remedy_soup": {
+    "name": "Chicken Soup", "text": "A pot of soup from nowhere. Everyone close gets 45 HP.",
+    "users": ["gran"], "cost": 12, "cooldown": 7,
+    "effect": "heal", "area": "around", "power": 45, "reach": 64,
+    "windUp": 0.3, "active": 0.05, "recover": 0.3
+  },
+  "remedy_tonic": {
+    "name": "Grandpa's Tonic", "text": "Tastes like a boot. Everyone a good way off gets 30 HP.",
+    "users": ["gran"], "cost": 12, "cooldown": 7,
+    "effect": "heal", "area": "around", "power": 30, "reach": 110,
+    "windUp": 0.3, "active": 0.05, "recover": 0.3
+  },
+  "remedy_lie": {
+    "name": "\"You're Not Hurt\"", "text": "She tells you you're fine, so firmly that you are. Everyone right by her gets 70 HP.",
+    "users": ["gran"], "cost": 12, "cooldown": 7,
+    "effect": "heal", "area": "around", "power": 70, "reach": 40,
+    "windUp": 0.3, "active": 0.05, "recover": 0.3
+  },
+
   // Combo techs.
   "crosscut": {
     "name": "Crosscut Saw", "text": "{lead} and Pete work a two-man saw between them, cutting through everything in the line.",
@@ -170,6 +230,24 @@
     "name": "Rope and Hammer", "text": "Sue ropes everything between her and Polly Ann, and Polly swings.",
     "users": ["sue", "polly"], "cost": 12, "cooldown": 7,
     "effect": "damage", "area": "between", "power": 26, "knockback": 160, "width": 18, "partnerRange": 100, "stuns": 1.5, "breaks": 3,
+    "windUp": 0.35, "active": 0.3, "recover": 0.35
+  },
+  "drop_forge": {
+    "name": "Drop Forge", "text": "Joe Magarac's swing: bring the axe down like a mill hammer. Cracks armour.",
+    "users": ["pete"], "cost": 12, "cooldown": 6,
+    "effect": "damage", "area": "front", "power": 34, "knockback": 260, "reach": 34, "width": 30, "breaks": 4,
+    "windUp": 0.45, "active": 0.12, "recover": 0.4
+  },
+  "hinged_mast": {
+    "name": "Hinged Mast", "text": "Stormalong's trick: swing everything in a long line down flat, like a mast to let the moon by.",
+    "users": ["mike"], "cost": 12, "cooldown": 6,
+    "effect": "damage", "area": "front", "power": 28, "knockback": 300, "reach": 72, "width": 16,
+    "windUp": 0.35, "active": 0.15, "recover": 0.35
+  },
+  "two_tellers": {
+    "name": "Two Tellers", "text": "Gran starts it, {lead} finishes it, and everything between them gets the whole tale at once.",
+    "users": ["lead", "gran"], "cost": 14, "cooldown": 8,
+    "effect": "damage", "area": "between", "power": 34, "knockback": 220, "width": 22, "partnerRange": 110, "stuns": 1.5,
     "windUp": 0.35, "active": 0.3, "recover": 0.35
   },
   "rail_line": {

@@ -34,6 +34,14 @@ public static class WorldCheck
         {
             foreach (var user in tech.Users.Where(u => !characters.Contains(u)))
                 problems.Add($"Tech '{tech.Id}' is used by '{user}', which isn't a character.");
+            foreach (var version in tech.Versions)
+            {
+                if (!techs.Contains(version)) problems.Add($"Tech '{tech.Id}' is told as '{version}', which doesn't exist.");
+                else if (techs[version].IsCombo || techs[version].Versions.Count > 0)
+                    problems.Add($"Tech '{tech.Id}' is told as '{version}', which has to be a plain tech of its own.");
+                else if (!tech.Users.All(techs[version].UsedBy))
+                    problems.Add($"Tech '{tech.Id}' is told as '{version}', which isn't its users'.");
+            }
         }
         foreach (var quest in content.Quests.All)
         {
@@ -159,7 +167,18 @@ public static class WorldCheck
                 case Story.RaceDef race:
                     CheckSpot($"Race '{piece.Id}' finishes at", race.To);
                     break;
+                case Story.FlightDef flight:
+                    CheckSpot($"Flight '{piece.Id}' lands at", flight.To);
+                    break;
+                case Story.TravelDef travel:
+                    CheckSpot($"Set piece '{piece.Id}' goes to", travel.To);
+                    break;
             }
+        }
+        foreach (var deed in content.Tellings.All)
+        {
+            if (!dialogue.Contains($"telling_{deed.Id}"))
+                problems.Add($"Deed '{deed.Id}' has no telling conversation 'telling_{deed.Id}'.");
         }
         foreach (var act in content.Acts.All.Where(a => !dialogue.Contains(a.Dialogue)))
             problems.Add($"Act '{act.Id}' opens with dialogue '{act.Dialogue}', which doesn't exist.");

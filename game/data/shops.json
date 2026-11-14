@@ -29,5 +29,14 @@
   "chuckwagon": {
     "name": "The Chuckwagon",
     "items": ["jerky", "sarsaparilla", "elixir", "salts", "reata", "iron_pole", "slicker", "horseshoe"]
+  },
+
+  "company_store": {
+    "name": "The Company Store",
+    "items": ["pierogi", "elixir", "coffee", "salts", "sarsaparilla", "mill_knife", "joes_axe", "ten_pound", "mill_coat", "horseshoe"]
+  },
+  "chandlery": {
+    "name": "Harbour Chandlery",
+    "items": ["chowder", "pierogi", "elixir", "salts", "spar_pole", "sea_line", "lantern_stick", "pea_coat", "scrimshaw"]
   }
 }

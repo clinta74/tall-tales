@@ -32,5 +32,11 @@
     "title": "The Authentic Account",
     "start": "seen:after_press",
     "dialogue": "act5_card"
+  },
+  {
+    "id": "epilogue",
+    "title": "Every Word",
+    "start": "great_telling_done",
+    "dialogue": "epilogue_card"
   }
 ]

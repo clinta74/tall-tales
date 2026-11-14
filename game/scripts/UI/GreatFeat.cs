@@ -2,6 +2,7 @@ using Godot;
 using TallTales.Core.Legends;
 using TallTales.Core.Maps;
 using TallTales.Core.Movement;
+using TallTales.Core.Story;
 
 namespace TallTales.Game;
 
@@ -12,7 +13,10 @@ namespace TallTales.Game;
 /// round the party, healing and shielding them ("orchard"), or a flood comes down the field with a
 /// keelboat riding it ("flood"), a storm brings lightning down on every enemy then smothers the
 /// field in fog ("weather"), or a cyclone is dragged across the field with the legend riding it
-/// ("cyclone"). Each blow hits every enemy on screen.
+/// ("cyclone"), molten steel pours across the field and is bent into a wall round the party ("pour"),
+/// a tidal wave comes in off the sea with the Courser riding it ("wave"), or the lead tells their
+/// own Tall Tale, a blow for each deed told tallest at the campfires ("tale"). Each blow hits every
+/// enemy on screen.
 /// </summary>
 public partial class GreatFeat : CanvasLayer
 {
@@ -43,7 +47,7 @@ public partial class GreatFeat : CanvasLayer
         shade.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         root.AddChild(shade);
 
-        var title = Ui.Label($"{legend.Name}:  {legend.Feat}", 18, Ui.Accent);
+        var title = Ui.Label(Ui.Fill($"{legend.Name}:  {legend.Feat}"), 18, Ui.Accent);
         title.AddThemeConstantOverride("outline_size", 5);
         title.AddThemeColorOverride("font_outline_color", new Color("20160e"));
         title.HorizontalAlignment = HorizontalAlignment.Center;
@@ -63,7 +67,7 @@ public partial class GreatFeat : CanvasLayer
         await ToSignal(stride, Tween.SignalName.Finished);
         await Pause(0.25);
 
-        if (legend.Style is "quake" or "orchard" or "flood" or "weather" or "cyclone")
+        if (legend.Style is "quake" or "orchard" or "flood" or "weather" or "cyclone" or "pour" or "wave" or "tale")
         {
             await (legend.Style switch
             {
@@ -71,6 +75,9 @@ public partial class GreatFeat : CanvasLayer
                 "orchard" => Orchard(root, giant, screen, targets, legend),
                 "weather" => Storm(root, shade, giant, screen, targets, legend),
                 "cyclone" => Cyclone(root, giant, screen, targets, legend),
+                "pour" => Pour(root, giant, screen, targets, legend),
+                "wave" => Flood(root, giant, screen, targets, legend, new Color(0.1f, 0.3f, 0.45f, 0.92f), new Color(0.92f, 0.97f, 1f), "courser", fromRight: true),
+                "tale" => Tale(root, giant, screen, targets, legend),
                 _ => Flood(root, giant, screen, targets, legend),
             });
             if (legend.Heal > 0 || legend.Shield > 0) Bless?.Invoke(legend.Heal, legend.Shield);
@@ -232,9 +239,13 @@ public partial class GreatFeat : CanvasLayer
     }
 
     /// <summary>A wall of river water sweeps the field left to right with a keelboat riding its crest, then drains back.</summary>
-    async Task Flood(Control root, TextureRect giant, Vector2 screen, IReadOnlyList<Enemy> targets, LegendDef legend)
+    async Task Flood(Control root, TextureRect giant, Vector2 screen, IReadOnlyList<Enemy> targets, LegendDef legend,
+        Color? water = null, Color? foam = null, string? boatLook = null, bool fromRight = false, bool noBoat = false)
     {
-        var wave = new Control { Position = new Vector2(-screen.X, 0), Size = screen };
+        var sea = water ?? new Color(0.17f, 0.4f, 0.65f, 0.88f);
+        var crest = foam ?? new Color(0.86f, 0.94f, 1f, 0.95f);
+        // From the right, the whole wave is mirrored, and comes in from the other side.
+        var wave = new Control { Position = new Vector2(fromRight ? screen.X * 2 : -screen.X, 0), Size = screen, Scale = new Vector2(fromRight ? -1 : 1, 1) };
         root.AddChild(wave);
         // The water: a rolling top edge that heaps up towards the front of the wave.
         var top = screen.Y * 0.45f;
@@ -245,15 +256,15 @@ public partial class GreatFeat : CanvasLayer
             edge.Add(new Vector2(x, top + 10 * Mathf.Sin(x / 22f) - 60 * heap * heap));
         }
         var body = new List<Vector2>(edge) { new(screen.X + 30, screen.Y * 0.2f), new(screen.X + 40, screen.Y), new(0, screen.Y) };
-        wave.AddChild(new Polygon2D { Polygon = body.ToArray(), Color = new Color(0.17f, 0.4f, 0.65f, 0.88f) });
-        wave.AddChild(new Line2D { Points = edge.ToArray(), Width = 5, DefaultColor = new Color(0.86f, 0.94f, 1f, 0.95f) });
+        wave.AddChild(new Polygon2D { Polygon = body.ToArray(), Color = sea });
+        wave.AddChild(new Line2D { Points = edge.ToArray(), Width = 5, DefaultColor = crest });
         // Spray off the front.
         var spray = new List<Vector2>();
         for (var y = screen.Y * 0.2f; y < screen.Y; y += 14) spray.Add(new Vector2(screen.X + 30 + 10 * Mathf.Sin(y / 9f), y));
-        wave.AddChild(new Line2D { Points = spray.ToArray(), Width = 7, DefaultColor = new Color(0.86f, 0.94f, 1f, 0.9f) });
+        wave.AddChild(new Line2D { Points = spray.ToArray(), Width = 7, DefaultColor = crest });
         var away = CreateTween();
         away.TweenProperty(giant, "modulate:a", 0f, 0.4);
-        if (Thing.Texture(legend.FollowUpLook ?? "keelboat_blue") is { } boat)
+        if (!noBoat && Thing.Texture(boatLook ?? legend.FollowUpLook ?? "keelboat_blue") is { } boat)
         {
             wave.AddChild(new TextureRect
             {
@@ -262,13 +273,13 @@ public partial class GreatFeat : CanvasLayer
             });
         }
         var rush = CreateTween();
-        rush.TweenProperty(wave, "position:x", 40f, 0.7).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        rush.TweenProperty(wave, "position:x", fromRight ? screen.X - 40 : 40f, 0.7).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
         await Pause(0.45);
         Blow(targets, legend.Power, legend.Attack);
         await Shake(root, 0.4);
         await ToSignal(rush, Tween.SignalName.Finished);
         var back = CreateTween();
-        back.TweenProperty(wave, "position:x", -screen.X, 0.8).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+        back.TweenProperty(wave, "position:x", fromRight ? screen.X * 2 : -screen.X, 0.8).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
         await Pause(0.4);
         if (legend.FollowUp > 0)
         {
@@ -276,6 +287,86 @@ public partial class GreatFeat : CanvasLayer
             await Shake(root, 0.25);
         }
         await ToSignal(back, Tween.SignalName.Finished);
+    }
+
+    /// <summary>
+    /// The legend tips a ladle and molten steel floods across the field; then, cooling, it's bent up
+    /// into a row of bars round the party (the shield comes after, with the rest of the blessing).
+    /// </summary>
+    async Task Pour(Control root, TextureRect giant, Vector2 screen, IReadOnlyList<Enemy> targets, LegendDef legend)
+    {
+        var tip = CreateTween();
+        tip.TweenProperty(giant, "rotation", 0.3f, 0.25);
+        await Flood(root, giant, screen, targets, legend, new Color(1f, 0.45f, 0.1f, 0.92f), new Color(1f, 0.9f, 0.45f), noBoat: true);
+        // The bars come up out of the ground in a row, glowing, and go grey as they cool.
+        var bars = new List<ColorRect>();
+        for (var i = 0; i < 14; i++)
+        {
+            var bar = new ColorRect
+            {
+                Color = new Color(1f, 0.6f, 0.2f), Size = new Vector2(10, 0), MouseFilter = Control.MouseFilterEnum.Ignore,
+                Position = new Vector2(40 + i * (screen.X - 80) / 13f, screen.Y - 30),
+            };
+            root.AddChild(bar);
+            bars.Add(bar);
+        }
+        var rise = CreateTween().SetParallel();
+        for (var i = 0; i < bars.Count; i++)
+        {
+            var height = 90 + (i % 3) * 14;
+            rise.TweenProperty(bars[i], "size:y", height, 0.25).SetDelay(i * 0.04);
+            rise.TweenProperty(bars[i], "position:y", screen.Y - 30 - height, 0.25).SetDelay(i * 0.04);
+            rise.TweenProperty(bars[i], "color", new Color(0.55f, 0.57f, 0.62f), 0.6).SetDelay(0.3 + i * 0.04);
+        }
+        await ToSignal(rise, Tween.SignalName.Finished);
+        await Pause(0.4);
+    }
+
+    /// <summary>
+    /// The lead tells their Tall Tale: each deed they told tallest at the campfires comes up in turn,
+    /// told the way they told it, and lands a blow as hard as it was told tall.
+    /// </summary>
+    async Task Tale(Control root, TextureRect giant, Vector2 screen, IReadOnlyList<Enemy> targets, LegendDef legend)
+    {
+        var deeds = TallTale.Compose(GameData.Tellings, GameData.Flags);
+        if (deeds.Count == 0)
+        {
+            Blow(targets, legend.Power, legend.Attack);
+            await Shake(root, 0.3);
+            return;
+        }
+        var caption = Ui.Label("", 13, Ui.Text);
+        caption.AddThemeConstantOverride("outline_size", 4);
+        caption.AddThemeColorOverride("font_outline_color", new Color("20160e"));
+        caption.HorizontalAlignment = HorizontalAlignment.Center;
+        caption.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        caption.Size = new Vector2(screen.X - 80, 40);
+        caption.Position = new Vector2(40, 52);
+        root.AddChild(caption);
+        foreach (var (deed, level) in deeds)
+        {
+            caption.Text = Ui.Fill($"{deed.Name}: \"{deed.As(level)}\"");
+            caption.Modulate = Colors.Transparent;
+            // The deed itself rears up, bigger the taller it was told.
+            var size = 3 + (int)level;
+            var figure = Figure(deed.Look, size, new Vector2(screen.X + 20, screen.Y - 40 - 32 * size));
+            figure.FlipH = true;
+            root.AddChild(figure);
+            var come = CreateTween().SetParallel();
+            come.TweenProperty(caption, "modulate:a", 1f, 0.2);
+            come.TweenProperty(figure, "position:x", screen.X - figure.Size.X - 20, 0.35).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
+            await ToSignal(come, Tween.SignalName.Finished);
+            var swing = CreateTween();
+            swing.TweenProperty(giant, "rotation", 0.25f, 0.1);
+            swing.TweenProperty(giant, "rotation", 0f, 0.15);
+            Blow(targets, TallTale.Power(level, legend.Power), legend.Attack);
+            await Shake(root, 0.2 + 0.08 * (int)level);
+            var go = CreateTween().SetParallel();
+            go.TweenProperty(figure, "modulate:a", 0f, 0.25);
+            go.TweenProperty(caption, "modulate:a", 0f, 0.25).SetDelay(0.3);
+            await ToSignal(go, Tween.SignalName.Finished);
+            figure.QueueFree();
+        }
     }
 
     /// <summary>

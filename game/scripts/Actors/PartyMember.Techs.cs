@@ -18,6 +18,10 @@ public partial class PartyMember
     public bool CanStartTech => CanAct && (!combo.IsAttacking || combo.Phase == SwingPhase.Recover);
 
     TechDef? casting;
+
+    /// <summary>The version each of their shape-changing techs was told as last (see <see cref="TechDef.Versions"/>).</summary>
+    readonly Dictionary<string, string> lastTold = new();
+    static readonly Random telling = new();
     double castTime;
     bool castLive, castDone, castLeads;
     PartyMember? castPartner;
@@ -51,8 +55,22 @@ public partial class PartyMember
         var readiness = TechRules.Check(State, tech);
         if (readiness != TechReadiness.Ready || !CanStartTech) return readiness;
         TechRules.Spend(State, tech);
-        Cast(tech, aim);
+        Cast(Told(tech), aim);
         return readiness;
+    }
+
+    /// <summary>
+    /// What a tech goes off as this time: itself, or (for one of Gran's) any of its versions but the
+    /// last, named over her head so you can see which tale it came out as.
+    /// </summary>
+    TechDef Told(TechDef tech)
+    {
+        if (tech.Versions.Count == 0) return tech;
+        var id = TechRules.Retell(tech, lastTold.GetValueOrDefault(tech.Id), telling);
+        lastTold[tech.Id] = id;
+        var version = GameData.Techs[id];
+        DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -40), version.Name, Ui.Accent);
+        return version;
     }
 
     void CastTick(float delta)

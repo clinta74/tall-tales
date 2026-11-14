@@ -58,6 +58,17 @@ public static class TechRules
     public static float PullSpeed(float distance, float friction, float stopShort = 16) =>
         MathF.Sqrt(2 * friction * MathF.Max(0, distance - stopShort));
 
+    /// <summary>
+    /// Which of a tech's versions it's told as this time: any of them but the one told last.
+    /// </summary>
+    /// <param name="last">The version told last time, if any.</param>
+    public static string Retell(TechDef tech, string? last, Random random)
+    {
+        if (tech.Versions.Count == 0) return tech.Id;
+        var choices = tech.Versions.Where(v => v != last).ToList();
+        return choices[random.Next(choices.Count)];
+    }
+
     /// <summary>A short reason for the menu, or null when ready.</summary>
     public static string? Describe(TechReadiness readiness, float cooldownLeft, string? partnerName) => readiness switch
     {

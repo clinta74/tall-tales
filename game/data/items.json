@@ -25,6 +25,11 @@
   "sarsaparilla": { "name": "Sarsaparilla", "kind": "consumable", "heal": 30, "energy": 25, "price": 34,
                     "text": "Fizzy, sweet, and it goes straight to your head. Heals 30 HP and 25 energy." },
 
+  "pierogi": { "name": "Pierogi", "kind": "consumable", "heal": 100, "price": 48,
+               "text": "A plate of them, still hot from the company kitchen. Heals 100 HP." },
+  "chowder": { "name": "Clam Chowder", "kind": "consumable", "heal": 60, "energy": 25, "price": 50,
+               "text": "Thick enough to stand a spoon in. Heals 60 HP and 25 energy." },
+
   // Weapons.
   "pocketknife": { "name": "Pocketknife", "kind": "weapon", "attack": 2, "users": ["lead"],
                    "text": "Small, sharp, and always handy." },
@@ -54,6 +59,21 @@
   "reata": { "name": "Rawhide Reata", "kind": "weapon", "attack": 10, "price": 280, "users": ["sue"],
              "text": "Sixty feet of braided rawhide, heavy enough to stop a steer." },
 
+  "mill_knife": { "name": "Mill-Steel Knife", "kind": "weapon", "attack": 12, "price": 340, "users": ["lead"],
+                  "text": "Ground from a bar of Joe Magarac's own steel. It holds an edge like a grudge." },
+  "joes_axe": { "name": "Joe's Axe", "kind": "weapon", "attack": 13, "price": 360, "users": ["pete"],
+                "text": "Joe squeezed the head out of a hot ingot with his bare hands. It still has his thumbprints in it." },
+  "ten_pound": { "name": "Ten-Pound Hammer", "kind": "weapon", "attack": 12, "price": 350, "users": ["polly"],
+                 "text": "One pound heavier than John Henry's. Polly says that's the point." },
+  "spar_pole": { "name": "Spar Pole", "kind": "weapon", "attack": 13, "price": 360, "users": ["mike"],
+                 "text": "A spare spar off the Courser, cut down to a size a person can swing. Barely." },
+  "sea_line": { "name": "Whaler's Line", "kind": "weapon", "attack": 13, "price": 370, "users": ["sue"],
+                "text": "Tarred hemp, rated for a whale. Sue says a steer will do for practice." },
+  "walking_stick": { "name": "Walking Stick", "kind": "weapon", "attack": 6, "users": ["gran"],
+                     "text": "Gran's. She's had it fifty years and never once leaned on it. It's for pointing." },
+  "lantern_stick": { "name": "Lantern Staff", "kind": "weapon", "attack": 13, "price": 380, "users": ["gran"],
+                     "text": "A stick with a lantern hung off the top, the way she carried one at nine years old." },
+
   // Armor.
   "flannel": { "name": "Flannel Shirt", "kind": "armor", "defense": 1,
                "text": "Warm, soft, and better than nothing." },
@@ -75,11 +95,22 @@
   "slicker": { "name": "Rain Slicker", "kind": "armor", "defense": 8, "hp": 30, "price": 320,
                "text": "A drover's oilcloth coat, for weather that can't make up its mind. +30 max HP." },
 
+  "grans_shawl": { "name": "Gran's Shawl", "kind": "armor", "defense": 4, "users": ["gran"],
+                   "text": "Crocheted on a riverboat, mended on a mesa. Every patch is a different story." },
+  "mill_coat": { "name": "Mill Coat", "kind": "armor", "defense": 10, "hp": 35, "price": 420,
+                 "text": "A furnace man's heavy coat, lined with something that doesn't burn. +35 max HP." },
+  "pea_coat": { "name": "Pea Coat", "kind": "armor", "defense": 12, "hp": 40, "price": 520,
+                "text": "Navy wool, double-breasted. Sea fog runs right off it. +40 max HP." },
+
   // Charms.
   "whetstone": { "name": "Whetstone", "kind": "charm", "attack": 2,
                  "text": "Keeps an edge keen. Carried, it adds a little bite to every swing." },
   "rabbit_foot": { "name": "Lucky Rabbit's Foot", "kind": "charm", "defense": 1, "maxEnergy": 5, "price": 60,
                    "text": "Lucky for you, anyway. A little defense and 5 more energy." },
   "horseshoe": { "name": "Lucky Horseshoe", "kind": "charm", "attack": 2, "defense": 2, "price": 180,
-                 "text": "Hung points up, so the luck can't run out. A little attack and a little defense." }
+                 "text": "Hung points up, so the luck can't run out. A little attack and a little defense." },
+  "thimble": { "name": "Joe's Thimble", "kind": "charm", "attack": 3, "defense": 3, "maxEnergy": 5,
+               "text": "A steel thimble Joe Magarac made for Gran out of his little finger. It was in the notebook's spine." },
+  "scrimshaw": { "name": "Scrimshaw", "kind": "charm", "attack": 4, "defense": 1, "price": 300,
+                 "text": "A whale's tooth carved with a ship so big its mast is hinged. A good deal of attack." }
 }

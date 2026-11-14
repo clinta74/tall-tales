@@ -1,0 +1,44 @@
+{
+  "id": "quills_office",
+  "name": "Professor Quill's Office",
+  "ambient": "#b0a4c0",
+  "rows": [
+    "XXXXXXXXXXXPPXXXXXXXXXXX",
+    "XPPPPPPPPPPPPPPPPPPPPPPX",
+    "XPPPPPPPPPPPPPPPPPPPPPPX",
+    "XhhhhhhhhhhjjhhhhhhhhhhX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XjjjjjjjjjjjjjjjjjjjjjjX",
+    "XXXXXXXXXXXjjXXXXXXXXXXX",
+    "XXXXXXXXXXXjjXXXXXXXXXXX"
+  ],
+  "spawns": {"door": [11, 15], "from_stacks": [11, 5]},
+  "changes": [
+    {"flag": "defeated:quill", "at": [11, 0], "rows": ["jj", "jj", "jj"]}
+  ],
+  "scenes": [
+    {"dialogue": "arrive_office", "flag": "seen:quills_office"}
+  ],
+  "entities": [
+    {"kind": "thing", "id": "quills_desk", "at": [16, 6], "look": "quills_desk", "dialogue": "quills_desk"},
+    {"kind": "thing", "id": "definitive", "at": [5, 6], "look": "type_rack", "dialogue": "the_definitive_edition"},
+    {"kind": "thing", "id": "office_portrait", "at": [19, 4], "look": "plaque", "dialogue": "office_portrait"}
+  ],
+  "exits": [
+    {"at": [11, 17], "size": [2, 1], "to": "hall_of_americana", "spawn": "from_office"},
+    {"at": [11, 0], "size": [2, 1], "to": "hall_stacks", "spawn": "door"}
+  ],
+  "enemies": [
+    {"kind": "quill", "at": [11, 7], "flag": "defeated:quill", "dialogue": "quill_beaten"}
+  ]
+}

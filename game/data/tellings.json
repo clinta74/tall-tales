@@ -1,0 +1,59 @@
+{
+  // The deeds the party tells at the campfires, in the order they happen. How each was told is the
+  // flag told:<id>/plain, /tall or /taller, set by the choices in its "telling_<id>" conversation.
+  // Wren's Tall Tale is made of the ones told tallest. "look" is drawn when it comes up in the tale.
+  "wagon": {
+    "name": "The Critter Wagon", "look": "critter_wagon",
+    "plain": "We beat some wranglers and let the critters go.",
+    "tall": "The wagon was the size of a barn!",
+    "taller": "{lead} lifted the wagon over their head, and the jackalopes carried them home!"
+  },
+  "hodag": {
+    "name": "The Hodag", "look": "hodag",
+    "plain": "We got Paul's axe back off a hodag.",
+    "tall": "The hodag had a hundred horns, and every one of them was sharp.",
+    "taller": "{lead} grabbed the hodag by the tail and swung it round till it let go of the axe!"
+  },
+  "drill": {
+    "name": "The Steam Drill", "look": "steam_drill",
+    "plain": "We stopped a steam drill with its governor cut.",
+    "tall": "The drill was as big as a locomotive, and it was coming right at us.",
+    "taller": "{lead} drove the drill back into the mountain with their bare hands!"
+  },
+  "tree": {
+    "name": "The Grafted Tree", "look": "grafted_tree",
+    "plain": "We cut the grafts off a sick apple tree.",
+    "tall": "The tree pulled up its roots and walked at us.",
+    "taller": "{lead} talked the tree into growing every apple there is, all at once!"
+  },
+  "calliope": {
+    "name": "The Calliope Engine", "look": "calliope_engine",
+    "plain": "We stopped the showboat's engine and got Tess back.",
+    "tall": "The calliope played so loud the river ran backwards.",
+    "taller": "{lead} played the calliope back at it, louder, till it burst every pipe!"
+  },
+  "storm": {
+    "name": "The Printed Storm", "look": "printed_storm",
+    "plain": "We stopped a press printing the weather.",
+    "tall": "It rained ink for an hour, and the storm was made of newspaper.",
+    "taller": "{lead} wrung the storm out like a dishrag and hung it on Febold's line to dry!"
+  },
+  "cyclone": {
+    "name": "The Corralled Cyclone", "look": "corralled_cyclone",
+    "plain": "We broke a corral and let a cyclone go.",
+    "tall": "The cyclone was as tall as the sky, and it was chained up like a dog.",
+    "taller": "{lead} bit through the last chain, and the cyclone said thank you!"
+  },
+  "press": {
+    "name": "The Press", "look": "the_press",
+    "plain": "We broke Quill's big press in the Marvel Works.",
+    "tall": "The press could stamp a mountain flat, and it tried to stamp us.",
+    "taller": "{lead} stood under the press and held it up with one hand while Joe poured!"
+  },
+  "hall": {
+    "name": "The Hidebehind", "look": "hidebehind",
+    "plain": "We got Gran out of Quill's Hall, and saw off something nobody could look at.",
+    "tall": "The Hidebehind was every forgotten story there ever was, and it was right behind us.",
+    "taller": "{lead} turned round and looked the Hidebehind right in the eye, and it blinked first!"
+  }
+}

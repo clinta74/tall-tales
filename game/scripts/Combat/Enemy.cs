@@ -32,6 +32,9 @@ public partial class Enemy : Combatant
     /// <summary>Who it can go after.</summary>
     public Func<IEnumerable<PartyMember>> Targets { get; set; } = () => [];
 
+    /// <summary>Who the player is steering, for a lurker to stalk (see <see cref="Lurker"/>).</summary>
+    public Func<PartyMember?> Steered { get; set; } = () => null;
+
     /// <summary>The party member it's going after, if any.</summary>
     public PartyMember? Target { get; private set; }
 
@@ -52,6 +55,8 @@ public partial class Enemy : Combatant
     EnemyMood mood;
     NoticeMark notice = null!;
     int hp;
+    Lurker? lurker;
+    bool wasHidden = true;
 
     public override void _Ready()
     {
@@ -60,6 +65,7 @@ public partial class Enemy : Combatant
         // Everything scales together: sprite, shadow, feet, hurtbox and hitbox.
         Scale = Vector2.One * Def.Scale;
         brain = new EnemyBrain(Def, new Random((int)GetInstanceId()));
+        if (Def.Lurks) lurker = new Lurker();
         Sprite.Sheet = GD.Load<Texture2D>(CharacterSprite.SheetPath(Def.Look));
         notice = new NoticeMark { Position = new Vector2(0, -22) };
         notice.Scale = Vector2.One / Def.Scale;
@@ -88,6 +94,8 @@ public partial class Enemy : Combatant
         // Fog and dust cut how far it sees.
         brain.SightScale = GetParent()?.GetParent() is FieldMap field ? field.Weather.SightScale : 1;
         var target = Targets().Where(m => !m.IsDown && m.IsInsideTree()).MinBy(m => m.GlobalPosition.DistanceSquaredTo(GlobalPosition));
+        if (lurker is not null && Steered() is { IsDown: false } steered && steered.IsInsideTree())
+            target = Lurk(steered, dt);
         var intent = brain.Think(new Senses(ToCore(GlobalPosition), ToCore(Home), target is null ? null : ToCore(target.GlobalPosition)), dt);
         // Only counts as after someone once it has noticed them.
         Target = intent.Mood is EnemyMood.Idle or EnemyMood.Wander ? null : target;
@@ -131,6 +139,37 @@ public partial class Enemy : Combatant
                 Hitbox.Begin(BodyArea.Grow(2), () => new Hit(Def.Power, Def.Attack, LungeKnockback, GlobalPosition));
                 break;
         }
+    }
+
+    /// <summary>
+    /// The Hidebehind stalks whoever's being steered from behind. At their back it's a faint shimmer
+    /// that nothing can hurt; if they turn to face it, it slips round behind them again. When the
+    /// player switches who they steer, it's caught in the open for a moment, solid and hittable.
+    /// </summary>
+    /// <returns>Who it's after: always the one being steered.</returns>
+    PartyMember Lurk(PartyMember steered, float delta)
+    {
+        var facing = steered.Facing.Step() is var (fx, fy) ? new NVector2(fx, fy) : NVector2.UnitY;
+        var step = lurker!.Tick(steered.State.Id, ToCore(steered.GlobalPosition), facing, ToCore(GlobalPosition), delta);
+        Home = new Vector2(step.Spot.X, step.Spot.Y);
+        if (step.Slip)
+        {
+            // Turned round on it: it's gone, and behind you again.
+            GlobalPosition = Home;
+            Knockback = Vector2.Zero;
+        }
+        if (step.Hidden) Invulnerable = Math.Max(Invulnerable, 0.1);
+        if (wasHidden && !step.Hidden)
+        {
+            // Caught in the open: it reels, and everyone can see it.
+            brain.Hurt(0.7f);
+            DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -34 * Def.Scale), "CAUGHT OUT!", new Color("ffe080"));
+        }
+        wasHidden = step.Hidden;
+        // At your back it's only a shimmer; caught out, it's all there.
+        var alpha = step.Hidden ? 0.22f + 0.08f * Mathf.Sin(Time.GetTicksMsec() / 120f) : 1f;
+        Sprite.Modulate = new Color(1, 1, 1, Mathf.MoveToward(Sprite.Modulate.A, alpha, delta * 4));
+        return steered;
     }
 
     protected override void LoseHp(int amount) => hp = Math.Max(0, hp - amount);

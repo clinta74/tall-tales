@@ -78,7 +78,7 @@ public partial class ActCard : CanvasLayer
     /// <summary>Shows an act's card and waits until the player has read it.</summary>
     public async Task Show(ActDef act)
     {
-        number.Text = $"Act {act.Number}";
+        number.Text = act.Number.Length > 0 ? $"Act {act.Number}" : "";
         title.Text = act.Title;
         lines = GameData.Dialogue[act.Dialogue];
         index = 0;

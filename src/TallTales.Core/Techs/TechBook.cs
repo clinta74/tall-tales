@@ -45,6 +45,13 @@ public sealed record TechDef(
     /// <summary>Seconds whatever it hits can't see the party (fog in its eyes); 0 for none.</summary>
     public float Blinds { get; init; }
 
+    /// <summary>
+    /// Other techs this one is told as: each use is one of them, never the same one twice running
+    /// (Gran's tales, which she never tells the same way twice). Empty for an ordinary tech, whose
+    /// own effect is what happens.
+    /// </summary>
+    public IReadOnlyList<string> Versions { get; init; } = [];
+
     public float Duration => WindUp + Active + Recover;
 
     /// <summary>Whether it's one the character uses, alone or as part of a combo.</summary>
@@ -111,6 +118,14 @@ public sealed class TechBook
         if (users.Count is < 1 or > 2 || users.Any(string.IsNullOrEmpty) || users.Distinct().Count() != users.Count)
             Fail<bool>("needs \"users\": one character, or two different ones for a combo");
 
+        var versions = e.TryGetProperty("versions", out var vs) && vs.ValueKind == JsonValueKind.Array
+            ? vs.EnumerateArray().Select(x => x.GetString() ?? "").ToList()
+            : [];
+        if (versions.Any(string.IsNullOrEmpty) || versions.Distinct().Count() != versions.Count) Fail<bool>("needs \"versions\" to be different tech ids");
+        if (versions.Count == 1) Fail<bool>("needs two or more \"versions\", or none");
+        // Its own numbers still count: they're how a companion judges when to use it.
+        if (versions.Count > 0 && users.Count != 1) Fail<bool>("can't be a combo and have \"versions\"");
+
         var effect = Text("effect") switch
         {
             "damage" => TechEffect.Damage,
@@ -133,6 +148,7 @@ public sealed class TechBook
             Pulls = e.TryGetProperty("pulls", out var pulls) && pulls.ValueKind == JsonValueKind.True,
             Stuns = Number("stuns", 0),
             Blinds = Number("blinds", 0),
+            Versions = versions,
         };
         if (tech.Pulls && tech.Effect != TechEffect.Damage) Fail<bool>("can only pull if it does damage");
 

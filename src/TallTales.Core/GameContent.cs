@@ -27,4 +27,5 @@ public sealed record GameContent
     public Notebook Notebook { get; init; } = new();
     public ActBook Acts { get; init; } = new();
     public SetPieceBook SetPieces { get; init; } = new();
+    public TellingBook Tellings { get; init; } = new();
 }

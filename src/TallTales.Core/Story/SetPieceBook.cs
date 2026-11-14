@@ -28,6 +28,18 @@ public sealed record FlashbackDef(string Id, string On, IReadOnlyList<string> Pa
 public sealed record RaceDef(string Id, string On, string Rival, string RivalName, float Length, string Won, string Lost, MapSpot To, int Seed)
     : SetPieceDef(Id, On);
 
+/// <summary>
+/// The flying canoe (<see cref="CanoeFlight"/>): <paramref name="Length"/> to fly before
+/// <paramref name="Dawn"/> seconds are up. Arriving sets <paramref name="Won"/> and lands the party
+/// at <paramref name="To"/>; a broken bargain or the sun coming up sets <paramref name="Lost"/>.
+/// Either way the start flag is cleared, so it can be flown again.
+/// </summary>
+public sealed record FlightDef(string Id, string On, float Length, float Dawn, string Won, string Lost, MapSpot To, int Seed)
+    : SetPieceDef(Id, On);
+
+/// <summary>The story carries the party somewhere else: a fade, and they're at <paramref name="To"/>.</summary>
+public sealed record TravelDef(string Id, string On, MapSpot To) : SetPieceDef(Id, On);
+
 /// <summary>The set pieces, loaded from <c>game/data/setpieces.json</c>: an object of id → set piece.</summary>
 public sealed class SetPieceBook
 {
@@ -83,6 +95,12 @@ public sealed class SetPieceBook
                         e.TryGetProperty("length", out var l) && l.TryGetSingle(out var length) && length > 0 ? length : Fail<float>("needs a \"length\" above 0"),
                         Text("won"), Text("lost"), Spot("to"),
                         e.TryGetProperty("seed", out var sd) && sd.TryGetInt32(out var seed) ? seed : 1),
+                    "flight" => new FlightDef(id, on,
+                        e.TryGetProperty("length", out var fl) && fl.TryGetSingle(out var flen) && flen > 0 ? flen : Fail<float>("needs a \"length\" above 0"),
+                        e.TryGetProperty("dawn", out var dw) && dw.TryGetSingle(out var dawn) && dawn > 0 ? dawn : Fail<float>("needs a \"dawn\" above 0"),
+                        Text("won"), Text("lost"), Spot("to"),
+                        e.TryGetProperty("seed", out var fs) && fs.TryGetInt32(out var fseed) ? fseed : 1),
+                    "travel" => new TravelDef(id, on, Spot("to")),
                     var other => Fail<SetPieceDef>($"has an unknown kind '{other}'"),
                 };
             }

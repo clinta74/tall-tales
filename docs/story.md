@@ -276,6 +276,13 @@ that becomes the rule of the flight.
   have to keep switching who you steer to fight it. That puts the switching pillar at the centre
   of the last fight.
 
+*Built in Phase 13.* Joe's thimble is sewn into the notebook's spine. The voyageurs' bargain is
+the old one: don't touch a steeple, be down by dawn, and no swearing (Pete manages "dang"). The
+Hall's wings are freed by telling each pinned story differently, which slackens the wires holding
+Gran's case. Quill's bad story is Paul's frozen words, which the ox eats. The Hidebehind fight is
+built so that it hides at the back of whoever you steer and is only caught in the open when you
+switch.
+
 **Ending: The Great Telling**
 - Quill isn't destroyed. Gran makes him tell a story badly, out loud, and he laughs for the first
   time in fifty years.
