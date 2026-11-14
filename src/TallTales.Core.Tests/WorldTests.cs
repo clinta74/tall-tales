@@ -200,7 +200,7 @@ public class WorldTests
         Assert.Empty(WorldCheck.Problems(new GameContent { Maps = maps, Dialogue = book, Characters = characters, Enemies = enemies, Techs = techs, Quests = quests, Legends = legends, Items = items, Shops = shops, World = world }));
     }
 
-    static string RepoRoot()
+    internal static string RepoRoot()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {

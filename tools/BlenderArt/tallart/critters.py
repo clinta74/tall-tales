@@ -87,18 +87,21 @@ def wampus_cat():
     root = s.pivot("root", (0, 0, 0))
     body = s.pivot("body", (0, 0, 0), root)
     s.ball((0, 0.02, 0.3), (0.14, 0.3, 0.13), fur, body)
-    s.ball((0, -0.3, 0.42), (0.13, 0.12, 0.11), fur, body)  # head
-    s.ball((0, -0.4, 0.39), (0.06, 0.05, 0.045), fur, body)  # muzzle
+    pale = s.material("#8a7ea0")
+    s.ball((0, -0.3, 0.43), (0.15, 0.13, 0.13), fur, body)  # head
+    s.ball((0, -0.41, 0.39), (0.07, 0.05, 0.05), pale, body)  # muzzle
+    s.ball((0, -0.22, 0.3), (0.09, 0.07, 0.1), pale, body)  # chest
+    s.ball((0, -0.46, 0.41), 0.018, s.material("#d87890"), body)  # nose
     for x in (-0.08, 0.08):
-        s.cylinder((x, -0.28, 0.53), 0.045, 0.1, fur, body, radius_top=0.0, segments=8)
-        s.ball((x * 0.7, -0.4, 0.45), (0.03, 0.02, 0.022), eye, body)
+        s.cylinder((x * 1.35, -0.29, 0.56), 0.055, 0.13, fur, body, radius_top=0.0, segments=8)
+        s.ball((x * 0.75, -0.41, 0.46), (0.04, 0.025, 0.032), eye, body)
     legs = _legs(body, {"fl": (-0.08, -0.18, 0.28), "fr": (0.08, -0.18, 0.28),
                         "bl": (-0.08, 0.2, 0.28), "br": (0.08, 0.2, 0.28)}, 0.26, 0.04, fur, hoof=fur)
     tail = s.pivot("tail", (0, 0.3, 0.34), body)
     for i in range(6):
         t = i / 5
-        s.ball((0, 0.32 + 0.16 * t, 0.34 + 0.12 * t * t), 0.035, fur, tail)
-    root.scale = (1.2, 1.2, 1.2)
+        s.ball((0, 0.3 + 0.1 * t, 0.32 - 0.12 * t + 0.08 * t * t), 0.035, fur, tail)
+    root.scale = (1.25, 1.25, 1.25)
     return dict(root=root, body=body, legs=legs, tail=tail), _trot
 
 

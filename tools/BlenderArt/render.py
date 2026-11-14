@@ -13,7 +13,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from tallart import stage, people, critters, things, ground  # noqa: E402
+from tallart import stage, people, critters, things, ground, buildings  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 out_dir = argv[0] if argv else os.path.join("game", "assets")
@@ -40,7 +40,7 @@ for name in list(people.LOOKS) + list(critters.BUILDERS):
 
 # The order of the ground rows doesn't matter to the game (the manifest says where each kind is).
 GROUND = ["Grass", "Path", "Flowers", "Water", "Bridge", "Floor", "Wall", "Roof", "Door", "Rail", "RailSide",
-          "Stone", "Cliff"]
+          "Stone", "Cliff", "Mouth"]
 
 
 def write_json(data, path):
@@ -59,6 +59,17 @@ if not preview and wanted("objects"):
     write_json(manifest, os.path.join(out_dir, "tilesets", "objects.json"))
 if not preview and wanted("props"):
     stage.save_png(things.props_sheet(), os.path.join(out_dir, "sprites", "props", "props.png"))
+
+if wanted("buildings"):
+    maps_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "game", "data", "maps")
+    anchors = {}
+    for name, (w, h, roof, doors) in buildings.all_shapes(maps_dir).items():
+        img, anchor = buildings.cabin(w, h, roof, doors)
+        anchors[name] = dict(anchor=list(anchor))
+        shown.append(img)
+        stage.save_png(img, os.path.join(out_dir, "sprites", "buildings", f"{name}.png"))
+    if not preview:
+        write_json(anchors, os.path.join(out_dir, "sprites", "buildings", "buildings.json"))
 
 if preview:
     for name, make in [("oak", things.oak), ("pine", things.pine), ("bush", things.bush), ("stump", things.stump),

@@ -67,6 +67,13 @@ public static class FieldTileSet
         return new Vector2I(variant * (spec.Masked ? 16 : 1) + mask, spec.Row);
     }
 
+    /// <summary>A variant of a kind that doesn't depend on its neighbours, for a cell (the grass under a building).</summary>
+    public static Vector2I PlainTile(TileKind kind, GridPoint p)
+    {
+        var spec = Ground(kind);
+        return new Vector2I(Pick(p, spec.Variants) * (spec.Masked ? 16 : 1), spec.Row);
+    }
+
     /// <summary>The object tile for a cell's object.</summary>
     public static Vector2I ObjectTile(MapLayout map, GridPoint p, TileKind kind)
     {

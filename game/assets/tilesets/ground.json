@@ -114,5 +114,15 @@
   "edgeWhenNot": [
    "Cliff"
   ]
+ },
+ "Mouth": {
+  "row": 13,
+  "variants": 1,
+  "frames": 1,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Mouth"
+  ]
  }
 }

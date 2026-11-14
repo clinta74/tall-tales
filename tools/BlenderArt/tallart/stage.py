@@ -200,10 +200,13 @@ def _pattern(nt, base_out, pattern):
         nt.links.new(half.outputs[0], mix.inputs["Factor"])
     else:
         scale = pattern[2] if len(pattern) > 2 else 4.0
-        if kind == "stripes":
+        if kind in ("stripes", "rows", "rows_y"):
             tex = n.new("ShaderNodeTexWave")
             tex.inputs["Scale"].default_value = scale
-            tex.inputs["Distortion"].default_value = 1.5
+            tex.inputs["Distortion"].default_value = 1.5 if kind == "stripes" else 0.0
+            if kind != "stripes":
+                tex.wave_profile = "SAW"
+                tex.bands_direction = "Z" if kind == "rows" else "Y"
         else:
             tex = n.new("ShaderNodeTexNoise")
             tex.inputs["Scale"].default_value = scale
@@ -212,7 +215,7 @@ def _pattern(nt, base_out, pattern):
         step = n.new("ShaderNodeMath")
         step.operation = "GREATER_THAN"
         step.inputs[1].default_value = pattern[3] if len(pattern) > 3 else 0.55
-        nt.links.new(tex.outputs[0] if kind == "stripes" else tex.outputs["Fac"], step.inputs[0])
+        nt.links.new(tex.outputs["Fac"], step.inputs[0])
         nt.links.new(step.outputs[0], mix.inputs["Factor"])
     return mix.outputs[2]
 

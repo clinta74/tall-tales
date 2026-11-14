@@ -33,6 +33,7 @@ public static class TileLegend
         [':'] = new(TileKind.Stone, null),
         ['^'] = new(TileKind.Cliff, null),
         ['O'] = new(TileKind.Stone, TileKind.Rock),
+        ['%'] = new(TileKind.Mouth, null),
     };
 
     public static bool TryGet(char symbol, out Cell cell) => Cells.TryGetValue(symbol, out cell);

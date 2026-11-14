@@ -28,6 +28,8 @@ public enum TileKind
     Stone,
     /// <summary>A sheer rock face.</summary>
     Cliff,
+    /// <summary>The dark mouth of a tunnel or cave, framed in timber: walkable, and dark inside.</summary>
+    Mouth,
 }
 
 /// <summary>The solid part of a tile in tile pixels, from (Left, Top) up to but not including (Right, Bottom).</summary>

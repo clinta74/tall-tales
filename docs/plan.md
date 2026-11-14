@@ -281,6 +281,9 @@ Done between the two halves of Phase 8, before building more regions.
 - [x] Camera zoomed in 2×; art is 32 texels a tile, so twice the detail, while maps, physics and tuning are unchanged
 - [x] Ground tiles in numpy, with variants and edges from neighbours: grass with clumps and tufts, paths with grass verges, water with banks and animated foam, bridges with rails over the water, log walls with cut ends, shake roofs with ridge and eave, track, cobbles, and cliffs that show a face at the bottom of a rock mass and dark rock tops above it
 - [x] Trees are two tiles wide and three tall (oaks and pines), so forests overlap into canopy; fences join up in any direction
+- [x] Buildings drawn whole: the art tool finds each roof-over-wall shape in the maps (`Buildings` in Core + tests) and renders a log cabin to fill it, with a shake roof, stone footing, chimney, door and step, and shuttered windows; the game stands it on grass as one y-sorted sprite with a solid footprint
+- [x] Tunnel mouths (`%`): dark inside, framed in timber where they meet rock, the floor fading out of the dark; Big Bend Rail Camp uses one
+- [x] The wampus cat made readable: bigger, a pale muzzle and chest, bigger glowing eyes
 - [x] Soft shadows under everyone's feet; objects have baked ground shadows
 - [x] Light: maps can set an ambient colour, campfires glow and flicker, and the party carries a lantern on dark maps (Big Bend Tunnel, the hodag's den)
 
@@ -303,6 +306,7 @@ Done between the two halves of Phase 8, before building more regions.
 | 2026-11-13 | Art is rendered from 3D in Blender (headless), then reduced to pixel art; ground is painted in numpy | Characters and things get real volume, shading and a walk cycle from one model each; one script rebuilds everything |
 | 2026-11-13 | Camera zoomed 2× with art at 32 texels a tile; game logic stays in 16-unit tiles | Closer framing like the 16-bit games the brief points to, twice the detail, and no change to maps, physics or tuning |
 | 2026-11-13 | Tiles pick variants from their neighbours (paths get verges, water banks, cliffs faces and tops) | Maps stay plain text grids; the art works out its own edges |
+| 2026-11-13 | Buildings stay roof/wall tiles in the map text, and the art tool renders a whole building for each shape it finds | Maps stay easy to write; buildings get real depth; a new shape falls back to tiles until the art is re-rendered |
 | 2026-11-10 | Maps are text grids in JSON, built into TileMapLayers at runtime | Readable and diffable, checked in Core tests; tile collision comes from one table (`TileKinds.Blocker`). Can switch to painting in the editor later if maps outgrow it |
 | 2026-11-10 | Default input bindings defined in code (`Controls`) | Hand-writing InputEvent objects in `project.godot` is error-prone; any action set in the editor's Input Map wins |
 | 2026-11-10 | Tall things collide only across their base | Characters can walk up behind trees and be hidden by the canopy, the usual top-down depth trick |
@@ -394,3 +398,7 @@ Done between the two halves of Phase 8, before building more regions.
   campfire glow and a lantern in the tunnel. `tools/PlaceholderArt` is gone. Checked in the running
   game on every map: walking, fighting, Paul and Babe, the hodag, the tech menu and Paul's feat.
   157 Core tests.
+- **2026-11-13**: Art polish. Whole 3D log cabins rendered for every building shape in the maps, a
+  timber-framed tunnel mouth at the rail camp, and a readable wampus cat. Checked in the running
+  game: the town, rail camp and Northwoods cabins, the tunnel mouth, the cat, and John Henry's
+  *Steel-Drivin'* feat. 160 Core tests.

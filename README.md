@@ -61,7 +61,10 @@ The first command opens the editor, and `.\tales --` runs the game.
 ## Content
 
 - **Maps:** `game/data/maps/*.json`. Each row is a string of tile symbols (listed in
-  `src/TallTales.Core/Maps/TileLegend.cs`), plus spawn points, entities and exits.
+  `src/TallTales.Core/Maps/TileLegend.cs`), plus spawn points, entities and exits. A building is
+  written as roof rows over wall rows with doors in the bottom row (`RRRR`, `WWWW`, `WDWW`); the art
+  tool renders a whole cabin for each such shape it finds, so re-run it after adding a new one
+  (until then it's drawn from roof and wall tiles). `%` is the dark mouth of a tunnel.
 - **Dialogue:** `game/data/dialogue/*.json`, conversation id → lines.
 - **Characters:** `game/data/characters.json`, playable characters (name, sprite, HP, energy).
   A map NPC with `"joins": "<character id>"` joins the party after you talk to them, then says
@@ -98,14 +101,15 @@ window. Characters, critters, trees, rocks and props are modelled from simple sh
 and rendered at the game's camera angle, then turned into pixel art (each texel takes the commonest
 colour in its block, with a dark outline). Ground tiles are painted with numpy so they tile seamlessly.
 It writes the character sheets, `tilesets/ground.png` and `objects.png` with JSON manifests the game
-reads, and `sprites/props/props.png`:
+reads, `sprites/props/props.png`, and a cabin for every building shape in the maps
+(`sprites/buildings`):
 
 ```bash
 tools/BlenderArt/render.cmd
 ```
 
-Add `only=lead,ground` to redo just some sheets or atlases (`ground`, `objects`, `props`, or a look's
-name). Set `BLENDER` if Blender isn't in the usual place. To try changes without touching the game, render
+Add `only=lead,ground` to redo just some sheets or atlases (`ground`, `objects`, `props`, `buildings`,
+or a look's name). Set `BLENDER` if Blender isn't in the usual place. To try changes without touching the game, render
 loose images and a blown-up contact sheet into a folder:
 
 ```bash

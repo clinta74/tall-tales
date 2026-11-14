@@ -57,12 +57,23 @@ public partial class FieldMap : Node2D
         var objects = new TileMapLayer { Name = "Objects", TileSet = tiles, YSortEnabled = true, Scale = half };
         Actors.AddChild(objects);
 
+        // Buildings with a picture are drawn whole, standing on grass.
+        var buildings = Buildings.Find(layout).Where(BuildingArt.Has).ToList();
+        foreach (var building in buildings)
+        {
+            Actors.AddChild(BuildingArt.Sprite(building));
+            AddChild(BuildingArt.Body(building));
+        }
+
         for (var y = 0; y < layout.Height; y++)
             for (var x = 0; x < layout.Width; x++)
             {
                 var at = new GridPoint(x, y);
                 var cell = layout.CellAt(at);
-                ground.SetCell(new Vector2I(x, y), FieldTileSet.GroundSource, FieldTileSet.GroundTile(layout, at));
+                var tile = buildings.Any(b => b.Contains(at))
+                    ? FieldTileSet.PlainTile(TileKind.Grass, at)
+                    : FieldTileSet.GroundTile(layout, at);
+                ground.SetCell(new Vector2I(x, y), FieldTileSet.GroundSource, tile);
                 if (cell.Object is { } obj)
                     objects.SetCell(new Vector2I(x, y), FieldTileSet.ObjectSource, FieldTileSet.ObjectTile(layout, at, obj));
             }

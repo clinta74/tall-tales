@@ -447,6 +447,31 @@ def cliff_top(mask, seed, lip):
     return t
 
 
+def mouth(mask, seed):
+    """
+    The dark mouth of a tunnel: black inside, timber posts on the sides and a beam across the top
+    where it meets rock, and the floor fading out of the dark at its open end.
+    """
+    dark = hexes("#0c0a10")[0]
+    t = Tile(dark, seed)
+    floor = STONE[1]
+    if mask & S:
+        for y in range(SIZE - 14, SIZE):
+            k = (y - (SIZE - 14)) / 14
+            t.px[y] = dark * (1 - k) + floor * k
+        t.speckle([dark * 0.5 + floor * 0.5], 10, sizes=(1,))
+    for side in (W, E):
+        if mask & side:
+            for x, y, k in _side_cells(side, np.full(SIZE, 6)):
+                t.px[y, x] = WOOD[3] if k == 4 else WOOD[2] if k > 1 else WOOD[0]
+    if mask & N:
+        for x, y, k in _side_cells(N, np.full(SIZE, 7)):
+            t.px[y, x] = WOOD[3] if k == 1 else WOOD[0] if k in (0, 6) else WOOD[2]
+        for x in (6, 25):  # pegs
+            t.rect(x, 3, 2, 2, WOOD[0])
+    return t
+
+
 # ---- The atlas -----------------------------------------------------------------------------
 
 # How each kind is drawn: masked kinds take the mask of neighbours that are *different* (in the
@@ -467,6 +492,7 @@ KINDS = {
     "Stone": dict(variants=4, make=lambda v, m, f: stone(120 + v)),
     # Cliffs: variant 0 is the face (the bottom two rows of a rock mass), 1 the rock's top seen
     # from above, 2 the top just above the face, with a rim along that edge.
+    "Mouth": dict(variants=1, mask="edgeWhenNot", kinds=["Mouth"], make=lambda v, m, f: mouth(m, 140)),
     "Cliff": dict(variants=3, tops=True, mask="edgeWhenNot", kinds=["Cliff"],
                   make=lambda v, m, f: cliff(m, 130) if v == 0 else cliff_top(m, 131, lip=v == 2)),
 }
