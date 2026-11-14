@@ -165,7 +165,7 @@ public partial class GreatFeat : CanvasLayer
 
     /// <summary>
     /// A character from their sheet, standing and facing right, blown up for the feat to
-    /// <paramref name="scale"/> times their 16x24 size on the field.
+    /// <paramref name="scale"/> times their 16x32 frame on the field.
     /// </summary>
     static TextureRect Figure(string look, int scale, Vector2 at)
     {

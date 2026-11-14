@@ -34,7 +34,10 @@ public partial class FieldMap : Node2D
     public IReadOnlyList<Enemy> Enemies => enemies;
 
     /// <summary>Whether the map is dark enough that the party carries a lantern.</summary>
-    public bool IsDark => Layout.Ambient is { } a && new Color(a).Luminance < 0.5f;
+    public bool IsDark => ambient.Color.Luminance < 0.5f;
+
+    /// <summary>The light over the whole map; white is plain daylight.</summary>
+    CanvasModulate ambient = null!;
 
     public Rect2I Bounds => new(0, 0, Layout.Width * Tile, Layout.Height * Tile);
 
@@ -77,7 +80,8 @@ public partial class FieldMap : Node2D
                 if (cell.Object is { } obj)
                     objects.SetCell(new Vector2I(x, y), FieldTileSet.ObjectSource, FieldTileSet.ObjectTile(layout, at, obj));
             }
-        if (layout.Ambient is { } ambient) AddChild(new CanvasModulate { Name = "Ambient", Color = new Color(ambient) });
+        ambient = new CanvasModulate { Name = "Ambient", Color = Light(flags) };
+        AddChild(ambient);
 
         foreach (var entity in layout.Entities.Where(e => EntityInteraction.IsPresent(e, party, flags))) AddEntity(entity, flags);
         foreach (var spawn in layout.Enemies.Where(e => EntityInteraction.IsPresent(e, flags))) AddEnemy(spawn, enemyBook);
@@ -85,9 +89,24 @@ public partial class FieldMap : Node2D
         AddEdges();
     }
 
-    /// <summary>Takes away entities that shouldn't be here any more, now flags have changed (a rockfall cleared, say).</summary>
+    Color Light(WorldFlags flags) => Layout.AmbientFor(flags) is { } colour ? new Color(colour) : Colors.White;
+
+    /// <summary>
+    /// Catches the map up with flags that have changed: takes away entities that shouldn't be here
+    /// any more (a rockfall cleared, say), fades in ones that should now, and changes the light.
+    /// </summary>
     public void Refresh(WorldFlags flags, PartyRoster party)
     {
+        var light = Light(flags);
+        if (!ambient.Color.IsEqualApprox(light)) ambient.CreateTween().TweenProperty(ambient, "color", light, 1.5);
+        var here = entities.Where(IsInstanceValid).Select(e => e.Data).ToHashSet();
+        foreach (var data in Layout.Entities.Where(e => !here.Contains(e) && EntityInteraction.IsPresent(e, party, flags)))
+        {
+            AddEntity(data, flags);
+            var node = entities[^1];
+            node.Modulate = Colors.Transparent;
+            node.CreateTween().TweenProperty(node, "modulate:a", 1f, 0.6);
+        }
         foreach (var entity in entities.Where(e => IsInstanceValid(e) && !EntityInteraction.IsPresent(e.Data, party, flags)).ToList())
         {
             entities.Remove(entity);

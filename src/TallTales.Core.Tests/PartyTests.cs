@@ -34,6 +34,21 @@ public class PartyTests
     }
 
     [Fact]
+    public void Late_joiners_catch_up_to_the_party()
+    {
+        var party = new PartyRoster(Lead);
+        party.Roster[0].GainXp(500);
+        var level = party.Leader.Level;
+        Assert.True(level > 1);
+
+        party.Join(Character("pete"));
+
+        var pete = party["pete"];
+        Assert.Equal(level, pete.Level);
+        Assert.Equal((pete.MaxHp, pete.MaxEnergy), (pete.Hp, pete.Energy));
+    }
+
+    [Fact]
     public void Joiners_fill_the_field_then_go_to_reserve()
     {
         var party = new PartyRoster(Lead);

@@ -11,5 +11,12 @@
     "title": "The Woods and the Rails",
     "start": "road_cleared",
     "dialogue": "act2_card"
+  },
+  {
+    "id": "act3",
+    "number": "III",
+    "title": "Down the River",
+    "start": "grans_letter_read",
+    "dialogue": "act3_card"
   }
 ]

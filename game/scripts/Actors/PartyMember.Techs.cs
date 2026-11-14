@@ -86,7 +86,7 @@ public partial class PartyMember
             return;
         }
 
-        Hit Hitting(Vector2 from) => new(tech.Power, Attack, tech.Knockback, from);
+        Hit Hitting(Vector2 from) => new(tech.Power, Attack, tech.Knockback, from, tech.Breaks);
         switch (tech.Area)
         {
             case TechArea.Around:

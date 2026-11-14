@@ -163,7 +163,7 @@ finally says it: "…Gran?"
 | **Gran's tale** | "I rode Babe across a frozen Lake Superior to fetch Paul his breakfast" | "I held the lantern the night John Henry beat the mountain" |
 | **What really happened** | She did ride Babe, but she fell off. Paul carved her initials in a pine to mark where she landed | She held the lantern, and she was nine. John Henry still remembers "a girl who argued with everything" |
 | **Quill thread** | A Q.A.A. cage in the hodag's den: the wranglers drove the hodag out and it grabbed the axe | The steam drill's nameplate reads QUILL MARVEL WORKS. Its governor was cut, to stage "Man vs. Machine, nightly" |
-| **Still to add** | Gran's initials and Paul's lines about her | The nameplate and John Henry's memory of Gran |
+| **Built (Phase 10)** | The initials pine, Paul's and Babe's lines, the Q.A.A. cage | The nameplate and sawn governor, John Henry's memory of Gran |
 
 **Joins:** Polly Ann, after the race. She wants the people who cut the drill's governor.
 

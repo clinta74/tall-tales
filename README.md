@@ -68,18 +68,20 @@ The first command opens the editor, and `.\tales --` runs the game.
 - **Dialogue:** `game/data/dialogue/*.json`, conversation id → lines.
 - **Characters:** `game/data/characters.json`, playable characters (name, sprite, HP, energy).
   A map NPC with `"joins": "<character id>"` joins the party after you talk to them, then says
-  its `"afterJoin"` conversation if it has one.
+  its `"afterJoin"` conversation if it has one; with `"joinsAfter": "<flag>"` they only join once
+  that flag is set. Whoever joins comes in at the party's highest level.
 - **Enemies:** `game/data/enemies.json` (stats, speeds, sight, attack timings). Maps place them
   under `"enemies"`; they come back each time the party enters the map.
 - **Techs:** `game/data/techs.json` (cost, cooldown, area, effect, timings). Characters list the
   techs they know under `"techs"` in `characters.json`; a tech with two `"users"` is a combo.
+  `"breaks"` (seconds) cracks the armour of whatever it hits: its defense counts half until it mends.
 - **Quests:** `game/data/quests.json`. A quest starts on a flag and each stage is done by a flag;
   rewards can teach techs. Flags come from talking (`talked:map/id`), opening (`opened:map/id`),
   joining (`joined:id`), beating one-off enemies, and `"sets"` on conversations.
 - **Legends:** `game/data/legends.json`. A legend can be called once its quest is done and the
   legend gauge is full.
 - **Map entities** can also have `"when"` (conversations that take over once a flag is set),
-  `"hiddenIf"` (gone once a flag is set) and `"scale"` (giants); `"obstacle"` is a kind for things
+  `"hiddenIf"` (gone once a flag is set), `"showIf"` (only there once a flag is set) and `"scale"` (giants); `"obstacle"` is a kind for things
   in the way. Enemies on a map can have a `"flag"` (beaten for good) and a `"dialogue"` said after.
 - **Things:** a map entity of kind `"thing"` is a prop to look at (a poster, a cage, Gran's notebook),
   drawn from the props sheet by its `"look"`. Any entity can `"sets"` a flag after its first
@@ -87,12 +89,14 @@ The first command opens the editor, and `.\tales --` runs the game.
 - **Scenes:** a map's `"scenes"` play once on arrival (`{"dialogue", "flag", "after"}`).
 - **Choices:** a dialogue line can end in `"choices"`: `{"text", "sets", "then"}` each.
 - **Story:** `game/data/acts.json` (act cards: Tess's narration, opened by a flag) and
-  `game/data/notebook.json` (Gran's tales, and what Wren finds out, each shown by a flag).
+  `game/data/notebook.json` (Gran's tales, and what Wren finds out, each shown by a flag; `"more"`
+  adds further pieces of the truth, each with its own `"found"` flag).
 - **Campfires:** a map entity of kind `"camp"`; resting there restores the party and offers to save.
 - **Items:** `game/data/items.json` (consumables and gear); **shops:** `game/data/shops.json`. A chest
   with `"gives"` holds an item; an NPC with `"shop"` opens that shop after speaking. Characters have
   `"growth"` per level and `"starts"` gear; enemies have `"xp"`, `"money"` and a `"drop"`.
-- **Light:** a map can have an `"ambient"` colour (`"#3e3c58"` for a tunnel); campfires glow, and on a
+- **Light:** a map can have an `"ambient"` colour (`"#3e3c58"` for a tunnel), and `"lighting"`
+  changes it while a story flag holds (`{"flag", "until", "ambient"}`: night over the Crossroads); campfires glow, and on a
   dark map the party carries a lantern.
 - **World map:** `game/data/world.json` (regions, where they sit, how they open, roads). A map exit
   with `"to": "world"` opens it.

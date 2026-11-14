@@ -302,13 +302,13 @@ until Wren can't explain it away. Pete joins.
 - [x] Art: wranglers, Boss Grady on his Critter Wagon, old Tess, furniture, nine new props with a manifest (`props.json`), and the campfire picture for act cards
 - [x] DevTools: `--skip-intro`, and a `name:` step
 
-### Phase 10: Act II, The Woods and the Rails
+### Phase 10: Act II, The Woods and the Rails ✅
 Goal: the first legends (built) woven into the story.
-- [ ] Paul's camp: Gran's initials in a pine; Paul's and Babe's lines about her; a Q.A.A. cage in the hodag's den
-- [ ] Big Bend: the Marvel Works nameplate on the steam drill; John Henry remembers "a girl with a lantern"
-- [ ] Polly Ann joins after the race (character, techs, gear)
-- [ ] Crossroads at night: the show has come and gone, Tess has left with it, the rest of Gran's letter
-- [ ] Gran's tales and truths for both regions in the notebook
+- [x] Paul's camp: Gran's initials in a pine; Paul's and Babe's lines about her; a Q.A.A. cage in the hodag's den
+- [x] Big Bend: the Marvel Works nameplate on the steam drill; John Henry remembers "a girl with a lantern"
+- [x] Polly Ann joins after the race (character, techs, gear): her hammer cracks armour
+- [x] Crossroads at night: the show has come and gone, Tess has left with it, the rest of Gran's letter
+- [x] Gran's tales and truths for both regions in the notebook
 
 ### Phase 11: Act III, Down the River
 - [ ] Ohio Valley: Johnny Appleseed (*Orchard Bloom*): Orchard, Blight Rows, Grafting House; planting; boss the Grafted Tree
@@ -389,6 +389,10 @@ Goal: the first legends (built) woven into the story.
 | 2026-11-13 | Regions open one after another by story flags; unbuilt ones show on the map | The player sees the whole country from the start and what's still ahead |
 | 2026-11-13 | Great Feats come in styles ("timber", "quake") picked in data | Each legend's feat can look like them without new code for every one |
 | 2026-11-13 | John Henry wins his race and lives | The tall tale's heroism without its ending; keeps the tone of the rest |
+| 2026-11-14 | Polly Ann's role is armour-breaking: her hits crack defense to half for a few seconds | A party role, not just more damage: everyone hits a cracked enemy harder |
+| 2026-11-14 | Late joiners come in at the party's highest level | Nobody joins in Act II at level 1 |
+| 2026-11-14 | Character frames are 64 texels tall (critters 48x64), still 2 texels a world unit | Hats and heads were clipped at 48; the top of a frame is headroom |
+| 2026-11-14 | Story changes to a map (night, things that appear) are data: `"lighting"`, `"showIf"` | The Crossroads stays one map through the whole game instead of copies per act |
 
 ## Open questions
 - Final game name?
@@ -468,3 +472,12 @@ Goal: the first legends (built) woven into the story.
   Telling at the wranglers' fire (plain, tall or taller, retold by Hollis and Tess), and the North
   Road ending into the Act II card. Checked in the running game from the card to the Act II card.
   171 Core tests.
+- **2026-11-14**: Phase 10 done: Act II, The Woods and the Rails. Paul tells how Ada fell off Babe
+  and the pine with her initials; Babe knows her hand; a burst Q.A.A. cage in the hodag's den. The
+  drill's QUILL MARVEL WORKS plate and sawn governor; John Henry remembers the girl with the lantern,
+  and Wren holds it this time. Polly Ann joins after the race (Spike Drive, Track Shaker, Lay the Line
+  with Wren; hammers and an apron), and her hits crack armour. Back home it's night: the medicine show
+  has been and gone, Tess has run off with it, Hollis hands over the rest of Gran's letter, and the
+  Act III card follows. Notebook pages can now gather more truth as it's found (Babe's page has two
+  pieces); new pages for the hodag, the lantern and the wampus cats. Character sheets re-rendered at
+  64-texel frames so hats and heads aren't clipped. Checked in the running game. 177 Core tests.

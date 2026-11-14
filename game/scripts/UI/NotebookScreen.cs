@@ -105,7 +105,7 @@ public partial class NotebookScreen : CanvasLayer
         {
             if (child is not Label label) continue;
             var on = i == picked;
-            label.Text = (on ? "▶ " : "") + pages[i].Entry.Title + (pages[i].TruthFound ? "  ✓" : "");
+            label.Text = (on ? "▶ " : "") + pages[i].Entry.Title + (pages[i].Complete ? "  ✓" : pages[i].TruthFound ? "  …" : "");
             label.AddThemeColorOverride("font_color", on ? new Color("8a2a1a") : Ink);
             i++;
         }
@@ -120,9 +120,8 @@ public partial class NotebookScreen : CanvasLayer
         heading.Text = page.Entry.Title;
         gran.Text = string.Join("\n\n", page.Entry.Gran.Select(Ui.Fill));
         rule.Visible = truth.Visible = true;
-        truth.Text = page.TruthFound
-            ? string.Join("\n\n", page.Entry.Truth.Select(Ui.Fill))
-            : "(Haven't found out yet.)";
+        truth.Text = !page.TruthFound ? "(Haven't found out yet.)"
+            : string.Join("\n\n", page.Truth.Select(Ui.Fill)) + (page.Complete ? "" : "\n\n(There's more to this. I can feel it.)");
     }
 
     public override void _Input(InputEvent e)

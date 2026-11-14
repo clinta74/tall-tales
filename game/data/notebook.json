@@ -59,7 +59,56 @@
       "There was blue hair on a branch in Whisperpine, twelve feet off the ground. I said it was a sheep. I'm less sure now."
     ],
     "shows": "has_notebook",
-    "found": "talked:tutorial_woods/blue_hair"
+    "found": "talked:tutorial_woods/blue_hair",
+    "more": [
+      {
+        "found": "talked:northwoods_edge/initials_pine",
+        "truth": [
+          "She did ride Babe. She fell off at the first bump and landed in a snowbank. Paul carved A.M. in the pine where she came down.",
+          "Underneath, in pencil: I MEANT TO GET OFF HERE. She must have gone back years later just to write that."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hodag",
+    "title": "The Hodag Is Only Grumpy",
+    "gran": [
+      "The hodag is the ugliest critter in Wisconsin and it knows it. Horns, spikes, a grin like a split log. It eats nothing but white bulldogs, and only on Sundays.",
+      "Leave it be and it'll leave you be. Every time a hodag has been trouble, somebody bothered it first."
+    ],
+    "truth": [
+      "There was a Q.A.A. cage in its den, bars bent outwards. The wranglers caught it first. It only stole Paul's axe after it broke loose.",
+      "Somebody bothered it first."
+    ],
+    "shows": "has_notebook",
+    "found": "talked:hodag_den/qaa_cage"
+  },
+  {
+    "id": "lantern",
+    "title": "The Night I Held the Lantern",
+    "gran": [
+      "I held the lantern the night John Henry beat the steam drill. I held it so steady the hammers rang by it.",
+      "When it was over he shook my hand and said he couldn't have done it without the light. I have never once in my life let a light shake."
+    ],
+    "truth": [
+      "She was nine. John Henry remembers her: a girl with a lantern who argued with everything. She told the foreman his drill was cheating.",
+      "This time I held it."
+    ],
+    "shows": "has_notebook",
+    "found": "john_henry_raced"
+  },
+  {
+    "id": "wampus",
+    "title": "Why the Wampus Cats Hate a Quiet Mountain",
+    "gran": [
+      "The wampus cats of the hollows only come out when the hammers stop. As long as there's a song on the line, they keep to the dark."
+    ],
+    "truth": [
+      "The tunnel went quiet when Quill's drill tore loose, and the cats moved straight in. Somebody sawed through the drill's governor on purpose, to stage MAN VERSUS MACHINE, NIGHTLY."
+    ],
+    "shows": "has_notebook",
+    "found": "defeated:steam_drill"
   },
   {
     "id": "silas",

@@ -118,10 +118,10 @@ public partial class PartyHud : CanvasLayer
         return panel;
     }
 
-    /// <summary>The head of the first frame: the top three quarters of its width, square.</summary>
+    /// <summary>The head of the first frame: a square three quarters of its width, below the headroom left for hats.</summary>
     static Rect2 Face(Texture2D sheet)
     {
-        var w = CharacterSprite.FrameSize(sheet).X;
-        return new Rect2(w / 8, 0, w * 3 / 4, w * 3 / 4);
+        var (w, h) = CharacterSprite.FrameSize(sheet);
+        return new Rect2(w / 8, h - w * 3 / 2 - w / 8, w * 3 / 4, w * 3 / 4);
     }
 }

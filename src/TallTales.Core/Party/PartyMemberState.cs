@@ -91,6 +91,19 @@ public sealed class PartyMemberState
         return gained;
     }
 
+    /// <summary>
+    /// Brings someone new up to <paramref name="level"/> (never down), at full HP and energy, so a
+    /// character who joins late isn't left behind the rest.
+    /// </summary>
+    public void CatchUp(int level)
+    {
+        if (level <= Level) return;
+        Level = Math.Min(level, Leveling.MaxLevel);
+        Xp = 0;
+        hp = MaxHp;
+        energy = MaxEnergy;
+    }
+
     // ---- Gear -----------------------------------------------------------------------------------
 
     /// <summary>Puts an item in its slot.</summary>

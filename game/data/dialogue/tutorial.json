@@ -247,5 +247,53 @@
   ],
   "giant_stump_again": [
     "The stumps are all the same height. All of them."
+  ],
+
+  "arrive_crossroads_night": [
+    "It's after dark when you come back down the road. The Crossroads should be asleep.",
+    "Nobody's asleep. The square is trampled flat, and there are handbills everywhere, blowing about in the wind like leaves.",
+    "Somewhere far off, so faint you might be imagining it, a steam calliope is playing.",
+    { "speaker": "Cordwood Pete", "text": "Something came through here. Something with a band." },
+    { "speaker": "Polly Ann", "text": "And wheels. Look at those ruts." }
+  ],
+  "show_leavings": [
+    "A wagon wheel painted circus red, three spokes snapped. An empty crate of bottles. Handbills all around, the same face on every one.",
+    "PROFESSOR SILAS QUILL'S MEDICINE SHOW AND CABINET OF LIVING LEGENDS. ONE NIGHT ONLY. SEE THE JACKALOPE! HEAR THE HODAG! TASTE THE TONIC!",
+    { "speaker": "{lead}", "text": "One night only. We missed him by a day." }
+  ],
+  "show_leavings_again": [
+    "Handbills in the dirt. SEE THE JACKALOPE! HEAR THE HODAG! The Professor smiles up from every one."
+  ],
+  "tess_spot": [
+    "One of Quill's handbills is tacked to the fence where Tess always stood. Someone has written on the back in big, careful letters:",
+    "\"GONE TO SEE THE LEGENDS WITH THE PROFESSOR. BACK BEFORE YOU MISS ME. DON'T TELL GRANDPA. -- TESS\"",
+    { "speaker": "{lead}", "text": "Oh, Tess." }
+  ],
+  "hollis_night": [
+    { "speaker": "Old Hollis", "text": "Thank the Lord, it's you. {lead}, she's gone. Tess. She's gone with that show." },
+    { "speaker": "Old Hollis", "text": "Two nights back it came rolling in. Calliope, lanterns, a man in a white suit on a painted stage selling tonic and telling stories." },
+    { "speaker": "Old Hollis", "text": "Good stories. Ada's stories, near enough, only shinier, and every one of them with a price on the end." },
+    { "speaker": "Old Hollis", "text": "He had critters in cages for a nickel a look. Tess went every night. Next morning they were gone, and so was she." },
+    { "speaker": "{lead}", "text": "We'll find her. I promise." },
+    { "speaker": "Old Hollis", "text": "...This came on the stage today, while the town was out looking. It's Ada's hand. The rest of her letter, I'd guess. She always did write in instalments." },
+    "The envelope's addressed to you, care of Hollis. Inside, Gran's big loopy writing:",
+    "\"{lead}. If you're reading this you've got my notebook and my frown. Good. You'll need both.\"",
+    "\"Silas is taking his show down the Ohio to the big river, and he's got half the stories in this country in cages. I'm going after him.\"",
+    "\"Don't you dare follow me.\"",
+    "\"(Follow me.)  -- Gran\"",
+    { "speaker": "Polly Ann", "text": "I like her." },
+    { "speaker": "Cordwood Pete", "text": "Down the Ohio, then. Tess too." },
+    { "speaker": "Old Hollis", "text": "Bring them both home. Ada'll be fine, she always is. But Tess is eight." }
+  ],
+  "hollis_letter_again": [
+    { "speaker": "Old Hollis", "text": "Down the Ohio, Ada said. Bring them both home, {lead}. I'll keep a light in the window." }
+  ],
+  "amos_night": [
+    { "speaker": "Amos", "text": "Quill sold me a tonic for my turnips. Said it'd keep the jackalopes off. They drank it and they're glowing." },
+    { "speaker": "Amos", "text": "Hollis is beside himself. Little Tess. Go see him, he's by the square." }
+  ],
+  "mabel_night": [
+    { "speaker": "Mabel", "text": "Can't sleep. Nobody can. That calliope's still going round my head." },
+    { "speaker": "Mabel", "text": "Quill bought every bottle I had and paid in his own paper money. 'Good at any of my shows!' I'll sell you something for real money, if you like." }
   ]
 }

@@ -9,10 +9,10 @@ public enum Act { Attack, Cast, Hurt }
 /// <summary>
 /// Plays a character sheet rendered by the art tool. The sheet is <see cref="Columns"/> frames
 /// across; down it go the <see cref="Animations"/> in order, each a row per facing (in
-/// <see cref="Facing"/> order). The feet sit a twelfth of a frame above its bottom, at the node's
-/// origin. A frame is 24 world units tall whatever its size in texels: people are 32x48, critters
-/// 48x48, and anything drawn bigger in game (a boss) has its sheet rendered bigger to match, so it
-/// stays crisp. A soft shadow sits under the feet.
+/// <see cref="Facing"/> order). The feet sit four texels above its bottom (scaled with the sheet),
+/// at the node's origin. A frame is 32 world units tall whatever its size in texels: people are
+/// 32x64, critters 48x64 (the top of a frame is headroom for hats and swings), and anything drawn
+/// bigger in game (a boss) has its sheet rendered bigger to match, so it stays crisp. A soft shadow sits under the feet.
 /// <para>
 /// Standing loops a slow breathing idle; walking loops the walk. <see cref="Perform"/> runs an attack,
 /// cast or flinch once over a given time and then goes back; <see cref="Hold"/> freezes on one of
@@ -30,7 +30,10 @@ public partial class CharacterSprite : AnimatedSprite2D
     const float IdleFps = 3.5f, WalkFps = 12;
 
     /// <summary>World units down a frame.</summary>
-    public const float WorldHeight = 24;
+    public const float WorldHeight = 32;
+
+    /// <summary>A frame's height in texels, in a sheet drawn at the usual size, and where the feet are in it.</summary>
+    const int BaseHeight = 64, FootTexels = 4;
 
     static Texture2D? shadowTexture;
 
@@ -215,7 +218,8 @@ public partial class CharacterSprite : AnimatedSprite2D
         frameHeight = sheet.GetHeight() / (Animations.Length * 4);
         var texels = WorldHeight / frameHeight;
         Scale = new Vector2(texels, texels);
-        Offset = new Vector2(-frameWidth / 2, -(frameHeight - frameHeight / 12));
+        // Feet stand FootTexels up from the bottom of the frame (in an unscaled sheet).
+        Offset = new Vector2(-frameWidth / 2, -(frameHeight - frameHeight * FootTexels / BaseHeight));
         // The shadow's texels are half a world unit, like a usual sheet's.
         if (GetNodeOrNull<Sprite2D>("Shadow") is { } shadow) shadow.Scale = Vector2.One * (0.5f / texels);
 

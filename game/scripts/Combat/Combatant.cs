@@ -31,6 +31,11 @@ public abstract partial class Combatant : CharacterBody2D
     /// <summary>Seconds left during which hits don't land.</summary>
     protected double Invulnerable { get; set; }
 
+    /// <summary>Seconds left with armour cracked: every hit counts half the defense (<see cref="Damage.Cracked"/>).</summary>
+    public double Cracked { get; private set; }
+
+    static readonly Color CrackedColor = new("f0a040");
+
     public abstract int Attack { get; }
     public abstract int Defense { get; }
     public abstract bool IsDown { get; }
@@ -57,9 +62,15 @@ public abstract partial class Combatant : CharacterBody2D
     public bool TakeHit(Hit hit)
     {
         if (IsDown || Invulnerable > 0) return false;
-        var damage = Damage.Calculate(hit.Power, hit.Attack, Defense, Rolls.NextDouble());
+        var defense = Cracked > 0 ? Damage.Cracked(Defense) : Defense;
+        var damage = Damage.Calculate(hit.Power, hit.Attack, defense, Rolls.NextDouble());
         LoseHp(damage);
-        DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -20), damage.ToString(), DamageColor);
+        DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -20), damage.ToString(), Cracked > 0 ? CrackedColor : DamageColor);
+        if (hit.Breaks > 0 && !IsDown)
+        {
+            if (Cracked <= 0) DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -32), "CRACKED", CrackedColor);
+            Cracked = Math.Max(Cracked, hit.Breaks);
+        }
         Sprite.Flash();
         Sprite.Perform(Act.Hurt, 0.28);
         var away = GlobalPosition - hit.From;
@@ -78,6 +89,12 @@ public abstract partial class Combatant : CharacterBody2D
     {
         Stunned = Math.Max(0, Stunned - delta);
         Invulnerable = Math.Max(0, Invulnerable - delta);
+        if (Cracked > 0)
+        {
+            Cracked = Math.Max(0, Cracked - delta);
+            // Cracked armour glints now and then, so it's plain who to hit.
+            Sprite.SelfModulate = Cracked > 0 && (int)(Cracked * 4) % 2 == 0 ? new Color(1.25f, 1.05f, 0.8f) : Colors.White;
+        }
         Knockback = Knockback.MoveToward(Vector2.Zero, KnockbackFriction * delta);
     }
 }

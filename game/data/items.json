@@ -29,6 +29,11 @@
   "spike_maul": { "name": "Spike Maul", "kind": "weapon", "attack": 9, "price": 210, "users": ["pete"],
                   "text": "A steel driver's hammer. Pete swings it like an axe and doesn't seem to mind." },
 
+  "sledge": { "name": "Sledge", "kind": "weapon", "attack": 3, "users": ["polly"],
+              "text": "Polly Ann's own twelve-pound sledge. The handle is worn to the shape of her hands." },
+  "nine_pound": { "name": "Nine-Pound Hammer", "kind": "weapon", "attack": 7, "price": 160, "users": ["polly"],
+                  "text": "A steel driver's hammer, lighter in the head and quicker in the swing. Hits a good deal harder." },
+
   // Armor.
   "flannel": { "name": "Flannel Shirt", "kind": "armor", "defense": 1,
                "text": "Warm, soft, and better than nothing." },
@@ -36,6 +41,9 @@
                 "text": "Tough leather that turns claws and antlers. +15 max HP too." },
   "steel_toes": { "name": "Steel-Toed Boots", "kind": "armor", "defense": 5, "hp": 20, "price": 170,
                   "text": "Railroad issue. Nothing gets through these. +20 max HP." },
+
+  "canvas_apron": { "name": "Canvas Apron", "kind": "armor", "defense": 2,
+                    "text": "Heavy duck canvas with pockets for spikes. Turns sparks and the odd claw." },
 
   // Charms.
   "whetstone": { "name": "Whetstone", "kind": "charm", "attack": 2,

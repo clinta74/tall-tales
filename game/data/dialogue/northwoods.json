@@ -26,6 +26,14 @@
     {
       "speaker": "Paul Bunyan",
       "text": "The den's east of camp. If you bring my axe home, I'll owe you more than I can say. Mind its horns. And its spikes. And its grin."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "We're looking for my gran. Ada. Old woman, lantern, doesn't stop talking."
+    },
+    {
+      "speaker": "Paul Bunyan",
+      "text": "Ada? ...Little Ada?! Get me my axe and I'll tell you all about Ada. It's a long story, and I tell it better holding my axe."
     }
   ],
   "paul_waiting": [
@@ -51,6 +59,34 @@
     {
       "speaker": "Cordwood Pete",
       "text": "Good to have you back, big brother."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "You said you'd tell me about Gran."
+    },
+    {
+      "speaker": "Paul Bunyan",
+      "text": "So I did. The winter the lake froze, a girl turned up at this camp. Ten years old and all elbows. Wanted to ride Babe across Superior."
+    },
+    {
+      "speaker": "Paul Bunyan",
+      "text": "I said no. She argued. I said no again. She argued longer. So I let her, and Babe went like a blue streak, and Ada flew off her back at the first bump."
+    },
+    {
+      "speaker": "Paul Bunyan",
+      "text": "Landed in a snowbank by the big pine at the top of camp. Came up spitting snow and said she'd MEANT to get off there. I carved her initials in the tree so she'd know the spot."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "In her notebook she rode all the way across."
+    },
+    {
+      "speaker": "Paul Bunyan",
+      "text": "Ha! Course she did. That's Ada. She came by a week back, you know. Hair gone white, same frown. Chasing a painted wagon full of cages, headed south-east for the railroad."
+    },
+    {
+      "speaker": "Paul Bunyan",
+      "text": "Wouldn't stay for flapjacks. Said Silas was \"going to sell John Henry by the ticket\" and somebody had to stop him. Go on. The rail camp's at Big Bend. And mind that girl's temper."
     }
   ],
   "paul_after": [
@@ -69,7 +105,12 @@
     "Babe the Blue Ox lets out a long, sad moo. Even her horns seem to droop."
   ],
   "babe_happy": [
-    "Babe the Blue Ox stamps a hoof and the ground jumps. She looks ready to run clear across Minnesota."
+    "Babe the Blue Ox stamps a hoof and the ground jumps. She looks ready to run clear across Minnesota.",
+    "Then she lowers her huge head, sniffs the notebook in your pack, and lets out a low, soft moo.",
+    {
+      "speaker": "Paul Bunyan",
+      "text": "She knows that hand. Babe never forgets anybody who fell off her."
+    }
   ],
   "sign_den": [
     "HODAG DEN. EAST.",
@@ -81,5 +122,24 @@
   "hodag_beaten": [
     "The hodag lets out a furious bellow and crashes off into the deep woods.",
     "Lying where it stood is an enormous, gleaming axe. Paul's axe! Better bring it home."
+  ],
+
+  "initials_pine": [
+    "The oldest pine at the top of camp. Someone peeled back a patch of bark, a long way up for anybody but Paul, and cut two letters deep into the wood:",
+    "A.M.",
+    "Under them, smaller and much later, in pencil: \"I MEANT TO GET OFF HERE.\"",
+    { "speaker": "{lead}", "text": "...Gran." }
+  ],
+  "initials_pine_again": [
+    "A.M., carved high in the pine where Gran landed. And her pencil underneath, still arguing."
+  ],
+  "qaa_cage": [
+    "A cage big enough for a bear, stencilled Q.A.A. on a brass plate. Something forced the middle bars apart from the inside.",
+    "Claw marks in the floor. Grey and black bristles caught on the bent iron. Hodag bristles.",
+    { "speaker": "Cordwood Pete", "text": "So the wranglers caught the hodag first, and it broke out. And then it went and stole the biggest axe in the Northwoods." },
+    { "speaker": "{lead}", "text": "Maybe it wanted something to keep them off. I'd want an axe, if someone kept me in that." }
+  ],
+  "qaa_cage_again": [
+    "The bent cage. Q.A.A. QUILL'S AMAZEMENTS OF AMERICA, says the small print on the plate."
   ]
 }

@@ -4,7 +4,7 @@ look and posed through every animation in each of the four facings.
 
 Sheet layout (shared with critters, and read by the game's CharacterSprite): 8 frame columns;
 rows go animation by animation, four facings each (Down, Up, Left, Right), in the order of
-``ANIMS``. Frames are 32x48 texels at scale 1, feet 4 texels above the bottom.
+``ANIMS``. Frames are 32x64 texels at scale 1 (critters 48x64), feet 4 texels above the bottom; the top is headroom for hats and swings.
 """
 import math
 
@@ -12,7 +12,7 @@ import numpy as np
 
 from . import stage as s
 
-FRAME_W, FRAME_H, FOOT = 32, 48, 4
+FRAME_W, FRAME_H, FOOT = 32, 64, 4  # tall enough for hats, with room to swing
 COLUMNS = 8
 ELEVATION = math.radians(22)  # characters are seen more from the front than the ground is
 
@@ -38,7 +38,9 @@ LOOKS = {
     "john_henry": dict(skin="#5a3824", hair="#1a1410", shirt="#ece8dc", pants="#34508c", shoes="#2a1a10",
                        eye_whites=True, build=(1.16, 1.04), sleeves="short", weapon="hammer"),
     "polly_ann": dict(skin="#6b4428", hair="#1a1410", shirt="#b8405a", pants="#4a2a3a", shoes="#2a1a10",
-                      long_hair=True, eye_whites=True, skirt=True, headscarf="#e8c050"),
+                      long_hair=True, eye_whites=True, skirt=True, headscarf="#e8c050", weapon="hammer"),
+    "clerk": dict(skin="#c98b5a", hair="#2a1a10", shirt="#e8e0c8", pants="#3a3a4a", shoes="#2a1a10",
+                  hat=("derby", "#3a3a40"), moustache="#2a1a10", apron="#8a7a5a", build=(1.08, 0.96)),
     "kid": dict(skin="#f0c49a", hair="#d8a040", shirt="#e0a030", pants="#6a4a8a", shoes="#3a2616",
                 long_hair=True, build=(0.9, 0.84), bouncy=True),
     # Quill's wranglers: dusters, wide hats, bandanas up over their faces.

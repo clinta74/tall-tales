@@ -3,6 +3,12 @@ namespace TallTales.Core.Combat;
 public static class Damage
 {
     /// <summary>
+    /// A defender's defense while their armour is cracked (by Polly Ann's hammer, say): half what
+    /// it was, rounded down, so everyone's hits land harder until it mends.
+    /// </summary>
+    public static int Cracked(int defense) => defense / 2;
+
+    /// <summary>
     /// How much a hit takes off. An attacker as strong as the defender is tough deals the move's
     /// <paramref name="power"/>; twice as strong deals about a third more, half as strong about a
     /// third less. A little spread keeps numbers from repeating, and every hit does at least 1.

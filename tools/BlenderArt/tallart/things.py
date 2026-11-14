@@ -394,7 +394,96 @@ def tent(seed=38):
     return _finish(s.render(64, 64, anchor), anchor, shadow=(28, 6)), anchor
 
 
-PROPS = ["notebook_table", "poster", "cage", "crate", "pages_board", "blue_hair", "bent_post", "giant_stump", "tent"]
+def initials_pine(seed=39):
+    """A big old pine with a pale blaze cut in its trunk and letters carved in it. 64x112 on (32, 100)."""
+    s.clear_subject()
+    bark = s.material("#5a3a22", pattern=("stripes", "#4a2e1a", 30, 0.6))
+    needles = s.material("#2f6a3e", pattern=("clumps", "#24563a", 5.0, 0.55))
+    s.cylinder((0, 0, 0.5), 0.16, 1.0, bark, radius_top=0.12, segments=12)
+    tiers = [(0.95, 0.7, 0.7), (1.45, 0.56, 0.62), (1.9, 0.42, 0.56), (2.3, 0.26, 0.5)]
+    for i, (z, r, h) in enumerate(tiers):
+        cone = s.cylinder((0, 0, z + h / 2), r, h, needles, radius_top=0.02, segments=10)
+        cone.rotation_euler = (0, 0, i * 0.4 + seed)
+    # The blaze: bark peeled back to pale wood, and the letters cut dark into it.
+    s.box((0, -0.14, 0.5), (0.26, 0.06, 0.5), s.material("#f0dcb0"))
+    ink = s.material("#2a1a0e")
+    # "A" over "M", cut deep.
+    for x, z, w, h in ((-0.05, 0.62, 0.04, 0.16), (0.05, 0.62, 0.04, 0.16), (0, 0.7, 0.12, 0.035), (0, 0.63, 0.1, 0.03),
+                       (-0.07, 0.38, 0.035, 0.16), (0.07, 0.38, 0.035, 0.16), (-0.025, 0.42, 0.03, 0.09), (0.025, 0.42, 0.03, 0.09)):
+        s.box((x, -0.18, z), (w, 0.01, h), ink)
+    anchor = (32, 100)
+    return _finish(s.render(64, 112, anchor), anchor, shadow=(22, 7)), anchor
+
+
+def qaa_cage(seed=40):
+    """A hodag-sized wranglers' cage, empty, its front bars wrenched apart from inside. 64x64 on (32, 50)."""
+    s.clear_subject()
+    wood = _wood()
+    iron = s.material("#4a4a56")
+    s.box((0, 0, 0.05), (1.3, 0.8, 0.1), wood)
+    # The lid's gone; only the top rails are left, one knocked loose.
+    s.box((0, 0.38, 0.88), (1.3, 0.06, 0.06), wood)
+    for x in (-0.63, 0.63):
+        s.box((x, 0, 0.88), (0.06, 0.8, 0.06), wood)
+    rail = s.box((0.1, -0.5, 0.06), (1.2, 0.06, 0.06), wood)
+    rail.rotation_euler = (0, 0, 0.15)
+    xs = np.linspace(-0.6, 0.6, 9)
+    for x in xs:
+        if abs(x) < 0.2:
+            continue
+        s.box((x, -0.38, 0.48), (0.035, 0.035, 0.78), iron)
+    for x in (-0.15, 0.15):
+        # The two middle bars, bent out like a pair of parentheses.
+        out = 0.24 * np.sign(x)
+        s.limb((x, -0.38, 0.1), (x + out, -0.5, 0.48), 0.022, iron)
+        s.limb((x + out, -0.5, 0.48), (x, -0.38, 0.86), 0.022, iron)
+    for y in (-0.15, 0.15):
+        for x in (-0.63, 0.63):
+            s.box((x, y, 0.48), (0.035, 0.035, 0.78), iron)
+    s.box((0.35, -0.42, 0.2), (0.3, 0.02, 0.1), s.material("#c8a040"))  # Q.A.A. plate
+    for x in (0.26, 0.35, 0.44):
+        s.box((x, -0.435, 0.2), (0.05, 0.005, 0.06), s.material("#2a2018"))
+    for x in (-0.3, -0.25, -0.2):
+        s.box((x, 0.0, 0.105), (0.03, 0.4, 0.005), s.material("#2a2018"))  # claw marks in the floor
+    for x, y in ((-0.2, 0.2), (0.25, 0.1), (0.0, -0.1)):
+        s.ball((x, y, 0.12), 0.04, s.material("#3a3a40"))  # bristles
+    anchor = (32, 50)
+    return _finish(s.render(64, 64, anchor), anchor, shadow=(28, 6)), anchor
+
+
+def show_leavings(seed=41):
+    """What a medicine show leaves behind: a broken wagon wheel, an empty bottle crate, handbills. 64x40 on (32, 30)."""
+    s.clear_subject()
+    wood = _wood()
+    paint = s.material("#c83a3a")
+    gold = s.material("#d8b040")
+    # The wheel stands leaning on the crate, three spokes and a piece of rim gone.
+    cx, cz, r = -0.3, 0.36, 0.34
+    def at(a, rr):
+        return (cx + rr * np.cos(a), 0.05 + 0.25 * (rr * np.sin(a) + r) / (2 * r), cz + rr * np.sin(a))
+    steps = np.linspace(0, 2 * np.pi, 15)
+    for i in range(14):
+        if i in (9, 10):
+            continue
+        s.limb(at(steps[i], r), at(steps[i + 1], r), 0.035, paint)
+    for i, a in enumerate(np.linspace(0, 2 * np.pi, 9)[:-1]):
+        if i not in (5,):
+            s.limb(at(a, 0.05), at(a, r), 0.018, wood)
+    s.ball(at(0, 0), 0.06, gold)
+    s.box((0.35, 0.05, 0.15), (0.4, 0.3, 0.3), wood, bevel=0.01)
+    for x in (0.25, 0.35, 0.45):
+        s.cylinder((x, 0.0, 0.34), 0.035, 0.12, s.material("#5a3a1a"), segments=8)
+    rng = np.random.default_rng(seed)
+    for i in range(6):
+        bill = s.box((rng.uniform(-0.8, 0.8), rng.uniform(-0.45, 0.35), 0.012), (0.16, 0.12, 0.01),
+                     s.material(["#f0e0b0", "#e8c070", "#f0d0c0"][i % 3]))
+        bill.rotation_euler = (0, 0, rng.uniform(-1, 1))
+    anchor = (32, 30)
+    return _finish(s.render(64, 40, anchor), anchor, shadow=(28, 5)), anchor
+
+
+PROPS = ["notebook_table", "poster", "cage", "crate", "pages_board", "blue_hair", "bent_post", "giant_stump", "tent",
+         "initials_pine", "qaa_cage", "show_leavings"]
 
 
 # ---- Atlases -------------------------------------------------------------------------------

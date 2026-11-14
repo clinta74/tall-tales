@@ -31,5 +31,13 @@
       { "id": "race", "goal": "Tell John Henry the tunnel is clear.", "done": "john_henry_raced" }
     ],
     "rewards": { "techs": { "pete": ["hammer_drive"] } }
+  },
+  "show_came": {
+    "name": "The Show Came Through",
+    "start": "john_henry_raced",
+    "stages": [
+      { "id": "home", "goal": "Polly Ann wants Quill. So does Gran. Head home to the Crossroads and pick up the trail.", "done": "seen:crossroads_night" },
+      { "id": "hollis", "goal": "Find Old Hollis in the square.", "done": "grans_letter_read" }
+    ]
   }
 }

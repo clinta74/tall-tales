@@ -47,7 +47,8 @@
     {"kind": "npc", "id": "sam", "at": [14, 9], "look": "cook", "dialogue": "sam_hello", "shop": "sam"},
     {"kind": "npc", "id": "paul", "at": [22, 7], "look": "paul", "scale": 2, "dialogue": "paul_intro", "repeat": "paul_waiting", "when": [{"flag": "paul_axe_returned", "dialogue": "paul_after"}, {"flag": "defeated:hodag", "dialogue": "paul_axe_back", "sets": "paul_axe_returned"}]},
     {"kind": "npc", "id": "babe", "at": [28, 8], "look": "babe", "scale": 2, "dialogue": "babe_moody", "when": [{"flag": "paul_axe_returned", "dialogue": "babe_happy"}]},
-    {"kind": "sign", "id": "sign_den", "at": [40, 11], "dialogue": "sign_den"}
+    {"kind": "sign", "id": "sign_den", "at": [40, 11], "dialogue": "sign_den"},
+    {"kind": "thing", "id": "initials_pine", "at": [31, 5], "look": "initials_pine", "dialogue": "initials_pine", "repeat": "initials_pine_again"}
   ],
   "exits": [
     {"at": [21, 33], "size": [2, 1], "to": "tutorial_town", "spawn": "from_north"},

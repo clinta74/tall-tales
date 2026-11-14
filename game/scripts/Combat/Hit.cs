@@ -7,4 +7,5 @@ namespace TallTales.Game;
 /// <param name="Attack">The attacker's attack stat.</param>
 /// <param name="Knockback">How hard the target is pushed away, in pixels per second.</param>
 /// <param name="From">Where the attacker stands; the target is pushed away from it.</param>
-public readonly record struct Hit(int Power, int Attack, float Knockback, Vector2 From);
+/// <param name="Breaks">Seconds it leaves the target's armour cracked (Polly Ann's hammer); 0 for none.</param>
+public readonly record struct Hit(int Power, int Attack, float Knockback, Vector2 From, float Breaks = 0);

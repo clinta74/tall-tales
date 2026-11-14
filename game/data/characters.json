@@ -5,5 +5,7 @@
   "lead": { "name": "Wren", "look": "lead", "hp": 120, "energy": 30, "attack": 12, "defense": 6, "techs": ["whirlwind", "rally"],
             "growth": { "hp": 12, "energy": 2, "attack": 2, "defense": 1 }, "starts": ["pocketknife", "flannel"] },
   "pete": { "name": "Cordwood Pete", "look": "lumberjack", "hp": 160, "energy": 20, "attack": 15, "defense": 8, "techs": ["overhand", "log_roll"],
-            "growth": { "hp": 16, "energy": 1, "attack": 2, "defense": 2 }, "starts": ["hatchet", "flannel"] }
+            "growth": { "hp": 16, "energy": 1, "attack": 2, "defense": 2 }, "starts": ["hatchet", "flannel"] },
+  "polly": { "name": "Polly Ann", "look": "polly_ann", "hp": 140, "energy": 26, "attack": 14, "defense": 7, "techs": ["spike_drive", "track_shaker"],
+             "growth": { "hp": 14, "energy": 2, "attack": 2, "defense": 1 }, "starts": ["sledge", "canvas_apron"] }
 }

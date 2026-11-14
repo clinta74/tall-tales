@@ -21,6 +21,13 @@ public sealed record MapScene(string Dialogue, string Flag, string? After = null
 /// <param name="Dialogue">What's said once it's beaten (a boss dropping something, say).</param>
 public sealed record EnemySpawn(string Kind, GridPoint At, string? Flag = null, string? Dialogue = null);
 
+/// <summary>
+/// A change of light over a map while a story flag holds: from <paramref name="Flag"/> being set
+/// until <paramref name="Until"/> is (or for good, if that's null).
+/// </summary>
+/// <param name="Ambient">The light as <c>#rrggbb</c>.</param>
+public sealed record MapLighting(string Flag, string? Until, string Ambient);
+
 /// <summary>A conversation an entity has instead of its usual one, once a world flag is set.</summary>
 /// <param name="Sets">A flag to set when the conversation ends.</param>
 public sealed record DialogueBranch(string Flag, string Dialogue, string? Sets = null);
@@ -38,9 +45,11 @@ public sealed record DialogueBranch(string Flag, string Dialogue, string? Sets =
 /// <param name="Gives">An item a chest holds, given the first time it's opened.</param>
 /// <param name="Shop">The shop an NPC keeps; their stock comes up after they've spoken.</param>
 /// <param name="Sets">A flag set when the first conversation ends (picking up Gran's notebook, say).</param>
+/// <param name="JoinsAfter">A flag that has to be set before talking to them makes them join.</param>
+/// <param name="ShowIf">A flag the entity waits for before it's on the map at all.</param>
 public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string Dialogue, string? Repeat, string? Look,
     string? Joins = null, string? AfterJoin = null, IReadOnlyList<DialogueBranch>? When = null, string? HiddenIf = null, float Scale = 1,
-    string? Gives = null, string? Shop = null, string? Sets = null)
+    string? Gives = null, string? Shop = null, string? Sets = null, string? JoinsAfter = null, string? ShowIf = null)
 {
     public IReadOnlyList<DialogueBranch> When { get; init; } = When ?? [];
 }
@@ -83,6 +92,16 @@ public sealed class MapLayout
 
     /// <summary>Conversations that play by themselves on arrival, the first one due.</summary>
     public IReadOnlyList<MapScene> Scenes { get; private init; } = [];
+
+    /// <summary>Changes of light the story brings (night falling on a town), checked in order.</summary>
+    public IReadOnlyList<MapLighting> Lighting { get; private init; } = [];
+
+    /// <summary>
+    /// The light over the map now: the first of its <see cref="Lighting"/> that holds, otherwise
+    /// its <see cref="Ambient"/>.
+    /// </summary>
+    public string? AmbientFor(Quests.WorldFlags flags) =>
+        Lighting.FirstOrDefault(l => flags.Has(l.Flag) && (l.Until is null || !flags.Has(l.Until)))?.Ambient ?? Ambient;
 
     readonly TileLegend.Cell[,] cells;
 
@@ -146,6 +165,10 @@ public sealed class MapLayout
                 : throw new MapFormatException($"Map '{id}' has an \"ambient\" of '{file.Ambient}'; it should be a colour like \"#8090b0\"."),
             Scenes = (file.Scenes ?? []).Select((sc, i) => new MapScene(
                 Required(sc.Dialogue, $"scenes[{i}].dialogue in '{id}'"), Required(sc.Flag, $"scenes[{i}].flag in '{id}'"), sc.After)).ToList(),
+            Lighting = (file.Lighting ?? []).Select((l, i) => new MapLighting(
+                Required(l.Flag, $"lighting[{i}].flag in '{id}'"), l.Until,
+                l.Ambient is { } colour && IsColour(colour) ? colour
+                    : throw new MapFormatException($"Map '{id}' lighting[{i}] needs an \"ambient\" colour like \"#8090b0\"."))).ToList(),
         };
         map.Validate();
         return map;
@@ -201,6 +224,8 @@ public sealed class MapLayout
         };
         if (e.Joins is not null && kind != EntityKind.Npc)
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can't join the party; only NPCs can.");
+        if (e.JoinsAfter is not null && e.Joins is null)
+            throw new MapFormatException($"Map '{mapId}' entity '{id}' has a \"joinsAfter\" but doesn't join.");
         if (e.AfterJoin is not null && e.Joins is null)
             throw new MapFormatException($"Map '{mapId}' entity '{id}' has an \"afterJoin\" but doesn't join.");
         if (e.Scale is { } scale && (scale < 1 || kind != EntityKind.Npc))
@@ -216,7 +241,7 @@ public sealed class MapLayout
             Required(w.Dialogue, $"when[{i}].dialogue of entity '{id}' in '{mapId}'"), w.Sets)).ToList();
         return new MapEntity(kind, id, Point(e.At, $"entity '{id}'", mapId),
             Required(e.Dialogue, $"dialogue of entity '{id}' in '{mapId}'"), e.Repeat, e.Look, e.Joins, e.AfterJoin,
-            when.Count > 0 ? when : null, e.HiddenIf, e.Scale ?? 1, e.Gives, e.Shop, e.Sets);
+            when.Count > 0 ? when : null, e.HiddenIf, e.Scale ?? 1, e.Gives, e.Shop, e.Sets, e.JoinsAfter, e.ShowIf);
     }
 
     static EnemySpawn Enemy(EnemyFile e, string mapId)
@@ -268,7 +293,10 @@ public sealed class MapLayout
     };
 
     sealed record MapFile(string? Id, string? Name, List<string>? Rows, Dictionary<string, int[]>? Spawns,
-        List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies, string? Ambient, List<SceneFile>? Scenes);
+        List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies, string? Ambient, List<SceneFile>? Scenes,
+        List<LightingFile>? Lighting);
+
+    sealed record LightingFile(string? Flag, string? Until, string? Ambient);
 
     sealed record SceneFile(string? Dialogue, string? Flag, string? After);
 
@@ -277,7 +305,8 @@ public sealed class MapLayout
     sealed record BranchFile(string? Flag, string? Dialogue, string? Sets);
 
     sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look, string? Joins, string? AfterJoin,
-        List<BranchFile>? When, string? HiddenIf, float? Scale, string? Gives, string? Shop, string? Sets);
+        List<BranchFile>? When, string? HiddenIf, float? Scale, string? Gives, string? Shop, string? Sets,
+        string? JoinsAfter, string? ShowIf);
 
     sealed record ExitFile(int[]? At, int[]? Size, string? To, string? Spawn);
 }

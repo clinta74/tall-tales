@@ -46,11 +46,32 @@
     "windUp": 0.4, "active": 0.1, "recover": 0.45
   },
 
+  // Polly Ann's hammer cracks armour: "breaks" is how many seconds whatever it hits stays cracked,
+  // taking harder hits from everyone (its defense counts half).
+  "spike_drive": {
+    "name": "Spike Drive", "text": "One clean, overhead blow that cracks armour. Whatever it hits takes more from everybody for a while.",
+    "users": ["polly"], "cost": 8, "cooldown": 4,
+    "effect": "damage", "area": "front", "power": 15, "knockback": 120, "reach": 26, "width": 18, "breaks": 6,
+    "windUp": 0.3, "active": 0.1, "recover": 0.35
+  },
+  "track_shaker": {
+    "name": "Track Shaker", "text": "Bring the sledge down on the ground and knock back everything close, cracking its armour.",
+    "users": ["polly"], "cost": 12, "cooldown": 7,
+    "effect": "damage", "area": "around", "power": 10, "knockback": 220, "reach": 32, "breaks": 3,
+    "windUp": 0.4, "active": 0.15, "recover": 0.4
+  },
+
   // Combo techs.
   "crosscut": {
     "name": "Crosscut Saw", "text": "{lead} and Pete work a two-man saw between them, cutting through everything in the line.",
     "users": ["lead", "pete"], "cost": 10, "cooldown": 6,
     "effect": "damage", "area": "between", "power": 22, "knockback": 150, "width": 16, "partnerRange": 96,
     "windUp": 0.3, "active": 0.35, "recover": 0.35
+  },
+  "rail_line": {
+    "name": "Lay the Line", "text": "{lead} sets the spikes and Polly drives them home, cracking everything along the line between them.",
+    "users": ["lead", "polly"], "cost": 12, "cooldown": 7,
+    "effect": "damage", "area": "between", "power": 20, "knockback": 140, "width": 16, "partnerRange": 96, "breaks": 4,
+    "windUp": 0.3, "active": 0.3, "recover": 0.35
   }
 }

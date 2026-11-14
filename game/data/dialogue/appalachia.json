@@ -17,6 +17,11 @@
   ],
   "john_race": [
     { "speaker": "John Henry", "text": "You stopped it? Then the race is on. Polly Ann! Fetch me my twenty-pound hammers!" },
+    "Someone sets a lantern on a post by the rock face. John Henry looks at it a long moment.",
+    { "speaker": "John Henry", "text": "Last time I raced a machine there was a girl held the lantern for me. Nine years old. Argued with everything." },
+    { "speaker": "John Henry", "text": "Told the foreman his drill was cheating. Told me I was swinging wrong. Told the mountain to hurry up. Never once let that light shake." },
+    { "speaker": "{lead}", "text": "Was her name Ada?" },
+    { "speaker": "John Henry", "text": "...It was. You've got her frown. Well, then. You hold the lantern." },
     "They patch the drill's boiler and set it at the rock face beside John Henry. The whistle blows.",
     "Steam hisses. Hammers ring. The whole camp holds its breath while the mountain shakes...",
     "...and when the dust settles, John Henry has driven fourteen feet of steel. The drill has managed nine.",
@@ -28,7 +33,33 @@
     { "speaker": "John Henry", "text": "Fill that legend gauge and call my name. I'll bring the hammers." }
   ],
   "polly_hello": [
-    { "speaker": "Polly Ann", "text": "Welcome to the commissary. John says you're going into the tunnel, so you'll want tonics. And boots. Good boots." }
+    { "speaker": "Polly Ann", "text": "You'll be the ones going into the tunnel after that drill. I'm Polly Ann. John's my husband, and that mountain's his job, so mind you bring him back his tunnel in one piece." },
+    { "speaker": "Polly Ann", "text": "Shorty keeps the commissary. Tonics, boots, hammers. Buy the boots." },
+    { "speaker": "Polly Ann", "text": "And while you're in there, look at that drill for me. Governors don't just blow. I've been round engines all my life." }
+  ],
+  "polly_waiting": [
+    { "speaker": "Polly Ann", "text": "Governors don't just blow. Have a look at that drill when you catch it." }
+  ],
+  "polly_drill": [
+    { "speaker": "{lead}", "text": "You were right about the drill. Someone sawed through its governor. And there's a plate on the boiler: QUILL MARVEL WORKS." },
+    { "speaker": "Polly Ann", "text": "Quill. The medicine-show man? He was through here with his wagons, selling tickets. \"MAN VERSUS MACHINE! NIGHTLY!\"" },
+    { "speaker": "Polly Ann", "text": "Nightly. He wanted that drill to run wild every night so he could sell the race over and over. And John could've been under that roof." },
+    { "speaker": "Polly Ann", "text": "Go and tell John his tunnel's clear. I'll be along. I've got some thinking to do." }
+  ],
+  "polly_joins": [
+    { "speaker": "Polly Ann", "text": "Fourteen feet to nine. I knew it. I always know it, and I still can't watch." },
+    { "speaker": "Polly Ann", "text": "Now. This Quill. He nearly dropped a mountain on my husband to sell tickets, and he's got your gran's notebook pages and a wagonload of cages." },
+    { "speaker": "Polly Ann", "text": "John's got a tunnel to finish. I don't. I'm coming with you." },
+    { "speaker": "Cordwood Pete", "text": "Ma'am, it gets rough out there." },
+    { "speaker": "Polly Ann", "text": "Mr. Pete. I have driven steel on this line when the men were laid up with fever. Pick up your axe." }
+  ],
+  "polly_joined": [
+    { "speaker": "Polly Ann", "text": "One thing about a hammer: it doesn't care how thick the hide is. Hit something with my Spike Drive and its armour cracks." },
+    { "speaker": "Polly Ann", "text": "While it's cracked, everybody hits it harder. You'll see it glint. That's your cue to pile on." },
+    { "speaker": "Polly Ann", "text": "And {lead}: you set the spikes, I'll drive them. Stand in a line with me and we'll lay track straight through whatever's in the way." }
+  ],
+  "shorty_hello": [
+    { "speaker": "Shorty", "text": "Commissary's open. Company prices, which is to say, too high. Polly says sell you the boots first." }
   ],
   "chest_coffee": [
     "You found a tin of Camp Coffee!"
@@ -44,6 +75,9 @@
   ],
   "drill_beaten": [
     "The runaway drill shudders, hisses one last cloud of steam, and grinds to a stop.",
-    "It's quiet in Big Bend Tunnel for the first time in days. Better tell John Henry."
+    "There's a brass plate riveted to its boiler: QUILL MARVEL WORKS. MAN VERSUS MACHINE, NIGHTLY.",
+    "And the governor that should have kept it from running wild hasn't blown at all. The linkage has been sawn clean through.",
+    { "speaker": "Cordwood Pete", "text": "Somebody wanted it loose." },
+    "It's quiet in Big Bend Tunnel for the first time in days. Better tell John Henry, and Polly Ann."
   ]
 }

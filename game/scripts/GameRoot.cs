@@ -319,6 +319,11 @@ public partial class GameRoot : Node
     {
         if (!GameData.Flags.Set(flag)) return;
         if (GameData.Acts.OpenedBy(flag) is { } act) Run(OpenAct(act));
+        if (map is not null)
+        {
+            map.Refresh(GameData.Flags, party.Roster);
+            lantern.Lit = map.IsDark;
+        }
         foreach (var e in GameData.QuestLog.Update(GameData.Flags))
         {
             switch (e.Kind)

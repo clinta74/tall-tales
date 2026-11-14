@@ -63,11 +63,15 @@ public sealed class PartyRoster
     public PartyMemberState this[string id] =>
         roster.FirstOrDefault(m => m.Id == id) ?? throw new KeyNotFoundException($"'{id}' isn't in the party.");
 
-    /// <summary>Adds a character, onto the field if there's room and into reserve if not.</summary>
+    /// <summary>
+    /// Adds a character, onto the field if there's room and into reserve if not. They join at the
+    /// party's highest level.
+    /// </summary>
     public JoinResult Join(CharacterDef character)
     {
         if (Has(character.Id)) return JoinResult.AlreadyMember;
         var member = new PartyMemberState(character);
+        member.CatchUp(roster.Max(m => m.Level));
         roster.Add(member);
         if (active.Count >= ActiveSize) return JoinResult.Reserve;
         active.Add(member);

@@ -31,7 +31,8 @@
     "from_camp": [1, 11]
   },
   "entities": [
-    {"kind": "sign", "id": "sign_den_inside", "at": [4, 10], "dialogue": "sign_den_inside"}
+    {"kind": "sign", "id": "sign_den_inside", "at": [4, 10], "dialogue": "sign_den_inside"},
+    {"kind": "thing", "id": "qaa_cage", "at": [20, 8], "look": "qaa_cage", "dialogue": "qaa_cage", "repeat": "qaa_cage_again"}
   ],
   "exits": [
     {"at": [0, 11], "size": [1, 2], "to": "northwoods_edge", "spawn": "from_den"}

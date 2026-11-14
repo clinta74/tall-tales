@@ -33,6 +33,9 @@ public sealed record TechDef(
 {
     public bool IsCombo => Users.Count > 1;
 
+    /// <summary>Seconds the armour of anything it hits stays cracked (see <see cref="Combat.Damage.Cracked"/>); 0 for none.</summary>
+    public float Breaks { get; init; }
+
     public float Duration => WindUp + Active + Recover;
 
     /// <summary>Whether it's one the character uses, alone or as part of a combo.</summary>
@@ -115,7 +118,10 @@ public sealed class TechBook
 
         var tech = new TechDef(id, Text("name"), Text("text"), users, (int)Number("cost"), Number("cooldown"),
             effect, area, (int)Number("power"), Number("knockback", 0), Number("reach", 0), Number("width", 0),
-            Number("windUp"), Number("active"), Number("recover"), Number("lunge", 0), Number("partnerRange", 0));
+            Number("windUp"), Number("active"), Number("recover"), Number("lunge", 0), Number("partnerRange", 0))
+        {
+            Breaks = Number("breaks", 0),
+        };
 
         if (tech.IsCombo != (area == TechArea.Between)) Fail<bool>("must use the \"between\" area if and only if it's a combo");
         if (tech.IsCombo && tech.PartnerRange <= 0) Fail<bool>("is a combo and needs a \"partnerRange\"");

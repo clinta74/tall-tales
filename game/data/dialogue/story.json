@@ -27,6 +27,20 @@
       "text": "But {lead} didn't. Not yet. All they knew was that Ada had walked that road four days before, and that the stories were standing up and shaking hands."
     }
   ],
+  "act3_card": [
+    {
+      "speaker": "Tess",
+      "text": "That's the part where I come in. I'd like to say I was brave."
+    },
+    {
+      "speaker": "Tess",
+      "text": "I wasn't. I was eight, and the Professor had a calliope and a talking jackalope, and he said I could see every legend in America from the deck of his boat."
+    },
+    {
+      "speaker": "Tess",
+      "text": "So I went. And {lead} came after me. Down the Ohio, right behind Ada, the way she knew they would."
+    }
+  ],
   "arrive_crossroads": [
     "The stage rattles off south and leaves you in the dust of the Crossroads, the way Gran always said it would.",
     {

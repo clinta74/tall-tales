@@ -27,7 +27,7 @@ public static class EntityInteraction
     public static InteractionResult Resolve(string mapId, MapEntity entity, WorldFlags flags, PartyRoster party)
     {
         var flag = FlagFor(mapId, entity);
-        var joins = entity.Joins is { } id && !party.Has(id) ? id : null;
+        var joins = entity.Joins is { } id && !party.Has(id) && (entity.JoinsAfter is null || flags.Has(entity.JoinsAfter)) ? id : null;
         var rests = entity.Kind == EntityKind.Camp;
         var gives = flags.Has(flag) ? null : entity.Gives;
         if (entity.When.FirstOrDefault(w => flags.Has(w.Flag)) is { } branch)
@@ -38,11 +38,13 @@ public static class EntityInteraction
     }
 
     /// <summary>
-    /// Whether an entity is on its map: not once its <see cref="MapEntity.HiddenIf"/> flag is set,
-    /// and not an NPC who has joined the party (they travel with it instead).
+    /// Whether an entity is on its map: not before its <see cref="MapEntity.ShowIf"/> flag is set,
+    /// not once its <see cref="MapEntity.HiddenIf"/> flag is, and not an NPC who has joined the
+    /// party (they travel with it instead).
     /// </summary>
     public static bool IsPresent(MapEntity entity, PartyRoster party, WorldFlags flags) =>
-        (entity.Joins is null || !party.Has(entity.Joins)) && (entity.HiddenIf is null || !flags.Has(entity.HiddenIf));
+        (entity.Joins is null || !party.Has(entity.Joins)) && (entity.HiddenIf is null || !flags.Has(entity.HiddenIf))
+        && (entity.ShowIf is null || flags.Has(entity.ShowIf));
 
     /// <summary>Whether an enemy is put on the map: not once it's been beaten for good.</summary>
     public static bool IsPresent(EnemySpawn enemy, WorldFlags flags) => enemy.Flag is null || !flags.Has(enemy.Flag);
