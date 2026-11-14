@@ -105,12 +105,18 @@ public partial class Enemy : Combatant
     {
         mood = intent.Mood;
         if (from == EnemyMood.Attack) Hitbox.End();
+        // A wind-up cut short (by a hit, say) lets go of its pose.
+        if (from == EnemyMood.WindUp && intent.Mood != EnemyMood.Attack && intent.Mood != EnemyMood.Hurt) Sprite.Release();
         switch (intent.Mood)
         {
+            case EnemyMood.WindUp:
+                Sprite.Hold(Act.Attack, 0);
+                break;
             case EnemyMood.Notice:
                 notice.Flash(0.6);
                 break;
             case EnemyMood.Attack when intent.Sweeping:
+                Sprite.Perform(Act.Attack, Def.AttackTime, from: 1);
                 // Radius in the enemy's own (scaled) space, so it covers SweepRange in the world.
                 var radius = (Def.SweepRange + 8) / Def.Scale;
                 Hitbox.Begin(new CircleShape2D { Radius = radius }, new Transform2D(0, new Vector2(0, -6)),
@@ -118,6 +124,7 @@ public partial class Enemy : Combatant
                 TechFlash.Ring(GetParent(), GlobalPosition, Def.SweepRange + 8, heal: false, Def.AttackTime);
                 break;
             case EnemyMood.Attack:
+                Sprite.Perform(Act.Attack, Def.AttackTime, from: 1);
                 Hitbox.Begin(BodyArea.Grow(2), () => new Hit(Def.Power, Def.Attack, LungeKnockback, GlobalPosition));
                 break;
         }
@@ -138,10 +145,11 @@ public partial class Enemy : Combatant
         CollisionLayer = 0;
         CollisionMask = PhysicsLayers.World;
         Hurtbox.SetDeferred(Area2D.PropertyName.Monitorable, false);
-        // Knocked flying, then gone in a puff.
+        // Knocked over, then gone in a puff.
+        Sprite.Down = true;
         var tween = CreateTween();
-        tween.TweenInterval(0.15);
-        tween.TweenProperty(Sprite, "scale", new Vector2(1.3f, 0.2f), 0.25).SetEase(Tween.EaseType.In);
+        tween.TweenInterval(0.45);
+        tween.TweenProperty(Sprite, "scale", Sprite.Scale * new Vector2(1.25f, 0.4f), 0.25).SetEase(Tween.EaseType.In);
         tween.Parallel().TweenProperty(Sprite, "modulate:a", 0f, 0.25);
         tween.TweenCallback(Callable.From(QueueFree));
     }

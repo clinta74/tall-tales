@@ -121,7 +121,7 @@ public partial class PartyHud : CanvasLayer
     /// <summary>The head of the first frame: the top three quarters of its width, square.</summary>
     static Rect2 Face(Texture2D sheet)
     {
-        var w = sheet.GetWidth() / 4f;
+        var w = CharacterSprite.FrameSize(sheet).X;
         return new Rect2(w / 8, 0, w * 3 / 4, w * 3 / 4);
     }
 }

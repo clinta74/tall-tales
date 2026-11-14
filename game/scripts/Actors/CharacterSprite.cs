@@ -3,20 +3,34 @@ using TallTales.Core.Movement;
 
 namespace TallTales.Game;
 
+/// <summary>What a character is doing, beyond standing and walking.</summary>
+public enum Act { Attack, Cast, Hurt }
+
 /// <summary>
-/// Plays a character sheet: 4 walk frames across (stand, step, stand, other step) by 4 facings
-/// down, in <see cref="Facing"/> order, with the feet a twelfth of a frame above its bottom, at the
-/// node's origin. A frame covers 16x24 world units whatever its size in texels: a 32x48 frame is
-/// the usual, and something drawn bigger in game (a boss) has a sheet rendered bigger to match,
-/// so it stays crisp. A soft shadow sits under the feet.
+/// Plays a character sheet rendered by the art tool. The sheet is <see cref="Columns"/> frames
+/// across; down it go the <see cref="Animations"/> in order, each a row per facing (in
+/// <see cref="Facing"/> order). The feet sit a twelfth of a frame above its bottom, at the node's
+/// origin. A frame is 24 world units tall whatever its size in texels: people are 32x48, critters
+/// 48x48, and anything drawn bigger in game (a boss) has its sheet rendered bigger to match, so it
+/// stays crisp. A soft shadow sits under the feet.
+/// <para>
+/// Standing loops a slow breathing idle; walking loops the walk. <see cref="Perform"/> runs an attack,
+/// cast or flinch once over a given time and then goes back; <see cref="Hold"/> freezes on one of
+/// its frames (a wind-up) until <see cref="Release"/>. <see cref="Down"/> lies them down.
+/// </para>
 /// </summary>
 public partial class CharacterSprite : AnimatedSprite2D
 {
-    const int Frames = 4;
-    const float WalkFps = 8;
+    public const int Columns = 8;
 
-    /// <summary>World units across a frame.</summary>
-    public const float WorldWidth = 16;
+    /// <summary>The animations on a sheet, in order, and how many frames each has. Matches the art tool.</summary>
+    public static readonly (string Name, int Frames)[] Animations =
+        [("idle", 4), ("walk", 8), ("attack", 4), ("cast", 2), ("hurt", 1), ("down", 1)];
+
+    const float IdleFps = 3.5f, WalkFps = 12;
+
+    /// <summary>World units down a frame.</summary>
+    public const float WorldHeight = 24;
 
     static Texture2D? shadowTexture;
 
@@ -39,7 +53,13 @@ public partial class CharacterSprite : AnimatedSprite2D
 
     ShaderMaterial flashMaterial = null!;
     double flashLeft;
-    bool down;
+    bool down, walking;
+
+    // A one-off act: which, how far through, how long, the frame it starts on, and a frame to hold.
+    Act? act;
+    double actTime, actLength;
+    int actFrom;
+    int? held;
 
     Texture2D? sheet;
 
@@ -56,6 +76,9 @@ public partial class CharacterSprite : AnimatedSprite2D
 
     public Facing Facing { get; private set; } = Facing.Down;
 
+    /// <summary>Whether an attack, cast or flinch is playing or held.</summary>
+    public bool IsActing => act is not null;
+
     public override void _Ready()
     {
         Centered = false;
@@ -63,6 +86,28 @@ public partial class CharacterSprite : AnimatedSprite2D
         Material = flashMaterial;
         AddChild(new Sprite2D { Name = "Shadow", Texture = Shadow(), ShowBehindParent = true, Position = new Vector2(0, -1) });
         Rebuild();
+    }
+
+    public override void _Process(double delta)
+    {
+        if (flashLeft > 0)
+        {
+            flashLeft -= delta;
+            flashMaterial.SetShaderParameter("flash", flashLeft > 0 ? 1f : 0f);
+        }
+        if (act is { } current && !down)
+        {
+            if (held is null) actTime += delta;
+            if (held is null && actTime >= actLength)
+            {
+                act = null;
+                Loop();
+                return;
+            }
+            var frames = FramesOf(current);
+            var frame = held ?? Math.Min(frames - 1, actFrom + (int)(actTime / actLength * (frames - actFrom)));
+            Freeze(AnimationName(current.ToString().ToLowerInvariant(), Facing), frame);
+        }
     }
 
     /// <summary>A soft dark ellipse for under a character's feet.</summary>
@@ -82,13 +127,6 @@ public partial class CharacterSprite : AnimatedSprite2D
         return shadowTexture = ImageTexture.CreateFromImage(image);
     }
 
-    public override void _Process(double delta)
-    {
-        if (flashLeft <= 0) return;
-        flashLeft -= delta;
-        flashMaterial.SetShaderParameter("flash", flashLeft > 0 ? 1f : 0f);
-    }
-
     /// <summary>Goes white for a moment.</summary>
     public void Flash(double seconds = 0.1)
     {
@@ -103,50 +141,103 @@ public partial class CharacterSprite : AnimatedSprite2D
         set
         {
             down = value;
-            // Turned on its side about the feet, then shifted so the body lies across them.
-            Rotation = down ? -Mathf.Pi / 2 : 0;
-            if (GetNodeOrNull<Sprite2D>("Shadow") is { } shadow) shadow.Visible = !down;
-            Position = down ? new Vector2(10, -4) : Vector2.Zero;
-            Modulate = down ? new Color(0.75f, 0.7f, 0.7f) : Colors.White;
-            if (down) Pose(Facing, walking: false);
+            act = null;
+            held = null;
+            if (down) Freeze(AnimationName("down", Facing), 0);
+            else Loop();
         }
     }
 
-    /// <summary>Faces a direction, walking or standing.</summary>
+    /// <summary>Faces a direction, walking or standing. An act in progress keeps playing, turned to match.</summary>
     public void Pose(Facing facing, bool walking)
     {
         Facing = facing;
-        var animation = AnimationName(facing, walking);
-        if (SpriteFrames is not null && Animation != animation) Play(animation);
+        this.walking = walking;
+        if (!down && act is null) Loop();
     }
+
+    /// <summary>Plays an act once over <paramref name="seconds"/>, from frame <paramref name="from"/>, then goes back to standing or walking.</summary>
+    public void Perform(Act what, double seconds, int from = 0)
+    {
+        if (down) return;
+        act = what;
+        actTime = 0;
+        actLength = Math.Max(0.05, seconds);
+        actFrom = Math.Clamp(from, 0, FramesOf(what) - 1);
+        held = null;
+    }
+
+    /// <summary>Holds one frame of an act (a wind-up) until <see cref="Release"/> or another act.</summary>
+    public void Hold(Act what, int frame)
+    {
+        if (down) return;
+        act = what;
+        held = Math.Clamp(frame, 0, FramesOf(what) - 1);
+    }
+
+    /// <summary>Lets go of a held or playing act.</summary>
+    public void Release()
+    {
+        if (act is null) return;
+        act = null;
+        held = null;
+        if (!down) Loop();
+    }
+
+    /// <summary>Plays the idle or walk loop for the current facing.</summary>
+    void Loop()
+    {
+        if (SpriteFrames is null) return;
+        var animation = AnimationName(walking ? "walk" : "idle", Facing);
+        if (Animation != animation || !IsPlaying())
+        {
+            // Keep the step in time when turning mid-walk; start idles somewhere different each time.
+            var keep = Animation.ToString().StartsWith(walking ? "walk" : "idle") ? Frame : (int)(GD.Randi() % 4);
+            Play(animation);
+            Frame = keep % SpriteFrames.GetFrameCount(animation);
+        }
+    }
+
+    void Freeze(StringName animation, int frame)
+    {
+        if (SpriteFrames is null) return;
+        if (Animation != animation) Animation = animation;
+        Stop();
+        Frame = frame;
+    }
+
+    static int FramesOf(Act what) => Animations.First(a => a.Name == what.ToString().ToLowerInvariant()).Frames;
 
     void Rebuild()
     {
         if (sheet is null) return;
-        frameWidth = sheet.GetWidth() / Frames;
-        frameHeight = sheet.GetHeight() / Frames;
-        var texels = WorldWidth / frameWidth;
+        frameWidth = sheet.GetWidth() / Columns;
+        frameHeight = sheet.GetHeight() / (Animations.Length * 4);
+        var texels = WorldHeight / frameHeight;
         Scale = new Vector2(texels, texels);
         Offset = new Vector2(-frameWidth / 2, -(frameHeight - frameHeight / 12));
-        // The shadow's texels are half a world unit, like a 32-wide sheet's.
+        // The shadow's texels are half a world unit, like a usual sheet's.
         if (GetNodeOrNull<Sprite2D>("Shadow") is { } shadow) shadow.Scale = Vector2.One * (0.5f / texels);
+
         var frames = new SpriteFrames();
         frames.RemoveAnimation("default");
-        foreach (var facing in Enum.GetValues<Facing>())
+        var row = 0;
+        foreach (var (name, count) in Animations)
         {
-            var row = (int)facing;
-            var idle = AnimationName(facing, walking: false);
-            frames.AddAnimation(idle);
-            frames.AddFrame(idle, Cell(0, row));
-
-            var walk = AnimationName(facing, walking: true);
-            frames.AddAnimation(walk);
-            frames.SetAnimationSpeed(walk, WalkFps);
-            for (var column = 0; column < Frames; column++) frames.AddFrame(walk, Cell(column, row));
+            foreach (var facing in Enum.GetValues<Facing>())
+            {
+                var animation = AnimationName(name, facing);
+                frames.AddAnimation(animation);
+                frames.SetAnimationSpeed(animation, name == "walk" ? WalkFps : IdleFps);
+                frames.SetAnimationLoop(animation, name is "idle" or "walk");
+                for (var column = 0; column < count; column++) frames.AddFrame(animation, Cell(column, row));
+                row++;
+            }
         }
         SpriteFrames = frames;
         Animation = "";
-        Pose(Facing, walking: false);
+        if (down) Freeze(AnimationName("down", Facing), 0);
+        else Loop();
     }
 
     AtlasTexture Cell(int column, int row) =>
@@ -155,9 +246,13 @@ public partial class CharacterSprite : AnimatedSprite2D
     /// <summary>One frame of a sheet: standing, facing <paramref name="facing"/>.</summary>
     public static AtlasTexture Still(Texture2D sheet, Facing facing = Facing.Down)
     {
-        var (w, h) = (sheet.GetWidth() / Frames, sheet.GetHeight() / Frames);
+        var (w, h) = (sheet.GetWidth() / Columns, sheet.GetHeight() / (Animations.Length * 4));
         return new AtlasTexture { Atlas = sheet, Region = new Rect2(0, (int)facing * h, w, h) };
     }
 
-    static StringName AnimationName(Facing facing, bool walking) => $"{(walking ? "walk" : "idle")}_{facing.ToString().ToLowerInvariant()}";
+    /// <summary>The size of one frame of a sheet, in texels.</summary>
+    public static Vector2I FrameSize(Texture2D sheet) =>
+        new(sheet.GetWidth() / Columns, sheet.GetHeight() / (Animations.Length * 4));
+
+    static StringName AnimationName(string name, Facing facing) => $"{name}_{facing.ToString().ToLowerInvariant()}";
 }

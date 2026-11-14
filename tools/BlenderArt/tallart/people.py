@@ -1,155 +1,295 @@
 """
-People: one chibi body built from rounded shapes, dressed per look, and posed through a four-frame
-walk in each of the four facings. Sheets are 4 frames across by 4 facings down (Down, Up, Left,
-Right), 32x48 texels a frame at scale 1, feet 4 texels above the bottom.
+People: one chibi body, rigged at the hips, waist, neck, shoulders, elbows and knees, dressed per
+look and posed through every animation in each of the four facings.
+
+Sheet layout (shared with critters, and read by the game's CharacterSprite): 8 frame columns;
+rows go animation by animation, four facings each (Down, Up, Left, Right), in the order of
+``ANIMS``. Frames are 32x48 texels at scale 1, feet 4 texels above the bottom.
 """
 import math
+
+import numpy as np
 
 from . import stage as s
 
 FRAME_W, FRAME_H, FOOT = 32, 48, 4
+COLUMNS = 8
 ELEVATION = math.radians(22)  # characters are seen more from the front than the ground is
+
+# (name, frames). Keep in step with CharacterSprite.Animations in the game.
+ANIMS = [("idle", 4), ("walk", 8), ("attack", 4), ("cast", 2), ("hurt", 1), ("down", 1)]
 
 # skin, hair, shirt, pants, shoes; then optional extras.
 LOOKS = {
     "lead": dict(skin="#e8b88a", hair="#6b3e1f", shirt="#3f6fb5", pants="#5a4632", shoes="#3a2616",
-                 hat=("brim", "#b88a4a"), scarf="#c8483a"),
+                 hat=("brim", "#b88a4a"), scarf="#c8483a", weapon="knife"),
     "elder": dict(skin="#d9a77a", hair="#e8e8e8", shirt="#5f8a4a", pants="#4a4a5a", shoes="#2a2a2a",
-                  beard="#e8e8e8", build=(1.0, 0.94), bald=True),
+                  beard="#e8e8e8", build=(1.0, 0.94), bald=True, stoop=0.14),
     "farmer": dict(skin="#c98b5a", hair="#3a2414", shirt="#c94a3a", pants="#4a6aa0", shoes="#3a2616",
                    hat=("straw", "#e0c070"), overalls="#4a6aa0"),
     "lumberjack": dict(skin="#e0a878", hair="#4a2a14", shirt="#b83a2a", pants="#3a4a6a", shoes="#2a1a0e",
-                       hat=("toque", "#2a3a5a"), beard="#5a3418", plaid="#5a1a14", build=(1.12, 1.0)),
+                       hat=("toque", "#2a3a5a"), beard="#5a3418", plaid="#5a1a14", build=(1.12, 1.0), weapon="axe"),
     "paul": dict(skin="#e0a070", hair="#1e1410", shirt="#c83232", pants="#34508c", shoes="#2a1a0e",
-                 hat=("toque", "#c83232"), beard="#1e1410", plaid="#2a1010", build=(1.18, 1.0)),
+                 hat=("toque", "#c83232"), beard="#1e1410", plaid="#2a1010", build=(1.18, 1.0), weapon="axe"),
     "storekeeper": dict(skin="#f0c49a", hair="#8a4a2a", shirt="#7a4a9a", pants="#4a3a5a", shoes="#2a1a10",
                         long_hair=True, apron="#eee6d4", skirt=True),
     "cook": dict(skin="#e8b88a", hair="#5a3a1a", shirt="#eeeae0", pants="#6a5a4a", shoes="#2a1a10",
                  hat=("chef", "#f6f4ee"), beard="#5a3a1a", apron="#f6f4ee", build=(1.14, 1.0)),
     "john_henry": dict(skin="#5a3824", hair="#1a1410", shirt="#ece8dc", pants="#34508c", shoes="#2a1a10",
-                       eye_whites=True, build=(1.16, 1.04), sleeves="short"),
+                       eye_whites=True, build=(1.16, 1.04), sleeves="short", weapon="hammer"),
     "polly_ann": dict(skin="#6b4428", hair="#1a1410", shirt="#b8405a", pants="#4a2a3a", shoes="#2a1a10",
                       long_hair=True, eye_whites=True, skirt=True, headscarf="#e8c050"),
     "kid": dict(skin="#f0c49a", hair="#d8a040", shirt="#e0a030", pants="#6a4a8a", shoes="#3a2616",
-                long_hair=True, build=(0.9, 0.84)),
+                long_hair=True, build=(0.9, 0.84), bouncy=True),
 }
 
 FACINGS = [0.0, math.pi, -math.pi / 2, math.pi / 2]  # Down, Up, Left, Right
 
 
 def sheet(name, scale=1.0):
-    look = LOOKS[name]
     s.clear_subject()
-    rig = build(look)
-    return walk_sheet(rig, scale)
+    rig = build(LOOKS[name])
+    return anim_sheet(rig, scale, pose)
 
 
-def walk_sheet(rig, scale, frame_w=FRAME_W, frame_h=FRAME_H, foot=FOOT, pose=None):
-    import numpy as np
-    pose = pose or walk_pose
+def anim_sheet(rig, scale, pose_fn, frame_w=FRAME_W, frame_h=FRAME_H, foot=FOOT):
+    """Renders every animation in every facing into one sheet (see the module notes for layout)."""
     w, h = int(frame_w * scale), int(frame_h * scale)
-    out = np.zeros((h * 4, w * 4, 4), dtype=np.uint8)
-    for row, turn in enumerate(FACINGS):
-        rig["root"].rotation_euler = (0, 0, turn)
-        for frame in range(4):
-            pose(rig, frame)
-            img = s.render(w, h, (w / 2, h - foot * scale), scale, elevation=ELEVATION)
-            out[row * h:(row + 1) * h, frame * w:(frame + 1) * w] = s.outline(img)
+    rows = 4 * len(ANIMS)
+    out = np.zeros((h * rows, w * COLUMNS, 4), dtype=np.uint8)
+    row = 0
+    for anim, frames in ANIMS:
+        for turn in FACINGS:
+            for frame in range(frames):
+                reset(rig)
+                rig["root"].rotation_euler = (0, 0, turn)
+                pose_fn(rig, anim, frame, frames)
+                img = s.render(w, h, (w / 2, h - foot * scale), scale, elevation=ELEVATION)
+                out[row * h:(row + 1) * h, frame * w:(frame + 1) * w] = s.outline(img)
+            row += 1
     return out
 
 
-def walk_pose(rig, frame):
-    step = {0: 0, 1: 1, 2: 0, 3: -1}[frame]
-    swing = 0.5 * step
-    rig["hip_l"].rotation_euler = (-swing, 0, 0)
-    rig["hip_r"].rotation_euler = (swing, 0, 0)
-    rig["arm_l"].rotation_euler = (swing * 0.9, 0, 0)
-    rig["arm_r"].rotation_euler = (-swing * 0.9, 0, 0)
-    rig["body"].location = (0, 0, -0.025 if step else 0.0)
+def reset(rig):
+    """Every joint back to rest, extras hidden."""
+    for obj in s.bpy.data.objects:
+        if obj.type == "EMPTY" and "rest" in obj:
+            obj.location = tuple(obj["rest"])
+            obj.rotation_euler = (0, 0, 0)
+    for parts in rig.get("extras", {}).values():
+        for part in parts:
+            part.hide_render = True
+
+
+def joint(name, loc, parent=None):
+    j = s.pivot(name, loc, parent)
+    j["rest"] = list(loc)
+    return j
+
+
+def rot(j, x=0.0, y=0.0, z=0.0):
+    j.rotation_euler = (x, y, z)
+
+
+def shift(j, dz=0.0, dy=0.0, dx=0.0):
+    rest = j["rest"]
+    j.location = (rest[0] + dx, rest[1] + dy, rest[2] + dz)
+
+
+def show(rig, extra):
+    for part in rig.get("extras", {}).get(extra, []):
+        part.hide_render = False
+
+
+def extra(parent, make):
+    """Builds something hidden by default under ``parent``; returns every object it made."""
+    before = set(s.bpy.data.objects)
+    make()
+    return [o for o in s.bpy.data.objects if o not in before and o.type == "MESH"]
+
+
+def pose(rig, anim, frame, frames):
+    """Puts a person into one frame of an animation."""
+    look = rig["look"]
+    stoop = look.get("stoop", 0.0)
+    rot(rig["waist"], x=stoop)
+    rot(rig["neck"], x=-stoop * 0.6)
+    if anim == "idle":
+        # Breathing: the chest rises and settles, the head nods and tips, the arms sway a little.
+        p = 2 * math.pi * frame / frames
+        b = math.sin(p)
+        shift(rig["body"], dz=0.01 * b + (0.035 * max(0.0, b) if look.get("bouncy") else 0))
+        rot(rig["waist"], x=stoop - 0.04 * b, z=0.04 * math.cos(p))
+        rot(rig["neck"], x=-stoop * 0.6 + 0.06 * b, y=0.08 * math.cos(p))
+        for side, sign in (("l", 1), ("r", -1)):
+            rot(rig[f"arm_{side}"], x=0.07 * b, y=sign * (0.07 + 0.04 * b))
+            rot(rig[f"elbow_{side}"], x=-0.2)
+    elif anim == "walk":
+        t = 2 * math.pi * frame / frames
+        swing = math.sin(t)
+        bounce = 0.035 * abs(math.cos(t)) if look.get("bouncy") else 0
+        shift(rig["body"], dz=0.025 * math.cos(2 * t) + bounce)
+        rot(rig["hip_l"], x=-0.6 * swing)
+        rot(rig["hip_r"], x=0.6 * swing)
+        # The knee bends as the leg swings through, and a little as it pushes off.
+        rot(rig["knee_l"], x=0.15 + 0.9 * max(0.0, math.cos(t)) ** 2)
+        rot(rig["knee_r"], x=0.15 + 0.9 * max(0.0, -math.cos(t)) ** 2)
+        rot(rig["arm_l"], x=0.8 * swing, y=0.08)
+        rot(rig["arm_r"], x=-0.8 * swing, y=-0.08)
+        rot(rig["elbow_l"], x=-0.3 - 0.35 * max(0.0, -swing))
+        rot(rig["elbow_r"], x=-0.3 - 0.35 * max(0.0, swing))
+        rot(rig["waist"], x=stoop + 0.07, z=0.16 * swing)
+        rot(rig["neck"], x=-stoop * 0.6 - 0.04 + 0.04 * math.cos(2 * t), z=-0.12 * swing)
+    elif anim == "attack":
+        show(rig, "weapon")
+        # Wind up, strike, follow through, settle: the right arm swings across the body.
+        keys = [
+            dict(waist=(0.0, 0.55), arm_r=(-2.6, 0, -0.2), elbow_r=-0.7, arm_l=(-0.5, 0.3, 0), legs=(-0.35, 0.3), dz=-0.01, neck=(0, 0, -0.3)),
+            dict(waist=(0.3, -0.45), arm_r=(-1.3, 0, 0.3), elbow_r=-0.1, arm_l=(0.5, 0.2, 0), legs=(-0.5, 0.4), dz=-0.04, neck=(-0.1, 0, 0.25)),
+            dict(waist=(0.35, -0.7), arm_r=(-0.4, 0, 0.5), elbow_r=-0.15, arm_l=(0.6, 0.3, 0), legs=(-0.5, 0.4), dz=-0.05, neck=(-0.1, 0, 0.3)),
+            dict(waist=(0.12, -0.2), arm_r=(-0.2, 0, 0.1), elbow_r=-0.3, arm_l=(0.2, 0.1, 0), legs=(-0.2, 0.15), dz=-0.02, neck=(0, 0, 0.1)),
+        ]
+        k = keys[frame]
+        rot(rig["waist"], x=stoop + k["waist"][0], z=k["waist"][1])
+        rot(rig["arm_r"], *k["arm_r"])
+        rot(rig["elbow_r"], x=k["elbow_r"])
+        rot(rig["arm_l"], *k["arm_l"])
+        rot(rig["elbow_l"], x=-0.5)
+        rot(rig["hip_l"], x=k["legs"][0])
+        rot(rig["hip_r"], x=k["legs"][1])
+        rot(rig["knee_r"], x=0.4)
+        rot(rig["neck"], *k["neck"])
+        shift(rig["body"], dz=k["dz"])
+    elif anim == "cast":
+        # Arms raised to call something up; a light gathers above the hands on the second frame.
+        up = 2.0 + 0.5 * frame
+        rot(rig["arm_l"], x=-up, y=0.35 + 0.25 * frame)
+        rot(rig["arm_r"], x=-up, y=-0.35 - 0.25 * frame)
+        rot(rig["elbow_l"], x=-0.4)
+        rot(rig["elbow_r"], x=-0.4)
+        rot(rig["waist"], x=stoop - 0.12 - 0.06 * frame)
+        rot(rig["neck"], x=-0.25)
+        shift(rig["body"], dz=0.02 * frame)
+        rot(rig["hip_l"], x=-0.15)
+        rot(rig["hip_r"], x=0.15)
+        if frame == 1:
+            show(rig, "spark")
+    elif anim == "hurt":
+        # Knocked back: leaning away, arms flung out, head thrown back.
+        rot(rig["waist"], x=-0.22, z=0.12)
+        rot(rig["neck"], x=-0.3)
+        rot(rig["arm_l"], x=-0.9, y=0.9)
+        rot(rig["arm_r"], x=-0.7, y=-1.0)
+        rot(rig["elbow_l"], x=-0.6)
+        rot(rig["elbow_r"], x=-0.6)
+        rot(rig["hip_l"], x=-0.45)
+        rot(rig["hip_r"], x=0.2)
+        rot(rig["knee_r"], x=0.5)
+        shift(rig["body"], dz=-0.03)
+    elif anim == "down":
+        # Flat on their back, head away from the camera, whichever way they faced.
+        rig["root"].rotation_euler = (0, 0, 0)
+        rot(rig["body"], x=-math.pi / 2)
+        shift(rig["body"], dz=-0.3, dy=-0.2)
+        rot(rig["arm_l"], y=0.7)
+        rot(rig["arm_r"], x=-0.3, y=-0.5)
+        rot(rig["hip_l"], y=-0.12)
+        rot(rig["hip_r"], y=0.1)
+        rot(rig["knee_l"], x=0.5)
+        rot(rig["neck"], z=0.4)
 
 
 def build(look):
     width, height = look.get("build", (1.0, 1.0))
     skin = s.material(look["skin"])
     hair = s.material(look["hair"])
-    shirt_pattern = ("plaid", look["plaid"]) if "plaid" in look else None
-    shirt = s.material(look["shirt"], pattern=shirt_pattern)
+    shirt = s.material(look["shirt"], pattern=("plaid", look["plaid"]) if "plaid" in look else None)
     pants = s.material(look["pants"])
     shoes = s.material(look["shoes"])
     dark = s.material("#1a1210")
 
-    root = s.pivot("root", (0, 0, 0))
-    body = s.pivot("body", (0, 0, 0), root)
-
-    # Legs, from the hips; each swings about its hip.
+    root = joint("root", (0, 0, 0))
     hip_z = 0.40
-    legs = {}
-    for side, x in (("l", -0.1), ("r", 0.1)):
-        hip = s.pivot(f"hip_{side}", (x, 0, hip_z), body)
-        if look.get("skirt"):
-            s.limb((x, 0, hip_z - 0.12), (x, 0, 0.1), 0.07, pants, hip)
-        else:
-            s.limb((x, 0, hip_z), (x, 0, 0.1), 0.085, pants, hip)
-        s.ball((x, -0.035, 0.065), (0.09, 0.13, 0.07), shoes, hip)
-        legs[side] = hip
+    body = joint("body", (0, 0, hip_z), root)  # the hips: legs hang from here, the waist sits on it
 
-    # Hips and body.
-    if look.get("skirt"):
-        s.cylinder((0, 0, 0.36), 0.25, 0.28, pants, body, radius_top=0.17)
+    # Legs: thigh from the hip, shin from the knee.
+    knee_z = 0.24
+    legs = {}
+    skirt = look.get("skirt")
+    for side, x in (("l", -0.1), ("r", 0.1)):
+        hip = joint(f"hip_{side}", (x, 0, hip_z), body)
+        knee = joint(f"knee_{side}", (x, 0, knee_z), hip)
+        r = 0.07 if skirt else 0.085
+        if not skirt:
+            s.limb((x, 0, hip_z), (x, 0, knee_z), r, pants, hip)
+        s.limb((x, 0, knee_z), (x, 0, 0.1), r * 0.92, pants, knee)
+        s.ball((x, -0.035, 0.065), (0.09, 0.13, 0.07), shoes, knee)
+        legs[side] = (hip, knee)
+
+    if skirt:
+        s.cylinder((0, 0, 0.33), 0.25, 0.3, pants, body, radius_top=0.17)
     else:
         s.ball((0, 0, 0.43), (0.21, 0.15, 0.11), pants, body)
-    s.ball((0, 0, 0.64), (0.215, 0.155, 0.23), shirt, body)
     s.cylinder((0, 0, 0.44), 0.205, 0.05, s.material("#2a1c14"), body)  # belt
+
+    waist = joint("waist", (0, 0, 0.45), body)
+    s.ball((0, 0, 0.64), (0.215, 0.155, 0.23), shirt, waist)
     if "overalls" in look:
-        s.ball((0, -0.012, 0.58), (0.2, 0.15, 0.17), s.material(look["overalls"]), body)
+        s.ball((0, -0.012, 0.58), (0.2, 0.15, 0.17), s.material(look["overalls"]), waist)
     if "apron" in look:
-        s.ball((0, -0.03, 0.5), (0.19, 0.13, 0.25), s.material(look["apron"]), body)
-    if "suspenders" in look:
-        band = s.material(look["suspenders"])
-        for x in (-0.09, 0.09):
-            s.box((x, -0.148, 0.66), (0.03, 0.02, 0.36), band, body)
-            s.box((x, 0.148, 0.66), (0.03, 0.02, 0.36), band, body)
+        s.ball((0, -0.03, 0.52), (0.19, 0.13, 0.25), s.material(look["apron"]), waist)
     if "scarf" in look:
-        s.cylinder((0, 0, 0.84), 0.15, 0.07, s.material(look["scarf"]), body)
+        s.cylinder((0, 0, 0.84), 0.15, 0.07, s.material(look["scarf"]), waist)
 
-    # Arms, from the shoulders.
+    # Arms: upper arm from the shoulder, forearm and hand from the elbow.
     arms = {}
-    sleeve = shirt if look.get("sleeves") != "short" else skin
+    short = look.get("sleeves") == "short"
+    sleeve = skin if short else shirt
     for side, x in (("l", -0.25), ("r", 0.25)):
-        shoulder = s.pivot(f"arm_{side}", (x, 0, 0.8), body)
-        if look.get("sleeves") == "short":
+        shoulder = joint(f"arm_{side}", (x, 0, 0.8), waist)
+        elbow_at = (x * 1.04, 0, 0.64)
+        elbow = joint(f"elbow_{side}", elbow_at, shoulder)
+        if short:
             s.ball((x, 0, 0.77), 0.08, shirt, shoulder)
-        s.limb((x, 0, 0.8), (x * 1.08, 0, 0.5), 0.065, sleeve, shoulder, end_radius=0.06)
-        s.ball((x * 1.08, 0, 0.47), 0.07, skin, shoulder)
-        arms[side] = shoulder
+        s.limb((x, 0, 0.8), elbow_at, 0.065, sleeve, shoulder, end_radius=0.062)
+        s.limb(elbow_at, (x * 1.08, 0, 0.5), 0.062, sleeve, elbow, end_radius=0.058)
+        s.ball((x * 1.08, 0, 0.47), 0.07, skin, elbow)
+        arms[side] = (shoulder, elbow)
 
-    # Head.
+    extras = {
+        "weapon": extra(arms["r"][1], lambda: _weapon(look.get("weapon"), arms["r"][1])),
+        "spark": extra(waist, lambda: (s.ball((0, -0.3, 1.3), 0.08, s.material("#fff4c0", glow=True), waist),
+                                       s.ball((0, -0.28, 1.3), 0.14, s.material("#f8c040", glow=True), waist))),
+    }
+
+    # Head, on the neck.
+    neck = joint("neck", (0, 0, 0.88), waist)
     head_z = 1.12
-    s.ball((0, 0, head_z), (0.3, 0.28, 0.28), skin, body, segments=24)
+    s.ball((0, 0, head_z), (0.3, 0.28, 0.28), skin, neck, segments=24)
     for x in (-0.3, 0.3):
-        s.ball((x, 0.0, head_z - 0.01), (0.05, 0.04, 0.07), skin, body)  # ears
-    eye_mat = dark
+        s.ball((x, 0.0, head_z - 0.01), (0.05, 0.04, 0.07), skin, neck)  # ears
     for x in (-0.105, 0.105):
         if look.get("eye_whites"):
-            s.ball((x, -0.255, head_z - 0.02), (0.06, 0.03, 0.07), s.material("#f4f0e6", glow=True), body)
-            s.ball((x, -0.278, head_z - 0.025), (0.035, 0.02, 0.05), eye_mat, body)
+            s.ball((x, -0.255, head_z - 0.02), (0.06, 0.03, 0.07), s.material("#f4f0e6", glow=True), neck)
+            s.ball((x, -0.278, head_z - 0.025), (0.035, 0.02, 0.05), dark, neck)
         else:
-            s.ball((x, -0.262, head_z - 0.02), (0.042, 0.03, 0.062), eye_mat, body)
+            s.ball((x, -0.262, head_z - 0.02), (0.042, 0.03, 0.062), dark, neck)
 
     if not look.get("bald"):
-        s.ball((0, 0.045, head_z + 0.06), (0.315, 0.29, 0.27), hair, body, segments=24)
-        s.ball((0, -0.17, head_z + 0.17), (0.25, 0.1, 0.09), hair, body)  # fringe
+        s.ball((0, 0.045, head_z + 0.06), (0.315, 0.29, 0.27), hair, neck, segments=24)
+        s.ball((0, -0.17, head_z + 0.17), (0.25, 0.1, 0.09), hair, neck)  # fringe
     else:
-        s.ball((0, 0.09, head_z - 0.02), (0.29, 0.22, 0.2), hair, body)  # hair around the back
+        s.ball((0, 0.09, head_z - 0.02), (0.29, 0.22, 0.2), hair, neck)
     if look.get("long_hair"):
-        s.ball((0, 0.12, head_z - 0.18), (0.3, 0.17, 0.3), hair, body)
+        s.ball((0, 0.12, head_z - 0.18), (0.3, 0.17, 0.3), hair, neck)
     if "beard" in look:
         beard = s.material(look["beard"])
-        s.ball((0, -0.17, head_z - 0.15), (0.24, 0.14, 0.15), beard, body)
-        s.ball((0, -0.24, head_z - 0.08), (0.11, 0.04, 0.03), beard, body)  # moustache
+        s.ball((0, -0.17, head_z - 0.15), (0.24, 0.14, 0.15), beard, neck)
+        s.ball((0, -0.24, head_z - 0.08), (0.11, 0.04, 0.03), beard, neck)
     if "headscarf" in look:
-        s.ball((0, 0.1, head_z + 0.13), (0.3, 0.26, 0.2), s.material(look["headscarf"]), body, segments=24)
-        s.ball((0, 0.27, head_z + 0.02), (0.08, 0.06, 0.08), s.material(look["headscarf"]), body)  # knot
+        scarf = s.material(look["headscarf"])
+        s.ball((0, 0.1, head_z + 0.13), (0.3, 0.26, 0.2), scarf, neck, segments=24)
+        s.ball((0, 0.27, head_z + 0.02), (0.08, 0.06, 0.08), scarf, neck)
 
     hat = look.get("hat")
     if hat:
@@ -158,16 +298,35 @@ def build(look):
         top = head_z + 0.2
         if style in ("brim", "straw"):
             wide = 0.4 if style == "straw" else 0.34
-            s.cylinder((0, 0, top), wide, 0.035, mat, body, segments=24)
-            s.cylinder((0, 0, top + 0.09), 0.21, 0.18, mat, body, radius_top=0.18, segments=20)
-            s.cylinder((0, 0, top + 0.035), 0.225, 0.04, s.material("#4a2e18"), body, segments=20)  # band
+            s.cylinder((0, 0, top), wide, 0.035, mat, neck, segments=24)
+            s.cylinder((0, 0, top + 0.09), 0.21, 0.18, mat, neck, radius_top=0.18, segments=20)
+            s.cylinder((0, 0, top + 0.035), 0.225, 0.04, s.material("#4a2e18"), neck, segments=20)
         elif style == "toque":
-            s.ball((0, 0.02, top - 0.02), (0.3, 0.29, 0.2), mat, body, segments=20)
-            s.cylinder((0, 0.02, top - 0.07), 0.3, 0.07, s.material("#e8e4dc") if colour != "#2a3a5a" else s.material("#4a5a7a"), body)
-            s.ball((0, 0.02, top + 0.2), 0.07, s.material("#e8e4dc"), body)
+            s.ball((0, 0.02, top - 0.02), (0.3, 0.29, 0.2), mat, neck, segments=20)
+            band = s.material("#4a5a7a") if colour == "#2a3a5a" else s.material("#e8e4dc")
+            s.cylinder((0, 0.02, top - 0.07), 0.3, 0.07, band, neck)
+            s.ball((0, 0.02, top + 0.2), 0.07, s.material("#e8e4dc"), neck)
         elif style == "chef":
-            s.cylinder((0, 0, top + 0.08), 0.24, 0.24, mat, body, radius_top=0.27)
-            s.ball((0, 0, top + 0.22), (0.3, 0.3, 0.13), mat, body)
+            s.cylinder((0, 0, top + 0.08), 0.24, 0.24, mat, neck, radius_top=0.27)
+            s.ball((0, 0, top + 0.22), (0.3, 0.3, 0.13), mat, neck)
 
     root.scale = (width, width, height)
-    return dict(root=root, body=body, hip_l=legs["l"], hip_r=legs["r"], arm_l=arms["l"], arm_r=arms["r"])
+    return dict(root=root, body=body, waist=waist, neck=neck, look=look, extras=extras,
+                hip_l=legs["l"][0], knee_l=legs["l"][1], hip_r=legs["r"][0], knee_r=legs["r"][1],
+                arm_l=arms["l"][0], elbow_l=arms["l"][1], arm_r=arms["r"][0], elbow_r=arms["r"][1])
+
+
+def _weapon(kind, hand):
+    """What a fighter holds in their right fist, pointing forward from it."""
+    x, z = 0.27, 0.47
+    wood = s.material("#7a4e2a")
+    steel = s.material("#c8ccd4")
+    if kind == "knife":
+        s.box((x, -0.06, z), (0.04, 0.08, 0.05), wood, hand)
+        s.box((x, -0.2, z), (0.025, 0.22, 0.06), steel, hand)
+    elif kind == "axe":
+        s.limb((x, 0.05, z), (x, -0.45, z), 0.025, wood, hand)
+        s.box((x, -0.42, z + 0.08), (0.04, 0.12, 0.2), steel, hand)
+    elif kind == "hammer":
+        s.limb((x, 0.05, z), (x, -0.5, z), 0.025, wood, hand)
+        s.box((x, -0.5, z), (0.12, 0.12, 0.26), s.material("#4a4a52"), hand)

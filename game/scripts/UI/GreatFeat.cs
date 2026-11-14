@@ -170,14 +170,16 @@ public partial class GreatFeat : CanvasLayer
     static TextureRect Figure(string look, int scale, Vector2 at)
     {
         var sheet = GD.Load<Texture2D>(CharacterSprite.SheetPath(look));
+        var frame = (Vector2)CharacterSprite.FrameSize(sheet);
+        var size = frame * (CharacterSprite.WorldHeight * scale / frame.Y);
         return new TextureRect
         {
             Texture = CharacterSprite.Still(sheet, Facing.Right),
             StretchMode = TextureRect.StretchModeEnum.Scale,
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
-            Size = new Vector2(16, 24) * scale,
-            PivotOffset = new Vector2(8, 24) * scale,
-            Position = at,
+            Size = size,
+            PivotOffset = new Vector2(size.X / 2, size.Y),
+            Position = at - new Vector2((size.X - 16 * scale) / 2, 0),
         };
     }
 

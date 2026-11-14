@@ -61,6 +61,7 @@ public abstract partial class Combatant : CharacterBody2D
         LoseHp(damage);
         DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -20), damage.ToString(), DamageColor);
         Sprite.Flash();
+        Sprite.Perform(Act.Hurt, 0.28);
         var away = GlobalPosition - hit.From;
         Knockback = (away == Vector2.Zero ? Vector2.Down : away.Normalized()) * hit.Knockback;
         OnHit(hit, damage);

@@ -41,6 +41,8 @@ public partial class PartyMember
         var toward = (partner?.GlobalPosition ?? aim) - GlobalPosition;
         if (toward.LengthSquared() > 1) Sprite.Pose(FacingRules.Toward(toward.X, toward.Y), walking: false);
         Sprite.Flash(0.05);
+        // Damage techs swing; the rest (heals, rallies) are called up with both hands.
+        Sprite.Perform(tech.Effect == TechEffect.Damage && tech.Area != TechArea.Around ? Act.Attack : Act.Cast, tech.Duration);
     }
 
     /// <summary>Spends the energy and starts a tech of their own, if it's ready.</summary>

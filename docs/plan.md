@@ -284,6 +284,8 @@ Done between the two halves of Phase 8, before building more regions.
 - [x] Buildings drawn whole: the art tool finds each roof-over-wall shape in the maps (`Buildings` in Core + tests) and renders a log cabin to fill it, with a shake roof, stone footing, chimney, door and step, and shuttered windows; the game stands it on grass as one y-sorted sprite with a solid footprint
 - [x] Tunnel mouths (`%`): dark inside, framed in timber where they meet rock, the floor fading out of the dark; Big Bend Rail Camp uses one
 - [x] The wampus cat made readable: bigger, a pale muzzle and chest, bigger glowing eyes
+- [x] Animation: people are rigged at the hips, waist, neck, shoulders, elbows and knees; critters get heads, legs and tails. Sheets hold a breathing idle (NPCs no longer stand frozen), an 8-frame walk with knee bend, arm swing, waist twist and head bob, a 4-frame attack with the fighter's weapon showing (Wren's knife, Pete's and Paul's axes, John Henry's hammer), a cast with a light gathering overhead, a flinch, and lying down, in all four facings. Four-legged critters trot (the jackalope hops), look about, crouch and lunge, rear up, and lie on their side; the steam drill's wheels and bit spin
+- [x] `CharacterSprite` plays them: idle and walk loop, `Perform` runs an attack, cast or flinch once, `Hold` freezes a wind-up; party swings, techs, enemy wind-ups and lunges, hits and knockouts all use them
 - [x] Soft shadows under everyone's feet; objects have baked ground shadows
 - [x] Light: maps can set an ambient colour, campfires glow and flicker, and the party carries a lantern on dark maps (Big Bend Tunnel, the hodag's den)
 
@@ -306,6 +308,7 @@ Done between the two halves of Phase 8, before building more regions.
 | 2026-11-13 | Art is rendered from 3D in Blender (headless), then reduced to pixel art; ground is painted in numpy | Characters and things get real volume, shading and a walk cycle from one model each; one script rebuilds everything |
 | 2026-11-13 | Camera zoomed 2× with art at 32 texels a tile; game logic stays in 16-unit tiles | Closer framing like the 16-bit games the brief points to, twice the detail, and no change to maps, physics or tuning |
 | 2026-11-13 | Tiles pick variants from their neighbours (paths get verges, water banks, cliffs faces and tops) | Maps stay plain text grids; the art works out its own edges |
+| 2026-11-13 | Sheets are 8 columns, a row per animation and facing; frames are sized by height (24 world units) | One layout for people and critters; wider critter frames fit long bodies and lunges |
 | 2026-11-13 | Buildings stay roof/wall tiles in the map text, and the art tool renders a whole building for each shape it finds | Maps stay easy to write; buildings get real depth; a new shape falls back to tiles until the art is re-rendered |
 | 2026-11-10 | Maps are text grids in JSON, built into TileMapLayers at runtime | Readable and diffable, checked in Core tests; tile collision comes from one table (`TileKinds.Blocker`). Can switch to painting in the editor later if maps outgrow it |
 | 2026-11-10 | Default input bindings defined in code (`Controls`) | Hand-writing InputEvent objects in `project.godot` is error-prone; any action set in the editor's Input Map wins |
@@ -402,3 +405,7 @@ Done between the two halves of Phase 8, before building more regions.
   timber-framed tunnel mouth at the rail camp, and a readable wampus cat. Checked in the running
   game: the town, rail camp and Northwoods cabins, the tunnel mouth, the cat, and John Henry's
   *Steel-Drivin'* feat. 160 Core tests.
+- **2026-11-13**: Animation pass. Rigged people and critters, with idle, walk, attack, cast, hurt and
+  down animations rendered for every look, played by the game for swings, techs, enemy wind-ups and
+  lunges, hits and knockouts. Checked in the running game: walking, Wren's and Pete's swings, Pete
+  knocked out, and the hodag's lunge. 160 Core tests.

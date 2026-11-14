@@ -98,7 +98,9 @@ The first command opens the editor, and `.\tales --` runs the game.
 
 All the art is made by `tools/BlenderArt`, which runs in Blender (4.2 or later) without opening a
 window. Characters, critters, trees, rocks and props are modelled from simple shapes in code, toon-shaded
-and rendered at the game's camera angle, then turned into pixel art (each texel takes the commonest
+and rendered at the game's camera angle. People and critters are rigged (hips, waist, neck,
+shoulders, elbows, knees; heads, legs and tails) and posed through a breathing idle, an 8-frame walk,
+an attack, a cast, a flinch and lying down, in all four facings. Every render is turned into pixel art (each texel takes the commonest
 colour in its block, with a dark outline). Ground tiles are painted with numpy so they tile seamlessly.
 It writes the character sheets, `tilesets/ground.png` and `objects.png` with JSON manifests the game
 reads, `sprites/props/props.png`, and a cabin for every building shape in the maps

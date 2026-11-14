@@ -296,6 +296,8 @@ public partial class PartyMember : Combatant
             var aim = MoveInput;
             if (aim != Vector2.Zero) Sprite.Pose(FacingRules.FromMovement(aim.X, aim.Y, Facing), walking: false);
         }
+        if (events.HasFlag(ComboEvent.SwingStarted) && combo.Current is { } swingStep)
+            Sprite.Perform(Act.Attack, swingStep.Duration);
         if (events.HasFlag(ComboEvent.HitStarted) && combo.Current is { } step)
         {
             var heavy = combo.Step == combo.Steps.Count;
@@ -322,6 +324,7 @@ public partial class PartyMember : Combatant
         if (!CanAct || dodgeCooldown > 0) return false;
         if (combo.IsAttacking && combo.Phase != SwingPhase.Recover) return false;
         OnCombo(combo.Cancel());
+        Sprite.Release();
         dodgeDirection = direction != Vector2.Zero ? direction.Normalized() : FacingVector;
         Sprite.Pose(FacingRules.FromMovement(dodgeDirection.X, dodgeDirection.Y, Facing), walking: true);
         dodging = DodgeTime;
