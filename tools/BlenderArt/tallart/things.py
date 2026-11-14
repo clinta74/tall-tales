@@ -164,6 +164,239 @@ def campfire(seed=10):
     return _finish(s.render(32, 32, anchor), anchor, shadow=(12, 4)), anchor
 
 
+# ---- Indoors ------------------------------------------------------------------------------
+
+WOOD = "#9a6a3a"
+
+
+def _wood():
+    return s.material(WOOD, pattern=("stripes", "#7a5028", 20, 0.6))
+
+
+def bed(seed=20):
+    """A bed against the back wall, under a patchwork quilt. 32x64 on (16, 56): it reaches up a cell."""
+    s.clear_subject()
+    wood = _wood()
+    s.box((0, 0.55, 0.16), (0.8, 1.4, 0.18), wood, bevel=0.02)
+    s.box((0, 1.22, 0.42), (0.82, 0.08, 0.6), wood, bevel=0.02)  # headboard
+    s.box((0, -0.12, 0.28), (0.82, 0.06, 0.3), wood, bevel=0.02)  # footboard
+    s.box((0, 0.55, 0.3), (0.74, 1.3, 0.12), s.material("#eee6d4"), bevel=0.03)
+    s.box((0, 0.42, 0.37), (0.76, 1.0, 0.06), s.material("#b84a3a", pattern=("plaid", "#3a5a8a")), bevel=0.03)
+    s.ball((0, 1.05, 0.4), (0.26, 0.1, 0.07), s.material("#f4f0e6"))
+    anchor = (16, 56)
+    return _finish(s.render(32, 64, anchor), anchor), anchor
+
+
+def bookshelf(seed=21):
+    """A bookshelf against the wall, stuffed with books. 32x48 on (16, 40)."""
+    s.clear_subject()
+    wood = _wood()
+    s.box((0, 0.1, 0.55), (0.86, 0.3, 1.1), wood, bevel=0.015)
+    s.box((0, -0.02, 0.55), (0.76, 0.06, 1.0), s.material("#3a2414"))
+    rng = np.random.default_rng(seed)
+    colours = ["#8a2a2a", "#2a4a7a", "#3a6a3a", "#c8a040", "#6a3a6a", "#a86a3a"]
+    for z in (0.18, 0.5, 0.82):
+        s.box((0, -0.05, z - 0.13), (0.78, 0.2, 0.03), wood)
+        x = -0.34
+        while x < 0.3:
+            w = rng.uniform(0.04, 0.09)
+            h = rng.uniform(0.16, 0.24)
+            s.box((x + w / 2, -0.08, z - 0.11 + h / 2), (w * 0.9, 0.14, h), s.material(colours[int(rng.integers(0, len(colours)))]))
+            x += w
+    anchor = (16, 40)
+    return _finish(s.render(32, 48, anchor), anchor), anchor
+
+
+def stove(seed=22):
+    """A pot-bellied iron stove with its pipe going up. 32x64 on (16, 56)."""
+    s.clear_subject()
+    iron = s.material("#3a3a42")
+    s.cylinder((0, 0, 0.32), 0.26, 0.5, iron, radius_top=0.2, segments=16)
+    s.cylinder((0, 0, 0.6), 0.22, 0.08, iron, segments=16)
+    s.cylinder((0, 0.05, 1.2), 0.07, 1.2, iron)
+    s.box((0, -0.22, 0.28), (0.18, 0.04, 0.12), s.material("#ff8a30", glow=True))
+    s.box((0, -0.2, 0.08), (0.5, 0.4, 0.06), s.material("#6a6260"))
+    s.ball((0.1, 0.0, 0.7), (0.12, 0.12, 0.08), s.material("#4a3a30"))  # a kettle
+    anchor = (16, 56)
+    return _finish(s.render(32, 64, anchor), anchor, shadow=(11, 4)), anchor
+
+
+def chair(seed=23):
+    """A ladder-back chair. 32x40 on (16, 34)."""
+    s.clear_subject()
+    wood = _wood()
+    s.box((0, 0, 0.3), (0.4, 0.4, 0.05), wood)
+    for x in (-0.17, 0.17):
+        for y in (-0.17, 0.17):
+            s.box((x, y, 0.15), (0.04, 0.04, 0.3), wood)
+        s.box((x, 0.17, 0.55), (0.04, 0.04, 0.5), wood)
+    for z in (0.5, 0.65, 0.78):
+        s.box((0, 0.17, z), (0.38, 0.03, 0.05), wood)
+    anchor = (16, 34)
+    return _finish(s.render(32, 40, anchor), anchor, shadow=(10, 3)), anchor
+
+
+# ---- Things (props the party can look at) -----------------------------------------------------
+
+def notebook_table(seed=30):
+    """Gran's table: a cloth, a cup, a candle, and her notebook lying open. 48x40 on (24, 32)."""
+    s.clear_subject()
+    wood = _wood()
+    s.box((0, 0, 0.42), (1.0, 0.6, 0.06), wood, bevel=0.015)
+    for x in (-0.44, 0.44):
+        for y in (-0.24, 0.24):
+            s.box((x, y, 0.2), (0.06, 0.06, 0.4), wood)
+    s.box((0, 0, 0.455), (0.7, 0.62, 0.01), s.material("#c8483a", pattern=("plaid", "#eee6d4")))
+    s.box((-0.08, -0.02, 0.47), (0.36, 0.26, 0.02), s.material("#6a3a2a"))  # the cover
+    s.box((-0.17, -0.02, 0.485), (0.16, 0.24, 0.01), s.material("#f0e8d4"))
+    s.box((0.01, -0.02, 0.485), (0.16, 0.24, 0.01), s.material("#f0e8d4"))
+    s.cylinder((0.33, 0.1, 0.5), 0.05, 0.08, s.material("#e8e4dc"))  # cup
+    s.cylinder((-0.36, 0.12, 0.53), 0.025, 0.14, s.material("#f4efe6"))  # candle
+    s.ball((-0.36, 0.12, 0.62), (0.02, 0.02, 0.04), s.material("#ffd060", glow=True))
+    anchor = (24, 32)
+    return _finish(s.render(48, 40, anchor), anchor, shadow=(18, 4)), anchor
+
+
+def poster(seed=31):
+    """A handbill pasted on a post: QUILL'S AUTHENTIC AMERICANA. 32x48 on (16, 40)."""
+    s.clear_subject()
+    wood = _wood()
+    s.box((0, 0, 0.5), (0.1, 0.1, 1.0), wood)
+    s.box((0, -0.07, 0.7), (0.5, 0.02, 0.58), s.material("#ece0c0"))
+    s.box((0, -0.085, 0.92), (0.44, 0.01, 0.1), s.material("#a82a2a"))
+    for z in (0.78, 0.7, 0.62, 0.52):
+        s.box((0, -0.085, z), (0.36 if z != 0.52 else 0.2, 0.01, 0.035), s.material("#2a2018"))
+    s.box((0.1, -0.085, 0.45), (0.1, 0.01, 0.06), s.material("#c8a040"))
+    anchor = (16, 40)
+    return _finish(s.render(32, 48, anchor), anchor, shadow=(7, 3)), anchor
+
+
+def cage(seed=32):
+    """A wrangler's cage with a cross jackalope inside. 32x40 on (16, 32)."""
+    s.clear_subject()
+    wood = _wood()
+    iron = s.material("#4a4a56")
+    s.box((0, 0, 0.05), (0.7, 0.55, 0.1), wood)
+    s.box((0, 0, 0.62), (0.72, 0.57, 0.06), wood)
+    s.ball((0, 0.05, 0.22), (0.12, 0.15, 0.11), s.material("#a07850"))
+    s.ball((0, -0.08, 0.3), (0.08, 0.08, 0.07), s.material("#a07850"))
+    for x in (-0.05, 0.05):
+        s.limb((x, -0.1, 0.36), (x * 3, -0.08, 0.5), 0.015, s.material("#d8c8a0"))
+    for x in (-0.32, -0.16, 0.0, 0.16, 0.32):
+        s.box((x, -0.26, 0.34), (0.025, 0.025, 0.52), iron)
+    for y in (-0.1, 0.1):
+        s.box((-0.34, y, 0.34), (0.025, 0.025, 0.52), iron)
+        s.box((0.34, y, 0.34), (0.025, 0.025, 0.52), iron)
+    s.box((0.12, -0.28, 0.3), (0.06, 0.02, 0.08), s.material("#c8a040"))  # padlock
+    anchor = (16, 32)
+    return _finish(s.render(32, 40, anchor), anchor, shadow=(13, 4)), anchor
+
+
+def crate(seed=33):
+    """A crate stencilled Q.A.A. 32x32 on (16, 26)."""
+    s.clear_subject()
+    wood = s.material("#b88a52", pattern=("stripes", "#9a6e3c", 26, 0.6))
+    s.box((0, 0, 0.25), (0.6, 0.55, 0.5), wood, bevel=0.015)
+    for z in (0.05, 0.45):
+        s.box((0, -0.28, z), (0.62, 0.02, 0.06), s.material("#7a5028"))
+    for x in (-0.13, 0.0, 0.13):
+        s.box((x, -0.285, 0.26), (0.09, 0.01, 0.12), s.material("#2a2018"))
+    anchor = (16, 26)
+    return _finish(s.render(32, 32, anchor), anchor, shadow=(12, 4)), anchor
+
+
+def pages_board(seed=34):
+    """A plank board on two posts with Gran's notebook pages nailed to it. 48x48 on (24, 40)."""
+    s.clear_subject()
+    wood = _wood()
+    for x in (-0.4, 0.4):
+        s.box((x, 0, 0.45), (0.08, 0.08, 0.9), wood)
+    s.box((0, -0.03, 0.62), (0.96, 0.04, 0.5), wood)
+    rng = np.random.default_rng(seed)
+    for i, x in enumerate((-0.3, -0.1, 0.12, 0.32)):
+        z = 0.64 + rng.uniform(-0.08, 0.08)
+        page = s.box((x, -0.06, z), (0.16, 0.01, 0.22), s.material("#f0e8d4"))
+        page.rotation_euler = (0, rng.uniform(-0.2, 0.2), 0)
+        s.box((x, -0.07, z + 0.02), (0.1, 0.005, 0.02), s.material("#a82a2a"))  # red ink
+    anchor = (24, 40)
+    return _finish(s.render(48, 48, anchor), anchor, shadow=(18, 4)), anchor
+
+
+def blue_hair(seed=35):
+    """A tall dead branch with a tuft of coarse blue hair snagged far too high up. 32x64 on (16, 56)."""
+    s.clear_subject()
+    bark = s.material("#6a5a4a")
+    s.limb((0, 0, 0), (0.05, 0.02, 1.4), 0.07, bark, end_radius=0.03)
+    s.limb((0.03, 0.01, 1.0), (0.3, 0.0, 1.3), 0.03, bark, end_radius=0.015)
+    s.blob((0.24, -0.04, 1.22), 0.12, s.material("#4a78c8"), seed=seed, lumps=0.6, scale=(1.2, 0.6, 0.8))
+    anchor = (16, 56)
+    return _finish(s.render(32, 64, anchor), anchor, shadow=(7, 3)), anchor
+
+
+def bent_post(seed=36):
+    """A hitching post bent nearly flat, as if something enormous leaned on it. 48x32 on (24, 26)."""
+    s.clear_subject()
+    wood = _wood()
+    s.box((-0.45, 0, 0.12), (0.1, 0.1, 0.24), wood)
+    s.box((0.45, 0, 0.12), (0.1, 0.1, 0.24), wood)
+    rail = s.box((0, 0, 0.12), (0.9, 0.08, 0.08), wood)
+    rail.rotation_euler = (0, 0.12, 0)
+    s.box((-0.1, -0.05, 0.05), (0.3, 0.12, 0.03), s.material("#6a5a4a"))  # splinters
+    anchor = (24, 26)
+    return _finish(s.render(48, 32, anchor), anchor, shadow=(20, 4)), anchor
+
+
+def giant_stump(seed=37):
+    """A stump as wide as a wagon, cut flat in one stroke. 64x48 on (32, 38)."""
+    s.clear_subject()
+    bark = s.material("#6a4428", pattern=("stripes", "#4e301c", 14, 0.6))
+    s.cylinder((0, 0, 0.2), 0.85, 0.4, bark, radius_top=0.8, segments=24)
+    s.cylinder((0, 0, 0.405), 0.76, 0.01, s.material("#d0a868", pattern=("stripes", "#a87e48", 16, 0.7)), segments=28)
+    for a in np.linspace(0, 6.28, 7)[:-1]:
+        s.limb((0.75 * np.cos(a), 0.75 * np.sin(a), 0.12), (1.0 * np.cos(a), 1.0 * np.sin(a), 0.0), 0.1, bark, end_radius=0.04)
+    anchor = (32, 38)
+    return _finish(s.render(64, 48, anchor), anchor, shadow=(30, 6)), anchor
+
+
+def _prism(points, depth, y, mat):
+    """A solid from a front outline (x, z pairs) pushed back ``depth`` from ``y``."""
+    import bmesh
+    mesh = s.bpy.data.meshes.new("prism")
+    bm = bmesh.new()
+    front = [bm.verts.new((x, y, z)) for x, z in points]
+    back = [bm.verts.new((x, y + depth, z)) for x, z in points]
+    bm.faces.new(front[::-1])
+    bm.faces.new(back)
+    n = len(points)
+    for i in range(n):
+        bm.faces.new((front[i], front[(i + 1) % n], back[(i + 1) % n], back[i]))
+    bm.normal_update()
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = s.bpy.data.objects.new("prism", mesh)
+    s.bpy.context.scene.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    return obj
+
+
+def tent(seed=38):
+    """A canvas wall tent stencilled Q.A.A., door flap open. 64x64 on (32, 54)."""
+    s.clear_subject()
+    canvas = s.material("#d8ccb0", pattern=("stripes", "#c0b498", 10, 0.7))
+    w, h, wall, d = 1.2, 1.0, 0.35, 1.1
+    _prism([(-w / 2, 0), (w / 2, 0), (w / 2, wall), (0, h), (-w / 2, wall)], d, -0.45, canvas)
+    _prism([(-0.16, 0), (0.16, 0), (0.16, 0.5), (0, 0.62), (-0.16, 0.5)], 0.02, -0.47, s.material("#2a2018"))
+    s.box((0, -0.475, 0.75), (0.3, 0.01, 0.07), s.material("#a82a2a"))
+    s.box((0, 0.1, h + 0.04), (0.05, d + 0.1, 0.05), s.material("#7a5028"))
+    for x in (-w / 2 - 0.15, w / 2 + 0.15):
+        s.box((x, -0.4, 0.06), (0.04, 0.04, 0.14), s.material("#7a5028"))  # pegs
+    anchor = (32, 54)
+    return _finish(s.render(64, 64, anchor), anchor, shadow=(28, 6)), anchor
+
+
+PROPS = ["notebook_table", "poster", "cage", "crate", "pages_board", "blue_hair", "bent_post", "giant_stump", "tent"]
+
+
 # ---- Atlases -------------------------------------------------------------------------------
 
 CELL = 32
@@ -181,6 +414,10 @@ def objects_atlas():
         "Stump": dict(variants=[stump(4)]),
         "Rock": dict(variants=[rock(5), rock(15)]),
         "Fence": dict(variants=[fence(m) for m in range(16)], masked=True, connectsTo=["Fence"]),
+        "Bed": dict(variants=[bed()]),
+        "Shelf": dict(variants=[bookshelf()]),
+        "Stove": dict(variants=[stove()]),
+        "Chair": dict(variants=[chair()]),
     }
     columns = 16
     placed, manifest = [], {}
@@ -208,13 +445,30 @@ def objects_atlas():
 
 def props_sheet():
     """
-    The entity props, side by side: sign, chest, open chest, campfire (32x32 each, standing on
-    (16, 26)), then the rockfall (64x40, standing on (20, 34)).
+    The entity props. The first row keeps its fixed layout for the scenes that point straight at
+    it: sign, chest, open chest, campfire (32x32 each, standing on (16, 26)), then the rockfall
+    (64x40, standing on (20, 34)). Every other prop is packed in below; the manifest gives each
+    one's rectangle and anchor by name.
     """
-    parts = [sign()[0], chest(False)[0], chest(True)[0], campfire()[0], boulders()[0]]
-    sheet = np.zeros((40, 4 * 32 + 64, 4), np.uint8)
+    fixed = [("sign", sign()), ("chest", chest(False)), ("chest_open", chest(True)), ("campfire", campfire()),
+             ("boulders", boulders())]
+    extra = [(name, globals()[name]()) for name in PROPS]
+    width = 256
+    placed, manifest = [], {}
     x = 0
-    for img in parts:
-        sheet[:img.shape[0], x:x + img.shape[1]] = img
+    for name, (img, anchor) in fixed:
+        placed.append((img, x, 0))
+        manifest[name] = dict(rect=[x, 0, img.shape[1], img.shape[0]], anchor=list(anchor))
         x += img.shape[1]
-    return sheet
+    x, y, shelf_h = 0, 40, 0
+    for name, (img, anchor) in extra:
+        if x + img.shape[1] > width:
+            x, y, shelf_h = 0, y + shelf_h, 0
+        placed.append((img, x, y))
+        manifest[name] = dict(rect=[x, y, img.shape[1], img.shape[0]], anchor=list(anchor))
+        x += img.shape[1]
+        shelf_h = max(shelf_h, img.shape[0])
+    sheet = np.zeros((y + shelf_h, width, 4), np.uint8)
+    for img, px_, py_ in placed:
+        sheet[py_:py_ + img.shape[0], px_:px_ + img.shape[1]] = img
+    return sheet, manifest

@@ -226,6 +226,19 @@ public partial class PartyController : Node
     }
 
     /// <summary>Swaps in a party, pack and gauge from a save. The party is off every map until it next arrives.</summary>
+    /// <summary>Frees party members that never made it onto a map (quitting during the opening, say).</summary>
+    public override void _ExitTree()
+    {
+        foreach (var body in bodies.Values.Where(b => IsInstanceValid(b) && !b.IsInsideTree())) body.Free();
+    }
+
+    /// <summary>Gives the lead the name the player chose.</summary>
+    public void RenameLead(string name)
+    {
+        Roster[CharacterBook.LeadId].Rename(name);
+        Changed?.Invoke();
+    }
+
     public void Load(PartyRoster roster, Inventory pack, int gauge)
     {
         LeaveMap();

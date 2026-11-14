@@ -22,7 +22,10 @@ public sealed class PartyMemberState
         energy = MaxEnergy;
     }
 
-    public CharacterDef Def { get; }
+    public CharacterDef Def { get; private set; }
+
+    /// <summary>Gives the character a new name (the player naming the lead).</summary>
+    public void Rename(string name) => Def = Def with { Name = name };
     public string Id => Def.Id;
 
     public int Level { get; private set; } = 1;

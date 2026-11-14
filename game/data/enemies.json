@@ -19,8 +19,26 @@
     "xp": 12, "money": 7, "drop": "coffee", "dropChance": 0.15
   },
 
+  // Quill's wranglers: men in dusters with clubs and nets.
+  "wrangler": {
+    "name": "Wrangler", "look": "wrangler",
+    "hp": 55, "attack": 11, "defense": 6, "power": 10,
+    "speed": 45, "chaseSpeed": 78, "sight": 96, "attackRange": 38, "attackSpeed": 200,
+    "windUp": 0.5, "attackTime": 0.3, "recover": 0.85,
+    "xp": 10, "money": 9, "drop": "tonic", "dropChance": 0.15
+  },
+
   // Bosses. "sweepRange" swaps the lunge for a sweep all round when someone is that close;
   // "scale" draws (and sizes) it bigger; "boss" shows its health bar on screen.
+  "critter_wagon": {
+    "name": "Boss Grady's Critter Wagon", "look": "critter_wagon", "boss": true, "scale": 2,
+    "hp": 300, "attack": 13, "defense": 7, "power": 15,
+    "speed": 26, "chaseSpeed": 52, "sight": 150, "attackRange": 90, "attackSpeed": 230,
+    "windUp": 0.8, "attackTime": 0.5, "recover": 1.2,
+    "sweepRange": 34, "sweepPower": 12,
+    "xp": 50, "money": 35, "drop": "tonic", "dropChance": 1
+  },
+
   "hodag": {
     "name": "Hodag", "look": "hodag", "boss": true, "scale": 2,
     "hp": 260, "attack": 14, "defense": 10, "power": 14,

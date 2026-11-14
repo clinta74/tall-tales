@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://scripts/GameRoot.cs" id="1_root"]
 [ext_resource type="Script" path="res://scripts/Party/PartyCamera.cs" id="2_camera"]
@@ -19,6 +19,9 @@
 [ext_resource type="Script" path="res://scripts/UI/ShopScreen.cs" id="17_shop"]
 [ext_resource type="Script" path="res://scripts/UI/SaveScreen.cs" id="18_saves"]
 [ext_resource type="Script" path="res://scripts/UI/WorldMapScreen.cs" id="19_world"]
+[ext_resource type="Script" path="res://scripts/UI/NotebookScreen.cs" id="20_notebook"]
+[ext_resource type="Script" path="res://scripts/UI/ActCard.cs" id="21_act"]
+[ext_resource type="Script" path="res://scripts/UI/NameScreen.cs" id="22_name"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_root")
@@ -58,6 +61,15 @@ script = ExtResource("18_saves")
 
 [node name="WorldMapScreen" type="CanvasLayer" parent="."]
 script = ExtResource("19_world")
+
+[node name="NotebookScreen" type="CanvasLayer" parent="."]
+script = ExtResource("20_notebook")
+
+[node name="ActCard" type="CanvasLayer" parent="."]
+script = ExtResource("21_act")
+
+[node name="NameScreen" type="CanvasLayer" parent="."]
+script = ExtResource("22_name")
 
 [node name="QuestScreen" type="CanvasLayer" parent="."]
 script = ExtResource("14_quests")

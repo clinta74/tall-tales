@@ -113,6 +113,9 @@ public static class WorldCheck
                     problems.Add($"Map '{map.Id}' enemy '{enemy.Kind}' uses dialogue '{said}', which doesn't exist.");
             }
 
+            foreach (var scene in map.Scenes.Where(sc => !dialogue.Contains(sc.Dialogue)))
+                problems.Add($"Map '{map.Id}' has a scene with dialogue '{scene.Dialogue}', which doesn't exist.");
+
             foreach (var entity in map.Entities)
             {
                 foreach (var id in new[] { entity.Dialogue, entity.Repeat, entity.AfterJoin }.Concat(entity.When.Select(w => w.Dialogue)))
@@ -132,6 +135,10 @@ public static class WorldCheck
                 }
             }
         }
+        foreach (var (from, to) in dialogue.Followers.Where(f => !dialogue.Contains(f.To)))
+            problems.Add($"Dialogue '{from}' has a choice that carries on into '{to}', which doesn't exist.");
+        foreach (var act in content.Acts.All.Where(a => !dialogue.Contains(a.Dialogue)))
+            problems.Add($"Act '{act.Id}' opens with dialogue '{act.Dialogue}', which doesn't exist.");
         return problems;
     }
 }

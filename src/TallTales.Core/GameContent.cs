@@ -5,6 +5,7 @@ using TallTales.Core.Legends;
 using TallTales.Core.Maps;
 using TallTales.Core.Party;
 using TallTales.Core.Quests;
+using TallTales.Core.Story;
 using TallTales.Core.Techs;
 using TallTales.Core.World;
 
@@ -23,4 +24,6 @@ public sealed record GameContent
     public ItemBook Items { get; init; } = new();
     public ShopBook Shops { get; init; } = new();
     public WorldAtlas World { get; init; } = new();
+    public Notebook Notebook { get; init; } = new();
+    public ActBook Acts { get; init; } = new();
 }

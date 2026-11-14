@@ -1,0 +1,83 @@
+{
+  "act1_card": [
+    {
+      "speaker": "Tess",
+      "text": "Now, you won't believe this one. Settle down. You there, stop poking the fire."
+    },
+    {
+      "speaker": "Tess",
+      "text": "There was a woman named Ada who told the tallest tales in the whole country, and a grandchild who didn't believe a single word of them."
+    },
+    {
+      "speaker": "Tess",
+      "text": "One spring a letter came for that grandchild. Five words, in Ada's big loopy hand: Come quick. The stories are going quiet."
+    },
+    {
+      "speaker": "Tess",
+      "text": "So they packed a bag and took the stage to the Crossroads. And when they got there, Ada was gone."
+    }
+  ],
+  "act2_card": [
+    {
+      "speaker": "Tess",
+      "text": "That shape on the hill was real, all right. You know who it was. Everybody does."
+    },
+    {
+      "speaker": "Tess",
+      "text": "But {lead} didn't. Not yet. All they knew was that Ada had walked that road four days before, and that the stories were standing up and shaking hands."
+    }
+  ],
+  "arrive_crossroads": [
+    "The stage rattles off south and leaves you in the dust of the Crossroads, the way Gran always said it would.",
+    {
+      "speaker": "{lead}",
+      "text": "\"Every road in the country meets here,\" she used to say. It looks like two roads and a pond."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "Her house is the cabin up the path, west of the square. Come quick, she says. Then she isn't here to meet the stage."
+    }
+  ],
+  "grans_house_first": [
+    "The door isn't locked. Gran never locked anything; she said a locked door just made a story want to get in.",
+    "The kettle is cold. There's a note pinned to it: GONE TO SET SILAS STRAIGHT. FEED THE CAT.",
+    {
+      "speaker": "{lead}",
+      "text": "Gran doesn't have a cat."
+    },
+    "Her notebook is lying open on the table."
+  ],
+  "notebook_read": [
+    "Gran's notebook. Every page is a tall tale in her big loopy hand, and no two of them are told the same way.",
+    {
+      "speaker": "{lead}",
+      "text": "She used to read me these at bedtime. I stopped believing them about the time I stopped needing a nightlight."
+    },
+    "A sheaf of pages at the back has been torn out. Neatly. Somebody took their time.",
+    "(You took Gran's notebook. Open it from the pause menu: Gran's tales, and what you find out about them.)"
+  ],
+  "notebook_again": [
+    "Just Gran's table now, and a ring where her coffee cup always sat."
+  ],
+  "poster": [
+    "A handbill, freshly pasted over the town notices:",
+    "QUILL'S AUTHENTIC AMERICANA! Coming soon: THE AUTHENTIC PAUL BUNYAN, as he TRULY was. One night only. A nickel a seat.",
+    {
+      "speaker": "{lead}",
+      "text": "\"As he truly was.\" As opposed to what?"
+    }
+  ],
+  "poster_again": [
+    "QUILL'S AUTHENTIC AMERICANA. Somebody has drawn a moustache on the Professor."
+  ],
+  "bent_post": [
+    "A hitching post, bent nearly flat, as if something enormous leaned on it to tie its boot.",
+    {
+      "speaker": "{lead}",
+      "text": "A wagon backed into it. Probably."
+    }
+  ],
+  "bent_post_again": [
+    "A hitching post, bent nearly flat. Probably a wagon."
+  ]
+}

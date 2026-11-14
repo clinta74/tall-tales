@@ -286,18 +286,21 @@ Done between the two halves of Phase 8, before building more regions.
 - [x] Soft shadows under everyone's feet; objects have baked ground shadows
 - [x] Light: maps can set an ambient colour, campfires glow and flicker, and the party carries a lantern on dark maps (Big Bend Tunnel, the hodag's den)
 
-### Phase 9: Act I, Gran's Trail (discovery, no legends)
+### Phase 9: Act I, Gran's Trail (discovery, no legends) ✅
 Goal: the opening act as the outline has it. Wren arrives, Gran is gone, and the evidence piles up
 until Wren can't explain it away. Pete joins.
-- [ ] Naming: the player can rename Wren at the start (default "Wren"); Wren is they/them
-- [ ] Act cards: Tess narrating over a campfire between acts, starting with the opening
-- [ ] Gran's house: the first interior map, with the notebook and its torn-out pages
-- [ ] Gran's notebook screen: Gran's tale and Wren's truth for each region, filled in from flags
-- [ ] Crossroads and Whisperpine rewritten as discovery: Hollis and the townsfolk worried about Gran, Pete's claim Wren doubts, Quill's posters, the blue hair, the flat-cut clearing, the hidebehind just behind you
-- [ ] The Wranglers' Camp (dungeon) with Q.A.A. cages and Gran's torn pages
-- [ ] Boss: Boss Grady and the Critter Wagon (throws nets); freeing the critters
-- [ ] The Telling: the plain / tall / taller choice at the campfire, stored as flags, with townsfolk repeating your version
-- [ ] The act's end: the north road cleared, and a giant's shape on the horizon
+- [x] Naming: the player can rename Wren at the start (default "Wren"); Wren is they/them
+- [x] Act cards: Tess narrating over a campfire between acts, starting with the opening
+- [x] Gran's house: the first interior map, with the notebook and its torn-out pages
+- [x] Gran's notebook screen: Gran's tale and Wren's truth for each region, filled in from flags
+- [x] Crossroads and Whisperpine rewritten as discovery: Hollis and the townsfolk worried about Gran, Pete's claim Wren doubts, Quill's posters, the blue hair, the flat-cut clearing, the hidebehind just behind you
+- [x] The Wranglers' Camp (dungeon) with Q.A.A. cages and Gran's torn pages
+- [x] Boss: Boss Grady and the Critter Wagon (throws nets); freeing the critters
+- [x] The Telling: the plain / tall / taller choice at the campfire, stored as flags, with townsfolk repeating your version
+- [x] The act's end: the north road cleared, and a giant's shape on the horizon
+- [x] Core: dialogue choices (`"choices"` with `"sets"` and `"then"`), arrival scenes on maps, a `"thing"` entity kind for props, `"sets"` on an entity's first conversation, furniture tiles (bed, shelf, stove, chair) and the void around rooms, `Notebook` and `ActBook`, and the lead's name in saves (+ tests)
+- [x] Art: wranglers, Boss Grady on his Critter Wagon, old Tess, furniture, nine new props with a manifest (`props.json`), and the campfire picture for act cards
+- [x] DevTools: `--skip-intro`, and a `name:` step
 
 ### Phase 10: Act II, The Woods and the Rails
 Goal: the first legends (built) woven into the story.
@@ -350,6 +353,8 @@ Goal: the first legends (built) woven into the story.
 | 2026-11-13 | Sheets are 8 columns, a row per animation and facing; frames are sized by height (24 world units) | One layout for people and critters; wider critter frames fit long bodies and lunges |
 | 2026-11-13 | The country is all of North America, drawn as an 1800 engraved map; regions are placed by longitude and latitude | Old shapes and names suit tall tales, and Canada and New Spain are open to the story; the projection lives with the picture so markers always line up |
 | 2026-11-13 | Five acts, Act I without legends, one new playable character per act (see `docs/story.md`) | Discovery first, so meeting the legends lands; a steady party build-up ending with Gran |
+| 2026-11-13 | The Telling is a dialogue choice that sets a flag; townsfolk branch on it with `"when"` | No new system: the choice and its echoes are all data |
+| 2026-11-13 | A new game opens on Tess's act card and naming, and arrives by the south road | The frame and the personal touch come first; `--skip-intro` keeps scripted runs quick |
 | 2026-11-13 | Story choices settled: Gran missing and playable in Act V; Quill as the villain; Wren renamable, they/them; eight legends plus the Flying Canoe as travel; the Telling kept | The recommendations in `docs/story.md`; the act phases (9 to 13) follow them |
 | 2026-11-13 | Buildings stay roof/wall tiles in the map text, and the art tool renders a whole building for each shape it finds | Maps stay easy to write; buildings get real depth; a new shape falls back to tiles until the art is re-rendered |
 | 2026-11-10 | Maps are text grids in JSON, built into TileMapLayers at runtime | Readable and diffable, checked in Core tests; tile collision comes from one table (`TileKinds.Blocker`). Can switch to painting in the editor later if maps outgrow it |
@@ -456,3 +461,10 @@ Goal: the first legends (built) woven into the story.
   from Canada and New Spain). Checked the map in the running game. 163 Core tests.
 - **2026-11-13**: Story choices settled (see `docs/story.md`). The plan now runs act by act:
   Phases 9 to 13 are Acts I to V, and Presentation moves to Phase 14.
+- **2026-11-13**: Phase 9 done: Act I, Gran's Trail. A new game opens on Tess's campfire card and
+  asks Wren's name, then the stage drops Wren at the Crossroads. Gran's cabin and her notebook (a
+  new screen of her tales and what Wren finds out), the Crossroads and Whisperpine rewritten as
+  discovery, the Wranglers' Camp with Boss Grady's Critter Wagon, freeing the caged critters, the
+  Telling at the wranglers' fire (plain, tall or taller, retold by Hollis and Tess), and the North
+  Road ending into the Act II card. Checked in the running game from the card to the Act II card.
+  171 Core tests.

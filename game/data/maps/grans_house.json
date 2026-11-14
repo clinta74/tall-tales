@@ -1,0 +1,26 @@
+{
+  "id": "grans_house",
+  "name": "Gran's Cabin",
+  "ambient": "#e0d4c0",
+  "rows": [
+    "XXXXXXXXXXXX",
+    "XWWWWWWWWWWX",
+    "XWWWWWWWWWWX",
+    "Xh__S___hB_X",
+    "X__________X",
+    "X_c______c_X",
+    "X__________X",
+    "X__________X",
+    "XXXXX__XXXXX"
+  ],
+  "spawns": {"door": [5, 7]},
+  "scenes": [
+    {"dialogue": "grans_house_first", "flag": "seen:grans_house"}
+  ],
+  "entities": [
+    {"kind": "thing", "id": "notebook", "at": [5, 5], "look": "notebook_table", "dialogue": "notebook_read", "repeat": "notebook_again", "sets": "has_notebook"}
+  ],
+  "exits": [
+    {"at": [5, 8], "size": [2, 1], "to": "tutorial_town", "spawn": "from_house"}
+  ]
+}

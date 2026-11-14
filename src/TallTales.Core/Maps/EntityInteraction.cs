@@ -7,7 +7,7 @@ namespace TallTales.Core.Maps;
 /// <param name="Flag">The world flag that records this entity has been used.</param>
 /// <param name="Joins">The character who joins the party once the conversation ends, if any.</param>
 /// <param name="Rests">Whether the party rests here: everyone back on their feet at full HP and energy.</param>
-/// <param name="Sets">Another flag to set when the conversation ends, from a <see cref="DialogueBranch"/>.</param>
+/// <param name="Sets">Another flag to set when the conversation ends, from a <see cref="DialogueBranch"/> or the entity's first conversation.</param>
 /// <param name="Gives">An item to hand over (a chest's contents, the first time).</param>
 /// <param name="Shop">A shop to open once the conversation ends.</param>
 public readonly record struct InteractionResult(string Dialogue, string Flag, string? Joins = null, bool Rests = false, string? Sets = null,
@@ -32,8 +32,9 @@ public static class EntityInteraction
         var gives = flags.Has(flag) ? null : entity.Gives;
         if (entity.When.FirstOrDefault(w => flags.Has(w.Flag)) is { } branch)
             return new InteractionResult(branch.Dialogue, flag, joins, rests, branch.Sets, gives, entity.Shop);
-        var dialogue = flags.Has(flag) && entity.Repeat is { } repeat ? repeat : entity.Dialogue;
-        return new InteractionResult(dialogue, flag, joins, rests, Gives: gives, Shop: entity.Shop);
+        var first = !flags.Has(flag);
+        var dialogue = !first && entity.Repeat is { } repeat ? repeat : entity.Dialogue;
+        return new InteractionResult(dialogue, flag, joins, rests, first ? entity.Sets : null, gives, entity.Shop);
     }
 
     /// <summary>

@@ -41,6 +41,14 @@ LOOKS = {
                       long_hair=True, eye_whites=True, skirt=True, headscarf="#e8c050"),
     "kid": dict(skin="#f0c49a", hair="#d8a040", shirt="#e0a030", pants="#6a4a8a", shoes="#3a2616",
                 long_hair=True, build=(0.9, 0.84), bouncy=True),
+    # Quill's wranglers: dusters, wide hats, bandanas up over their faces.
+    "wrangler": dict(skin="#d8a070", hair="#3a2414", shirt="#8a7a5a", pants="#4a3a2a", shoes="#2a1a10",
+                     hat=("brim", "#3a3028"), coat="#6a5038", mask="#9a2a2a", weapon="club"),
+    "grady": dict(skin="#e0a878", hair="#5a3a1a", shirt="#7a2a2a", pants="#3a3a4a", shoes="#2a1a10",
+                  hat=("derby", "#2a2420"), moustache="#5a3a1a", build=(1.22, 1.0), weapon="club"),
+    # Tess, grown old, telling the story.
+    "old_tess": dict(skin="#f0c49a", hair="#d8d4cc", shirt="#5a6a8a", pants="#4a3a5a", shoes="#2a1a10",
+                     skirt=True, bun=True, scarf="#8a4a6a", build=(0.96, 0.92), stoop=0.1),
 }
 
 FACINGS = [0.0, math.pi, -math.pi / 2, math.pi / 2]  # Down, Up, Left, Right
@@ -199,6 +207,19 @@ def pose(rig, anim, frame, frames):
         rot(rig["neck"], z=0.4)
 
 
+def sit(rig, seat=0.24):
+    """Sits a person down: thighs forward, shins down, hips dropped onto a seat ``seat`` high."""
+    rot(rig["hip_l"], x=-math.pi / 2 * 0.95)
+    rot(rig["hip_r"], x=-math.pi / 2 * 0.95)
+    rot(rig["knee_l"], x=math.pi / 2 * 0.95)
+    rot(rig["knee_r"], x=math.pi / 2 * 0.95)
+    shift(rig["body"], dz=seat - 0.4, dy=0.05)
+    rot(rig["arm_l"], x=-0.55, y=0.1)
+    rot(rig["arm_r"], x=-0.55, y=-0.1)
+    rot(rig["elbow_l"], x=-0.5)
+    rot(rig["elbow_r"], x=-0.5)
+
+
 def build(look):
     width, height = look.get("build", (1.0, 1.0))
     skin = s.material(look["skin"])
@@ -240,6 +261,12 @@ def build(look):
         s.ball((0, -0.03, 0.52), (0.19, 0.13, 0.25), s.material(look["apron"]), waist)
     if "scarf" in look:
         s.cylinder((0, 0, 0.84), 0.15, 0.07, s.material(look["scarf"]), waist)
+    if "coat" in look:
+        # A long duster, open at the front, hanging from the waist to the knees.
+        coat = s.material(look["coat"])
+        s.ball((0, 0.01, 0.64), (0.225, 0.165, 0.235), coat, waist)
+        s.cylinder((0, 0.03, 0.3), 0.27, 0.36, coat, body, radius_top=0.22)
+        s.box((0, -0.16, 0.6), (0.12, 0.04, 0.4), shirt, waist)  # the shirt showing between the lapels
 
     # Arms: upper arm from the shoulder, forearm and hand from the elbow.
     arms = {}
@@ -282,6 +309,12 @@ def build(look):
         s.ball((0, 0.09, head_z - 0.02), (0.29, 0.22, 0.2), hair, neck)
     if look.get("long_hair"):
         s.ball((0, 0.12, head_z - 0.18), (0.3, 0.17, 0.3), hair, neck)
+    if "mask" in look:
+        s.ball((0, -0.17, head_z - 0.12), (0.26, 0.15, 0.13), s.material(look["mask"]), neck)
+    if "moustache" in look:
+        s.ball((0, -0.25, head_z - 0.09), (0.15, 0.05, 0.04), s.material(look["moustache"]), neck)
+    if look.get("bun"):
+        s.ball((0, 0.12, head_z + 0.24), 0.12, hair, neck)
     if "beard" in look:
         beard = s.material(look["beard"])
         s.ball((0, -0.17, head_z - 0.15), (0.24, 0.14, 0.15), beard, neck)
@@ -306,6 +339,9 @@ def build(look):
             band = s.material("#4a5a7a") if colour == "#2a3a5a" else s.material("#e8e4dc")
             s.cylinder((0, 0.02, top - 0.07), 0.3, 0.07, band, neck)
             s.ball((0, 0.02, top + 0.2), 0.07, s.material("#e8e4dc"), neck)
+        elif style == "derby":
+            s.cylinder((0, 0, top), 0.3, 0.03, mat, neck, segments=24)
+            s.ball((0, 0, top + 0.06), (0.21, 0.21, 0.17), mat, neck, segments=20)
         elif style == "chef":
             s.cylinder((0, 0, top + 0.08), 0.24, 0.24, mat, neck, radius_top=0.27)
             s.ball((0, 0, top + 0.22), (0.3, 0.3, 0.13), mat, neck)
@@ -327,6 +363,8 @@ def _weapon(kind, hand):
     elif kind == "axe":
         s.limb((x, 0.05, z), (x, -0.45, z), 0.025, wood, hand)
         s.box((x, -0.42, z + 0.08), (0.04, 0.12, 0.2), steel, hand)
+    elif kind == "club":
+        s.limb((x, 0.03, z), (x, -0.4, z), 0.035, wood, hand, end_radius=0.05)
     elif kind == "hammer":
         s.limb((x, 0.05, z), (x, -0.5, z), 0.025, wood, hand)
         s.box((x, -0.5, z), (0.12, 0.12, 0.26), s.material("#4a4a52"), hand)

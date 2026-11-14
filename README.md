@@ -81,6 +81,13 @@ The first command opens the editor, and `.\tales --` runs the game.
 - **Map entities** can also have `"when"` (conversations that take over once a flag is set),
   `"hiddenIf"` (gone once a flag is set) and `"scale"` (giants); `"obstacle"` is a kind for things
   in the way. Enemies on a map can have a `"flag"` (beaten for good) and a `"dialogue"` said after.
+- **Things:** a map entity of kind `"thing"` is a prop to look at (a poster, a cage, Gran's notebook),
+  drawn from the props sheet by its `"look"`. Any entity can `"sets"` a flag after its first
+  conversation.
+- **Scenes:** a map's `"scenes"` play once on arrival (`{"dialogue", "flag", "after"}`).
+- **Choices:** a dialogue line can end in `"choices"`: `{"text", "sets", "then"}` each.
+- **Story:** `game/data/acts.json` (act cards: Tess's narration, opened by a flag) and
+  `game/data/notebook.json` (Gran's tales, and what Wren finds out, each shown by a flag).
 - **Campfires:** a map entity of kind `"camp"`; resting there restores the party and offers to save.
 - **Items:** `game/data/items.json` (consumables and gear); **shops:** `game/data/shops.json`. A chest
   with `"gives"` holds an item; an NPC with `"shop"` opens that shop after speaking. Characters have
@@ -126,7 +133,8 @@ Drive the game with scripted input and take screenshots. Steps are `action:secon
 `action` (tap), `wait:seconds`, `shot:path.png`, `join:character`, `goto:map/spawn`,
 `place:x/y` (put the party on a tile), `hurt:character/amount`, `ko:character`, `wipe`,
 `flag:name`, `gauge:amount`, `smite:power` (hit every enemy), `give:item`, `money:amount`, `xp:amount`,
-`where` (print the leader's position) and `quit`. Add `--save-dir=path` to keep test saves out of the real save folder:
+`where` (print the leader's position), `name:Name` (rename the lead) and `quit`. Add `--save-dir=path` to keep test
+saves out of the real save folder, and `--skip-intro` to skip the opening card and naming:
 
 ```bash
 .\tales -- --steps=wait:1,move_right:1,interact,wait:1,shot:C:/temp/shot.png,quit

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "act1",
+    "number": "I",
+    "title": "Gran's Trail",
+    "dialogue": "act1_card"
+  },
+  {
+    "id": "act2",
+    "number": "II",
+    "title": "The Woods and the Rails",
+    "start": "road_cleared",
+    "dialogue": "act2_card"
+  }
+]

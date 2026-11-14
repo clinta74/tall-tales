@@ -22,8 +22,8 @@
     "TT..TT.T......TT.T.*Tb~~.b.TT.,,.....*.......sTT",
     "TTT..T...TTT.T..To.TT.~~b.Tb..,,.*..*.*..*....TT",
     "TTb.T*.ToT*.T.s.TT.T..~~TT.T..,,........*.....TT",
-    "TTToTo..bT....Tb....TT~~...TT.,,,,,,,,,,,,*...TT",
-    "TT..To...TTTTT.TT..T.T~~b.T*b.,,,,,,,,,,,,*...TT",
+    "TTToTo..bT....Tb....TT~~...TT.,,,,,,,,,,,,,,,,,,",
+    "TT..To...TTTTT.TT..T.T~~b.T*b.,,,,,,,,,,,,,,,,,,",
     "TT.*T*T.TT*bTs......b.~~TTTb............*.....TT",
     "TTbTT.T..T.TTbTTTT.Tb.~~sT.T.TT.T.b...........TT",
     "TTTb.Tbb....TTTo...TT.~~.T..T.TTTTT...*.......TT",
@@ -33,23 +33,27 @@
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
-  "spawns": {
-    "from_town": [2, 14]
-  },
+  "spawns": {"from_town": [2, 14], "from_camp": [45, 20]},
+  "scenes": [
+    {"dialogue": "woods_first", "flag": "seen:whisperpine"}
+  ],
   "entities": [
-    { "kind": "camp", "id": "camp_entrance", "at": [6, 16], "dialogue": "camp_rest" },
-    { "kind": "sign", "id": "sign_fork", "at": [12, 13], "dialogue": "sign_fork" },
-    { "kind": "sign", "id": "sign_critters", "at": [20, 10], "dialogue": "sign_critters" },
-    { "kind": "npc", "id": "pete", "at": [39, 19], "look": "lumberjack", "dialogue": "pete_intro", "joins": "pete", "afterJoin": "pete_joined" },
-    { "kind": "chest", "id": "chest_clearing", "at": [44, 24], "dialogue": "chest_clearing", "repeat": "chest_empty", "gives": "whetstone" }
+    {"kind": "camp", "id": "camp_entrance", "at": [6, 16], "dialogue": "camp_rest"},
+    {"kind": "sign", "id": "sign_fork", "at": [12, 13], "dialogue": "sign_fork"},
+    {"kind": "sign", "id": "sign_critters", "at": [20, 10], "dialogue": "sign_critters"},
+    {"kind": "npc", "id": "pete", "at": [39, 19], "look": "lumberjack", "dialogue": "pete_intro", "joins": "pete", "afterJoin": "pete_joined"},
+    {"kind": "chest", "id": "chest_clearing", "at": [44, 24], "dialogue": "chest_clearing", "repeat": "chest_empty", "gives": "whetstone"},
+    {"kind": "thing", "id": "blue_hair", "at": [18, 10], "look": "blue_hair", "dialogue": "blue_hair", "repeat": "blue_hair_again"},
+    {"kind": "thing", "id": "giant_stump", "at": [36, 22], "look": "giant_stump", "dialogue": "giant_stump", "repeat": "giant_stump_again"}
   ],
   "exits": [
-    { "at": [0, 14], "size": [1, 2], "to": "tutorial_town", "spawn": "from_woods" }
+    {"at": [0, 14], "size": [1, 2], "to": "tutorial_town", "spawn": "from_woods"},
+    {"at": [47, 20], "size": [1, 2], "to": "wranglers_camp", "spawn": "from_woods"}
   ],
   "enemies": [
-    { "kind": "jackalope", "at": [26, 7] },
-    { "kind": "jackalope", "at": [28, 10] },
-    { "kind": "jackalope", "at": [36, 18] },
-    { "kind": "jackalope", "at": [43, 17] }
+    {"kind": "jackalope", "at": [26, 7]},
+    {"kind": "jackalope", "at": [28, 10]},
+    {"kind": "jackalope", "at": [36, 18]},
+    {"kind": "jackalope", "at": [43, 17]}
   ]
 }

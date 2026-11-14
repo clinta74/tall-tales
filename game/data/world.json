@@ -6,7 +6,7 @@
   "regions": {
     "crossroads": {
       "name": "Crossroads", "text": "A frontier town where every road in the country seems to meet.",
-      "at": [-93.5, 40.5], "entry": ["tutorial_town", "from_world"], "maps": ["tutorial_town", "tutorial_woods"]
+      "at": [-93.5, 40.5], "entry": ["tutorial_town", "from_world"], "maps": ["tutorial_town", "tutorial_woods", "grans_house", "wranglers_camp"]
     },
     "northwoods": {
       "name": "The Northwoods", "text": "Pine forest to the edge of the sky. Paul Bunyan's camp.",

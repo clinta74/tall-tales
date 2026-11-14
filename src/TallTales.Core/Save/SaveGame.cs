@@ -43,6 +43,9 @@ public sealed record SaveData
     public Dictionary<string, int> Items { get; init; } = new();
     public int Money { get; init; }
     public int Gauge { get; init; }
+
+    /// <summary>What the player named the lead; empty for the default name.</summary>
+    public string LeadName { get; init; } = "";
 }
 
 /// <summary>Turns the running game into a <see cref="SaveData"/> and back, and to and from JSON.</summary>
@@ -90,6 +93,7 @@ public static class SaveGame
         Items = pack.Items.ToDictionary(i => i.Id, i => i.Count),
         Money = pack.Money,
         Gauge = gauge.Value,
+        LeadName = party.Roster.First(m => m.Def.IsLead).Def.Name,
     };
 
     /// <summary>Rebuilds the party from a save. Things the game no longer has (a removed item, say) are skipped.</summary>
@@ -111,6 +115,7 @@ public static class SaveGame
             members.Add(member);
         }
         if (!members.Any(m => m.Def.IsLead)) members.Insert(0, new PartyMemberState(characters.Lead));
+        if (save.LeadName is { Length: > 0 } name) members.First(m => m.Def.IsLead).Rename(name);
         var onField = save.Active.Where(id => members.Any(m => m.Id == id)).ToList();
         if (!onField.Contains(CharacterBook.LeadId)) onField.Insert(0, CharacterBook.LeadId);
         return new PartyRoster(members, onField, save.LeaderIndex);

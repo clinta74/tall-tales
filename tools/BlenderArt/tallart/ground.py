@@ -492,6 +492,7 @@ KINDS = {
     "Stone": dict(variants=4, make=lambda v, m, f: stone(120 + v)),
     # Cliffs: variant 0 is the face (the bottom two rows of a rock mass), 1 the rock's top seen
     # from above, 2 the top just above the face, with a rim along that edge.
+    "Void": dict(variants=1, make=lambda v, m, f: Tile(hexes("#0c0a0e")[0], 150)),
     "Mouth": dict(variants=1, mask="edgeWhenNot", kinds=["Mouth"], make=lambda v, m, f: mouth(m, 140)),
     "Cliff": dict(variants=3, tops=True, mask="edgeWhenNot", kinds=["Cliff"],
                   make=lambda v, m, f: cliff(m, 130) if v == 0 else cliff_top(m, 131, lip=v == 2)),

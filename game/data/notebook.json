@@ -1,0 +1,77 @@
+[
+  {
+    "id": "crossroads",
+    "title": "Where Every Road Meets",
+    "gran": [
+      "Every road in the country comes to the Crossroads sooner or later. I once saw a riverboat captain, a circus elephant and the President all waiting on the same corner for the stage.",
+      "Only the elephant tipped."
+    ],
+    "truth": [
+      "It looks like two roads and a pond. But the hitching post by the square is bent nearly flat, like something enormous leaned on it to tie its boot."
+    ],
+    "shows": "has_notebook",
+    "found": "talked:tutorial_town/bent_post"
+  },
+  {
+    "id": "pond",
+    "title": "The Pond Paul Bunyan Stepped In",
+    "gran": [
+      "Paul came through on his way north and put his foot down in the Hendersons' cow pasture. It rained that night, and in the morning there was a pond the exact shape of his boot, nails and all."
+    ],
+    "truth": [
+      "Tess showed me. It is shaped like a foot, sort of, and there are marks along one side that could be boot nails."
+    ],
+    "shows": "has_notebook",
+    "found": "talked:tutorial_town/tess"
+  },
+  {
+    "id": "jackalopes",
+    "title": "The Night the Jackalopes Ate the Fourth of July",
+    "gran": [
+      "One Independence Day the jackalopes got into the fireworks crate and ate every last rocket. They lit up from the inside all night, and the town said it was the best show they'd ever had."
+    ],
+    "truth": [
+      "Jackalopes are real. They are rude. Amos's barn has scorch marks on it, shaped like antlers."
+    ],
+    "shows": "has_notebook",
+    "found": "talked:tutorial_town/amos"
+  },
+  {
+    "id": "hidebehind",
+    "title": "The Thing Behind You in Whisperpine",
+    "gran": [
+      "There is a critter in Whisperpine you will never see, because it is always behind you. Don't look back.",
+      "It isn't dangerous. It's only shy, and lonely, and it lives on stories nobody tells any more."
+    ],
+    "truth": [
+      "Something followed us all through the woods. Pete says don't look. I looked. Nothing. I think it was disappointed."
+    ],
+    "shows": "has_notebook",
+    "found": "seen:whisperpine"
+  },
+  {
+    "id": "babe",
+    "title": "How I Rode Babe Across Lake Superior",
+    "gran": [
+      "The winter the lake froze solid, Paul sent me across it on Babe the Blue Ox to fetch his breakfast. She went so fast the ice was still cracking behind us when we got to the other side."
+    ],
+    "truth": [
+      "There was blue hair on a branch in Whisperpine, twelve feet off the ground. I said it was a sheep. I'm less sure now."
+    ],
+    "shows": "has_notebook",
+    "found": "talked:tutorial_woods/blue_hair"
+  },
+  {
+    "id": "silas",
+    "title": "(Pages torn out)",
+    "gran": [
+      "The pages here are gone. Only a line is left along the tear: \"...and Silas said a story you can't sell is a story wasted, and I said\""
+    ],
+    "truth": [
+      "Gran's torn pages were nailed up in the wranglers' camp, marked over in red. Silas is Professor Silas Quill, and Gran has known him a long time.",
+      "Across the last page, in her hand: Silas. Stop this."
+    ],
+    "shows": "has_notebook",
+    "found": "talked:wranglers_camp/pages_board"
+  }
+]

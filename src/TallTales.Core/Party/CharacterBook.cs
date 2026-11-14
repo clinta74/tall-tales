@@ -47,6 +47,9 @@ public sealed class CharacterBook
 
     public CharacterDef Lead => this[LeadId];
 
+    /// <summary>Gives a character a new name everywhere it's looked up (the player naming the lead).</summary>
+    public void Rename(string id, string name) => characters[id] = this[id] with { Name = name };
+
     /// <param name="source">Named in errors, usually the file name.</param>
     public void Load(string json, string source)
     {

@@ -2,7 +2,7 @@ using Godot;
 
 namespace TallTales.Game;
 
-/// <summary>Pauses the game on the menu button: Resume, Party, Tactics, Quests, Load and Quit.</summary>
+/// <summary>Pauses the game on the menu button: Resume, Party, Tactics, Quests, Notebook (once Wren has it), Load and Quit.</summary>
 public partial class PauseMenu : CanvasLayer
 {
     Control root = null!;
@@ -11,6 +11,8 @@ public partial class PauseMenu : CanvasLayer
     TacticsScreen tactics = null!;
     QuestScreen quests = null!;
     Button questsButton = null!;
+    NotebookScreen notebook = null!;
+    Button notebookButton = null!;
     PartyScreen partyScreen = null!;
     Button partyButton = null!;
     SaveScreen saves = null!;
@@ -45,17 +47,20 @@ public partial class PauseMenu : CanvasLayer
         partyScreen = GetNode<PartyScreen>("../PartyScreen");
         saves = GetNode<SaveScreen>("../SaveScreen");
         quests = GetNode<QuestScreen>("../QuestScreen");
+        notebook = GetNode<NotebookScreen>("../NotebookScreen");
         resume = AddButton(column, "Resume", Close);
         partyButton = AddButton(column, "Party", () => Over(partyButton, back => partyScreen.Open(back)));
         tacticsButton = AddButton(column, "Tactics", OpenTactics);
         questsButton = AddButton(column, "Quests", OpenQuests);
+        notebookButton = AddButton(column, "Notebook", () => Over(notebookButton, back => notebook.Open(back)));
         loadButton = AddButton(column, "Load", OpenLoad);
         AddButton(column, "Quit", () => GetTree().Quit());
     }
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (tactics.IsOpen || quests.IsOpen || partyScreen.IsOpen || saves.IsOpen || GetNode<WorldMapScreen>("../WorldMapScreen").IsOpen) return;
+        if (tactics.IsOpen || quests.IsOpen || notebook.IsOpen || partyScreen.IsOpen || saves.IsOpen || GetNode<WorldMapScreen>("../WorldMapScreen").IsOpen
+            || GetNode<ActCard>("../ActCard").IsShowing) return;
         if (e.IsActionPressed("menu") || (root.Visible && e.IsActionPressed("ui_cancel")))
         {
             if (root.Visible) Close();
@@ -105,6 +110,7 @@ public partial class PauseMenu : CanvasLayer
 
     void Open()
     {
+        notebookButton.Visible = GameData.Flags.Has(Core.Story.Notebook.HasFlag);
         root.Visible = true;
         GetTree().Paused = true;
         resume.GrabFocus();

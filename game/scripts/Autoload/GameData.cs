@@ -7,6 +7,7 @@ using TallTales.Core.Legends;
 using TallTales.Core.Maps;
 using TallTales.Core.Party;
 using TallTales.Core.Quests;
+using TallTales.Core.Story;
 using TallTales.Core.Techs;
 using TallTales.Core.World;
 
@@ -34,6 +35,8 @@ public partial class GameData : Node
     public static ItemBook Items { get; private set; } = new();
     public static ShopBook Shops { get; private set; } = new();
     public static WorldAtlas World { get; private set; } = new();
+    public static Notebook Notebook { get; private set; } = new();
+    public static ActBook Acts { get; private set; } = new();
     public static WorldFlags Flags { get; private set; } = new();
 
     /// <summary>Where every quest stands, worked out from <see cref="Flags"/>.</summary>
@@ -55,6 +58,8 @@ public partial class GameData : Node
         Items = new ItemBook();
         Shops = new ShopBook();
         World = new WorldAtlas();
+        Notebook = new Notebook();
+        Acts = new ActBook();
 
         LoadFile("characters.json", Characters.Load);
         LoadFile("enemies.json", Enemies.Load);
@@ -64,6 +69,8 @@ public partial class GameData : Node
         LoadFile("items.json", Items.Load);
         LoadFile("shops.json", Shops.Load);
         LoadFile("world.json", World.Load);
+        LoadFile("notebook.json", Notebook.Load);
+        LoadFile("acts.json", Acts.Load);
         foreach (var (file, text) in ReadJson(DialogueDir))
             Report(file, () => Dialogue.Load(text, file));
         foreach (var (file, text) in ReadJson(MapsDir))
@@ -77,12 +84,16 @@ public partial class GameData : Node
         var content = new GameContent
         {
             Maps = Maps.Values, Dialogue = Dialogue, Characters = Characters, Enemies = Enemies,
-            Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops, World = World,
+            Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops, World = World, Notebook = Notebook, Acts = Acts,
         };
         foreach (var problem in WorldCheck.Problems(content))
             GD.PushError(problem);
-        var looks = Maps.Values.SelectMany(m => m.Entities).Select(e => e.Look).OfType<string>()
+        var looks = Maps.Values.SelectMany(m => m.Entities).Where(e => e.Kind != EntityKind.Thing).Select(e => e.Look).OfType<string>()
             .Concat(Characters.All.Select(c => c.Look)).Concat(Enemies.All.Select(e => e.Look)).Concat(Legends.All.Select(l => l.Look));
+        foreach (var thing in Maps.Values.SelectMany(m => m.Entities).Where(e => e.Kind == EntityKind.Thing))
+        {
+            if (!Thing.Has(thing.Look!)) GD.PushError($"Entity '{thing.Id}' looks like '{thing.Look}', which isn't on the props sheet.");
+        }
         foreach (var look in looks.Distinct())
         {
             if (!ResourceLoader.Exists(CharacterSprite.SheetPath(look)))

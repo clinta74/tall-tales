@@ -286,5 +286,65 @@
   "connectsTo": [
    "Fence"
   ]
+ },
+ "Bed": {
+  "variants": [
+   {
+    "x": 15,
+    "y": 3,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     56
+    ]
+   }
+  ],
+  "masked": false
+ },
+ "Shelf": {
+  "variants": [
+   {
+    "x": 0,
+    "y": 5,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     40
+    ]
+   }
+  ],
+  "masked": false
+ },
+ "Stove": {
+  "variants": [
+   {
+    "x": 1,
+    "y": 5,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     56
+    ]
+   }
+  ],
+  "masked": false
+ },
+ "Chair": {
+  "variants": [
+   {
+    "x": 2,
+    "y": 5,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     34
+    ]
+   }
+  ],
+  "masked": false
  }
 }

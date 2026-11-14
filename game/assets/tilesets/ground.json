@@ -124,5 +124,12 @@
   "edgeWhenNot": [
    "Mouth"
   ]
+ },
+ "Void": {
+  "row": 14,
+  "variants": 1,
+  "frames": 1,
+  "masked": false,
+  "tops": false
  }
 }

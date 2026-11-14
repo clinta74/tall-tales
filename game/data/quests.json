@@ -2,11 +2,21 @@
   // Quests. A quest starts once its "start" flag is set; each stage is done once its "done" flag
   // is set, in order. Flags come from the world: "talked:map/entity", "opened:map/entity",
   // "joined:character", "defeated:..." on one-off enemies, and "sets" on entity conversations.
+  "grans_trail": {
+    "name": "Gran's Trail",
+    "start": "seen:crossroads",
+    "stages": [
+      { "id": "house", "goal": "Find Gran's cabin, up the path west of the square.", "done": "talked:grans_house/notebook" },
+      { "id": "woods", "goal": "Gran went east, into Whisperpine Woods. Follow her.", "done": "joined:pete" },
+      { "id": "camp", "goal": "Find the wranglers' camp, east along the woods path.", "done": "seen:wranglers_camp" },
+      { "id": "wagon", "goal": "Stop the wranglers and their boss.", "done": "defeated:critter_wagon" },
+      { "id": "road", "goal": "Gran went north. Clear the rockfall off the north road out of the Crossroads.", "done": "road_cleared" }
+    ]
+  },
   "paul": {
     "name": "The Quiet Camp",
-    "start": "joined:pete",
+    "start": "road_cleared",
     "stages": [
-      { "id": "road", "goal": "Clear the rockfall off the north road out of Crossroads.", "done": "road_cleared" },
       { "id": "camp", "goal": "Find Paul Bunyan's camp in the Northwoods.", "done": "talked:northwoods_edge/paul" },
       { "id": "hodag", "goal": "Get Paul's axe back from the hodag's den, east of the camp.", "done": "defeated:hodag" },
       { "id": "return", "goal": "Bring the axe back to Paul.", "done": "paul_axe_returned" }

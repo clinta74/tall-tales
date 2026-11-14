@@ -6,6 +6,7 @@ using TallTales.Core.Movement;
 using TallTales.Core.Party;
 using TallTales.Core.Quests;
 using TallTales.Core.Save;
+using TallTales.Core.Story;
 
 namespace TallTales.Game;
 
@@ -18,7 +19,8 @@ namespace TallTales.Game;
 public partial class GameRoot : Node
 {
     const string StartMap = "tutorial_town";
-    const string StartSpawn = "start";
+    /// <summary>A new game arrives by the south road, the way the stage comes in.</summary>
+    const string StartSpawn = "from_world";
 
     Node2D mapHost = null!;
     PartyController party = null!;
@@ -33,6 +35,8 @@ public partial class GameRoot : Node
     WorldMapScreen worldMap = null!;
     readonly Lantern lantern = new() { Name = "Lantern" };
     SaveScreen saves = null!;
+    ActCard actCard = null!;
+    NameScreen nameScreen = null!;
     readonly Random luck = new();
 
     /// <summary>Time spent playing (not paused), for save slots.</summary>
@@ -58,6 +62,8 @@ public partial class GameRoot : Node
         shop = GetNode<ShopScreen>("ShopScreen");
         worldMap = GetNode<WorldMapScreen>("WorldMapScreen");
         saves = GetNode<SaveScreen>("SaveScreen");
+        actCard = GetNode<ActCard>("ActCard");
+        nameScreen = GetNode<NameScreen>("NameScreen");
 
         party.Start(GameData.Characters.Lead, camera);
         lantern.Follow = () => party.Leader;
@@ -80,8 +86,33 @@ public partial class GameRoot : Node
         DevTools.Command += OnDevCommand;
 
         GameData.QuestLog.Update(GameData.Flags, quietly: true);
-        Run(Travel(StartMap, StartSpawn, Facing.Down, fadeOut: false));
+        Run(NewGame());
     }
+
+    /// <summary>
+    /// A new game: Tess's card for the first act, the player names the lead, and they arrive at the
+    /// Crossroads. <c>--skip-intro</c> (for scripted runs) goes straight to the arrival.
+    /// </summary>
+    async Task NewGame()
+    {
+        var skip = OS.GetCmdlineUserArgs().Contains("--skip-intro");
+        if (!skip && GameData.Acts.Opening is { } act) await actCard.Show(act);
+        if (!skip) Rename(await nameScreen.Ask(GameData.Characters.Lead.Name));
+        await Travel(StartMap, StartSpawn, Facing.Up, fadeOut: false);
+    }
+
+    void Rename(string name)
+    {
+        GameData.Characters.Rename(CharacterBook.LeadId, name);
+        party.RenameLead(name);
+    }
+
+    /// <summary>Opens a conversation; answers picked in it set their flags.</summary>
+    void Say(IReadOnlyList<DialogueLine> lines, Action? then = null) =>
+        dialogue.Open(lines, then, choice =>
+        {
+            if (choice.Sets is { } flag) SetFlag(flag);
+        });
 
     public override void _ExitTree() => DevTools.Command -= OnDevCommand;
 
@@ -107,6 +138,23 @@ public partial class GameRoot : Node
             Controls.Unlock(this);
             travelling = false;
         }
+        PlayArrivalScene();
+    }
+
+    /// <summary>Plays the first of the map's arrival scenes that's due, once.</summary>
+    void PlayArrivalScene()
+    {
+        if (map is null) return;
+        var scene = map.Layout.Scenes.FirstOrDefault(sc => !GameData.Flags.Has(sc.Flag) && (sc.After is null || GameData.Flags.Has(sc.After)));
+        if (scene is null) return;
+        Say(GameData.Dialogue[scene.Dialogue], () => SetFlag(scene.Flag));
+    }
+
+    /// <summary>Shows an act's card once nothing else is on screen.</summary>
+    async Task OpenAct(ActDef act)
+    {
+        while (dialogue.IsOpen || travelling) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        await actCard.Show(act);
     }
 
     void LoadMap(MapLayout layout, string? spawn, Facing facing, Vector2? at = null)
@@ -149,7 +197,7 @@ public partial class GameRoot : Node
         var result = EntityInteraction.Resolve(map!.Layout.Id, entity.Data, GameData.Flags, party.Roster);
         if (entity is Chest chest) chest.Opened = true;
         if (result.Rests) party.RestoreAll();
-        dialogue.Open(GameData.Dialogue[result.Dialogue], () =>
+        Say(GameData.Dialogue[result.Dialogue], () =>
         {
             SetFlag(result.Flag);
             if (result.Sets is { } sets) SetFlag(sets);
@@ -175,7 +223,7 @@ public partial class GameRoot : Node
             : $"{character.Name} joined the party!";
         var lines = new List<DialogueLine> { new(null, line) };
         if (afterJoin is not null) lines.AddRange(GameData.Dialogue[afterJoin]);
-        dialogue.Open(lines, () => SetFlag($"joined:{character.Id}"));
+        Say(lines, () => SetFlag($"joined:{character.Id}"));
     }
 
     void OnEnemyDefeated(Enemy enemy)
@@ -248,6 +296,7 @@ public partial class GameRoot : Node
     async Task LoadGame(SaveData save)
     {
         if (!GameData.Characters.Contains(CharacterBook.LeadId)) return;
+        if (save.LeadName is { Length: > 0 } name) GameData.Characters.Rename(CharacterBook.LeadId, name);
         HitStop.Clear();
         notice.Clear();
         GameData.ResetWorld(SaveGame.RestoreFlags(save));
@@ -260,7 +309,7 @@ public partial class GameRoot : Node
     async Task SayAfter(double seconds, string conversation)
     {
         await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
-        dialogue.Open(GameData.Dialogue[conversation]);
+        Say(GameData.Dialogue[conversation]);
     }
 
     // ---- Flags, quests and rewards --------------------------------------------------------------
@@ -269,6 +318,7 @@ public partial class GameRoot : Node
     void SetFlag(string flag)
     {
         if (!GameData.Flags.Set(flag)) return;
+        if (GameData.Acts.OpenedBy(flag) is { } act) Run(OpenAct(act));
         foreach (var e in GameData.QuestLog.Update(GameData.Flags))
         {
             switch (e.Kind)
@@ -393,6 +443,9 @@ public partial class GameRoot : Node
                 break;
             case "xp" when int.TryParse(arg, out var xp):
                 foreach (var member in party.GainXp(xp)) member.CelebrateLevel();
+                break;
+            case "name" when arg.Length > 0:
+                Rename(arg);
                 break;
             case "where":
                 GD.Print($"[dev] {map?.Layout.Id} leader at {party.Leader.Position} (tile {(int)party.Leader.Position.X / 16}, {(int)party.Leader.Position.Y / 16}), locked={Controls.IsLocked}, paused={GetTree().Paused}");

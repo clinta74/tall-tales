@@ -1,0 +1,129 @@
+{
+  "camp_first": [
+    "The path opens on a trampled clearing: tents, pens, wagons, and the smell of a lot of unhappy critters.",
+    {
+      "speaker": "Cordwood Pete",
+      "text": "That's them. Quill's wranglers."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "Those are cages. Full ones."
+    }
+  ],
+  "sign_camp": [
+    "PROPERTY OF QUILL'S AUTHENTIC AMERICANA. Trespassers will be exhibited."
+  ],
+  "tent": [
+    "A canvas tent stencilled Q.A.A. Inside: cots, a crate of nets, and a stack of dime novels.",
+    "THE AUTHENTIC PAUL BUNYAN. THE AUTHENTIC JOHN HENRY. THE AUTHENTIC PECOS BILL. Every cover says AS HE TRULY WAS."
+  ],
+  "tent_again": [
+    "Cots, nets and dime novels. AS HE TRULY WAS."
+  ],
+  "crate": [
+    "A crate stencilled Q.A.A.: QUILL'S AUTHENTIC AMERICANA. FRAGILE: CONTAINS MARVELS.",
+    "It's empty, except for straw and a few long, coarse blue hairs."
+  ],
+  "crate_again": [
+    "An empty crate. FRAGILE: CONTAINS MARVELS."
+  ],
+  "pages_board": [
+    "A plank board nailed between two posts. On it, pages torn from Gran's notebook, scrawled over in red ink.",
+    "\"Inaccurate.\" \"Exaggerated.\" \"Impossible: correct in Authentic Edition.\"",
+    "Across the bottom of the last page, in Gran's hand, pressed so hard the pencil tore the paper: Silas. Stop this.",
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Silas Quill. The Professor. That's who's running this."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "Gran knows him. She's known him a long time."
+    }
+  ],
+  "pages_board_again": [
+    "Gran's torn pages, red ink all over them. Silas. Stop this."
+  ],
+  "cage_locked": [
+    "A jackalope glares out of a padlocked cage. It does not look grateful to see you yet.",
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Grady'll have the keys. The big fella on the wagon."
+    }
+  ],
+  "cage_open": [
+    "You find the key on Grady's ring and open the cage.",
+    "The jackalope looks at you, looks at the woods, and bolts. It stops at the treeline, just long enough to look back."
+  ],
+  "wagon_beaten": [
+    "The Critter Wagon lurches, throws a wheel, and topples into the ferns. Its driver tumbles out.",
+    {
+      "speaker": "Boss Grady",
+      "text": "Ow. All right! All right! I'm just the hired help!"
+    },
+    {
+      "speaker": "{lead}",
+      "text": "Where's Ada? Old woman, lantern, walking stick, doesn't stop talking."
+    },
+    {
+      "speaker": "Boss Grady",
+      "text": "Her? She came through three days back, yelling at the Professor's wagons. Went north after the show. Said she'd catch up to Silas if she had to walk to Maine."
+    },
+    "Grady drops his key ring and a folded letter as he scrambles off into the trees.",
+    "The letter is in Gran's hand. Silas, you're pinning them down like butterflies. Stop, or I'll come and stop you. Ada.",
+    {
+      "speaker": "Cordwood Pete",
+      "text": "North. Same as my brother."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "Then we let these critters go, and we go north."
+    }
+  ],
+  "telling_wagon": [
+    "The party sits by the wranglers' fire. Pete stirs it with a stick.",
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Folks back at the Crossroads'll want to hear how it went. They always do. So how're you going to tell it?"
+    },
+    {
+      "speaker": "{lead}",
+      "text": "Well...",
+      "choices": [
+        {
+          "text": "Plainly. We beat some wranglers and let the critters go.",
+          "sets": "told:wagon/plain",
+          "then": "telling_plain"
+        },
+        {
+          "text": "A little taller. The wagon was the size of a barn.",
+          "sets": "told:wagon/tall",
+          "then": "telling_tall"
+        },
+        {
+          "text": "Taller still. I lifted that wagon over my head, and the jackalopes carried me home.",
+          "sets": "told:wagon/taller",
+          "then": "telling_taller"
+        }
+      ]
+    },
+    "(However you tell it, the story will get to the Crossroads before you do.)"
+  ],
+  "telling_plain": [
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Plain's honest. Folks'll believe it, at least."
+    }
+  ],
+  "telling_tall": [
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Ha! A barn! It'll be two barns by the time it reaches the Crossroads."
+    }
+  ],
+  "telling_taller": [
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Over your head! Your Gran would be proud. Nobody'll believe a word, and they'll tell it anyway."
+    }
+  ]
+}

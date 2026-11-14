@@ -5,7 +5,16 @@ namespace TallTales.Core.Maps;
 
 public readonly record struct GridPoint(int X, int Y);
 
-public enum EntityKind { Npc, Sign, Chest, Camp, Obstacle }
+/// <summary>
+/// What an entity is. A <see cref="Thing"/> is any other prop you can look at (a poster, a cage,
+/// a notebook on a table), drawn from the props sheet by its "look".
+/// </summary>
+public enum EntityKind { Npc, Sign, Chest, Camp, Obstacle, Thing }
+
+/// <summary>A conversation that plays once, by itself, when the party arrives on the map.</summary>
+/// <param name="Flag">Set once it has played; it won't play again after that.</param>
+/// <param name="After">A flag it waits for, if any.</param>
+public sealed record MapScene(string Dialogue, string Flag, string? After = null);
 
 /// <summary>Where an enemy stands when the party arrives on the map.</summary>
 /// <param name="Flag">Set when it's beaten; it doesn't come back after that. Null for enemies that come back every visit.</param>
@@ -28,9 +37,10 @@ public sealed record DialogueBranch(string Flag, string Dialogue, string? Sets =
 /// <param name="Scale">Drawn this many times bigger, for giants.</param>
 /// <param name="Gives">An item a chest holds, given the first time it's opened.</param>
 /// <param name="Shop">The shop an NPC keeps; their stock comes up after they've spoken.</param>
+/// <param name="Sets">A flag set when the first conversation ends (picking up Gran's notebook, say).</param>
 public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string Dialogue, string? Repeat, string? Look,
     string? Joins = null, string? AfterJoin = null, IReadOnlyList<DialogueBranch>? When = null, string? HiddenIf = null, float Scale = 1,
-    string? Gives = null, string? Shop = null)
+    string? Gives = null, string? Shop = null, string? Sets = null)
 {
     public IReadOnlyList<DialogueBranch> When { get; init; } = When ?? [];
 }
@@ -70,6 +80,9 @@ public sealed class MapLayout
     /// or null for plain daylight. Lights (campfires, the party's lantern) show up against it.
     /// </summary>
     public string? Ambient { get; private init; }
+
+    /// <summary>Conversations that play by themselves on arrival, the first one due.</summary>
+    public IReadOnlyList<MapScene> Scenes { get; private init; } = [];
 
     readonly TileLegend.Cell[,] cells;
 
@@ -131,6 +144,8 @@ public sealed class MapLayout
             Ambient = file.Ambient is null ? null
                 : IsColour(file.Ambient) ? file.Ambient
                 : throw new MapFormatException($"Map '{id}' has an \"ambient\" of '{file.Ambient}'; it should be a colour like \"#8090b0\"."),
+            Scenes = (file.Scenes ?? []).Select((sc, i) => new MapScene(
+                Required(sc.Dialogue, $"scenes[{i}].dialogue in '{id}'"), Required(sc.Flag, $"scenes[{i}].flag in '{id}'"), sc.After)).ToList(),
         };
         map.Validate();
         return map;
@@ -181,6 +196,7 @@ public sealed class MapLayout
             "chest" => EntityKind.Chest,
             "camp" => EntityKind.Camp,
             "obstacle" => EntityKind.Obstacle,
+            "thing" => EntityKind.Thing,
             _ => throw new MapFormatException($"Map '{mapId}' entity '{id}' has an unknown kind '{e.Kind}'."),
         };
         if (e.Joins is not null && kind != EntityKind.Npc)
@@ -189,6 +205,8 @@ public sealed class MapLayout
             throw new MapFormatException($"Map '{mapId}' entity '{id}' has an \"afterJoin\" but doesn't join.");
         if (e.Scale is { } scale && (scale < 1 || kind != EntityKind.Npc))
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can only have a \"scale\" of 1 or more, and only as an NPC.");
+        if (kind == EntityKind.Thing && string.IsNullOrWhiteSpace(e.Look))
+            throw new MapFormatException($"Map '{mapId}' entity '{id}' is a thing, so it needs a \"look\" from the props sheet.");
         if (e.Gives is not null && kind != EntityKind.Chest)
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can't give items; only chests can.");
         if (e.Shop is not null && kind != EntityKind.Npc)
@@ -198,7 +216,7 @@ public sealed class MapLayout
             Required(w.Dialogue, $"when[{i}].dialogue of entity '{id}' in '{mapId}'"), w.Sets)).ToList();
         return new MapEntity(kind, id, Point(e.At, $"entity '{id}'", mapId),
             Required(e.Dialogue, $"dialogue of entity '{id}' in '{mapId}'"), e.Repeat, e.Look, e.Joins, e.AfterJoin,
-            when.Count > 0 ? when : null, e.HiddenIf, e.Scale ?? 1, e.Gives, e.Shop);
+            when.Count > 0 ? when : null, e.HiddenIf, e.Scale ?? 1, e.Gives, e.Shop, e.Sets);
     }
 
     static EnemySpawn Enemy(EnemyFile e, string mapId)
@@ -250,14 +268,16 @@ public sealed class MapLayout
     };
 
     sealed record MapFile(string? Id, string? Name, List<string>? Rows, Dictionary<string, int[]>? Spawns,
-        List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies, string? Ambient);
+        List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies, string? Ambient, List<SceneFile>? Scenes);
+
+    sealed record SceneFile(string? Dialogue, string? Flag, string? After);
 
     sealed record EnemyFile(string? Kind, int[]? At, string? Flag, string? Dialogue);
 
     sealed record BranchFile(string? Flag, string? Dialogue, string? Sets);
 
     sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look, string? Joins, string? AfterJoin,
-        List<BranchFile>? When, string? HiddenIf, float? Scale, string? Gives, string? Shop);
+        List<BranchFile>? When, string? HiddenIf, float? Scale, string? Gives, string? Shop, string? Sets);
 
     sealed record ExitFile(int[]? At, int[]? Size, string? To, string? Spawn);
 }

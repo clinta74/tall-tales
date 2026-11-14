@@ -30,6 +30,13 @@ public enum TileKind
     Cliff,
     /// <summary>The dark mouth of a tunnel or cave, framed in timber: walkable, and dark inside.</summary>
     Mouth,
+    /// <summary>Nothing: the black around an indoor room.</summary>
+    Void,
+    /// <summary>Furniture, standing on a floor.</summary>
+    Bed,
+    Shelf,
+    Stove,
+    Chair,
 }
 
 /// <summary>The solid part of a tile in tile pixels, from (Left, Top) up to but not including (Right, Bottom).</summary>
@@ -48,7 +55,11 @@ public static class TileKinds
     /// </summary>
     public static TileBox? Blocker(TileKind kind) => kind switch
     {
-        TileKind.Water or TileKind.Wall or TileKind.Roof or TileKind.Door or TileKind.Cliff => Full,
+        TileKind.Water or TileKind.Wall or TileKind.Roof or TileKind.Door or TileKind.Cliff or TileKind.Void => Full,
+        TileKind.Bed => new(1, 2, 15, 16),
+        TileKind.Shelf => new(0, 6, 16, 16),
+        TileKind.Stove => new(2, 6, 14, 16),
+        TileKind.Chair => new(4, 9, 12, 16),
         TileKind.Tree => new(2, 8, 14, 16),
         TileKind.Bush => new(1, 6, 15, 16),
         TileKind.Stump => new(3, 7, 13, 16),
@@ -65,5 +76,6 @@ public static class TileKinds
     /// the characters, rather than being the ground itself.
     /// </summary>
     public static bool IsObject(TileKind kind) => kind is TileKind.Tree or TileKind.Bush or TileKind.Stump
+        or TileKind.Bed or TileKind.Shelf or TileKind.Stove or TileKind.Chair
         or TileKind.Fence or TileKind.Rock;
 }

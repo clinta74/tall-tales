@@ -1,28 +1,75 @@
 {
-  // Crossroads: the tutorial town.
   "hollis_intro": [
-    { "speaker": "Old Hollis", "text": "Well now. A fresh face at the Crossroads. Don't get many of those since the roads went strange." },
-    { "speaker": "Old Hollis", "text": "You've heard the stories, I expect. Big Paul and his blue ox. John Henry and his hammer. Pecos Bill riding a cyclone like a mule." },
-    { "speaker": "Old Hollis", "text": "Folks call 'em tall tales. Thing is, every one of 'em is true. The legends are still out there. Just... tired. Forgotten." },
-    { "speaker": "Old Hollis", "text": "Do one of them a good turn and they don't forget it. That's how the old stories get told again." },
-    { "speaker": "Old Hollis", "text": "East road takes you through Whisperpine Woods. Start there. And mind the critters." }
+    {
+      "speaker": "Old Hollis",
+      "text": "Well now. You'll be Ada's grandchild. You've got her frown."
+    },
+    {
+      "speaker": "Old Hollis",
+      "text": "She left four days back. Packed a lantern and a sack of biscuits and said she had to go set Silas straight."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "Who's Silas?"
+    },
+    {
+      "speaker": "Old Hollis",
+      "text": "Couldn't tell you. She said it like she'd been waiting fifty years to say it."
+    },
+    {
+      "speaker": "Old Hollis",
+      "text": "Odd things about, lately. Jackalopes in Amos's turnips. Something in Whisperpine that's always just behind you. Ada would say the stories are getting loose."
+    },
+    {
+      "speaker": "Old Hollis",
+      "text": "Her cabin's just up the path. Door's never locked. If anybody knows where she went, it's that notebook of hers."
+    }
   ],
   "hollis_repeat": [
-    { "speaker": "Old Hollis", "text": "East road, through Whisperpine. Walk up to folks and press the interact button if you want a word." }
+    {
+      "speaker": "Old Hollis",
+      "text": "Ada's cabin is up the path, west of the square. After that, I'd try the woods, east. That's the way she went."
+    }
   ],
   "amos_intro": [
-    { "speaker": "Amos", "text": "Can't keep a fence standing lately. Something with antlers and a rabbit's hind legs keeps clearing it." },
-    { "speaker": "Amos", "text": "Jackalope, my granddad called it. Thought he was pulling my leg. Now I've got one pulling my turnips." }
+    {
+      "speaker": "Amos",
+      "text": "Can't keep a fence standing lately. Something with antlers and a rabbit's hind legs keeps clearing it."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "It's probably a deer."
+    },
+    {
+      "speaker": "Amos",
+      "text": "Deer don't steal turnips with their antlers. Look at the barn: scorch marks, shaped like antlers. Your Gran says they ate the fireworks one year. I'm starting to believe her."
+    }
   ],
   "amos_repeat": [
-    { "speaker": "Amos", "text": "If you see a rabbit wearing antlers, it's not a rabbit. Don't let it charge you." }
+    {
+      "speaker": "Amos",
+      "text": "If you see a rabbit wearing antlers, it's not a deer. Don't let it charge you."
+    }
   ],
   "tess_intro": [
-    { "speaker": "Tess", "text": "Did you know Paul Bunyan dug this pond? He stepped here once and it filled up with rain." },
-    { "speaker": "Tess", "text": "Grandpa Hollis says I made that up. But look at it. It's foot-shaped. Sort of." }
+    {
+      "speaker": "Tess",
+      "text": "Are you Miss Ada's? She says Paul Bunyan dug our pond with one step. Look, it's foot-shaped!"
+    },
+    {
+      "speaker": "{lead}",
+      "text": "It's... pond-shaped."
+    },
+    {
+      "speaker": "Tess",
+      "text": "That's what a foot looks like from up close. And there's nail marks along that side, from his boot."
+    }
   ],
   "tess_repeat": [
-    { "speaker": "Tess", "text": "When I'm big I'm going north to find him. Paul Bunyan, I mean. You can come if you want." }
+    {
+      "speaker": "Tess",
+      "text": "When I'm big I'm going north to find him. Miss Ada says you can't find a legend. They find you."
+    }
   ],
   "sign_east": [
     "EAST: Whisperpine Woods.",
@@ -38,25 +85,53 @@
   "chest_empty": [
     "It's empty."
   ],
-
-  // Whisperpine Woods.
   "sign_fork": [
     "WHISPERPINE WOODS. The clearing is east, over the creek.",
     "Below, in fresher paint: \"Hidebehinds sighted. Don't look back.\""
   ],
   "pete_intro": [
-    { "speaker": "Lumberjack", "text": "Hoo! Nearly took you for a hidebehind. Name's Pete. Cordwood Pete." },
-    { "speaker": "Cordwood Pete", "text": "My big brother's Paul. Yes, that Paul. He's gone quiet up at the camp, and he won't come down for anybody." },
-    { "speaker": "Cordwood Pete", "text": "Fearsome critters have been pouring out of these woods ever since. That's no coincidence." },
-    { "speaker": "Cordwood Pete", "text": "Paul once cut a whole forest in an afternoon. Now he can't be bothered to lift his axe. Something's wrong up there." },
-    { "speaker": "Cordwood Pete", "text": "North road's blocked for now. Till it's clear, I'm sticking with you. Critters out here are thicker than ticks." }
+    {
+      "speaker": "Lumberjack",
+      "text": "Hoo! Nearly took you for a hidebehind. Name's Pete. Cordwood Pete."
+    },
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Ada's kin? She came through here four days back, chasing a wagon full of cages."
+    },
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Wranglers. Some fella called Quill's men. They've been netting critters all over these woods. Jackalopes, an agropelter, a squonk... the squonk cried itself clean away, poor thing."
+    },
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Your Gran went after 'em with a lantern and a walking stick. I'd have stopped her, but... well. You've met her."
+    },
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Their camp's east, along the path. I'll come with you. My brother's gone quiet up north, and I've a feeling those wranglers know why."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "Your brother?"
+    },
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Paul. Paul Bunyan."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "...Of course he is."
+    }
   ],
   "camp_rest": [
     "You sit by the fire a while. Everyone is back on their feet, rested and ready.",
     "It's a good spot to write in your journal, too."
   ],
   "mabel_hello": [
-    { "speaker": "Mabel", "text": "Welcome to Mabel's! If it's on the shelf, it's for sale. If it isn't, you don't need it." }
+    {
+      "speaker": "Mabel",
+      "text": "Welcome to Mabel's! If it's on the shelf, it's for sale. If it isn't, you don't need it."
+    }
   ],
   "sign_critters": [
     "CAUTION: JACKALOPES. Do not attempt to milk.",
@@ -64,11 +139,113 @@
     "And smaller still: \"If a friend goes down, walk up and help 'em to their feet.\""
   ],
   "pete_joined": [
-    { "speaker": "Cordwood Pete", "text": "Two of us, then. You can take a turn being me if you like: the switch buttons (Q and R) hand control back and forth, even mid-scrap." },
-    { "speaker": "Cordwood Pete", "text": "Whoever you're not steering fights on their own. Tell us how on the Tactics screen. Press T, or find it in the pause menu." },
-    { "speaker": "Cordwood Pete", "text": "Set me Aggressive and I'll go looking for trouble. Set me Passive and I'll just tag along and keep my head down." }
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Two of us, then. You can take a turn being me if you like: the switch buttons (Q and R) hand control back and forth, even mid-scrap."
+    },
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Whoever you're not steering fights on their own. Tell us how on the Tactics screen. Press T, or find it in the pause menu."
+    },
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Set me Aggressive and I'll go looking for trouble. Set me Passive and I'll just tag along and keep my head down."
+    }
   ],
   "chest_clearing": [
     "You found a Whetstone! Wear it as a charm from the Party screen to sharpen every swing."
+  ],
+  "hollis_after": [
+    {
+      "speaker": "Old Hollis",
+      "text": "Wranglers? With cages? In Whisperpine?"
+    },
+    {
+      "speaker": "Old Hollis",
+      "text": "Ada always said Silas would come to no good. I thought she meant his card playing."
+    }
+  ],
+  "hollis_told_plain": [
+    {
+      "speaker": "Old Hollis",
+      "text": "Heard you ran a gang of wranglers out of Whisperpine and let the critters go. Plain good work. Ada would be proud."
+    }
+  ],
+  "hollis_told_tall": [
+    {
+      "speaker": "Old Hollis",
+      "text": "Heard you knocked over a wagon the size of a barn. Ada's kin, all right. She'd have made it two barns."
+    }
+  ],
+  "hollis_told_taller": [
+    {
+      "speaker": "Old Hollis",
+      "text": "Heard you lifted a wagon clean over your head and rode home on a herd of jackalopes. Tess has told it four times since breakfast. It's got longer each time."
+    }
+  ],
+  "tess_told_plain": [
+    {
+      "speaker": "Tess",
+      "text": "Grandpa says you chased off some wranglers. I told everybody you chased off a HUNDRED."
+    }
+  ],
+  "tess_told_tall": [
+    {
+      "speaker": "Tess",
+      "text": "A wagon as big as a barn! I told Amos it was as big as TWO barns. He said three."
+    }
+  ],
+  "tess_told_taller": [
+    {
+      "speaker": "Tess",
+      "text": "You lifted the wagon over your HEAD! And rode the jackalopes home! I've told it four times. The fourth time there was a thunderstorm."
+    }
+  ],
+  "rockfall_clear": [
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Rockfall, is it? Stand back. Every lumberjack knows a log makes a fine lever."
+    },
+    "Pete wedges a fallen trunk under the biggest boulder. Together you heave, and heave again...",
+    "...and the whole heap rumbles off the road. The way north is open.",
+    "Up where the road tops the ridge, the light is going. Something stands up out of the pines. Something taller than the pines.",
+    "It stretches, gives a yawn that rattles the loose stones at your feet, and walks off north, each step a long, slow thump.",
+    {
+      "speaker": "Cordwood Pete",
+      "text": "...That's my brother."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "Gran. You were telling the truth."
+    }
+  ],
+  "woods_first": [
+    "Whisperpine is quiet, the way a held breath is quiet.",
+    "Something moves at the edge of your eye. When you turn, there's nothing there. When you turn back, there's still nothing there, but closer.",
+    {
+      "speaker": "{lead}",
+      "text": "Just the wind."
+    },
+    "The wind doesn't usually breathe."
+  ],
+  "blue_hair": [
+    "Caught on a dead branch, far too high up: a tuft of hair, coarse as rope and blue as a summer sky.",
+    {
+      "speaker": "{lead}",
+      "text": "Somebody's dyed sheep got loose."
+    }
+  ],
+  "blue_hair_again": [
+    "A tuft of blue hair, twelve feet up. A very tall sheep."
+  ],
+  "giant_stump": [
+    "A stump as wide as a wagon. Every tree in this clearing was cut at exactly the same height, and the cuts are still sticky with sap.",
+    {
+      "speaker": "{lead}",
+      "text": "A very... organised logging crew."
+    }
+  ],
+  "giant_stump_again": [
+    "The stumps are all the same height. All of them."
   ]
 }

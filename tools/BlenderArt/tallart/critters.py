@@ -290,10 +290,94 @@ def steam_drill():
     return dict(root=root, body=body, wheels=wheels, drill=drill, puffs=puffs), machine
 
 
+def critter_wagon():
+    """Boss Grady's Critter Wagon: a cage on wheels from the Marvel Works, with Grady at the reins."""
+    wood = s.material("#7a5030", pattern=("stripes", "#5a3820", 18, 0.6))
+    iron = s.material("#4a4a56")
+    red = s.material("#8a2a22")
+    brass = s.material("#c8a040")
+    dark = s.material("#1a1418")
+    canvas = s.material("#d8ccb0")
+    root = joint("root", (0, 0, 0))
+    body = joint("body", (0, 0, 0), root)
+    # The bed of the wagon and the cage on it.
+    s.box((0, 0.08, 0.3), (0.62, 0.86, 0.12), wood, body, bevel=0.015)
+    s.box((0, 0.14, 0.58), (0.56, 0.6, 0.44), dark, body)
+    for x in (-0.28, -0.14, 0.0, 0.14, 0.28):
+        s.box((x, -0.16, 0.58), (0.03, 0.03, 0.46), iron, body)
+        s.box((x, 0.44, 0.58), (0.03, 0.03, 0.46), iron, body)
+    for y in (-0.16, 0.0, 0.14, 0.28, 0.44):
+        s.box((-0.29, y, 0.58), (0.03, 0.03, 0.46), iron, body)
+        s.box((0.29, y, 0.58), (0.03, 0.03, 0.46), iron, body)
+    s.box((0, 0.14, 0.82), (0.64, 0.66, 0.05), iron, body)
+    s.box((0, 0.14, 0.86), (0.4, 0.5, 0.04), red, body)  # a painted sign board on top
+    for x in (-0.12, 0.0, 0.12):
+        s.box((x, 0.14, 0.885), (0.06, 0.4, 0.01), brass, body)
+    # Something with antlers inside, glaring out.
+    s.ball((0.05, 0.1, 0.48), (0.12, 0.15, 0.11), s.material("#a07850"), body)
+    s.limb((0.08, 0.0, 0.58), (0.16, 0.0, 0.72), 0.018, s.material("#d8c8a0"), body)
+    # A coil of net hanging off the side.
+    s.ball((0.33, 0.2, 0.42), (0.06, 0.16, 0.12), canvas, body)
+    # The driver's bench and Grady on it.
+    s.box((0, -0.28, 0.42), (0.5, 0.16, 0.06), wood, body)
+    wheels = []
+    for i, x in enumerate((-0.34, 0.34)):
+        for j, y in enumerate((-0.18, 0.36)):
+            w = joint(f"wheel{i}{j}", (x, y, 0.17), body)
+            s.cylinder((x, y, 0.17), 0.17, 0.05, wood, w, rotation=(0, math.pi / 2, 0), segments=16)
+            s.cylinder((x * 1.03, y, 0.17), 0.04, 0.06, iron, w, rotation=(0, math.pi / 2, 0), segments=8)
+            for a in (0, math.pi / 3, 2 * math.pi / 3):
+                s.box((x * 1.02, y, 0.17), (0.02, 0.3 * abs(math.cos(a)) + 0.02, 0.3 * abs(math.sin(a)) + 0.02), iron, w)
+            wheels.append(w)
+    grady = people.build(people.LOOKS["grady"])
+    for part in grady["extras"]["weapon"]:
+        part.hide_render = False
+    driver = grady["root"]
+    driver.parent = body
+    driver.location = (0, -0.3, 0.2)
+    driver.scale = tuple(v * 0.82 for v in driver.scale)
+    driver["rest"] = list(driver.location)
+
+    def rolling(rig, anim, frame, frames):
+        g = rig["grady"]
+        people.sit(g, seat=0.28)
+        spin = frame * math.pi / 4
+        if anim == "walk":
+            for w in rig["wheels"]:
+                rot(w, x=-spin)
+            shift(rig["body"], dz=0.012 * (frame % 2))
+            rot(g["arm_r"], x=-0.9 - 0.2 * math.sin(spin))
+        elif anim == "idle":
+            rot(g["neck"], z=0.25 * math.sin(2 * math.pi * frame / frames))
+        elif anim == "attack":
+            # Grady winds up and slings a net; the wagon lurches after it.
+            arm = [-2.6, -1.2, -0.5, -0.9][frame]
+            rot(g["arm_r"], x=arm)
+            rot(g["waist"], z=[0.5, -0.4, -0.6, -0.2][frame])
+            shift(rig["body"], dy=[0.06, -0.1, -0.16, -0.05][frame])
+            for w in rig["wheels"]:
+                rot(w, x=-spin * 2)
+        elif anim == "cast":
+            rot(g["arm_l"], x=-2.2)
+            rot(g["arm_r"], x=-2.2)
+        elif anim == "hurt":
+            rot(rig["body"], y=0.15, x=-0.08)
+            rot(g["waist"], x=-0.4)
+            rot(g["arm_l"], x=-1.0, y=0.8)
+        elif anim == "down":
+            rig["root"].rotation_euler = (0, 0, math.pi / 2)
+            rot(rig["body"], y=math.pi / 2 * 0.85)
+            shift(rig["body"], dz=-0.1)
+
+    # Grady's club stays in hand; the light from his (unused) casting pose stays hidden.
+    return dict(root=root, body=body, wheels=wheels, grady=grady, extras={"spark": grady["extras"]["spark"]}), rolling
+
+
 BUILDERS = {
     "jackalope": jackalope,
     "wampus_cat": wampus_cat,
     "babe": babe,
     "hodag": hodag,
     "steam_drill": steam_drill,
+    "critter_wagon": critter_wagon,
 }

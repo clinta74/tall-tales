@@ -13,7 +13,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from tallart import stage, people, critters, things, ground, buildings, worldmap  # noqa: E402
+from tallart import stage, people, critters, things, ground, buildings, worldmap, cards  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 out_dir = argv[0] if argv else os.path.join("game", "assets")
@@ -30,7 +30,7 @@ stage.reset()
 shown = []
 
 # Sheets for things drawn bigger in game are rendered bigger, so they stay one texel per pixel.
-SCALES = {"paul": 2, "babe": 2, "hodag": 2, "steam_drill": 2}
+SCALES = {"paul": 2, "babe": 2, "hodag": 2, "steam_drill": 2, "critter_wagon": 2}
 for name in list(people.LOOKS) + list(critters.BUILDERS):
     if wanted(name):
         make = people.sheet if name in people.LOOKS else critters.sheet
@@ -40,7 +40,7 @@ for name in list(people.LOOKS) + list(critters.BUILDERS):
 
 # The order of the ground rows doesn't matter to the game (the manifest says where each kind is).
 GROUND = ["Grass", "Path", "Flowers", "Water", "Bridge", "Floor", "Wall", "Roof", "Door", "Rail", "RailSide",
-          "Stone", "Cliff", "Mouth"]
+          "Stone", "Cliff", "Mouth", "Void"]
 
 
 def write_json(data, path):
@@ -58,7 +58,9 @@ if not preview and wanted("objects"):
     stage.save_png(img, os.path.join(out_dir, "tilesets", "objects.png"))
     write_json(manifest, os.path.join(out_dir, "tilesets", "objects.json"))
 if not preview and wanted("props"):
-    stage.save_png(things.props_sheet(), os.path.join(out_dir, "sprites", "props", "props.png"))
+    img, manifest = things.props_sheet()
+    stage.save_png(img, os.path.join(out_dir, "sprites", "props", "props.png"))
+    write_json(manifest, os.path.join(out_dir, "sprites", "props", "props.json"))
 
 if wanted("buildings"):
     maps_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "game", "data", "maps")
@@ -70,6 +72,11 @@ if wanted("buildings"):
         stage.save_png(img, os.path.join(out_dir, "sprites", "buildings", f"{name}.png"))
     if not preview:
         write_json(anchors, os.path.join(out_dir, "sprites", "buildings", "buildings.json"))
+
+if wanted("cards"):
+    img = cards.campfire()
+    shown.append(img)
+    stage.save_png(img, os.path.join(out_dir, "sprites", "cards", "campfire.png"))
 
 if wanted("worldmap"):
     img = worldmap.paint()

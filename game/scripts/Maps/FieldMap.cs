@@ -115,8 +115,9 @@ public partial class FieldMap : Node2D
             EntityKind.Sign => SignScene,
             EntityKind.Camp => CampScene,
             EntityKind.Obstacle => ObstacleScene,
-            _ => ChestScene,
-        }).Instantiate<FieldEntity>();
+            EntityKind.Chest => ChestScene,
+            _ => null,
+        })?.Instantiate<FieldEntity>() ?? new Thing();
         node.Name = entity.Id;
         node.Data = entity;
         node.Position = new Vector2(entity.At.X * Tile + Tile / 2, entity.At.Y * Tile + Tile - 2);

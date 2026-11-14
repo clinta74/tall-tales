@@ -13,7 +13,7 @@ namespace TallTales.Game;
 /// <item><c>join:character</c> adds a character to the party where the leader stands</item>
 /// <item><c>goto:map/spawn</c> travels straight to a map</item>
 /// <item><c>place:x/y</c> puts the party on a tile of the current map</item>
-/// <item><c>smite:power</c> hits every enemy on the map; <c>where</c> prints where the leader is</item>
+/// <item><c>smite:power</c> hits every enemy on the map; <c>where</c> prints where the leader is; <c>name:Name</c> renames the lead</item>
 /// <item><c>give:item</c>, <c>money:amount</c>, <c>xp:amount</c> for the pack, purse and levels</item>
 /// <item><c>flag:name</c> sets a world flag (quests move on as if it happened); <c>gauge:amount</c> sets the legend gauge</item>
 /// <item><c>hurt:character/amount</c> takes HP off a party member without a hit</item>
@@ -53,7 +53,7 @@ public partial class DevTools : Node
                         var error = GetViewport().GetTexture().GetImage().SavePng(arg);
                         GD.Print(error == Error.Ok ? $"[dev] saved {arg}" : $"[dev] couldn't save {arg}: {error}");
                         break;
-                    case "join" or "goto" or "place" or "hurt" or "ko" or "wipe" or "flag" or "gauge" or "smite" or "give" or "money" or "xp" or "where":
+                    case "join" or "goto" or "place" or "hurt" or "ko" or "wipe" or "flag" or "gauge" or "smite" or "give" or "money" or "xp" or "where" or "name":
                         Command?.Invoke(name, arg ?? "");
                         await Wait(0.05);
                         break;
