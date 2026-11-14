@@ -13,7 +13,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from tallart import stage, people, critters, things, ground, buildings, worldmap, cards  # noqa: E402
+from tallart import stage, people, critters, things, ground, buildings, worldmap, cards, portraits  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 out_dir = argv[0] if argv else os.path.join("game", "assets")
@@ -68,13 +68,20 @@ if not preview and wanted("props"):
 if wanted("buildings"):
     maps_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "game", "data", "maps")
     anchors = {}
-    for name, (w, h, roof, doors) in buildings.all_shapes(maps_dir).items():
-        img, anchor = buildings.cabin(w, h, roof, doors)
+    for name, (w, h, roof, doors, style) in buildings.all_shapes(maps_dir).items():
+        img, anchor = buildings.cabin(w, h, roof, doors, style)
         anchors[name] = dict(anchor=list(anchor))
         shown.append(img)
         stage.save_png(img, os.path.join(out_dir, "sprites", "buildings", f"{name}.png"))
     if not preview:
         write_json(anchors, os.path.join(out_dir, "sprites", "buildings", "buildings.json"))
+
+# Dialogue portraits: one for every person there's a look for.
+if wanted("portraits"):
+    for name in people.LOOKS:
+        img = portraits.portrait(name)
+        shown.append(img)
+        stage.save_png(img, os.path.join(out_dir, "portraits", f"{name}.png"))
 
 if wanted("cards"):
     img = cards.campfire()

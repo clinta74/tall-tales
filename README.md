@@ -45,6 +45,13 @@ dotnet test src/TallTales.Core.Tests
 
 The first command opens the editor, and `.\tales --` runs the game.
 
+To build the Windows release into `builds\windows\TallTales.exe` (it needs Godot .NET's export
+templates, from the editor's Editor > Manage Export Templates):
+
+```bash
+.\export
+```
+
 ## Controls
 
 | Action | Keyboard | Gamepad |
@@ -146,11 +153,36 @@ The first command opens the editor, and `.\tales --` runs the game.
 - **World map:** `game/data/world.json` (regions, where they sit, how they open, roads). A map exit
   with `"to": "world"` opens it.
 - **Saves** go in `user://saves/slot1.json` to `slot3.json` (on Windows,
-  `%APPDATA%\Godot\app_userdata\Tall Tales\saves`).
+  `%APPDATA%\Godot\app_userdata\Tall Tales\saves`); the options (volumes, text speed, display,
+  rebound keys) go in `user://settings.cfg`.
+- **Portraits:** `game/data/portraits.json` says whose portrait shows beside a speaker's lines
+  (speaker name to a look; a party member is found by name first). The pictures are
+  `game/assets/portraits/<look>.png`, rendered by the art tool.
+- **Music:** `game/data/music.json` says which track plays on which map (`"maps"`, `"default"`,
+  `"after"` a flag), on the title (`"title"`, also the act cards) and while a boss is after the party
+  (`"boss"`).
+- **Buildings:** a map's `"buildings"` says how its houses are built: `"cabin"` (the default),
+  `"sod"`, `"brick"` or `"clapboard"`.
 - Broken references (an exit to a missing map, an unknown conversation or character) are reported at launch
   and fail the `Shipped_game_data_is_consistent` test.
 
 ## Tools
+
+**Font.** The pixel font is drawn by hand in `tools/BlenderArt/font.py` (glyphs as rows of `#`) and
+written as a BMFont into `game/assets/fonts`; the theme there makes it the default, drawn at whole
+multiples only (size 9 at 1x, 18 or more at 2x). Run it with any Python that has numpy:
+
+```bash
+python tools/BlenderArt/font.py
+```
+
+**Music and sound.** `tools/Audio/synth.py` synthesises every track and sound effect (square and
+triangle voices, a noise drum kit; the tunes are written out in it note by note) into
+`game/assets/audio`. Add `only=trail,hit` to redo some:
+
+```bash
+python tools/Audio/synth.py
+```
 
 All the art is made by `tools/BlenderArt`, which runs in Blender (4.2 or later) without opening a
 window. Characters, critters, trees, rocks and props are modelled from simple shapes in code, toon-shaded
@@ -159,8 +191,8 @@ shoulders, elbows, knees; heads, legs and tails) and posed through a breathing i
 an attack, a cast, a flinch and lying down, in all four facings. Every render is turned into pixel art (each texel takes the commonest
 colour in its block, with a dark outline). Ground tiles are painted with numpy so they tile seamlessly.
 It writes the character sheets, `tilesets/ground.png` and `objects.png` with JSON manifests the game
-reads, `sprites/props/props.png`, and a cabin for every building shape in the maps
-(`sprites/buildings`):
+reads, `sprites/props/props.png`, a house for every building shape in the maps in that map's style
+(`sprites/buildings`), and a dialogue portrait for every person (`portraits`):
 
 ```bash
 tools/BlenderArt/render.cmd
@@ -171,7 +203,7 @@ It also paints the world map (`worldmap/worldmap.png`), an engraved map of North
 longitude and latitude through it.
 
 Add `only=lead,ground` to redo just some sheets or atlases (`ground`, `objects`, `props`, `buildings`,
-`worldmap`, or a look's name). Set `BLENDER` if Blender isn't in the usual place. To try changes without touching the game, render
+`worldmap`, `portraits`, or a look's name). Set `BLENDER` if Blender isn't in the usual place. To try changes without touching the game, render
 loose images and a blown-up contact sheet into a folder:
 
 ```bash

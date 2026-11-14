@@ -1,6 +1,7 @@
 {
   "id": "dust_bowl",
   "name": "The Dust Bowl",
+  "buildings": "sod",
   "rows": [
     "ffffffffffffffffffffffffffffffffffffffffffffffffff",
     "ffffffffffffffffffffffffffffffffffffffffffffffffff",

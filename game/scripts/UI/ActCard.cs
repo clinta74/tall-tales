@@ -108,7 +108,7 @@ public partial class ActCard : CanvasLayer
         picture.Modulate = new Color(glow, glow * 0.98f, glow * 0.95f);
         if (!LineDone)
         {
-            typed += CharactersPerSecond * (float)delta;
+            typed += (Settings.CharactersPerSecond <= 0 ? 10000 : Math.Min(CharactersPerSecond, Settings.CharactersPerSecond * 0.9f)) * (float)delta;
             text.VisibleCharacters = Math.Min((int)typed, text.GetTotalCharacterCount());
         }
         more.Visible = LineDone && (Time.GetTicksMsec() / 400) % 2 == 0;

@@ -1,6 +1,7 @@
 {
   "id": "sod_house_station",
   "name": "Sod House Station",
+  "buildings": "sod",
   "rows": [
     "ffffffffffffffffffffffffffffffffffffffffffff",
     "ffffffffffffffffffffffffffffffffffffffffffff",

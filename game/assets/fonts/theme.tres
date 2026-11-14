@@ -1,0 +1,10 @@
+[gd_resource type="Theme" load_steps=2 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/tall_tales.fnt" id="1"]
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 9
+Label/colors/font_shadow_color = Color(0.04, 0.03, 0.08, 0.7)
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1

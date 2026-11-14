@@ -20,6 +20,8 @@ config/icon="res://icon.svg"
 Controls="*res://scripts/Autoload/Controls.cs"
 GameData="*res://scripts/Autoload/GameData.cs"
 DevTools="*res://scripts/Autoload/DevTools.cs"
+Sound="*res://scripts/Autoload/Sound.cs"
+Settings="*res://scripts/Autoload/Settings.cs"
 
 [display]
 
@@ -33,6 +35,10 @@ window/stretch/scale_mode="integer"
 [dotnet]
 
 project/assembly_name="TallTales"
+
+[gui]
+
+theme/custom="res://assets/fonts/theme.tres"
 
 [layer_names]
 

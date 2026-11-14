@@ -36,6 +36,7 @@ public partial class GreatFeat : CanvasLayer
     {
         if (IsPlaying) return;
         IsPlaying = true;
+        Sound.Play("feat");
         Controls.Lock(this);
         GetTree().Paused = true;
         var screen = GetViewport().GetVisibleRect().Size;

@@ -39,6 +39,12 @@ public partial class GameData : Node
     public static ActBook Acts { get; private set; } = new();
     public static SetPieceBook SetPieces { get; private set; } = new();
     public static TellingBook Tellings { get; private set; } = new();
+
+    /// <summary>Speaker name → the look whose portrait shows beside their lines (game/data/portraits.json).</summary>
+    public static Dictionary<string, string> Portraits { get; private set; } = new();
+
+    /// <summary>What music plays where (game/data/music.json).</summary>
+    public static MusicPlan Music { get; private set; } = new();
     public static WorldFlags Flags { get; private set; } = new();
 
     /// <summary>Where every quest stands, worked out from <see cref="Flags"/>.</summary>
@@ -77,6 +83,11 @@ public partial class GameData : Node
         LoadFile("acts.json", Acts.Load);
         LoadFile("setpieces.json", SetPieces.Load);
         LoadFile("tellings.json", Tellings.Load);
+        LoadFile("music.json", (text, _) => Music = System.Text.Json.JsonSerializer.Deserialize<MusicPlan>(text,
+            new System.Text.Json.JsonSerializerOptions { ReadCommentHandling = System.Text.Json.JsonCommentHandling.Skip, AllowTrailingCommas = true,
+                PropertyNameCaseInsensitive = true }) ?? new());
+        LoadFile("portraits.json", (text, _) => Portraits = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(text,
+            new System.Text.Json.JsonSerializerOptions { ReadCommentHandling = System.Text.Json.JsonCommentHandling.Skip, AllowTrailingCommas = true }) ?? new());
         foreach (var (file, text) in ReadJson(DialogueDir))
             Report(file, () => Dialogue.Load(text, file));
         foreach (var (file, text) in ReadJson(MapsDir))
@@ -101,12 +112,32 @@ public partial class GameData : Node
         {
             if (!Thing.Has(thing.Look!)) GD.PushError($"Entity '{thing.Id}' looks like '{thing.Look}', which isn't on the props sheet.");
         }
+        foreach (var look in Portraits.Values.Distinct().Where(l => !ResourceLoader.Exists(PortraitPath(l))))
+            GD.PushError($"No portrait for look '{look}' at {PortraitPath(look)}.");
         foreach (var look in looks.Distinct())
         {
             if (!ResourceLoader.Exists(CharacterSprite.SheetPath(look)))
                 GD.PushError($"No character sheet for look '{look}' at {CharacterSprite.SheetPath(look)}.");
         }
     }
+
+    /// <summary>What music plays where: see game/data/music.json.</summary>
+    public sealed class MusicPlan
+    {
+        public string Title { get; set; } = "campfire";
+        public string Default { get; set; } = "trail";
+        public string Boss { get; set; } = "showdown";
+        public Dictionary<string, string> Maps { get; set; } = new();
+        public List<MusicAfter> After { get; set; } = new();
+
+        /// <summary>The track for a map as things stand.</summary>
+        public string For(string map) =>
+            After.FirstOrDefault(a => a.Map == map && Flags.Has(a.Flag))?.Track ?? Maps.GetValueOrDefault(map) ?? Default;
+    }
+
+    public sealed record MusicAfter(string Flag, string Map, string Track);
+
+    public static string PortraitPath(string look) => $"res://assets/portraits/{look}.png";
 
     /// <summary>Swaps in world flags from a save; the quest log takes them as its starting point.</summary>
     public static void ResetWorld(WorldFlags flags)

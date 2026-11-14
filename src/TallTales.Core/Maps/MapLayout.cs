@@ -107,6 +107,11 @@ public sealed class MapLayout
     /// </summary>
     public string? Ambient { get; private init; }
 
+    /// <summary>How the map's buildings are built: "cabin" (logs), "sod" (the plains), "brick" (a mill town) or "clapboard" (the coast).</summary>
+    public string BuildingStyle { get; private init; } = "cabin";
+
+    public static readonly IReadOnlyList<string> BuildingStyles = ["cabin", "sod", "brick", "clapboard"];
+
     /// <summary>Conversations that play by themselves on arrival, the first one due.</summary>
     public IReadOnlyList<MapScene> Scenes { get; private init; } = [];
 
@@ -139,6 +144,7 @@ public sealed class MapLayout
         return new MapLayout(Id, Name, patched, Spawns, Entities, Exits, Enemies)
         {
             Ambient = Ambient, Scenes = Scenes, Lighting = Lighting, Changes = Changes, WeatherChanges = WeatherChanges,
+            BuildingStyle = BuildingStyle,
         };
     }
 
@@ -220,6 +226,9 @@ public sealed class MapLayout
                     : throw new MapFormatException($"Map '{id}' lighting[{i}] needs an \"ambient\" colour like \"#8090b0\"."))).ToList(),
             Changes = (file.Changes ?? []).Select((c, i) => Change(c, i, id, cells)).ToList(),
             WeatherChanges = (file.Weather ?? []).Select((w, i) => Sky(w, i, id)).ToList(),
+            BuildingStyle = file.Buildings is null ? "cabin"
+                : BuildingStyles.Contains(file.Buildings) ? file.Buildings
+                : throw new MapFormatException($"Map '{id}' has buildings of '{file.Buildings}'; they can be {string.Join(", ", BuildingStyles)}."),
         };
         map.Validate();
         return map;
@@ -390,7 +399,7 @@ public sealed class MapLayout
 
     sealed record MapFile(string? Id, string? Name, List<string>? Rows, Dictionary<string, int[]>? Spawns,
         List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies, string? Ambient, List<SceneFile>? Scenes,
-        List<LightingFile>? Lighting, List<ChangeFile>? Changes, List<WeatherFile>? Weather);
+        List<LightingFile>? Lighting, List<ChangeFile>? Changes, List<WeatherFile>? Weather, string? Buildings);
 
     sealed record WeatherFile(string? Kind, string? Flag, string? Until, float[]? Wind);
 

@@ -38,6 +38,8 @@ public partial class GameRoot : Node
     SaveScreen saves = null!;
     ActCard actCard = null!;
     RaceScreen raceScreen = null!;
+    TitleScreen title = null!;
+    OptionsScreen options = null!;
     FlightScreen flightScreen = null!;
 
     /// <summary>The real party, put away while a flashback is played; null otherwise.</summary>
@@ -74,6 +76,10 @@ public partial class GameRoot : Node
         AddChild(raceScreen);
         flightScreen = new FlightScreen { Name = "FlightScreen" };
         AddChild(flightScreen);
+        title = new TitleScreen { Name = "TitleScreen" };
+        AddChild(title);
+        options = new OptionsScreen { Name = "OptionsScreen" };
+        AddChild(options);
         AddChild(new WeatherLayer { Name = "Weather", Source = () => map?.Weather ?? Weather.Clear });
         feat.Bless = (heal, shield) =>
         {
@@ -86,6 +92,7 @@ public partial class GameRoot : Node
             party.NotifyChanged();
         };
 
+        dialogue.PortraitFor = PortraitFor;
         party.Start(GameData.Characters.Lead, camera);
         lantern.Follow = () => party.Leader;
         GetNode<Node2D>("MapHost").AddSibling(lantern);
@@ -103,7 +110,9 @@ public partial class GameRoot : Node
         GetNode<BossBar>("BossBar").Enemies = () => map?.Enemies ?? (IEnumerable<Enemy>)[];
         GetNode<PartyScreen>("PartyScreen").Watch(party);
         shop.Watch(party);
-        GetNode<PauseMenu>("PauseMenu").LoadGame = save => Run(LoadGame(save));
+        var pause = GetNode<PauseMenu>("PauseMenu");
+        pause.LoadGame = save => Run(LoadGame(save));
+        pause.Options = back => options.Open(back);
         DevTools.Command += OnDevCommand;
 
         GameData.QuestLog.Update(GameData.Flags, quietly: true);
@@ -117,15 +126,66 @@ public partial class GameRoot : Node
     async Task NewGame()
     {
         var skip = OS.GetCmdlineUserArgs().Contains("--skip-intro");
+        if (!skip)
+        {
+            Sound.Music(GameData.Music.Title);
+            while (true)
+            {
+                var latest = LatestSave();
+                switch (await title.Ask(latest is not null))
+                {
+                    case TitleScreen.Choice.Continue:
+                        await title.Leave();
+                        await LoadGame(latest!);
+                        return;
+                    case TitleScreen.Choice.Load:
+                        var picked = new TaskCompletionSource<SaveData?>();
+                        saves.OpenToLoad(save => picked.TrySetResult(save), () => picked.TrySetResult(null));
+                        if (await picked.Task is { } chosen)
+                        {
+                            await title.Leave();
+                            await LoadGame(chosen);
+                            return;
+                        }
+                        continue;
+                    case TitleScreen.Choice.Options:
+                        var back = new TaskCompletionSource();
+                        options.Open(() => back.TrySetResult());
+                        await back.Task;
+                        continue;
+                    case TitleScreen.Choice.Quit:
+                        GetTree().Quit();
+                        return;
+                }
+                break;
+            }
+            await title.Leave();
+        }
         if (!skip && GameData.Acts.Opening is { } act) await actCard.Show(act);
         if (!skip) Rename(await nameScreen.Ask(GameData.Characters.Lead.Name));
         await Travel(StartMap, StartSpawn, Facing.Up, fadeOut: false);
     }
 
+    /// <summary>The most recently saved game, if there is one.</summary>
+    static SaveData? LatestSave() =>
+        Enumerable.Range(0, SaveFiles.Slots + 1).Select(slot => SaveFiles.Read(slot).Save).OfType<SaveData>().MaxBy(s => s.SavedAt);
+
     void Rename(string name)
     {
         GameData.Characters.Rename(CharacterBook.LeadId, name);
         party.RenameLead(name);
+    }
+
+    /// <summary>
+    /// A speaker's portrait: a party member of that name looks as they do now (young Ada in a
+    /// flashback); anyone else as portraits.json says.
+    /// </summary>
+    Texture2D? PortraitFor(string speaker)
+    {
+        var name = Ui.Fill(speaker);
+        var look = party.Roster.Roster.FirstOrDefault(m => m.Def.Name == name)?.Def.Look
+                   ?? GameData.Portraits.GetValueOrDefault(speaker) ?? GameData.Portraits.GetValueOrDefault(name);
+        return look is not null && ResourceLoader.Exists(GameData.PortraitPath(look)) ? GD.Load<Texture2D>(GameData.PortraitPath(look)) : null;
     }
 
     /// <summary>Opens a conversation; answers picked in it set their flags.</summary>
@@ -140,6 +200,12 @@ public partial class GameRoot : Node
     public override void _Process(double delta)
     {
         if (!GetTree().Paused) playSeconds += delta;
+        // A boss that's after the party has music of its own.
+        if (map is not null && !actCard.IsShowing && !title.IsShowing)
+        {
+            var fighting = map.Enemies.Any(e => IsInstanceValid(e) && e.Def.Boss && !e.IsDown && e.Target is not null);
+            Sound.Music(fighting ? GameData.Music.Boss : GameData.Music.For(map.Layout.Id));
+        }
     }
 
     /// <summary>Moves the party to a map, at a spawn point or (for a loaded game) at a spot.</summary>
@@ -150,7 +216,11 @@ public partial class GameRoot : Node
         Controls.Lock(this);
         try
         {
-            if (fadeOut) await fade.Out();
+            if (fadeOut)
+            {
+                Sound.Play("door");
+                await fade.Out();
+            }
             LoadMap(GameData.Map(mapId), spawn, facing, at);
             await fade.In();
         }
@@ -238,7 +308,9 @@ public partial class GameRoot : Node
     async Task OpenAct(ActDef act)
     {
         while (dialogue.IsOpen || travelling) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        Sound.Music(GameData.Music.Title);
         await actCard.Show(act);
+        if (map is not null) Sound.Music(GameData.Music.For(map.Layout.Id));
     }
 
     void LoadMap(MapLayout layout, string? spawn, Facing facing, Vector2? at = null)
@@ -275,6 +347,7 @@ public partial class GameRoot : Node
         camera.SnapToTarget();
         lantern.Lit = map.IsDark;
         banner.Announce(layout.Name);
+        Sound.Music(GameData.Music.For(layout.Id));
     }
 
     void OnEntityInteracted(FieldEntity entity, PartyMember who)
@@ -286,7 +359,11 @@ public partial class GameRoot : Node
             Run(Swing(entity, landing));
             return;
         }
-        if (entity is Chest chest) chest.Opened = true;
+        if (entity is Chest chest)
+        {
+            chest.Opened = true;
+            Sound.Play("chest");
+        }
         if (result.Rests) party.RestoreAll();
         Say(GameData.Dialogue[result.Dialogue], () =>
         {
@@ -369,12 +446,14 @@ public partial class GameRoot : Node
     void OnEnemyDefeated(Enemy enemy)
     {
         var def = enemy.Def;
+        Sound.Play("defeat");
         party.Pack.Money += def.Money;
         var spoils = def.Money > 0 ? $"+{def.Xp} XP  +${def.Money}" : $"+{def.Xp} XP";
         if (def.Xp > 0 || def.Money > 0) DamageNumber.Spawn(enemy.GetParent(), enemy.GlobalPosition + new Vector2(0, -30), spoils, Ui.Accent);
         foreach (var member in party.GainXp(def.Xp))
         {
             member.CelebrateLevel();
+            Sound.Play("levelup");
             notice.Post($"{member.State.Def.Name} reached level {member.State.Level}!", Ui.Accent);
         }
         if (def.Drop is { } drop && luck.NextDouble() < def.DropChance) Give(drop);
@@ -387,6 +466,7 @@ public partial class GameRoot : Node
     void Give(string itemId)
     {
         party.Pack.Add(itemId);
+        Sound.Play("item");
         notice.Post($"Got {GameData.Items[itemId].Name}.");
     }
 
@@ -430,6 +510,7 @@ public partial class GameRoot : Node
             Facing = leader.Facing.ToString(),
         };
         var error = SaveFiles.Write(slot, save);
+        if (error == Error.Ok) Sound.Play("save");
         if (error != Error.Ok) notice.Post($"Couldn't save: {error}.");
     }
 

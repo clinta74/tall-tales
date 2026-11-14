@@ -1,6 +1,7 @@
 {
   "id": "mill_town",
   "name": "Mill Town",
+  "buildings": "brick",
   "ambient": "#d4c6b8",
   "rows": [
     "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",

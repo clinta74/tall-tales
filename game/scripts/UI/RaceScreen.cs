@@ -80,6 +80,7 @@ public partial class RaceScreen : CanvasLayer
         root.Modulate = Colors.Transparent;
         root.Visible = true;
         Controls.Lock(this);
+        Sound.MenuClicks = false;
         GetTree().Paused = true;
         var fadeIn = CreateTween();
         fadeIn.TweenProperty(root, "modulate:a", 1f, 0.4);
@@ -101,6 +102,7 @@ public partial class RaceScreen : CanvasLayer
         root.Visible = false;
         GetTree().Paused = false;
         Controls.Unlock(this);
+        Sound.MenuClicks = true;
         return won;
     }
 
@@ -112,7 +114,7 @@ public partial class RaceScreen : CanvasLayer
         {
             var hits = race.SnagsHit;
             race.Tick((float)delta);
-            if (race.SnagsHit > hits) { banner.Text = "SNAGGED!"; view.Shake = 0.3f; }
+            if (race.SnagsHit > hits) { banner.Text = "SNAGGED!"; view.Shake = 0.3f; Sound.Play("crash", -4); }
             else if (banner.Text is "POLE!" or "SNAGGED!" && race.Stuck <= 0 && race.Distance > 120) banner.Text = "";
             // The rival slips round snags too.
             var ahead = race.Snags.FirstOrDefault(s => s.Lane == view.RivalLane && s.At > race.RivalDistance && s.At - race.RivalDistance < 70);
@@ -141,7 +143,11 @@ public partial class RaceScreen : CanvasLayer
             done?.TrySetResult(race.Won);
         }
         else if (!going) return;
-        else if (e.IsActionPressed("interact") || e.IsActionPressed("attack") || e.IsActionPressed("ui_accept")) race.Pole();
+        else if (e.IsActionPressed("interact") || e.IsActionPressed("attack") || e.IsActionPressed("ui_accept"))
+        {
+            race.Pole();
+            Sound.Play("paddle", -4, 0.15f);
+        }
         else if (e.IsActionPressed("move_left") || e.IsActionPressed("ui_left")) race.Steer(-1);
         else if (e.IsActionPressed("move_right") || e.IsActionPressed("ui_right")) race.Steer(1);
         else return;

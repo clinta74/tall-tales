@@ -11,13 +11,13 @@ namespace TallTales.Game;
 /// </summary>
 public partial class DialogueBox : CanvasLayer
 {
-    const float CharactersPerSecond = 45;
 
     PanelContainer panel = null!;
     Label speaker = null!;
     Label text = null!;
     Label more = null!;
     VBoxContainer answers = null!;
+    TextureRect portrait = null!;
 
     List<DialogueLine> lines = [];
     int index;
@@ -28,6 +28,9 @@ public partial class DialogueBox : CanvasLayer
 
     public bool IsOpen => panel.Visible;
 
+    /// <summary>The portrait to show beside a speaker's lines (by the name as written, "{lead}" and all), or null for none.</summary>
+    public Func<string, Texture2D?> PortraitFor { get; set; } = _ => null;
+
     public override void _Ready()
     {
         Layer = 20;
@@ -37,9 +40,22 @@ public partial class DialogueBox : CanvasLayer
         (panel.OffsetLeft, panel.OffsetRight, panel.OffsetTop, panel.OffsetBottom) = (12, -12, -78, -8);
         AddChild(panel);
 
-        var column = new VBoxContainer();
+        // The speaker's portrait on the left, when they have one; the words beside it.
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 8);
+        panel.AddChild(row);
+        portrait = new TextureRect
+        {
+            CustomMinimumSize = new Vector2(48, 48),
+            StretchMode = TextureRect.StretchModeEnum.KeepCentered,
+            TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkBegin,
+            Visible = false,
+        };
+        row.AddChild(portrait);
+        var column = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         column.AddThemeConstantOverride("separation", 2);
-        panel.AddChild(column);
+        row.AddChild(column);
         speaker = Ui.Label(color: Ui.Accent);
         column.AddChild(speaker);
         text = Ui.Label();
@@ -76,8 +92,12 @@ public partial class DialogueBox : CanvasLayer
         if (!IsOpen) return;
         if (!LineDone)
         {
-            typed += CharactersPerSecond * (float)delta;
-            text.VisibleCharacters = Math.Min((int)typed, text.GetTotalCharacterCount());
+            // Text speed comes from the options; "instant" shows the whole line straight away.
+            var speed = Settings.CharactersPerSecond;
+            var before = text.VisibleCharacters;
+            typed = speed <= 0 ? float.MaxValue / 2 : typed + speed * (float)delta;
+            text.VisibleCharacters = (int)Math.Min(typed, text.GetTotalCharacterCount());
+            if (speed > 0 && text.VisibleCharacters > before && text.VisibleCharacters % 2 == 0) Sound.Play("blip", -10, 0.03f);
         }
         more.Visible = LineDone && Choices is null && (Time.GetTicksMsec() / 400) % 2 == 0;
         answers.Visible = LineDone && Choices is not null;
@@ -95,6 +115,7 @@ public partial class DialogueBox : CanvasLayer
             if (step != 0)
             {
                 picked = (picked + step + choices.Count) % choices.Count;
+                Sound.Play("move");
                 MarkPicked();
                 GetViewport().SetInputAsHandled();
                 return;
@@ -116,6 +137,7 @@ public partial class DialogueBox : CanvasLayer
     /// <summary>Takes an answer: says so, and carries on with its conversation, then the rest.</summary>
     void Answer(DialogueChoice choice)
     {
+        Sound.Play("confirm");
         chosen?.Invoke(choice);
         if (choice.Then is { } then) lines.InsertRange(index + 1, GameData.Dialogue[then]);
         Next();
@@ -140,6 +162,8 @@ public partial class DialogueBox : CanvasLayer
         var line = lines[index];
         speaker.Text = Ui.Fill(line.Speaker ?? "");
         speaker.Visible = line.Speaker is not null;
+        portrait.Texture = line.Speaker is { } who ? PortraitFor(who) : null;
+        portrait.Visible = portrait.Texture is not null;
         text.Text = Ui.Fill(line.Text);
         text.VisibleCharacters = 0;
         typed = 0;

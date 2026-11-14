@@ -44,6 +44,7 @@ public partial class Notice : CanvasLayer
         showing = true;
         label.Text = next.Text;
         label.AddThemeColorOverride("font_color", next.Color);
+        if (next.Color == Ui.Accent) Sound.Play("notice", -4);
         // Shrink to fit the new text before showing it.
         panel.ResetSize();
         // ...and centre it again, or a long message runs off the right of the screen.

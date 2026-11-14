@@ -334,12 +334,13 @@ Goal: the first legends (built) woven into the story.
 - [x] The Great Telling: Wren's Tall Tale feat built from the Telling, the gathering at the Crossroads, and Tess's epilogue
 - [ ] Still to do: the Tellings for Acts II to V happen all at once at the Great Telling; they could each come at a campfire after the deed, as the wagon's does. Mill Town and the Harbour's houses are log cabins, like the plains'. The Courser's deck uses the showboat's white boards. A look at the last bosses' difficulty once someone fights them by hand.
 
-### Phase 14: Presentation
-- [ ] Final art direction, character portraits (and the portrait slot in the dialogue box)
-- [ ] Pixel font for UI text (the default font blurs at 640×360)
-- [ ] Music and SFX
-- [ ] Title screen, options (rebinding, volume, display)
-- [ ] Export pipeline (Windows build)
+### Phase 14: Presentation ✅
+- [x] Final art direction: houses built to suit their country (sod on the plains, brick in Mill Town, clapboard on the coast), the Courser's deck in plain boards; character portraits beside speakers in the dialogue box
+- [x] Pixel font for UI text: drawn by hand, a BMFont shown at whole multiples only
+- [x] Music and SFX: seven original looping tunes and twenty effects, synthesised; music by map, the title, act cards and bosses
+- [x] Title screen (Continue, New Game, Load, Options, Quit), options (music and sound volume, text speed, fullscreen, key rebinding), from the title or the pause menu
+- [x] Export pipeline (Windows build): `export.cmd`, checked by running the exported game
+- [ ] Still to do: listening to the music and effects (they were made by ear-less synthesis and checked only for errors); portraits for the HUD faces; pad buttons can't be rebound yet (only keys)
 
 ---
 
@@ -410,6 +411,10 @@ Goal: the first legends (built) woven into the story.
 | 2026-11-14 | The deeds to tell are data (tellings.json), and the tale is the four told tallest | The Great Telling and the feat read the same flags the first campfire set |
 | 2026-11-14 | The flying canoe is its own set piece, built like the keelboat race | Same shape (lanes, paddling, a fail state), different rule: a bargain and a dawn instead of a rival |
 | 2026-11-14 | NPCs can hand over an item the first time you talk to them | Joe's thimble is a gift, not a chest |
+| 2026-11-14 | The font is our own, drawn by hand as a BMFont, shown at whole multiples only | Nothing downloaded or licensed; crisp at 640×360, and every character the text uses is in it |
+| 2026-11-14 | Music and effects are synthesised by a script, tunes written in it note by note | No outside assets; easy to change a note and rebuild, like the art |
+| 2026-11-14 | Portraits are rendered from the same rigs as the sprites, chosen by speaker name | They match the field sprites, and flashbacks show Ada and Silas young or grown as the party is |
+| 2026-11-14 | Options live in their own file, apart from saves; test runs keep theirs beside the test saves | Scripted runs don't change the player's settings |
 
 ## Open questions
 - Final game name?
@@ -534,3 +539,11 @@ Goal: the first legends (built) woven into the story.
   Two Tellers for Wren and Gran. New people, critters, props, tiles and walls from the art tool, a
   dev step that reads conversations through, and quest notices kept on screen. Checked in the
   running game. 220 Core tests.
+- **2026-11-14**: Phase 14 done: Presentation. A hand-drawn pixel font (a BMFont, crisp at 640×360)
+  as the default for all text; dialogue portraits rendered from each person's rig, shown beside
+  their lines; seven original looping tunes (a campfire waltz for the title and act cards, a
+  hoedown for towns, the trail, the deep woods, a boss showdown, a music box for flashbacks, and the
+  Great Telling) and twenty sound effects, all synthesised by a script, with music by map and for
+  bosses; a title screen with Continue; options for volume, text speed, fullscreen and keys; houses
+  built to suit their country; and a Windows export (`export.cmd`), checked by running the exported
+  game. 222 Core tests.

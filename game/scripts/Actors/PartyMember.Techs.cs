@@ -45,6 +45,7 @@ public partial class PartyMember
         var toward = (partner?.GlobalPosition ?? aim) - GlobalPosition;
         if (toward.LengthSquared() > 1) Sprite.Pose(FacingRules.Toward(toward.X, toward.Y), walking: false);
         Sprite.Flash(0.05);
+        Sound.Play("tech", -3);
         // Damage techs swing; the rest (heals, rallies) are called up with both hands.
         Sprite.Perform(tech.Effect == TechEffect.Damage && tech.Area != TechArea.Around ? Act.Attack : Act.Cast, tech.Duration);
     }
@@ -131,6 +132,7 @@ public partial class PartyMember
     {
         var before = State.Hp;
         State.Hp += amount;
+        if (State.Hp > before) Sound.Play("heal", -3);
         if (State.Hp > before)
             DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -20), $"+{State.Hp - before}", DamageNumber.Healed);
     }

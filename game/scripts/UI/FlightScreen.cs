@@ -88,6 +88,7 @@ public partial class FlightScreen : CanvasLayer
         root.Modulate = Colors.Transparent;
         root.Visible = true;
         Controls.Lock(this);
+        Sound.MenuClicks = false;
         GetTree().Paused = true;
         var fadeIn = CreateTween();
         fadeIn.TweenProperty(root, "modulate:a", 1f, 0.5);
@@ -109,6 +110,7 @@ public partial class FlightScreen : CanvasLayer
         root.Visible = false;
         GetTree().Paused = false;
         Controls.Unlock(this);
+        Sound.MenuClicks = true;
         return won;
     }
 
@@ -126,6 +128,7 @@ public partial class FlightScreen : CanvasLayer
                 going = false;
                 waitingToClose = true;
                 if (flight.End == FlightEnd.Steeple) view.Shake = 0.5f;
+                Sound.Play(flight.Won ? "levelup" : "crash");
                 banner.Text = flight.End switch
                 {
                     FlightEnd.Arrived => "There's the sea! Down before dawn!",
@@ -152,7 +155,11 @@ public partial class FlightScreen : CanvasLayer
             done?.TrySetResult(flight.Won);
         }
         else if (!going) return;
-        else if (e.IsActionPressed("interact") || e.IsActionPressed("attack") || e.IsActionPressed("ui_accept")) flight.Paddle();
+        else if (e.IsActionPressed("interact") || e.IsActionPressed("attack") || e.IsActionPressed("ui_accept"))
+        {
+            flight.Paddle();
+            Sound.Play("paddle", -4, 0.15f);
+        }
         else if (e.IsActionPressed("move_left") || e.IsActionPressed("ui_left")) flight.Steer(-1);
         else if (e.IsActionPressed("move_right") || e.IsActionPressed("ui_right")) flight.Steer(1);
         else return;

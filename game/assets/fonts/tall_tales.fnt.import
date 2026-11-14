@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://d3xow602fgkca"
+path="res://.godot/imported/tall_tales.fnt-1eb79395a03f3b0c36d002088b396519.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/tall_tales.fnt"
+dest_files=["res://.godot/imported/tall_tales.fnt-1eb79395a03f3b0c36d002088b396519.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=1

@@ -21,6 +21,7 @@ public partial class SwingEffect : Node2D
     /// <param name="reach">Radius of the arc; the default suits a sword swing.</param>
     public void Play(Vector2 direction, double seconds, bool heavy, float? reach = null)
     {
+        Sound.Play("swing", heavy ? -2 : -5, 0.12f);
         angle = direction.Angle();
         radius = reach ?? (heavy ? 16 : 13);
         total = left = seconds;

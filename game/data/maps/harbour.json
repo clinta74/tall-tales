@@ -1,6 +1,7 @@
 {
   "id": "harbour",
   "name": "Stormalong Harbour",
+  "buildings": "clapboard",
   "rows": [
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",

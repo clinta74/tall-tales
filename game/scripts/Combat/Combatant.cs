@@ -66,6 +66,7 @@ public abstract partial class Combatant : CharacterBody2D
         var defense = Cracked > 0 ? Damage.Cracked(Defense) : Defense;
         var damage = Damage.Calculate(hit.Power, hit.Attack, defense, Rolls.NextDouble());
         LoseHp(damage);
+        Sound.Play(this is Enemy ? "hit" : "hurt", -2);
         DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -20), damage.ToString(), Cracked > 0 ? CrackedColor : DamageColor);
         if (hit.Breaks > 0 && !IsDown)
         {

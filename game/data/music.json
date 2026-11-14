@@ -1,0 +1,20 @@
+{
+  // What plays where (tracks are assets/audio/music/<name>.wav). A map not listed plays "default";
+  // "after" swaps a map's track once a flag is set; "boss" plays while a boss is after the party.
+  "title": "campfire",
+  "default": "trail",
+  "boss": "showdown",
+  "maps": {
+    "tutorial_town": "crossroads", "grans_house": "crossroads", "rail_camp": "crossroads", "appleseed_orchard": "crossroads",
+    "the_landing": "crossroads", "sod_house_station": "crossroads", "rio_grande_camp": "crossroads", "mill_town": "crossroads",
+    "harbour": "crossroads",
+    "wranglers_camp": "deep_woods", "hodag_den": "deep_woods", "big_bend_tunnel": "deep_woods", "grafting_house": "deep_woods",
+    "marvelous_deck": "deep_woods", "marvelous_hold": "deep_woods", "marvelous_salon": "deep_woods", "almanac_press": "deep_woods",
+    "cyclone_corral": "deep_woods", "marvel_works": "deep_woods", "hall_of_americana": "deep_woods", "quills_office": "deep_woods",
+    "hall_stacks": "deep_woods",
+    "orchard_long_ago": "long_ago", "press_long_ago": "long_ago"
+  },
+  "after": [
+    { "flag": "quill_laughed", "map": "tutorial_town", "track": "great_telling" }
+  ]
+}

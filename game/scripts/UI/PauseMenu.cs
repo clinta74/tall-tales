@@ -17,6 +17,10 @@ public partial class PauseMenu : CanvasLayer
     Button partyButton = null!;
     SaveScreen saves = null!;
     Button loadButton = null!;
+    Button optionsButton = null!;
+
+    /// <summary>Opens the options, coming back to the menu after. Set by the game.</summary>
+    public Action<Action> Options { get; set; } = _ => { };
 
     /// <summary>Loads a saved game. Set by the game.</summary>
     public Action<TallTales.Core.Save.SaveData> LoadGame { get; set; } = _ => { };
@@ -54,13 +58,15 @@ public partial class PauseMenu : CanvasLayer
         questsButton = AddButton(column, "Quests", OpenQuests);
         notebookButton = AddButton(column, "Notebook", () => Over(notebookButton, back => notebook.Open(back)));
         loadButton = AddButton(column, "Load", OpenLoad);
+        optionsButton = AddButton(column, "Options", () => Over(optionsButton, back => Options(back)));
         AddButton(column, "Quit", () => GetTree().Quit());
     }
 
     public override void _UnhandledInput(InputEvent e)
     {
         if (tactics.IsOpen || quests.IsOpen || notebook.IsOpen || partyScreen.IsOpen || saves.IsOpen || GetNode<WorldMapScreen>("../WorldMapScreen").IsOpen
-            || GetNode<ActCard>("../ActCard").IsShowing) return;
+            || GetNode<ActCard>("../ActCard").IsShowing || GetNodeOrNull<OptionsScreen>("../OptionsScreen") is { IsOpen: true }
+            || GetNodeOrNull<TitleScreen>("../TitleScreen") is { IsShowing: true }) return;
         if (e.IsActionPressed("menu") || (root.Visible && e.IsActionPressed("ui_cancel")))
         {
             if (root.Visible) Close();
@@ -125,7 +131,7 @@ public partial class PauseMenu : CanvasLayer
     static Button AddButton(Container parent, string text, Action pressed)
     {
         var button = new Button { Text = text, CustomMinimumSize = new Vector2(96, 0) };
-        button.AddThemeFontSizeOverride("font_size", 11);
+        button.AddThemeFontSizeOverride("font_size", 9);
         button.Pressed += pressed;
         parent.AddChild(button);
         return button;

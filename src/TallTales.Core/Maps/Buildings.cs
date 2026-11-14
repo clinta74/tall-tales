@@ -7,10 +7,11 @@ namespace TallTales.Core.Maps;
 /// <param name="At">The top-left cell.</param>
 /// <param name="RoofRows">How many of the top rows are roof.</param>
 /// <param name="Doors">Columns, from the left, with a door in the bottom row.</param>
-public sealed record Building(GridPoint At, int Width, int Height, int RoofRows, IReadOnlyList<int> Doors)
+/// <param name="Style">How it's built (see <see cref="MapLayout.BuildingStyle"/>): a log cabin unless the map says otherwise.</param>
+public sealed record Building(GridPoint At, int Width, int Height, int RoofRows, IReadOnlyList<int> Doors, string Style = "cabin")
 {
     /// <summary>The name of the picture for this shape; the art tool renders one per name it finds in the maps.</summary>
-    public string ArtName => $"cabin_{Width}x{Height}_r{RoofRows}_d{string.Join("-", Doors)}";
+    public string ArtName => $"{Style}_{Width}x{Height}_r{RoofRows}_d{string.Join("-", Doors)}";
 
     public bool Contains(GridPoint p) => p.X >= At.X && p.X < At.X + Width && p.Y >= At.Y && p.Y < At.Y + Height;
 }
@@ -78,6 +79,6 @@ public static class Buildings
                 if (!expected) return null;
                 if (kind == TileKind.Door) doors.Add(col);
             }
-        return new Building(new GridPoint(left, top), width, height, roofRows, doors);
+        return new Building(new GridPoint(left, top), width, height, roofRows, doors, map.BuildingStyle);
     }
 }
