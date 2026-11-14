@@ -7,5 +7,13 @@
   "pete": { "name": "Cordwood Pete", "look": "lumberjack", "hp": 160, "energy": 20, "attack": 15, "defense": 8, "techs": ["overhand", "log_roll"],
             "growth": { "hp": 16, "energy": 1, "attack": 2, "defense": 2 }, "starts": ["hatchet", "flannel"] },
   "polly": { "name": "Polly Ann", "look": "polly_ann", "hp": 140, "energy": 26, "attack": 14, "defense": 7, "techs": ["spike_drive", "track_shaker"],
-             "growth": { "hp": 14, "energy": 2, "attack": 2, "defense": 1 }, "starts": ["sledge", "canvas_apron"] }
+             "growth": { "hp": 14, "energy": 2, "attack": 2, "defense": 1 }, "starts": ["sledge", "canvas_apron"] },
+  "mike": { "name": "Mike Fink", "look": "mike_fink", "hp": 170, "energy": 22, "attack": 16, "defense": 8, "techs": ["pole_vault", "haymaker"],
+            "growth": { "hp": 17, "energy": 1, "attack": 2, "defense": 1 }, "starts": ["keel_pole", "river_shirt"] },
+
+  // The first flashback: Ada and Silas as children. "standIn" lets Ada lead the party in Wren's place.
+  "young_ada": { "name": "Ada", "look": "young_ada", "hp": 110, "energy": 30, "attack": 13, "defense": 6, "techs": ["whopper"],
+                 "growth": { "hp": 11, "energy": 2, "attack": 2, "defense": 1 }, "standIn": true },
+  "young_silas": { "name": "Silas", "look": "young_silas", "hp": 100, "energy": 30, "attack": 12, "defense": 6, "techs": ["patter"],
+                   "growth": { "hp": 10, "energy": 2, "attack": 2, "defense": 1 } }
 }

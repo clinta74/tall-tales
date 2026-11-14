@@ -37,6 +37,7 @@ public partial class GameData : Node
     public static WorldAtlas World { get; private set; } = new();
     public static Notebook Notebook { get; private set; } = new();
     public static ActBook Acts { get; private set; } = new();
+    public static SetPieceBook SetPieces { get; private set; } = new();
     public static WorldFlags Flags { get; private set; } = new();
 
     /// <summary>Where every quest stands, worked out from <see cref="Flags"/>.</summary>
@@ -60,6 +61,7 @@ public partial class GameData : Node
         World = new WorldAtlas();
         Notebook = new Notebook();
         Acts = new ActBook();
+        SetPieces = new SetPieceBook();
 
         LoadFile("characters.json", Characters.Load);
         LoadFile("enemies.json", Enemies.Load);
@@ -71,6 +73,7 @@ public partial class GameData : Node
         LoadFile("world.json", World.Load);
         LoadFile("notebook.json", Notebook.Load);
         LoadFile("acts.json", Acts.Load);
+        LoadFile("setpieces.json", SetPieces.Load);
         foreach (var (file, text) in ReadJson(DialogueDir))
             Report(file, () => Dialogue.Load(text, file));
         foreach (var (file, text) in ReadJson(MapsDir))
@@ -84,7 +87,7 @@ public partial class GameData : Node
         var content = new GameContent
         {
             Maps = Maps.Values, Dialogue = Dialogue, Characters = Characters, Enemies = Enemies,
-            Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops, World = World, Notebook = Notebook, Acts = Acts,
+            Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops, World = World, Notebook = Notebook, Acts = Acts, SetPieces = SetPieces,
         };
         foreach (var problem in WorldCheck.Problems(content))
             GD.PushError(problem);

@@ -47,6 +47,9 @@ public partial class PartyController : Node
     /// <summary>Raised when someone joins, falls or gets up, or the leader changes.</summary>
     public event Action? Changed;
 
+    /// <summary>Tells the HUD and menus that something about the party changed (HP from outside a fight, say).</summary>
+    public void NotifyChanged() => Changed?.Invoke();
+
     /// <summary>Everyone on the field has been knocked out.</summary>
     public event Action? Wiped;
 

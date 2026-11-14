@@ -28,6 +28,13 @@ public sealed record EnemySpawn(string Kind, GridPoint At, string? Flag = null, 
 /// <param name="Ambient">The light as <c>#rrggbb</c>.</param>
 public sealed record MapLighting(string Flag, string? Until, string Ambient);
 
+/// <summary>
+/// A patch of the map that changes once a flag is set: a bridge grown across a stream, blight
+/// lifting off a field. <paramref name="Rows"/> are written like the map's own, from <paramref name="At"/>;
+/// a space leaves that cell as it was.
+/// </summary>
+public sealed record MapChange(string Flag, GridPoint At, IReadOnlyList<string> Rows);
+
 /// <summary>A conversation an entity has instead of its usual one, once a world flag is set.</summary>
 /// <param name="Sets">A flag to set when the conversation ends.</param>
 public sealed record DialogueBranch(string Flag, string Dialogue, string? Sets = null);
@@ -47,9 +54,10 @@ public sealed record DialogueBranch(string Flag, string Dialogue, string? Sets =
 /// <param name="Sets">A flag set when the first conversation ends (picking up Gran's notebook, say).</param>
 /// <param name="JoinsAfter">A flag that has to be set before talking to them makes them join.</param>
 /// <param name="ShowIf">A flag the entity waits for before it's on the map at all.</param>
+/// <param name="Heals">HP a second it gives back to party members standing close by (an apple tree); 0 for none.</param>
 public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string Dialogue, string? Repeat, string? Look,
     string? Joins = null, string? AfterJoin = null, IReadOnlyList<DialogueBranch>? When = null, string? HiddenIf = null, float Scale = 1,
-    string? Gives = null, string? Shop = null, string? Sets = null, string? JoinsAfter = null, string? ShowIf = null)
+    string? Gives = null, string? Shop = null, string? Sets = null, string? JoinsAfter = null, string? ShowIf = null, int Heals = 0)
 {
     public IReadOnlyList<DialogueBranch> When { get; init; } = When ?? [];
 }
@@ -92,6 +100,31 @@ public sealed class MapLayout
 
     /// <summary>Conversations that play by themselves on arrival, the first one due.</summary>
     public IReadOnlyList<MapScene> Scenes { get; private init; } = [];
+
+    /// <summary>Patches of the map that change with the story, applied in order by <see cref="Patched"/>.</summary>
+    public IReadOnlyList<MapChange> Changes { get; private init; } = [];
+
+    /// <summary>
+    /// The map as it stands with these flags: every change whose flag is set laid over it. Returns
+    /// this same map if none applies.
+    /// </summary>
+    public MapLayout Patched(Quests.WorldFlags flags)
+    {
+        var due = Changes.Where(c => flags.Has(c.Flag)).ToList();
+        if (due.Count == 0) return this;
+        var patched = (TileLegend.Cell[,])cells.Clone();
+        foreach (var change in due)
+            for (var dy = 0; dy < change.Rows.Count; dy++)
+                for (var dx = 0; dx < change.Rows[dy].Length; dx++)
+                {
+                    var ch = change.Rows[dy][dx];
+                    if (ch != ' ' && TileLegend.TryGet(ch, out var cell)) patched[change.At.X + dx, change.At.Y + dy] = cell;
+                }
+        return new MapLayout(Id, Name, patched, Spawns, Entities, Exits, Enemies)
+        {
+            Ambient = Ambient, Scenes = Scenes, Lighting = Lighting, Changes = Changes,
+        };
+    }
 
     /// <summary>Changes of light the story brings (night falling on a town), checked in order.</summary>
     public IReadOnlyList<MapLighting> Lighting { get; private init; } = [];
@@ -169,6 +202,7 @@ public sealed class MapLayout
                 Required(l.Flag, $"lighting[{i}].flag in '{id}'"), l.Until,
                 l.Ambient is { } colour && IsColour(colour) ? colour
                     : throw new MapFormatException($"Map '{id}' lighting[{i}] needs an \"ambient\" colour like \"#8090b0\"."))).ToList(),
+            Changes = (file.Changes ?? []).Select((c, i) => Change(c, i, id, cells)).ToList(),
         };
         map.Validate();
         return map;
@@ -186,8 +220,11 @@ public sealed class MapLayout
         foreach (var entity in Entities)
         {
             if (!ids.Add(entity.Id)) throw new MapFormatException($"Map '{Id}' has two entities called '{entity.Id}'.");
-            if (!IsWalkable(entity.At))
+            // A thing is a prop and can sit anywhere (a keelboat moored on the river); everyone else needs ground.
+            if (entity.Kind != EntityKind.Thing && !IsWalkable(entity.At))
                 throw new MapFormatException($"Map '{Id}' entity '{entity.Id}' at ({entity.At.X}, {entity.At.Y}) isn't on walkable ground.");
+            if (!InBounds(entity.At))
+                throw new MapFormatException($"Map '{Id}' entity '{entity.Id}' at ({entity.At.X}, {entity.At.Y}) is off the map.");
         }
 
         foreach (var enemy in Enemies)
@@ -207,6 +244,25 @@ public sealed class MapLayout
                 if (exit.Contains(spawn)) throw new MapFormatException($"Map '{Id}' has a spawn point inside its exit to '{exit.ToMap}'.");
             }
         }
+    }
+
+    static MapChange Change(ChangeFile c, int i, string mapId, TileLegend.Cell[,] cells)
+    {
+        var flag = Required(c.Flag, $"changes[{i}].flag in '{mapId}'");
+        var at = Point(c.At, $"changes[{i}]", mapId);
+        if (c.Rows is not { Count: > 0 }) throw new MapFormatException($"Map '{mapId}' changes[{i}] has no rows.");
+        for (var dy = 0; dy < c.Rows.Count; dy++)
+            for (var dx = 0; dx < c.Rows[dy].Length; dx++)
+            {
+                var ch = c.Rows[dy][dx];
+                if (ch == ' ') continue;
+                var (x, y) = (at.X + dx, at.Y + dy);
+                if (x < 0 || y < 0 || x >= cells.GetLength(0) || y >= cells.GetLength(1))
+                    throw new MapFormatException($"Map '{mapId}' changes[{i}] runs off the map at ({x}, {y}).");
+                if (!TileLegend.TryGet(ch, out _))
+                    throw new MapFormatException($"Map '{mapId}' changes[{i}] has an unknown tile '{ch}'.");
+            }
+        return new MapChange(flag, at, c.Rows);
     }
 
     static MapEntity Entity(EntityFile e, string mapId)
@@ -241,7 +297,7 @@ public sealed class MapLayout
             Required(w.Dialogue, $"when[{i}].dialogue of entity '{id}' in '{mapId}'"), w.Sets)).ToList();
         return new MapEntity(kind, id, Point(e.At, $"entity '{id}'", mapId),
             Required(e.Dialogue, $"dialogue of entity '{id}' in '{mapId}'"), e.Repeat, e.Look, e.Joins, e.AfterJoin,
-            when.Count > 0 ? when : null, e.HiddenIf, e.Scale ?? 1, e.Gives, e.Shop, e.Sets, e.JoinsAfter, e.ShowIf);
+            when.Count > 0 ? when : null, e.HiddenIf, e.Scale ?? 1, e.Gives, e.Shop, e.Sets, e.JoinsAfter, e.ShowIf, e.Heals ?? 0);
     }
 
     static EnemySpawn Enemy(EnemyFile e, string mapId)
@@ -294,7 +350,9 @@ public sealed class MapLayout
 
     sealed record MapFile(string? Id, string? Name, List<string>? Rows, Dictionary<string, int[]>? Spawns,
         List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies, string? Ambient, List<SceneFile>? Scenes,
-        List<LightingFile>? Lighting);
+        List<LightingFile>? Lighting, List<ChangeFile>? Changes);
+
+    sealed record ChangeFile(string? Flag, int[]? At, List<string>? Rows);
 
     sealed record LightingFile(string? Flag, string? Until, string? Ambient);
 
@@ -306,7 +364,7 @@ public sealed class MapLayout
 
     sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look, string? Joins, string? AfterJoin,
         List<BranchFile>? When, string? HiddenIf, float? Scale, string? Gives, string? Shop, string? Sets,
-        string? JoinsAfter, string? ShowIf);
+        string? JoinsAfter, string? ShowIf, int? Heals);
 
     sealed record ExitFile(int[]? At, int[]? Size, string? To, string? Spawn);
 }

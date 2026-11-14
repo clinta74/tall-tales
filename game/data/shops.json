@@ -11,5 +11,14 @@
   "sam": {
     "name": "Sourdough Sam's Cookhouse",
     "items": ["flapjack", "tonic", "coffee", "double_axe"]
+  },
+
+  "hetty": {
+    "name": "Hetty's Apple Stand",
+    "items": ["apple", "apple_butter", "tonic", "elixir", "coffee", "salts"]
+  },
+  "landing": {
+    "name": "The Landing Store",
+    "items": ["tonic", "elixir", "coffee", "salts", "apple_butter", "iron_pole", "nine_pound", "oilskin"]
   }
 }

@@ -39,6 +39,9 @@ public partial class FieldMap : Node2D
     /// <summary>The light over the whole map; white is plain daylight.</summary>
     CanvasModulate ambient = null!;
 
+    /// <summary>The flags of the map's changes that are painted in now.</summary>
+    HashSet<string> appliedFlags = [];
+
     public Rect2I Bounds => new(0, 0, Layout.Width * Tile, Layout.Height * Tile);
 
     /// <summary>The controlled party member stepped onto an exit. Raised after physics, so it's safe to change maps.</summary>
@@ -46,40 +49,38 @@ public partial class FieldMap : Node2D
 
     public event Action<FieldEntity, PartyMember>? EntityInteracted;
 
+    /// <summary>How fast a current tile carries whoever's in it, in pixels per second.</summary>
+    const float CurrentSpeed = 55;
+
+    TileMapLayer ground = null!;
+    TileMapLayer objects = null!;
+    List<Building> buildings = [];
+
     public void Build(MapLayout layout, WorldFlags flags, PartyRoster party, EnemyBook enemyBook)
     {
+        // The map as the story has left it: bridges grown, blight lifted.
+        layout = layout.Patched(flags);
         Layout = layout;
         Name = layout.Id;
 
         var tiles = FieldTileSet.Get();
         var half = Vector2.One * FieldTileSet.LayerScale;
-        var ground = new TileMapLayer { Name = "Ground", TileSet = tiles, Scale = half };
+        ground = new TileMapLayer { Name = "Ground", TileSet = tiles, Scale = half };
         AddChild(ground);
         Actors = new Node2D { Name = "Actors", YSortEnabled = true };
         AddChild(Actors);
-        var objects = new TileMapLayer { Name = "Objects", TileSet = tiles, YSortEnabled = true, Scale = half };
+        objects = new TileMapLayer { Name = "Objects", TileSet = tiles, YSortEnabled = true, Scale = half };
         Actors.AddChild(objects);
 
         // Buildings with a picture are drawn whole, standing on grass.
-        var buildings = Buildings.Find(layout).Where(BuildingArt.Has).ToList();
+        buildings = Buildings.Find(layout).Where(BuildingArt.Has).ToList();
         foreach (var building in buildings)
         {
             Actors.AddChild(BuildingArt.Sprite(building));
             AddChild(BuildingArt.Body(building));
         }
-
-        for (var y = 0; y < layout.Height; y++)
-            for (var x = 0; x < layout.Width; x++)
-            {
-                var at = new GridPoint(x, y);
-                var cell = layout.CellAt(at);
-                var tile = buildings.Any(b => b.Contains(at))
-                    ? FieldTileSet.PlainTile(TileKind.Grass, at)
-                    : FieldTileSet.GroundTile(layout, at);
-                ground.SetCell(new Vector2I(x, y), FieldTileSet.GroundSource, tile);
-                if (cell.Object is { } obj)
-                    objects.SetCell(new Vector2I(x, y), FieldTileSet.ObjectSource, FieldTileSet.ObjectTile(layout, at, obj));
-            }
+        PaintTiles();
+        appliedFlags = layout.Changes.Where(c => flags.Has(c.Flag)).Select(c => c.Flag).ToHashSet();
         ambient = new CanvasModulate { Name = "Ambient", Color = Light(flags) };
         AddChild(ambient);
 
@@ -87,6 +88,32 @@ public partial class FieldMap : Node2D
         foreach (var spawn in layout.Enemies.Where(e => EntityInteraction.IsPresent(e, flags))) AddEnemy(spawn, enemyBook);
         foreach (var exit in layout.Exits) AddExit(exit);
         AddEdges();
+    }
+
+    void PaintTiles()
+    {
+        ground.Clear();
+        objects.Clear();
+        for (var y = 0; y < Layout.Height; y++)
+            for (var x = 0; x < Layout.Width; x++)
+            {
+                var at = new GridPoint(x, y);
+                var cell = Layout.CellAt(at);
+                var tile = buildings.Any(b => b.Contains(at))
+                    ? FieldTileSet.PlainTile(TileKind.Grass, at)
+                    : FieldTileSet.GroundTile(Layout, at);
+                ground.SetCell(new Vector2I(x, y), FieldTileSet.GroundSource, tile);
+                if (cell.Object is { } obj)
+                    objects.SetCell(new Vector2I(x, y), FieldTileSet.ObjectSource, FieldTileSet.ObjectTile(Layout, at, obj));
+            }
+    }
+
+    /// <summary>The push of the current under a spot on the map, if it's in one.</summary>
+    public Vector2 PushAt(Vector2 position)
+    {
+        var at = new GridPoint((int)Mathf.Floor(position.X / Tile), (int)Mathf.Floor(position.Y / Tile));
+        if (!Layout.InBounds(at) || TileKinds.Current(Layout.CellAt(at).Ground) is not var (dx, dy)) return Vector2.Zero;
+        return new Vector2(dx, dy) * CurrentSpeed;
     }
 
     Color Light(WorldFlags flags) => Layout.AmbientFor(flags) is { } colour ? new Color(colour) : Colors.White;
@@ -97,6 +124,14 @@ public partial class FieldMap : Node2D
     /// </summary>
     public void Refresh(WorldFlags flags, PartyRoster party)
     {
+        // A bridge grown or blight lifted since: repaint the map as it is now.
+        var due = Layout.Changes.Where(c => flags.Has(c.Flag)).Select(c => c.Flag).ToHashSet();
+        if (!due.SetEquals(appliedFlags))
+        {
+            Layout = GameData.Map(Layout.Id).Patched(flags);
+            appliedFlags = due;
+            PaintTiles();
+        }
         var light = Light(flags);
         if (!ambient.Color.IsEqualApprox(light)) ambient.CreateTween().TweenProperty(ambient, "color", light, 1.5);
         var here = entities.Where(IsInstanceValid).Select(e => e.Data).ToHashSet();

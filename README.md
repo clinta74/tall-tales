@@ -84,8 +84,20 @@ The first command opens the editor, and `.\tales --` runs the game.
   `"hiddenIf"` (gone once a flag is set), `"showIf"` (only there once a flag is set) and `"scale"` (giants); `"obstacle"` is a kind for things
   in the way. Enemies on a map can have a `"flag"` (beaten for good) and a `"dialogue"` said after.
 - **Things:** a map entity of kind `"thing"` is a prop to look at (a poster, a cage, Gran's notebook),
-  drawn from the props sheet by its `"look"`. Any entity can `"sets"` a flag after its first
-  conversation.
+  drawn from the props sheet by its `"look"`, and can stand anywhere (a keelboat moored on the
+  river). Any entity can `"sets"` a flag after its first conversation. A thing with `"heals"` gives
+  that much HP a second to party members standing close (an apple tree grown from a seed).
+- **Planting:** a seed plot is a thing that's `"hiddenIf"` its grown flag, with a `"when"` on
+  `has_seeds` that sets it; what grows is a thing `"showIf"` that flag, or a map change.
+- **Map changes:** a map's `"changes"` (`{"flag", "at", "rows"}`) lay a patch of tiles over it once a
+  flag is set, written like the map's rows with spaces left alone: a root bridge across a creek,
+  blight lifting off a field.
+- **Currents:** the tiles `A` `>` `v` `<` are shallow water you can wade, flowing north, east,
+  south and west; anyone standing in them, party or enemy, is carried along.
+- **Set pieces:** `game/data/setpieces.json`. A `"flashback"` puts the party away and plays the
+  story as other characters (the first needs `"standIn": true` in `characters.json` to lead) until
+  its `"ends"` flag is set; a `"race"` runs the keelboat race (interact to pole, left and right to
+  change lanes) and sets a won or lost flag.
 - **Scenes:** a map's `"scenes"` play once on arrival (`{"dialogue", "flag", "after"}`).
 - **Choices:** a dialogue line can end in `"choices"`: `{"text", "sets", "then"}` each.
 - **Story:** `game/data/acts.json` (act cards: Tess's narration, opened by a flag) and
@@ -95,6 +107,8 @@ The first command opens the editor, and `.\tales --` runs the game.
 - **Items:** `game/data/items.json` (consumables and gear); **shops:** `game/data/shops.json`. A chest
   with `"gives"` holds an item; an NPC with `"shop"` opens that shop after speaking. Characters have
   `"growth"` per level and `"starts"` gear; enemies have `"xp"`, `"money"` and a `"drop"`.
+- **Legends:** a feat's `"style"` is `"timber"`, `"quake"`, `"orchard"` or `"flood"`; `"heal"` and
+  `"shield"` (seconds) look after the party as well as, or instead of, hitting the enemies.
 - **Light:** a map can have an `"ambient"` colour (`"#3e3c58"` for a tunnel), and `"lighting"`
   changes it while a story flag holds (`{"flag", "until", "ambient"}`: night over the Crossroads); campfires glow, and on a
   dark map the party carries a lantern.
@@ -136,7 +150,7 @@ blender -b --factory-startup -P tools/BlenderArt/render.py -- some/folder previe
 Drive the game with scripted input and take screenshots. Steps are `action:seconds` (hold),
 `action` (tap), `wait:seconds`, `shot:path.png`, `join:character`, `goto:map/spawn`,
 `place:x/y` (put the party on a tile), `hurt:character/amount`, `ko:character`, `wipe`,
-`flag:name`, `gauge:amount`, `smite:power` (hit every enemy), `give:item`, `money:amount`, `xp:amount`,
+`flag:name`, `unflag:name`, `gauge:amount`, `smite:power` (hit every enemy), `give:item`, `money:amount`, `xp:amount`,
 `where` (print the leader's position), `name:Name` (rename the lead) and `quit`. Add `--save-dir=path` to keep test
 saves out of the real save folder, and `--skip-intro` to skip the opening card and naming:
 

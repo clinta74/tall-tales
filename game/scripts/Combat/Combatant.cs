@@ -81,6 +81,21 @@ public abstract partial class Combatant : CharacterBody2D
 
     protected abstract void LoseHp(int amount);
 
+    /// <summary>Can't be hurt for a while (Johnny Appleseed's orchard round the party).</summary>
+    public void Shield(double seconds) => Invulnerable = Math.Max(Invulnerable, seconds);
+
+    /// <summary>
+    /// Moves with the body's velocity plus the push of any current it's standing in, without the
+    /// push building up in the velocity it keeps.
+    /// </summary>
+    protected void Slide()
+    {
+        var push = GetParent()?.GetParent() is FieldMap field ? field.PushAt(GlobalPosition) : Vector2.Zero;
+        Velocity += push;
+        MoveAndSlide();
+        Velocity -= push;
+    }
+
     /// <summary>React to a hit that landed: stun, cancel attacks, fall if out of HP.</summary>
     protected abstract void OnHit(Hit hit, int damage);
 

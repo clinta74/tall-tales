@@ -137,6 +137,28 @@ public static class WorldCheck
         }
         foreach (var (from, to) in dialogue.Followers.Where(f => !dialogue.Contains(f.To)))
             problems.Add($"Dialogue '{from}' has a choice that carries on into '{to}', which doesn't exist.");
+        void CheckSpot(string who, Story.MapSpot spot)
+        {
+            if (!byId.TryGetValue(spot.Map, out var map)) problems.Add($"{who} map '{spot.Map}', which doesn't exist.");
+            else if (!map.Spawns.ContainsKey(spot.Spawn)) problems.Add($"{who} '{spot.Map}' spawn '{spot.Spawn}', which it doesn't have.");
+        }
+        foreach (var piece in content.SetPieces.All)
+        {
+            switch (piece)
+            {
+                case Story.FlashbackDef flashback:
+                    CheckSpot($"Flashback '{piece.Id}' goes to", flashback.To);
+                    CheckSpot($"Flashback '{piece.Id}' comes back to", flashback.Back);
+                    foreach (var id in flashback.Party.Where(id => !characters.Contains(id)))
+                        problems.Add($"Flashback '{piece.Id}' is played by '{id}', which isn't a character.");
+                    if (characters.Contains(flashback.Party[0]) && !characters[flashback.Party[0]].CanLead)
+                        problems.Add($"Flashback '{piece.Id}' is led by '{flashback.Party[0]}', who needs \"standIn\" to lead.");
+                    break;
+                case Story.RaceDef race:
+                    CheckSpot($"Race '{piece.Id}' finishes at", race.To);
+                    break;
+            }
+        }
         foreach (var act in content.Acts.All.Where(a => !dialogue.Contains(a.Dialogue)))
             problems.Add($"Act '{act.Id}' opens with dialogue '{act.Dialogue}', which doesn't exist.");
         return problems;

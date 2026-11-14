@@ -48,6 +48,19 @@ LOOKS = {
                      hat=("brim", "#3a3028"), coat="#6a5038", mask="#9a2a2a", weapon="club"),
     "grady": dict(skin="#e0a878", hair="#5a3a1a", shirt="#7a2a2a", pants="#3a3a4a", shoes="#2a1a10",
                   hat=("derby", "#2a2420"), moustache="#5a3a1a", build=(1.22, 1.0), weapon="club"),
+    # Act III.
+    "johnny": dict(skin="#e0a878", hair="#6a4a2a", shirt="#a8885a", pants="#7a6a4a", shoes="#c8905a",
+                   hat=("pot", "#9aa0a8"), beard="#6a4a2a", satchel="#7a5a3a", build=(0.94, 1.04)),
+    "annie": dict(skin="#4a2e1c", hair="#1a1410", shirt="#e8e0d0", pants="#2a3a6a", shoes="#2a1a10",
+                  skirt=True, eye_whites=True, headscarf="#c83a3a", necklace="#f4f0e8", build=(1.18, 1.22), weapon="pole"),
+    "mike_fink": dict(skin="#e0a070", hair="#8a3a1a", shirt="#c83a2a", pants="#3a3a2a", shoes="#2a1a10",
+                      hat=("brim", "#4a3a2a"), moustache="#8a3a1a", build=(1.12, 1.02), sleeves="short", weapon="pole"),
+    "young_ada": dict(skin="#e8b88a", hair="#6b3e1f", shirt="#7a9ad0", pants="#5a6aa0", shoes="#3a2616",
+                      long_hair=True, skirt=True, build=(0.88, 0.82), bouncy=True, weapon="lantern"),
+    "young_silas": dict(skin="#f0c49a", hair="#2a2a2a", shirt="#e8e4dc", pants="#3a3a4a", shoes="#2a1a10",
+                        waistcoat="#6a3a5a", build=(0.88, 0.86), weapon="book"),
+    "quill": dict(skin="#e8c0a0", hair="#d8d4cc", shirt="#c83a3a", pants="#f0ece0", shoes="#2a1a10",
+                  coat="#f4f0e6", hat=("top", "#f4f0e6"), moustache="#d8d4cc", build=(1.0, 1.06), weapon="cane"),
     # Tess, grown old, telling the story.
     "old_tess": dict(skin="#f0c49a", hair="#d8d4cc", shirt="#5a6a8a", pants="#4a3a5a", shoes="#2a1a10",
                      skirt=True, bun=True, scarf="#8a4a6a", build=(0.96, 0.92), stoop=0.1),
@@ -261,6 +274,16 @@ def build(look):
         s.ball((0, -0.012, 0.58), (0.2, 0.15, 0.17), s.material(look["overalls"]), waist)
     if "apron" in look:
         s.ball((0, -0.03, 0.52), (0.19, 0.13, 0.25), s.material(look["apron"]), waist)
+    if "waistcoat" in look:
+        s.ball((0, -0.012, 0.66), (0.205, 0.15, 0.2), s.material(look["waistcoat"]), waist)
+        s.box((0, -0.15, 0.78), (0.1, 0.03, 0.05), s.material("#1a1210"), waist)  # a bow tie
+    if "necklace" in look:
+        for i, a in enumerate(np.linspace(-1.1, 1.1, 9)):
+            s.ball((0.13 * math.sin(a), -0.13 * math.cos(a), 0.83 - 0.05 * math.cos(a)), 0.025, s.material(look["necklace"]), waist)
+    if "satchel" in look:
+        bag = s.material(look["satchel"])
+        s.limb((-0.17, -0.1, 0.82), (0.2, -0.12, 0.5), 0.02, bag, waist)
+        s.ball((0.22, -0.05, 0.47), (0.08, 0.1, 0.1), bag, waist)
     if "scarf" in look:
         s.cylinder((0, 0, 0.84), 0.15, 0.07, s.material(look["scarf"]), waist)
     if "coat" in look:
@@ -344,6 +367,15 @@ def build(look):
         elif style == "derby":
             s.cylinder((0, 0, top), 0.3, 0.03, mat, neck, segments=24)
             s.ball((0, 0, top + 0.06), (0.21, 0.21, 0.17), mat, neck, segments=20)
+        elif style == "pot":
+            # Johnny's cooking pot, worn for a hat, handle out the back.
+            s.cylinder((0, 0, top + 0.05), 0.25, 0.2, mat, neck, segments=18)
+            s.cylinder((0, 0, top + 0.16), 0.27, 0.025, mat, neck, segments=18)
+            s.limb((0, 0.25, top + 0.12), (0, 0.48, top + 0.14), 0.025, s.material("#4a4a52"), neck)
+        elif style == "top":
+            s.cylinder((0, 0, top), 0.32, 0.03, mat, neck, segments=24)
+            s.cylinder((0, 0, top + 0.17), 0.2, 0.32, mat, neck, radius_top=0.21, segments=20)
+            s.cylinder((0, 0, top + 0.06), 0.205, 0.05, s.material("#c83a3a"), neck, segments=20)
         elif style == "chef":
             s.cylinder((0, 0, top + 0.08), 0.24, 0.24, mat, neck, radius_top=0.27)
             s.ball((0, 0, top + 0.22), (0.3, 0.3, 0.13), mat, neck)
@@ -367,6 +399,20 @@ def _weapon(kind, hand):
         s.box((x, -0.42, z + 0.08), (0.04, 0.12, 0.2), steel, hand)
     elif kind == "club":
         s.limb((x, 0.03, z), (x, -0.4, z), 0.035, wood, hand, end_radius=0.05)
+    elif kind == "pole":
+        # A keelboat pole, held upright and a bit forward.
+        s.limb((x, 0.0, z - 0.45), (x, -0.08, z + 0.75), 0.022, wood, hand)
+    elif kind == "lantern":
+        s.limb((x, -0.02, z), (x, -0.02, z - 0.1), 0.01, s.material("#2a2a30"), hand)
+        s.cylinder((x, -0.02, z - 0.17), 0.06, 0.12, s.material("#ffd870", glow=True), hand, segments=10)
+        s.cylinder((x, -0.02, z - 0.1), 0.065, 0.02, s.material("#2a2a30"), hand, segments=10)
+        s.cylinder((x, -0.02, z - 0.24), 0.065, 0.02, s.material("#2a2a30"), hand, segments=10)
+    elif kind == "book":
+        s.box((x, -0.06, z), (0.05, 0.12, 0.15), s.material("#6a2a2a"), hand)
+        s.box((x - 0.01, -0.06, z), (0.04, 0.11, 0.14), s.material("#f0e8d4"), hand)
+    elif kind == "cane":
+        s.limb((x, -0.02, z), (x, -0.06, z - 0.45), 0.018, s.material("#1a1210"), hand)
+        s.ball((x, -0.02, z + 0.02), 0.035, s.material("#e0b848"), hand)
     elif kind == "hammer":
         s.limb((x, 0.05, z), (x, -0.5, z), 0.025, wood, hand)
         s.box((x, -0.5, z), (0.12, 0.12, 0.26), s.material("#4a4a52"), hand)

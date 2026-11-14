@@ -61,12 +61,58 @@
     "windUp": 0.4, "active": 0.15, "recover": 0.4
   },
 
+  // Mike Fink: pole and fists.
+  "pole_vault": {
+    "name": "Pole Vault", "text": "Plant the pole and swing feet-first into whatever's ahead.",
+    "users": ["mike"], "cost": 7, "cooldown": 3,
+    "effect": "damage", "area": "front", "power": 12, "knockback": 200, "reach": 18, "width": 20,
+    "windUp": 0.12, "active": 0.25, "recover": 0.25, "lunge": 280
+  },
+  "haymaker": {
+    "name": "Haymaker", "text": "Wind up and let fly. Slow, and it sends them into next week.",
+    "users": ["mike"], "cost": 10, "cooldown": 5,
+    "effect": "damage", "area": "front", "power": 22, "knockback": 340, "reach": 24, "width": 20,
+    "windUp": 0.45, "active": 0.1, "recover": 0.4
+  },
+
+  // The flashback party.
+  "whopper": {
+    "name": "Whopper", "text": "Ada tells one so big it knocks them flat.",
+    "users": ["young_ada"], "cost": 8, "cooldown": 4,
+    "effect": "damage", "area": "front", "power": 15, "knockback": 300, "reach": 30, "width": 28,
+    "windUp": 0.3, "active": 0.12, "recover": 0.3
+  },
+  "patter": {
+    "name": "Patter", "text": "Silas talks everyone close back onto their feet. 30 HP.",
+    "users": ["young_silas"], "cost": 10, "cooldown": 7,
+    "effect": "heal", "area": "around", "power": 30, "reach": 56,
+    "windUp": 0.3, "active": 0.05, "recover": 0.3
+  },
+
   // Combo techs.
   "crosscut": {
     "name": "Crosscut Saw", "text": "{lead} and Pete work a two-man saw between them, cutting through everything in the line.",
     "users": ["lead", "pete"], "cost": 10, "cooldown": 6,
     "effect": "damage", "area": "between", "power": 22, "knockback": 150, "width": 16, "partnerRange": 96,
     "windUp": 0.3, "active": 0.35, "recover": 0.35
+  },
+  "orchard_rally": {
+    "name": "Orchard Rally", "text": "Johnny's trick: scatter a handful of seeds and let the blossom do the rest. Everyone close gets 45 HP back.",
+    "users": ["lead"], "cost": 14, "cooldown": 9,
+    "effect": "heal", "area": "around", "power": 45, "reach": 64,
+    "windUp": 0.3, "active": 0.05, "recover": 0.3
+  },
+  "annies_heave": {
+    "name": "Annie's Heave", "text": "Annie Christmas's lift-and-throw: grab whatever's in front and pitch it clean across the field.",
+    "users": ["polly"], "cost": 11, "cooldown": 5,
+    "effect": "damage", "area": "front", "power": 22, "knockback": 360, "reach": 24, "width": 22, "breaks": 3,
+    "windUp": 0.35, "active": 0.12, "recover": 0.4
+  },
+  "log_jam": {
+    "name": "Log Jam", "text": "Pete and Mike charge from both sides and pile everything between them up like logs at a bend.",
+    "users": ["pete", "mike"], "cost": 12, "cooldown": 7,
+    "effect": "damage", "area": "between", "power": 24, "knockback": 120, "width": 18, "partnerRange": 96,
+    "windUp": 0.3, "active": 0.3, "recover": 0.35
   },
   "rail_line": {
     "name": "Lay the Line", "text": "{lead} sets the spikes and Polly drives them home, cracking everything along the line between them.",

@@ -202,6 +202,9 @@ rest of Gran's letter: she went after Quill down the Ohio.
 
 **Joins:** Mike Fink, once you've beaten him in the race.
 
+*Built in Phase 11.* Ada's family name in the game is Marsh (Johnny: "Ada Marsh? She was born in that
+cabin by the creek"), and the tree in her yard is carved A.M. + S.Q.
+
 **The end of the act:** Tess is rescued. She heard Quill's plan: he's going west to catch "the
 biggest story there is", a cyclone. Tess goes home to Hollis with a story of her own.
 

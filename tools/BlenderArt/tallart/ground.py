@@ -476,13 +476,73 @@ def mouth(mask, seed):
 
 # How each kind is drawn: masked kinds take the mask of neighbours that are *different* (in the
 # sense given), random kinds take a seed.
+SHALLOWS = hexes("#2e6a9a", "#3a80b0", "#5a9ac4", "#c8e4f4")
+CURRENTS = ["CurrentNorth", "CurrentEast", "CurrentSouth", "CurrentWest"]
+WET = ["Water", "Bridge"] + CURRENTS
+BLIGHT = hexes("#5a6050", "#6a7060", "#7a8070", "#949a86")
+PAINT = hexes("#8a8478", "#c8c0b0", "#e0d8c8", "#f4f0e6")
+
+
+def current(direction, mask, seed, frame):
+    """
+    Fast, shallow water you can wade: pale ripples with streaks of foam that run the way the
+    current pushes, a little further each frame, and a stony bed showing through.
+    """
+    t = Tile(SHALLOWS[1], seed)
+    rng = np.random.default_rng(seed)
+    for _ in range(9):  # the bed
+        x, y = (int(v) for v in rng.integers(0, SIZE, 2))
+        t.rect(x, y, 3, 2, SHALLOWS[0])
+    dx, dy = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}[direction]
+    for i in range(6):  # streaks, carried along with the frame
+        a, b = (int(v) for v in rng.integers(0, SIZE, 2))
+        step = frame * 8
+        for k in range(5):
+            x = (a + dx * (step + k)) % SIZE
+            y = (b + dy * (step + k)) % SIZE
+            t.put(x, y, SHALLOWS[3] if k < 2 else SHALLOWS[2])
+    bank = hexes("#5a4430", "#7a5c3c")
+    for side in (N, E, S, W):
+        if not mask & side:
+            continue
+        depth = _wobble(rng, 4 if side == N else 3, 1)
+        for x, y, k in _side_cells(side, depth):
+            t.px[y, x] = bank[1] if k < depth[x if side in (N, S) else y] - 2 else bank[0]
+    return t
+
+
+def deck(seed):
+    """A showboat's deck: white-painted boards running across, worn back to wood in places."""
+    t = planks(seed, palette=PAINT, across=True)
+    rng = np.random.default_rng(seed)
+    for _ in range(3):
+        x, y = (int(v) for v in rng.integers(0, SIZE - 6, 2))
+        t.rect(x, y, 6, 2, WOOD[2])
+    return t
+
+
+def blight(seed):
+    """Grass gone grey and brittle where the grafting spread."""
+    t = Tile(BLIGHT[1], seed)
+    _patch(t, BLIGHT[0] * 0.6 + BLIGHT[1] * 0.4, 1, 7, 9)
+    t.speckle([BLIGHT[0], BLIGHT[2]], 70)
+    _tufts(t, BLIGHT, 8)
+    return t
+
+
 KINDS = {
     "Grass": dict(variants=4, make=lambda v, m, f: grass(10 + v)),
     "Path": dict(variants=2, mask="edgeWhen", kinds=["Grass", "Flowers"], make=lambda v, m, f: path(m, 20 + v)),
     "Flowers": dict(variants=4, make=lambda v, m, f: flowers(30 + v)),
-    "Water": dict(variants=1, frames=4, mask="edgeWhenNot", kinds=["Water", "Bridge"],
+    "Water": dict(variants=1, frames=4, mask="edgeWhenNot", kinds=WET,
                   make=lambda v, m, f: water(m, 40 + v, f)),
-    "Bridge": dict(variants=1, mask="edgeWhen", kinds=["Water"], make=lambda v, m, f: bridge(m, 50 + v)),
+    "Bridge": dict(variants=1, mask="edgeWhen", kinds=["Water"] + CURRENTS, make=lambda v, m, f: bridge(m, 50 + v)),
+    "CurrentNorth": dict(variants=1, frames=4, mask="edgeWhenNot", kinds=WET, make=lambda v, m, f: current("N", m, 160, f)),
+    "CurrentEast": dict(variants=1, frames=4, mask="edgeWhenNot", kinds=WET, make=lambda v, m, f: current("E", m, 161, f)),
+    "CurrentSouth": dict(variants=1, frames=4, mask="edgeWhenNot", kinds=WET, make=lambda v, m, f: current("S", m, 162, f)),
+    "CurrentWest": dict(variants=1, frames=4, mask="edgeWhenNot", kinds=WET, make=lambda v, m, f: current("W", m, 163, f)),
+    "Deck": dict(variants=2, make=lambda v, m, f: deck(170 + v)),
+    "Blight": dict(variants=4, make=lambda v, m, f: blight(180 + v)),
     "Floor": dict(variants=2, make=lambda v, m, f: planks(60 + v)),
     "Wall": dict(variants=1, mask="edgeWhenNot", kinds=["Wall", "Door"], make=lambda v, m, f: logs(m, 70 + v)),
     "Roof": dict(variants=1, mask="edgeWhenNot", kinds=["Roof"], make=lambda v, m, f: roof(m, 80 + v)),

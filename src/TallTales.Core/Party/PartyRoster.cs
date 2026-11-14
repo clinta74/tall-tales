@@ -16,7 +16,7 @@ public sealed class PartyRoster
 
     public PartyRoster(CharacterDef lead)
     {
-        if (!lead.IsLead) throw new ArgumentException($"'{lead.Id}' isn't the lead character.", nameof(lead));
+        if (!lead.CanLead) throw new ArgumentException($"'{lead.Id}' isn't the lead character.", nameof(lead));
         var member = new PartyMemberState(lead);
         roster.Add(member);
         active.Add(member);
@@ -27,7 +27,7 @@ public sealed class PartyRoster
     {
         roster.AddRange(members);
         foreach (var id in onField.Take(ActiveSize)) active.Add(this[id]);
-        if (!active.Any(m => m.Def.IsLead)) throw new ArgumentException("The lead character has to be on the field.", nameof(onField));
+        if (!active.Any(m => m.Def.CanLead)) throw new ArgumentException("The lead character has to be on the field.", nameof(onField));
         LeaderIndex = Math.Clamp(leaderIndex, 0, active.Count - 1);
     }
 
@@ -105,7 +105,7 @@ public sealed class PartyRoster
     {
         var index = active.FindIndex(m => m.Id == activeId);
         if (index < 0) throw new InvalidOperationException($"'{activeId}' isn't on the field.");
-        if (active[index].Def.IsLead) throw new InvalidOperationException("The lead character always stays on the field.");
+        if (active[index].Def.CanLead) throw new InvalidOperationException("The lead character always stays on the field.");
         var incoming = Reserve.FirstOrDefault(m => m.Id == reserveId)
             ?? throw new InvalidOperationException($"'{reserveId}' isn't in reserve.");
         active[index] = incoming;

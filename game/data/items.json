@@ -15,6 +15,11 @@
   "flapjack": { "name": "Bunyan Flapjack", "kind": "consumable", "heal": 80, "energy": 10, "price": 35,
                 "text": "Cooked on a griddle greased by skaters with bacon on their boots. Heals 80 HP and 10 energy." },
 
+  "apple": { "name": "Apple", "kind": "consumable", "heal": 40, "price": 12,
+             "text": "From a proper orchard: every one a little different. Heals 40 HP." },
+  "apple_butter": { "name": "Apple Butter", "kind": "consumable", "heal": 90, "energy": 15, "price": 40,
+                    "text": "A crock of it, dark and spiced. Heals 90 HP and 15 energy." },
+
   // Weapons.
   "pocketknife": { "name": "Pocketknife", "kind": "weapon", "attack": 2, "users": ["lead"],
                    "text": "Small, sharp, and always handy." },
@@ -34,6 +39,11 @@
   "nine_pound": { "name": "Nine-Pound Hammer", "kind": "weapon", "attack": 7, "price": 160, "users": ["polly"],
                   "text": "A steel driver's hammer, lighter in the head and quicker in the swing. Hits a good deal harder." },
 
+  "keel_pole": { "name": "Keel Pole", "kind": "weapon", "attack": 3, "users": ["mike"],
+                 "text": "Mike's own setting pole: ash, iron-shod, twenty feet long and mostly used for hitting things." },
+  "iron_pole": { "name": "Iron-Shod Pole", "kind": "weapon", "attack": 9, "price": 230, "users": ["mike"],
+                 "text": "Heavier at the business end. Mike says it's 'for snags'. It is not for snags." },
+
   // Armor.
   "flannel": { "name": "Flannel Shirt", "kind": "armor", "defense": 1,
                "text": "Warm, soft, and better than nothing." },
@@ -44,6 +54,11 @@
 
   "canvas_apron": { "name": "Canvas Apron", "kind": "armor", "defense": 2,
                     "text": "Heavy duck canvas with pockets for spikes. Turns sparks and the odd claw." },
+
+  "river_shirt": { "name": "Red River Shirt", "kind": "armor", "defense": 2, "users": ["mike"],
+                   "text": "Mike's shirt. Red so the other boats can see him coming, he says, and get out of the way." },
+  "oilskin": { "name": "Oilskin Coat", "kind": "armor", "defense": 6, "hp": 25, "price": 240,
+               "text": "A rivermen's coat, waxed against the wet. Turns teeth and the odd spike. +25 max HP." },
 
   // Charms.
   "whetstone": { "name": "Whetstone", "kind": "charm", "attack": 2,

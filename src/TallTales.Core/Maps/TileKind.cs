@@ -37,6 +37,19 @@ public enum TileKind
     Shelf,
     Stove,
     Chair,
+    /// <summary>Shallow, fast water you can wade, pushing whoever's in it one way.</summary>
+    CurrentNorth,
+    CurrentEast,
+    CurrentSouth,
+    CurrentWest,
+    /// <summary>A boat's painted deck boards.</summary>
+    Deck,
+    /// <summary>Grey, sickly grass where Quill's grafting has spread.</summary>
+    Blight,
+    /// <summary>An apple tree, standing on the ground.</summary>
+    AppleTree,
+    /// <summary>An apple tree Quill has grafted: grey, bound up, every apple the same.</summary>
+    BlightTree,
 }
 
 /// <summary>The solid part of a tile in tile pixels, from (Left, Top) up to but not including (Right, Bottom).</summary>
@@ -60,11 +73,21 @@ public static class TileKinds
         TileKind.Shelf => new(0, 6, 16, 16),
         TileKind.Stove => new(2, 6, 14, 16),
         TileKind.Chair => new(4, 9, 12, 16),
-        TileKind.Tree => new(2, 8, 14, 16),
+        TileKind.Tree or TileKind.AppleTree or TileKind.BlightTree => new(2, 8, 14, 16),
         TileKind.Bush => new(1, 6, 15, 16),
         TileKind.Stump => new(3, 7, 13, 16),
         TileKind.Fence => new(0, 5, 16, 14),
         TileKind.Rock => new(2, 6, 14, 16),
+        _ => null,
+    };
+
+    /// <summary>The way a current tile pushes whoever stands in it, as a step on the grid; null if it doesn't.</summary>
+    public static (int X, int Y)? Current(TileKind kind) => kind switch
+    {
+        TileKind.CurrentNorth => (0, -1),
+        TileKind.CurrentEast => (1, 0),
+        TileKind.CurrentSouth => (0, 1),
+        TileKind.CurrentWest => (-1, 0),
         _ => null,
     };
 
@@ -75,7 +98,7 @@ public static class TileKinds
     /// Whether the tile sits on the object layer, drawn over a ground tile and sorted by depth with
     /// the characters, rather than being the ground itself.
     /// </summary>
-    public static bool IsObject(TileKind kind) => kind is TileKind.Tree or TileKind.Bush or TileKind.Stump
+    public static bool IsObject(TileKind kind) => kind is TileKind.Tree or TileKind.AppleTree or TileKind.BlightTree or TileKind.Bush or TileKind.Stump
         or TileKind.Bed or TileKind.Shelf or TileKind.Stove or TileKind.Chair
         or TileKind.Fence or TileKind.Rock;
 }

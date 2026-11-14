@@ -14,5 +14,8 @@ public sealed class WorldFlags
     /// <returns>Whether the flag was newly set.</returns>
     public bool Set(string flag) => set.Add(flag);
 
+    /// <summary>Clears a flag, for the few that start something that can happen again (a race).</summary>
+    public bool Clear(string flag) => set.Remove(flag);
+
     public IReadOnlyCollection<string> All => set;
 }

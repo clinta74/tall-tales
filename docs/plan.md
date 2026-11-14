@@ -310,12 +310,13 @@ Goal: the first legends (built) woven into the story.
 - [x] Crossroads at night: the show has come and gone, Tess has left with it, the rest of Gran's letter
 - [x] Gran's tales and truths for both regions in the notebook
 
-### Phase 11: Act III, Down the River
-- [ ] Ohio Valley: Johnny Appleseed (*Orchard Bloom*): Orchard, Blight Rows, Grafting House; planting; boss the Grafted Tree
-- [ ] Flashback 1: young Ada and Silas by the fire (a temporary party swap)
-- [ ] The Mississippi: Annie Christmas (*River Rush*): the Landing, the River Run, *The Marvelous*; river currents; boss the calliope engine
-- [ ] Mike Fink: the keelboat race, then he joins
-- [ ] Tess rescued
+### Phase 11: Act III, Down the River ✅
+- [x] Ohio Valley: Johnny Appleseed (*Orchard Bloom*): Orchard, Blight Rows, Grafting House; planting (healing trees, root bridges); boss the Grafted Tree
+- [x] Flashback 1: young Ada and Silas by the fire (a temporary party swap)
+- [x] The Mississippi: Annie Christmas (*River Rush*): the Landing, the River Run (the race), *The Marvelous* on three decks; river currents; boss the calliope engine
+- [x] Mike Fink: the keelboat race, then he joins
+- [x] Tess rescued
+- [ ] Still to do: planting cover (a hedge to hide behind); a second look at race difficulty once someone plays it by hand
 
 ### Phase 12: Act IV, Out West
 - [ ] Great Plains: Febold Feboldson (*Weather-Maker*): Sod House Station, the Dust Bowl, the Almanac Press; weather on the field; boss the Printed Storm
@@ -393,6 +394,11 @@ Goal: the first legends (built) woven into the story.
 | 2026-11-14 | Late joiners come in at the party's highest level | Nobody joins in Act II at level 1 |
 | 2026-11-14 | Character frames are 64 texels tall (critters 48x64), still 2 texels a world unit | Hats and heads were clipped at 48; the top of a frame is headroom |
 | 2026-11-14 | Story changes to a map (night, things that appear) are data: `"lighting"`, `"showIf"` | The Crossroads stays one map through the whole game instead of copies per act |
+| 2026-11-14 | Map tiles can change with flags (`"changes"`), and the map repaints when they do | Grown bridges and lifted blight without a second copy of the map |
+| 2026-11-14 | Planting is data: plots, things that show once grown, and map changes | No new entity kind; the same pieces build any "do this and the world changes" moment |
+| 2026-11-14 | A flashback swaps the whole party (stand-in lead, own pack) and swaps it back | Young Ada and Silas play like a real party; nothing of Wren's party leaks in or out |
+| 2026-11-14 | The keelboat race is its own screen, with the race logic in Core | It can be tested without the engine, and tuned by numbers |
+| 2026-11-14 | Things (props) may stand on any tile | Boats on the river, things on a wall |
 
 ## Open questions
 - Final game name?
@@ -481,3 +487,13 @@ Goal: the first legends (built) woven into the story.
   Act III card follows. Notebook pages can now gather more truth as it's found (Babe's page has two
   pieces); new pages for the hodag, the lantern and the wampus cats. Character sheets re-rendered at
   64-texel frames so hats and heads aren't clipped. Checked in the running game. 177 Core tests.
+- **2026-11-14**: Phase 11 done: Act III, Down the River. The Ohio Valley: Johnny Appleseed in the
+  orchard where Gran was born, seed plots that grow healing apple trees and root bridges, the grey
+  Blight Rows, the Grafting House and the Grafted Tree, and the blight lifting once it's beaten.
+  The first flashback: eat an apple off Gran's tree and play young Ada and young Silas, friends
+  telling stories by the fire. The Mississippi: the Landing with shallows whose currents push
+  everyone about, Annie Christmas (it was a mule), Mike Fink and the keelboat race (its own screen),
+  and the Marvelous on three decks: the hold's cages, the salon, the calliope engine, and Tess
+  rescued with news of Quill's cyclone. Mike joins; Johnny's Orchard Bloom heals and shields,
+  Annie's River Rush floods the field; Tess is home at the Crossroads; the Act IV card. New
+  characters, critters, props and tiles from the art tool. Checked in the running game. 188 Core tests.

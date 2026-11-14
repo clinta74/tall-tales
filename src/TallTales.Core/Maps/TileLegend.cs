@@ -39,6 +39,15 @@ public static class TileLegend
         ['h'] = new(TileKind.Floor, TileKind.Shelf),
         ['S'] = new(TileKind.Floor, TileKind.Stove),
         ['c'] = new(TileKind.Floor, TileKind.Chair),
+        ['A'] = new(TileKind.CurrentNorth, null),
+        ['>'] = new(TileKind.CurrentEast, null),
+        ['v'] = new(TileKind.CurrentSouth, null),
+        ['<'] = new(TileKind.CurrentWest, null),
+        ['d'] = new(TileKind.Deck, null),
+        ['x'] = new(TileKind.Blight, null),
+        ['Y'] = new(TileKind.Blight, TileKind.Tree),
+        ['a'] = new(TileKind.Grass, TileKind.AppleTree),
+        ['y'] = new(TileKind.Blight, TileKind.BlightTree),
     };
 
     public static bool TryGet(char symbol, out Cell cell) => Cells.TryGetValue(symbol, out cell);

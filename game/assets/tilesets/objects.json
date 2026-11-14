@@ -346,5 +346,55 @@
    }
   ],
   "masked": false
+ },
+ "AppleTree": {
+  "variants": [
+   {
+    "x": 3,
+    "y": 5,
+    "w": 2,
+    "h": 3,
+    "anchor": [
+     32,
+     84
+    ]
+   },
+   {
+    "x": 5,
+    "y": 5,
+    "w": 2,
+    "h": 3,
+    "anchor": [
+     32,
+     84
+    ]
+   }
+  ],
+  "masked": false
+ },
+ "BlightTree": {
+  "variants": [
+   {
+    "x": 7,
+    "y": 5,
+    "w": 2,
+    "h": 3,
+    "anchor": [
+     32,
+     84
+    ]
+   },
+   {
+    "x": 9,
+    "y": 5,
+    "w": 2,
+    "h": 3,
+    "anchor": [
+     32,
+     84
+    ]
+   }
+  ],
+  "masked": false
  }
 }

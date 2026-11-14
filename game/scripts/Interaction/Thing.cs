@@ -23,6 +23,12 @@ public partial class Thing : FieldEntity
     /// <summary>Whether the props sheet has a prop by this name.</summary>
     public static bool Has(string look) => Props.ContainsKey(look);
 
+    /// <summary>A prop's picture from the sheet, for screens that draw props (the keelboat race), or null if there's none.</summary>
+    public static AtlasTexture? Texture(string look) =>
+        Props.TryGetValue(look, out var prop)
+            ? new AtlasTexture { Atlas = GD.Load<Texture2D>(Sheet), Region = new Rect2(prop.Rect[0], prop.Rect[1], prop.Rect[2], prop.Rect[3]) }
+            : null;
+
     public override void _Ready()
     {
         CollisionLayer = PhysicsLayers.Props;
@@ -43,5 +49,22 @@ public partial class Thing : FieldEntity
             RegionEnabled = true,
             RegionRect = new Rect2(prop.Rect[0], prop.Rect[1], prop.Rect[2], prop.Rect[3]),
         });
+        if (Data.Heals > 0) AddChild(Glow.Light(new Color("a0f080"), 40, 0.35f));
+    }
+
+    const float HealReach = 36;
+    double healTimer;
+
+    /// <summary>A healing thing (an apple tree grown from Johnny's seed) gives HP back to anyone close, every second.</summary>
+    public override void _PhysicsProcess(double delta)
+    {
+        if (Data.Heals <= 0 || (healTimer += delta) < 1) return;
+        healTimer = 0;
+        foreach (var member in GetParent().GetChildren().OfType<PartyMember>())
+        {
+            if (member.IsDown || member.GlobalPosition.DistanceTo(GlobalPosition) > HealReach || member.State.Hp >= member.State.MaxHp) continue;
+            member.State.Hp += Data.Heals;
+            DamageNumber.Spawn(GetParent(), member.GlobalPosition + new Vector2(0, -22), $"+{Data.Heals}", new Color("90e070"));
+        }
     }
 }

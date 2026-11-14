@@ -32,6 +32,28 @@
     ],
     "rewards": { "techs": { "pete": ["hammer_drive"] } }
   },
+  "johnny": {
+    "name": "The Apple Man",
+    "start": "seen:orchard",
+    "stages": [
+      { "id": "meet", "goal": "Find whoever's camped in the orchard.", "done": "talked:appleseed_orchard/johnny" },
+      { "id": "house", "goal": "Find the Grafting House, past the grey Blight Rows to the east. Grow a way across the creek.", "done": "seen:grafting_house" },
+      { "id": "tree", "goal": "Stop whatever is grafting the orchard.", "done": "defeated:grafted_tree" },
+      { "id": "back", "goal": "Tell Johnny Appleseed the orchard's free.", "done": "johnny_blessing" }
+    ],
+    "rewards": { "techs": { "lead": ["orchard_rally"] } }
+  },
+  "annie": {
+    "name": "The Marvelous",
+    "start": "talked:the_landing/annie",
+    "stages": [
+      { "id": "race", "goal": "Beat Mike Fink in a keelboat race down to the Marvelous.", "done": "beat_mike_race" },
+      { "id": "hold", "goal": "Free the critters in the showboat's hold.", "done": "hold_freed" },
+      { "id": "calliope", "goal": "Get up to the salon and stop the calliope.", "done": "defeated:calliope_engine" },
+      { "id": "tess", "goal": "Get Tess down off that stage.", "done": "tess_rescued" }
+    ],
+    "rewards": { "techs": { "polly": ["annies_heave"] } }
+  },
   "show_came": {
     "name": "The Show Came Through",
     "start": "john_henry_raced",

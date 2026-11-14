@@ -120,7 +120,52 @@
       "Gran's torn pages were nailed up in the wranglers' camp, marked over in red. Silas is Professor Silas Quill, and Gran has known him a long time.",
       "Across the last page, in her hand: Silas. Stop this."
     ],
+    "more": [
+      {
+        "found": "flashback_orchard_done",
+        "truth": [
+          "I ate an apple off Gran's tree and I was there: Ada at eleven, and Silas Quill, her best friend, telling stories by the fire in the orchard.",
+          "He wanted to write them all down so nobody would forget one. She made him promise to tell them out loud too. I don't think he kept it."
+        ]
+      }
+    ],
     "shows": "has_notebook",
     "found": "talked:wranglers_camp/pages_board"
+  },
+  {
+    "id": "orchard_tree",
+    "title": "The Tree Johnny Appleseed Planted for Me",
+    "gran": [
+      "Johnny Appleseed planted the apple tree in our yard the spring I was born. He said a child and a tree ought to grow up together, so they'd have somebody to argue with about who was taller."
+    ],
+    "truth": [
+      "He did. The tree's still there by the old homestead, carved all the way up with her initials. A.M. AGE 6. A.M. AGE 9. And A.M. + S.Q."
+    ],
+    "shows": "has_notebook",
+    "found": "talked:appleseed_orchard/grans_tree"
+  },
+  {
+    "id": "piano",
+    "title": "How Annie Christmas Carried Me and a Piano Across the Mississippi",
+    "gran": [
+      "The river was in flood, so Annie Christmas tucked me under one arm and a grand piano under the other and walked across on the roofs of the steamboats."
+    ],
+    "truth": [
+      "It was a mule. The mule was carrying the piano. Annie was carrying the mule. Gran was on the mule, giving directions."
+    ],
+    "shows": "has_notebook",
+    "found": "talked:the_landing/annie"
+  },
+  {
+    "id": "fink",
+    "title": "Nobody Ever Beat Mike Fink",
+    "gran": [
+      "Mike Fink never lost a race on that river and never will. He'll tell you so himself, at length."
+    ],
+    "truth": [
+      "We beat him. He says Gran beat him once too, years ago, on a raft made out of a barn door. He has not stopped talking about it since."
+    ],
+    "shows": "has_notebook",
+    "found": "beat_mike_race"
   }
 ]

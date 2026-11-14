@@ -1,0 +1,14 @@
+{
+  // Set pieces the story starts with a flag. A "flashback" puts the party away and plays "party"
+  // (the first leads, and needs "standIn") on the map at "to"; setting "ends" brings the real party
+  // back at "back". A "race" is the keelboat race: winning sets "won" and goes on to "to", losing
+  // sets "lost", and the "on" flag is cleared either way so it can be run again.
+  "orchard_flashback": {
+    "kind": "flashback", "on": "ate_grans_apple", "party": ["young_ada", "young_silas"],
+    "to": ["orchard_long_ago", "start"], "ends": "flashback_orchard_done", "back": ["appleseed_orchard", "grans_tree"]
+  },
+  "mike_race": {
+    "kind": "race", "on": "race_mike", "rival": "mike_fink", "rivalName": "Mike Fink", "length": 5200, "seed": 11,
+    "won": "beat_mike_race", "lost": "lost_mike_race", "to": ["marvelous_deck", "gangway"]
+  }
+}

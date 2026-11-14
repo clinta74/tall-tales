@@ -11,5 +11,16 @@
     "name": "John Henry", "feat": "Steel-Drivin'",
     "featText": "John Henry drives a steel spike into the ground so hard the whole field shakes. Then he does it again.",
     "quest": "john_henry", "attack": 32, "power": 40, "followUp": 35, "look": "john_henry", "style": "quake"
+  },
+
+  "johnny": {
+    "name": "Johnny Appleseed", "feat": "Orchard Bloom",
+    "featText": "Johnny flings a handful of seeds and an orchard springs up round the party: everyone heals, and nothing can hurt them for a few seconds.",
+    "quest": "johnny", "attack": 30, "power": 18, "followUp": 0, "look": "johnny", "style": "orchard", "heal": 160, "shield": 5
+  },
+  "annie": {
+    "name": "Annie Christmas", "feat": "River Rush",
+    "featText": "Annie brings the Mississippi down the field in a flood, poling her keelboat on the crest of it.",
+    "quest": "annie", "attack": 38, "power": 50, "followUp": 30, "look": "annie", "followUpLook": "keelboat_blue", "style": "flood"
   }
 }

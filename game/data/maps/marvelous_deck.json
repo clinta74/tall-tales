@@ -1,0 +1,51 @@
+{
+  "id": "marvelous_deck",
+  "name": "The Marvelous: Main Deck",
+  "rows": [
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~dddddddddRRRRRRRRRRRRRRRRddddddddd~~~",
+    "~~~dddddddddRRRRRRRRRRRRRRRRddddddddd~~~",
+    "~~~dddddddddWWWWWWWWWWWWWWWWddddddddd~~~",
+    "~~~dddddddddWWWWWWWWDWWWWWWWddddddddd~~~",
+    "~~~dddddddddddddddddddddddddddddddddd~~~",
+    "~~~dddddddddddddddddddddddddddddddddd~~~",
+    "~~~dddddddddddddddddddddddddddddddddd~~~",
+    "~~~dddddddddddddddddddddddddddddddddd~~~",
+    "~~~dddddddddddddddddddddddddddddddddd~~~",
+    "~~~dddddddddddddddddddddddddddddddddd~~~",
+    "~~~dddddddddddddddddddddddddddddddddd~~~",
+    "~~~dddddddddddddddddddddddddddddddddd~~~",
+    "~~~dddddddddddddddddddddddddddddddddd~~~",
+    "~~~dddddddddddddddddddddddddddddddddd~~~",
+    "~~~~~~~~~~~~~~~~~~====~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~====~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~====~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  ],
+  "spawns": {"gangway": [19, 17], "from_hold": [6, 15], "from_salon": [33, 6]},
+  "scenes": [
+    {"dialogue": "arrive_marvelous", "flag": "seen:marvelous"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "mike_deck", "at": [23, 16], "look": "mike_fink", "dialogue": "mike_joins", "joins": "mike", "afterJoin": "mike_joined"},
+    {"kind": "thing", "id": "cage_deck_1", "at": [6, 9], "look": "cage", "dialogue": "cage_marvelous"},
+    {"kind": "thing", "id": "cage_deck_2", "at": [9, 9], "look": "cage", "dialogue": "cage_marvelous"},
+    {"kind": "thing", "id": "crates_deck", "at": [31, 12], "look": "crate", "dialogue": "crate_marvelous"},
+    {"kind": "sign", "id": "sign_hold", "at": [5, 13], "dialogue": "sign_hold"},
+    {"kind": "sign", "id": "sign_salon", "at": [34, 8], "dialogue": "sign_salon"},
+    {"kind": "thing", "id": "poster_deck", "at": [29, 9], "look": "poster", "dialogue": "poster_marvelous", "repeat": "poster_marvelous_again"}
+  ],
+  "exits": [
+    {"at": [4, 15], "size": [1, 2], "to": "marvelous_hold", "spawn": "stairs"},
+    {"at": [35, 5], "size": [1, 2], "to": "marvelous_salon", "spawn": "stairs"},
+    {"at": [18, 20], "size": [4, 1], "to": "world"}
+  ],
+  "enemies": [
+    {"kind": "wrangler", "at": [8, 12]},
+    {"kind": "wrangler", "at": [30, 15]},
+    {"kind": "wrangler", "at": [33, 9]}
+  ]
+}

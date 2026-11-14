@@ -8,12 +8,16 @@ namespace TallTales.Game;
 /// <summary>
 /// A legend's Great Feat, played over the screen while the fight waits. The legend strides in;
 /// then either a stand of pines comes crashing down across the field and Babe stampedes through
-/// ("timber"), or a hammer comes down twice and the ground heaves ("quake"). Each blow hits every
-/// enemy on screen.
+/// ("timber"), a hammer comes down twice and the ground heaves ("quake"), an orchard springs up
+/// round the party, healing and shielding them ("orchard"), or a flood comes down the field with a
+/// keelboat riding it ("flood"). Each blow hits every enemy on screen.
 /// </summary>
 public partial class GreatFeat : CanvasLayer
 {
     public bool IsPlaying { get; private set; }
+
+    /// <summary>Heals the party on the field by the first amount and shields them for the second, in seconds.</summary>
+    public Action<int, float>? Bless { get; set; }
 
     public override void _Ready()
     {
@@ -57,9 +61,15 @@ public partial class GreatFeat : CanvasLayer
         await ToSignal(stride, Tween.SignalName.Finished);
         await Pause(0.25);
 
-        if (legend.Style == "quake")
+        if (legend.Style is "quake" or "orchard" or "flood")
         {
-            await Quake(root, giant, screen, targets, legend);
+            await (legend.Style switch
+            {
+                "quake" => Quake(root, giant, screen, targets, legend),
+                "orchard" => Orchard(root, giant, screen, targets, legend),
+                _ => Flood(root, giant, screen, targets, legend),
+            });
+            if (legend.Heal > 0 || legend.Shield > 0) Bless?.Invoke(legend.Heal, legend.Shield);
             await Finish(root);
             return;
         }
@@ -161,6 +171,105 @@ public partial class GreatFeat : CanvasLayer
             await ToSignal(settle, Tween.SignalName.Finished);
         }
         await Pause(0.3);
+    }
+
+    /// <summary>Seeds flung in an arc, and a row of apple trees springing up out of the ground where they land.</summary>
+    async Task Orchard(Control root, TextureRect giant, Vector2 screen, IReadOnlyList<Enemy> targets, LegendDef legend)
+    {
+        var random = new Random();
+        var toss = CreateTween();
+        toss.TweenProperty(giant, "rotation", -0.2f, 0.15);
+        toss.TweenProperty(giant, "rotation", 0.15f, 0.1);
+        toss.TweenProperty(giant, "rotation", 0f, 0.15);
+        var spots = new List<Vector2>();
+        for (var i = 0; i < 9; i++) spots.Add(new Vector2(150 + i * 54 + random.Next(-10, 10), screen.Y - 60 - random.Next(0, 90)));
+        foreach (var (spot, i) in spots.Select((s, i) => (s, i)))
+        {
+            var seed = new ColorRect { Color = new Color("6a4428"), Size = new Vector2(4, 4), Position = new Vector2(120, screen.Y - 130) };
+            root.AddChild(seed);
+            var fly = CreateTween().SetParallel();
+            fly.TweenProperty(seed, "position:x", spot.X, 0.45).SetDelay(i * 0.04);
+            fly.Chain().TweenProperty(seed, "modulate:a", 0f, 0.05);
+            var arc = CreateTween();
+            arc.TweenProperty(seed, "position:y", spot.Y - 80, 0.22).SetEase(Tween.EaseType.Out).SetDelay(i * 0.04);
+            arc.TweenProperty(seed, "position:y", spot.Y, 0.23).SetEase(Tween.EaseType.In);
+        }
+        await Pause(0.75);
+        foreach (var (spot, i) in spots.OrderBy(s => s.Y).Select((s, i) => (s, i)))
+        {
+            var tree = new TextureRect
+            {
+                Texture = FieldTileSet.ObjectTexture(TileKind.AppleTree, i % 2),
+                StretchMode = TextureRect.StretchModeEnum.Scale,
+                TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+                Size = new Vector2(64, 96),
+                PivotOffset = new Vector2(32, 84),
+                Position = spot - new Vector2(32, 84),
+                Scale = new Vector2(0.1f, 0.05f),
+            };
+            root.AddChild(tree);
+            var grow = CreateTween();
+            grow.TweenProperty(tree, "scale", Vector2.One, 0.35).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out).SetDelay(i * 0.05);
+        }
+        await Pause(0.7);
+        // Blossom drifting down over everything.
+        for (var i = 0; i < 40; i++)
+        {
+            var petal = new ColorRect { Color = new Color(1f, 0.85f, 0.9f), Size = new Vector2(3, 3), Position = new Vector2(random.Next(0, (int)screen.X), -10) };
+            root.AddChild(petal);
+            var fall = CreateTween().SetParallel();
+            fall.TweenProperty(petal, "position:y", screen.Y + 10, 1.2 + random.NextDouble()).SetDelay(random.NextDouble() * 0.5);
+            fall.TweenProperty(petal, "position:x", petal.Position.X + random.Next(-40, 40), 1.4);
+        }
+        if (legend.Power > 0) Blow(targets, legend.Power, legend.Attack);
+        await Pause(1.0);
+    }
+
+    /// <summary>A wall of river water sweeps the field left to right with a keelboat riding its crest, then drains back.</summary>
+    async Task Flood(Control root, TextureRect giant, Vector2 screen, IReadOnlyList<Enemy> targets, LegendDef legend)
+    {
+        var wave = new Control { Position = new Vector2(-screen.X, 0), Size = screen };
+        root.AddChild(wave);
+        // The water: a rolling top edge that heaps up towards the front of the wave.
+        var top = screen.Y * 0.45f;
+        var edge = new List<Vector2>();
+        for (var x = 0f; x <= screen.X; x += 8)
+        {
+            var heap = x / screen.X;
+            edge.Add(new Vector2(x, top + 10 * Mathf.Sin(x / 22f) - 60 * heap * heap));
+        }
+        var body = new List<Vector2>(edge) { new(screen.X + 30, screen.Y * 0.2f), new(screen.X + 40, screen.Y), new(0, screen.Y) };
+        wave.AddChild(new Polygon2D { Polygon = body.ToArray(), Color = new Color(0.17f, 0.4f, 0.65f, 0.88f) });
+        wave.AddChild(new Line2D { Points = edge.ToArray(), Width = 5, DefaultColor = new Color(0.86f, 0.94f, 1f, 0.95f) });
+        // Spray off the front.
+        var spray = new List<Vector2>();
+        for (var y = screen.Y * 0.2f; y < screen.Y; y += 14) spray.Add(new Vector2(screen.X + 30 + 10 * Mathf.Sin(y / 9f), y));
+        wave.AddChild(new Line2D { Points = spray.ToArray(), Width = 7, DefaultColor = new Color(0.86f, 0.94f, 1f, 0.9f) });
+        var away = CreateTween();
+        away.TweenProperty(giant, "modulate:a", 0f, 0.4);
+        if (Thing.Texture(legend.FollowUpLook ?? "keelboat_blue") is { } boat)
+        {
+            wave.AddChild(new TextureRect
+            {
+                Texture = boat, StretchMode = TextureRect.StretchModeEnum.Scale, TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+                Size = boat.GetSize() * 3, Position = new Vector2(screen.X - 280, top - 150), Rotation = -0.3f,
+            });
+        }
+        var rush = CreateTween();
+        rush.TweenProperty(wave, "position:x", 40f, 0.7).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        await Pause(0.45);
+        Blow(targets, legend.Power, legend.Attack);
+        await Shake(root, 0.4);
+        await ToSignal(rush, Tween.SignalName.Finished);
+        var back = CreateTween();
+        back.TweenProperty(wave, "position:x", -screen.X, 0.8).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+        await Pause(0.4);
+        if (legend.FollowUp > 0)
+        {
+            Blow(targets, legend.FollowUp, legend.Attack);
+            await Shake(root, 0.25);
+        }
+        await ToSignal(back, Tween.SignalName.Finished);
     }
 
     /// <summary>

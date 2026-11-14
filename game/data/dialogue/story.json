@@ -41,6 +41,11 @@
       "text": "So I went. And {lead} came after me. Down the Ohio, right behind Ada, the way she knew they would."
     }
   ],
+  "act4_card": [
+    { "speaker": "Tess", "text": "I went home with a story of my own. Grandpa says I haven't stopped telling it since. He's right." },
+    { "speaker": "Tess", "text": "But {lead} went on. West, where the sky's so big a story has room to stretch." },
+    { "speaker": "Tess", "text": "Silas Quill was out there somewhere, chasing a storm. And Ada was right behind him, laughing." }
+  ],
   "arrive_crossroads": [
     "The stage rattles off south and leaves you in the dust of the Crossroads, the way Gran always said it would.",
     {

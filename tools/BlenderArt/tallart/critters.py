@@ -381,3 +381,7 @@ BUILDERS = {
     "steam_drill": steam_drill,
     "critter_wagon": critter_wagon,
 }
+
+# Act III critters live in their own module.
+from . import act3  # noqa: E402
+BUILDERS.update(act3.BUILDERS)

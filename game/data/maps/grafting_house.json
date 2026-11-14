@@ -1,0 +1,48 @@
+{
+  "id": "grafting_house",
+  "name": "The Grafting House",
+  "ambient": "#b8b0a8",
+  "rows": [
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "XWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWX",
+    "XWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWX",
+    "X_______W_______W_______W______X",
+    "X_______W_______W_______W______X",
+    "X_______W_______W_______W______X",
+    "X_______W_______W_______W______X",
+    "X______________________________X",
+    "X______________________________X",
+    "X_______W_______W_______W______X",
+    "X_______W_______W_______W______X",
+    "X_______W_______W_______W______X",
+    "X______________________________X",
+    "X______________________________X",
+    "X______________________________X",
+    "X______________________________X",
+    "X______________________________X",
+    "X______________________________X",
+    "XXXXXXXXXXXXXX____XXXXXXXXXXXXXX",
+    "XXXXXXXXXXXXXX____XXXXXXXXXXXXXX"
+  ],
+  "spawns": {"door": [15, 17]},
+  "scenes": [
+    {"dialogue": "arrive_grafting_house", "flag": "seen:grafting_house"}
+  ],
+  "entities": [
+    {"kind": "thing", "id": "bench_house_1", "at": [4, 5], "look": "graft_bench", "dialogue": "graft_bench"},
+    {"kind": "thing", "id": "bench_house_2", "at": [12, 5], "look": "graft_bench", "dialogue": "graft_ledger"},
+    {"kind": "thing", "id": "crates_house", "at": [20, 14], "look": "apple_crates", "dialogue": "apple_crates"},
+    {"kind": "thing", "id": "crates_house_2", "at": [5, 14], "look": "apple_crates", "dialogue": "apple_crates"},
+    {"kind": "thing", "id": "poster_house", "at": [27, 15], "look": "poster", "dialogue": "poster_apple", "repeat": "poster_apple_again"}
+  ],
+  "exits": [
+    {"at": [14, 19], "size": [4, 1], "to": "blight_rows", "spawn": "from_house"}
+  ],
+  "enemies": [
+    {"kind": "wrangler", "at": [5, 9]},
+    {"kind": "blightling", "at": [11, 10]},
+    {"kind": "blightling", "at": [20, 9]},
+    {"kind": "wrangler", "at": [13, 15]},
+    {"kind": "grafted_tree", "at": [27, 7], "flag": "defeated:grafted_tree", "dialogue": "grafted_tree_beaten"}
+  ]
+}

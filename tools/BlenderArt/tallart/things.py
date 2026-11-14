@@ -484,6 +484,7 @@ def show_leavings(seed=41):
 
 PROPS = ["notebook_table", "poster", "cage", "crate", "pages_board", "blue_hair", "bent_post", "giant_stump", "tent",
          "initials_pine", "qaa_cage", "show_leavings"]
+PROP_MAKERS = {}  # props drawn by other modules (act3), by name
 
 
 # ---- Atlases -------------------------------------------------------------------------------
@@ -508,6 +509,8 @@ def objects_atlas():
         "Stove": dict(variants=[stove()]),
         "Chair": dict(variants=[chair()]),
     }
+    from . import act3
+    kinds.update(act3.objects())
     columns = 16
     placed, manifest = [], {}
     x = y = shelf = 0
@@ -541,7 +544,8 @@ def props_sheet():
     """
     fixed = [("sign", sign()), ("chest", chest(False)), ("chest_open", chest(True)), ("campfire", campfire()),
              ("boulders", boulders())]
-    extra = [(name, globals()[name]()) for name in PROPS]
+    from . import act3
+    extra = [(name, globals()[name]()) for name in PROPS] + [(name, getattr(act3, name)()) for name in act3.PROPS]
     width = 256
     placed, manifest = [], {}
     x = 0

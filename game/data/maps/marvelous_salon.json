@@ -1,0 +1,41 @@
+{
+  "id": "marvelous_salon",
+  "name": "The Marvelous: The Salon",
+  "ambient": "#d8b898",
+  "rows": [
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "XWWWWWWWWWWWWWWWWWWWWWWWWWWWWX",
+    "XWWWWWWWWWWWWWWWWWWWWWWWWWWWWX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XddddddddddddddddddddddddddddX",
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  ],
+  "spawns": {"stairs": [2, 13]},
+  "scenes": [
+    {"dialogue": "arrive_salon", "flag": "seen:salon"}
+  ],
+  "entities": [
+    {"kind": "thing", "id": "stage", "at": [15, 5], "look": "stage", "dialogue": "stage"},
+    {"kind": "npc", "id": "tess_stage", "at": [15, 6], "look": "kid", "dialogue": "tess_on_stage", "hiddenIf": "tess_rescued", "when": [{"flag": "defeated:calliope_engine", "dialogue": "tess_rescue", "sets": "tess_rescued"}]},
+    {"kind": "thing", "id": "piano_salon", "at": [5, 5], "look": "piano", "dialogue": "piano_salon"},
+    {"kind": "thing", "id": "poster_salon", "at": [25, 5], "look": "poster", "dialogue": "poster_marvelous", "repeat": "poster_marvelous_again"}
+  ],
+  "exits": [
+    {"at": [1, 12], "size": [1, 2], "to": "marvelous_deck", "spawn": "from_salon"}
+  ],
+  "enemies": [
+    {"kind": "calliope_engine", "at": [15, 10], "flag": "defeated:calliope_engine", "dialogue": "calliope_beaten"}
+  ]
+}

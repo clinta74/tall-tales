@@ -137,7 +137,7 @@ public partial class PartyMember : Combatant
         if (IsDown || Stunned > 0)
         {
             Velocity = Knockback;
-            MoveAndSlide();
+            Slide();
         }
         else if (casting is not null) CastTick(dt);
         else if (helping > 0)
@@ -150,7 +150,7 @@ public partial class PartyMember : Combatant
         {
             dodging -= dt;
             Velocity = dodgeDirection * DodgeSpeed;
-            MoveAndSlide();
+            Slide();
             Sprite.Pose(Facing, walking: true);
         }
         else if (combo.IsAttacking)
@@ -158,7 +158,7 @@ public partial class PartyMember : Combatant
             // Each swing carries the attacker forward a little until it connects.
             var lunging = combo.Phase is SwingPhase.WindUp or SwingPhase.Active;
             Velocity = lunging ? FacingVector * combo.Current!.Lunge : Vector2.Zero;
-            MoveAndSlide();
+            Slide();
             Sprite.Pose(Facing, walking: false);
             // A companion keeps the combo going as far as their tactics say.
             if (!IsControlled && Order.Kind == OrderKind.Attack && combo.Step < Order.ComboLength) OnCombo(combo.Press());
@@ -179,7 +179,7 @@ public partial class PartyMember : Combatant
         var input = !Controls.IsLocked ? MoveInput : Vector2.Zero;
         var rate = input == Vector2.Zero ? Deceleration : Acceleration;
         Velocity = Velocity.MoveToward(input * Speed, rate * delta);
-        MoveAndSlide();
+        Slide();
 
         var facing = FacingRules.FromMovement(input.X, input.Y, Sprite.Facing);
         Sprite.Pose(facing, walking: input != Vector2.Zero && IsMoving);
@@ -209,7 +209,7 @@ public partial class PartyMember : Combatant
                 break;
             case OrderKind.Attack:
                 Velocity = Velocity.MoveToward(Vector2.Zero, Deceleration * delta);
-                MoveAndSlide();
+                Slide();
                 Face(OrderPoint - GlobalPosition);
                 OnCombo(combo.Press());
                 break;
@@ -240,7 +240,7 @@ public partial class PartyMember : Combatant
         var distance = toward.Length();
         var wanted = distance < Arrived ? Vector2.Zero : toward / distance * Mathf.Min(Speed, distance * CatchUp);
         Velocity = Velocity.MoveToward(wanted, (wanted == Vector2.Zero ? Deceleration : Acceleration * 2) * delta);
-        MoveAndSlide();
+        Slide();
         var moving = Velocity.LengthSquared() > 100;
         if (moving) Sprite.Pose(FacingRules.FromMovement(Velocity.X, Velocity.Y, Sprite.Facing), walking: IsMoving);
         else Sprite.Pose(Sprite.Facing, walking: false);
@@ -260,7 +260,7 @@ public partial class PartyMember : Combatant
         var wanted = distance < Arrived ? Vector2.Zero : toward / distance * Mathf.Min(Speed * 1.3f, distance * CatchUp);
         var rate = wanted == Vector2.Zero ? Deceleration : Acceleration * 2;
         Velocity = Velocity.MoveToward(wanted, rate * delta);
-        MoveAndSlide();
+        Slide();
 
         var moving = Velocity.LengthSquared() > 100;
         var facing = moving ? FacingRules.FromMovement(Velocity.X, Velocity.Y, Sprite.Facing) : Sprite.Facing;

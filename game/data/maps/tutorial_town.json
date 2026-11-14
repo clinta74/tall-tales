@@ -41,9 +41,10 @@
   ],
   "entities": [
     {"kind": "obstacle", "id": "rockfall", "at": [21, 2], "dialogue": "rockfall_alone", "hiddenIf": "road_cleared", "when": [{"flag": "defeated:critter_wagon", "dialogue": "rockfall_clear", "sets": "road_cleared"}]},
-    {"kind": "npc", "id": "hollis", "at": [12, 9], "look": "elder", "dialogue": "hollis_intro", "repeat": "hollis_repeat", "when": [{"flag": "grans_letter_read", "dialogue": "hollis_letter_again"}, {"flag": "john_henry_raced", "dialogue": "hollis_night", "sets": "grans_letter_read"}, {"flag": "told:wagon/taller", "dialogue": "hollis_told_taller"}, {"flag": "told:wagon/tall", "dialogue": "hollis_told_tall"}, {"flag": "told:wagon/plain", "dialogue": "hollis_told_plain"}, {"flag": "defeated:critter_wagon", "dialogue": "hollis_after"}]},
+    {"kind": "npc", "id": "hollis", "at": [12, 9], "look": "elder", "dialogue": "hollis_intro", "repeat": "hollis_repeat", "when": [{"flag": "tess_rescued", "dialogue": "hollis_tess_home"}, {"flag": "grans_letter_read", "dialogue": "hollis_letter_again"}, {"flag": "john_henry_raced", "dialogue": "hollis_night", "sets": "grans_letter_read"}, {"flag": "told:wagon/taller", "dialogue": "hollis_told_taller"}, {"flag": "told:wagon/tall", "dialogue": "hollis_told_tall"}, {"flag": "told:wagon/plain", "dialogue": "hollis_told_plain"}, {"flag": "defeated:critter_wagon", "dialogue": "hollis_after"}]},
     {"kind": "npc", "id": "amos", "at": [8, 20], "look": "farmer", "dialogue": "amos_intro", "repeat": "amos_repeat", "when": [{"flag": "john_henry_raced", "dialogue": "amos_night"}]},
     {"kind": "npc", "id": "tess", "at": [27, 21], "look": "kid", "hiddenIf": "john_henry_raced", "dialogue": "tess_intro", "repeat": "tess_repeat", "when": [{"flag": "told:wagon/taller", "dialogue": "tess_told_taller"}, {"flag": "told:wagon/tall", "dialogue": "tess_told_tall"}, {"flag": "told:wagon/plain", "dialogue": "tess_told_plain"}]},
+    {"kind": "npc", "id": "tess_home", "at": [26, 21], "look": "kid", "showIf": "tess_rescued", "dialogue": "tess_home"},
     {"kind": "sign", "id": "sign_east", "at": [39, 12], "dialogue": "sign_east"},
     {"kind": "sign", "id": "sign_north", "at": [20, 3], "dialogue": "sign_north"},
     {"kind": "chest", "id": "chest_cabin", "at": [35, 5], "dialogue": "chest_cabin", "repeat": "chest_empty", "gives": "tonic"},

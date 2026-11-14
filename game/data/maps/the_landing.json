@@ -1,0 +1,59 @@
+{
+  "id": "the_landing",
+  "name": "The Landing",
+  "rows": [
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~==~~~~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~",
+    "~~~~~~~~~~==~~~~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~",
+    "~~~~~~~~~~==~~~~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~",
+    "~~~~~~~~~~==~~~~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~",
+    ">>>>>>>>>>==>>>>>>>>>>>>>>>>>>==>>>>>>>>>>>>>>",
+    ">>>>>>>>>>==>>>>>>>>>>>>>>>>>>==>>>>>>>>>>>>>>",
+    ">>>>>>>>>>==>>>>>>>>>>>>>>>>>>==>>>>>>>>>>>>>>",
+    "TT..........................................TT",
+    "TT..........................................TT",
+    "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+    "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+    "TT....................,,....................TT",
+    "TT..RRRRRRRR..........,,......RRRRRRRRR.....TT",
+    "TT..RRRRRRRR..........,,......RRRRRRRRR.....TT",
+    "TT..WWWWWWWW..........,,......WWWWWWWWW.....TT",
+    "TT..WWWDWWWW..........,,......WWWWDWWWW.....TT",
+    "TT.....,..............,,..........,.........TT",
+    "TT....................,,....................TT",
+    "TT....................,,....................TT",
+    "TT....................,,....................TT",
+    "TT....................,,....................TT",
+    "TT.bbbb...............,,....................TT",
+    "TT....................,,..............bbb...TT",
+    "TT....................,,....................TT",
+    "TT....................,,....................TT",
+    "TT....................,,....................TT",
+    "TTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "spawns": {"from_world": [22, 28], "pier": [11, 9]},
+  "scenes": [
+    {"dialogue": "arrive_landing", "flag": "seen:landing"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "annie", "at": [16, 10], "look": "annie", "dialogue": "annie_intro", "repeat": "annie_waiting", "when": [{"flag": "tess_rescued", "dialogue": "annie_after"}, {"flag": "beat_mike_race", "dialogue": "annie_race_done"}]},
+    {"kind": "npc", "id": "mike_landing", "at": [28, 10], "look": "mike_fink", "dialogue": "mike_brag", "hiddenIf": "beat_mike_race", "when": [{"flag": "lost_mike_race", "dialogue": "mike_rematch"}, {"flag": "talked:the_landing/annie", "dialogue": "mike_challenge"}]},
+    {"kind": "npc", "id": "dock_clerk", "at": [36, 19], "look": "clerk", "dialogue": "landing_store", "shop": "landing"},
+    {"kind": "thing", "id": "keelboat_moored", "at": [12, 4], "look": "keelboat_red", "dialogue": "keelboat_mike"},
+    {"kind": "thing", "id": "keelboat_annie", "at": [29, 4], "look": "keelboat_blue", "dialogue": "keelboat_annie"},
+    {"kind": "thing", "id": "poster_landing", "at": [20, 13], "look": "poster", "dialogue": "poster_marvelous", "repeat": "poster_marvelous_again"},
+    {"kind": "thing", "id": "piano_landing", "at": [8, 19], "look": "piano", "dialogue": "piano_landing"},
+    {"kind": "camp", "id": "camp_landing", "at": [18, 21], "dialogue": "camp_rest"},
+    {"kind": "sign", "id": "sign_landing", "at": [24, 26], "dialogue": "sign_landing"}
+  ],
+  "exits": [
+    {"at": [22, 29], "size": [2, 1], "to": "world"}
+  ],
+  "enemies": [
+    {"kind": "snoligoster", "at": [6, 7]},
+    {"kind": "snoligoster", "at": [24, 7]},
+    {"kind": "snoligoster", "at": [40, 8]}
+  ]
+}

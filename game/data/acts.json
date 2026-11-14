@@ -18,5 +18,12 @@
     "title": "Down the River",
     "start": "grans_letter_read",
     "dialogue": "act3_card"
+  },
+  {
+    "id": "act4",
+    "number": "IV",
+    "title": "Out West",
+    "start": "tess_rescued",
+    "dialogue": "act4_card"
   }
 ]

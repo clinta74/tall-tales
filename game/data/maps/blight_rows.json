@@ -1,0 +1,67 @@
+{
+  "id": "blight_rows",
+  "name": "The Blight Rows",
+  "ambient": "#c8c4b8",
+  "rows": [
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY~~YYYYYYYYYYYYYY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY~~YYYYYYYYYYYYYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxxxxxxxxYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxxxxxxxxYY",
+    "YYxxyxxyxxyxxyxxyxxyxxyxxyxxyxxx~~xxxxxxxxxxxxYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxxxxxxxxYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxRRRRRRRRRRYY",
+    "YYxxyxxyxxyxxyxxyxxyxxyxxyxxyxxx~~xxRRRRRRRRRRYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxRRRRRRRRRRYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxWWWWWWWWWWYY",
+    "YYxxyxxyxxyxxyxxyxxyxxyxxyxxyxxx~~xxWWWWWWWWWWYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxWWWWDWWWWWYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxx,xxxxxYY",
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~~,,,,,,,,,,,,YY",
+    ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~~,,,,,,,,,,,,YY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxxxxxxxxYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxxxxxxxxYY",
+    "YYxxyxxyxxyxxyxxyxxyxxyxxyxxyxxx~~xxxxxxxxxxxxYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxxxxxxxxYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxxxxxxxxYY",
+    "YYxxyxxyxxyxxyxxyxxyxxyxxyxxyxxx~~xxxxxxxxxxxxYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxxxxxxxxYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxxxxxxxxYY",
+    "YYxxyxxyxxyxxyxxyxxyxxyxxyxxyxxx~~xxxxxxxxxxxxYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxxxxxxxxYY",
+    "YYxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx~~xxxxxxxxxxxxYY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY~~YYYYYYYYYYYYYY",
+    "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY~~YYYYYYYYYYYYYY"
+  ],
+  "spawns": {"from_orchard": [2, 13], "from_house": [40, 14]},
+  "lighting": [
+    {"flag": "defeated:grafted_tree", "ambient": "#ffffff"}
+  ],
+  "changes": [
+    {"flag": "defeated:grafted_tree", "at": [0, 0], "rows": ["TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT  TTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT  TTTTTTTTTTTTTT", "TT..............................  ............TT", "TT..............................  ............TT", "TT..a..a..a..a..a..a..a..a..a...  ............TT", "TT..............................  ............TT", "TT..............................  ..          TT", "TT..a..a..a..a..a..a..a..a..a...  ..          TT", "TT..............................  ..          TT", "TT..............................  ..          TT", "TT..a..a..a..a..a..a..a..a..a...  ..          TT", "TT..............................  ..          TT", "TT..............................  ...... .....TT", "                                              TT", "                                              TT", "TT..............................  ............TT", "TT..............................  ............TT", "TT..a..a..a..a..a..a..a..a..a...  ............TT", "TT..............................  ............TT", "TT..............................  ............TT", "TT..a..a..a..a..a..a..a..a..a...  ............TT", "TT..............................  ............TT", "TT..............................  ............TT", "TT..a..a..a..a..a..a..a..a..a...  ............TT", "TT..............................  ............TT", "TT..............................  ............TT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT  TTTTTTTTTTTTTT", "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT  TTTTTTTTTTTTTT"]},
+    {"flag": "grown:rows_bridge", "at": [32, 13], "rows": ["==", "=="]}
+  ],
+  "scenes": [
+    {"dialogue": "arrive_rows", "flag": "seen:blight_rows"}
+  ],
+  "entities": [
+    {"kind": "thing", "id": "bench_rows", "at": [10, 12], "look": "graft_bench", "dialogue": "graft_bench"},
+    {"kind": "thing", "id": "crates_rows", "at": [16, 16], "look": "apple_crates", "dialogue": "apple_crates"},
+    {"kind": "thing", "id": "poster_rows", "at": [26, 12], "look": "poster", "dialogue": "poster_apple", "repeat": "poster_apple_again"},
+    {"kind": "thing", "id": "plot_rows_heal", "at": [24, 16], "look": "plot", "dialogue": "plot_bare", "hiddenIf": "grown:rows_heal", "when": [{"flag": "has_seeds", "dialogue": "plot_plant_apple", "sets": "grown:rows_heal"}]},
+    {"kind": "thing", "id": "apple_rows", "at": [24, 16], "look": "young_apple", "dialogue": "apple_heal", "showIf": "grown:rows_heal", "heals": 6},
+    {"kind": "thing", "id": "plot_rows_bridge", "at": [31, 15], "look": "plot", "dialogue": "plot_bare_creek", "hiddenIf": "grown:rows_bridge", "when": [{"flag": "has_seeds", "dialogue": "plot_plant_bridge", "sets": "grown:rows_bridge"}]}
+  ],
+  "exits": [
+    {"at": [0, 13], "size": [1, 2], "to": "appleseed_orchard", "spawn": "from_rows"},
+    {"at": [40, 12], "size": [1, 1], "to": "grafting_house", "spawn": "door"}
+  ],
+  "enemies": [
+    {"kind": "blightling", "at": [8, 6]},
+    {"kind": "blightling", "at": [14, 9]},
+    {"kind": "blightling", "at": [21, 19]},
+    {"kind": "blightling", "at": [12, 22]},
+    {"kind": "blightling", "at": [27, 5]},
+    {"kind": "wrangler", "at": [18, 15]},
+    {"kind": "wrangler", "at": [38, 20]}
+  ]
+}

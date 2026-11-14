@@ -22,14 +22,16 @@
                 "at": [-99.5, 41.5], "coming": true },
     "southwest": { "name": "Pecos Country", "text": "Cactus, cattle and cyclones. Pecos Bill rides here.",
                    "at": [-103.0, 31.0], "coming": true },
-    "ohio": { "name": "Ohio Valley", "text": "Orchards planted one seed at a time by Johnny Appleseed.",
-              "at": [-84.0, 39.6], "coming": true },
+    "ohio": { "name": "Ohio Valley", "text": "Orchards planted one seed at a time by Johnny Appleseed. Where Gran was born.",
+              "at": [-84.0, 39.6], "entry": ["appleseed_orchard", "from_world"], "maps": ["appleseed_orchard", "blight_rows", "grafting_house"],
+              "opensWith": "grans_letter_read" },
     "steel": { "name": "Steel Valley", "text": "Mills and molten steel. Joe Magarac was poured here.",
                "at": [-79.9, 40.9], "coming": true },
     "coast": { "name": "New England Coast", "text": "Fog, gales and Old Stormalong's great ship.",
                "at": [-70.4, 42.6], "coming": true },
     "river": { "name": "The Mississippi", "text": "The big river, all the way down to New Orleans. Annie Christmas poles her keelboat here, and Mike Fink says he's the king of it.",
-               "at": [-90.6, 36.2], "coming": true }
+               "at": [-90.6, 36.2], "entry": ["the_landing", "from_world"], "maps": ["the_landing", "marvelous_deck", "marvelous_hold", "marvelous_salon"],
+               "opensWith": "johnny_blessing" }
   },
   "roads": [
     ["crossroads", "northwoods"], ["crossroads", "appalachia"], ["crossroads", "plains"], ["crossroads", "ohio"],

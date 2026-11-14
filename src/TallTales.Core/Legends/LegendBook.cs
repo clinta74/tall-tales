@@ -11,9 +11,15 @@ namespace TallTales.Core.Legends;
 /// <param name="FollowUp">Power of a second blow (Babe's charge, say); 0 for none.</param>
 /// <param name="Look">The character sheet drawn for them in the feat.</param>
 /// <param name="FollowUpLook">The sheet drawn for the second blow (Babe), if it has its own.</param>
-/// <param name="Style">How the feat plays out on screen: "timber" (trees fall) or "quake" (the ground heaves).</param>
+/// <param name="Style">How the feat plays out on screen: "timber" (trees fall), "quake" (the ground
+/// heaves), "orchard" (an orchard springs up round the party) or "flood" (a wave and a keelboat sweep the field).</param>
+/// <param name="Heal">HP every party member on the field gets back; 0 for none.</param>
+/// <param name="Shield">Seconds the party can't be hurt afterwards; 0 for none.</param>
 public sealed record LegendDef(string Id, string Name, string Feat, string FeatText, string Quest, int Attack, int Power, int FollowUp, string Look,
-    string? FollowUpLook = null, string Style = "timber");
+    string? FollowUpLook = null, string Style = "timber", int Heal = 0, float Shield = 0)
+{
+    public static readonly IReadOnlyList<string> Styles = ["timber", "quake", "orchard", "flood"];
+}
 
 /// <summary>Every legend, loaded from <c>game/data/legends.json</c>.</summary>
 public sealed class LegendBook
@@ -62,8 +68,10 @@ public sealed class LegendBook
                     Number("attack"), Number("power"), Number("followUp", 0), Text("look"),
                     e.TryGetProperty("followUpLook", out var f) && f.ValueKind == JsonValueKind.String ? f.GetString() : null,
                     e.TryGetProperty("style", out var st) && st.GetString() is { } style
-                        ? style is "timber" or "quake" ? style : Fail<string>($"has an unknown style '{style}'")
-                        : "timber");
+                        ? LegendDef.Styles.Contains(style) ? style : Fail<string>($"has an unknown style '{style}'")
+                        : "timber",
+                    Number("heal", 0),
+                    e.TryGetProperty("shield", out var sh) && sh.TryGetSingle(out var shield) && shield >= 0 ? shield : 0);
             }
         }
     }

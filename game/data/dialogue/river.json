@@ -1,0 +1,138 @@
+{
+  // The Mississippi: the Landing, Mike Fink, and the Marvelous.
+  "arrive_landing": [
+    "The Mississippi: a mile wide and the colour of coffee with milk in it. In the shallows by the landing the current runs fast enough to pull your boots off.",
+    { "speaker": "Polly Ann", "text": "Mind your feet in that." },
+    { "speaker": "Cordwood Pete", "text": "Something with a spike on its back just swam past." }
+  ],
+  "sign_landing": [
+    "THE LANDING. DOWNRIVER: EVERYWHERE.",
+    "Underneath, chalked: MIND THE SNOLIGOSTERS. -- A. CHRISTMAS"
+  ],
+  "annie_intro": [
+    { "speaker": "Annie Christmas", "text": "You'll be Ada's. You've got her look, like you're about to tell me I'm doing it wrong." },
+    { "speaker": "Annie Christmas", "text": "Annie Christmas. I pole the biggest keelboat on this river, and I carried your gran across it once." },
+    { "speaker": "{lead}", "text": "Gran's notebook says you carried her and a grand piano." },
+    { "speaker": "Annie Christmas", "text": "It was a mule. The mule was carrying the piano. I was carrying the mule. Your gran was on the mule, giving directions." },
+    { "speaker": "Annie Christmas", "text": "She came through four days back, chasing that showboat. The Marvelous: Quill's floating show. Calliope on top, critters in cages below..." },
+    { "speaker": "Annie Christmas", "text": "...and a little girl on the stage they call The Girl Who Has Seen Paul Bunyan." },
+    { "speaker": "{lead}", "text": "Tess!" },
+    { "speaker": "Annie Christmas", "text": "That boat's slow and fat. A fast keelboat could catch her by sundown. But I'm holding this landing. The snoligosters came upriver behind the show, and somebody's got to keep them off the children." },
+    { "speaker": "Annie Christmas", "text": "Fastest boat after mine belongs to that loudmouth by the pier. Mike Fink. Beat him in a race and he'll take you anywhere you like. He can't help himself." }
+  ],
+  "annie_waiting": [
+    { "speaker": "Annie Christmas", "text": "Mike Fink's along by the pier, telling everybody how fast he is. Race him to the Marvelous." }
+  ],
+  "annie_race_done": [
+    { "speaker": "Annie Christmas", "text": "Heard you beat Mike. Heard it from Mike, mostly, which surprised me." }
+  ],
+  "annie_after": [
+    { "speaker": "Annie Christmas", "text": "You brought that girl home. Good. When you find Ada, tell her the mule says hello." }
+  ],
+  "mike_brag": [
+    { "speaker": "Mike Fink", "text": "I'm Mike Fink! Half horse, half alligator, and a little bit snapping turtle! I can outpole, outfight and outshout any man on the Mississippi!" },
+    { "speaker": "Polly Ann", "text": "Any man." },
+    { "speaker": "Mike Fink", "text": "...Annie doesn't count." }
+  ],
+  "mike_challenge": [
+    { "speaker": "Mike Fink", "text": "Race you to the Marvelous? You? HA! Your boat against mine, then, and if you beat me I'll pole for you till the river runs dry." },
+    "(In the race, press interact as fast as you can to pole, and left and right to change lanes. Mind the snags.)",
+    {"speaker": "Mike Fink", "text": "Well? Are you racing or are you talking?", "choices": [{"text": "You're on.", "sets": "race_mike"}, {"text": "Not yet."}]}
+  ],
+  "mike_rematch": [
+    { "speaker": "Mike Fink", "text": "Back for another lesson? The river's long and I've got all day." },
+    {"speaker": "Mike Fink", "text": "Again?", "choices": [{"text": "Again.", "sets": "race_mike"}, {"text": "Not yet."}]}
+  ],
+  "keelboat_mike": [
+    "Mike Fink's keelboat, the Snapping Turtle, painted red. FASTEST BOAT ON THE RIVER, it says along the side.",
+    "Somebody has added, smaller: (EXCEPT ANNIE'S)."
+  ],
+  "keelboat_annie": [
+    "Annie Christmas's keelboat. It's twice the size of anything else on the river, and the pole lying across it is the size of a pine tree."
+  ],
+  "poster_marvelous": [
+    "THE MARVELOUS! Professor Silas Quill's Floating Cabinet of Living Legends! SEE the Girl Who Has Seen Paul Bunyan! HEAR the Calliope That Plays Itself!"
+  ],
+  "poster_marvelous_again": [
+    "The Girl Who Has Seen Paul Bunyan is drawn with yellow hair and a big frown. It's Tess, all right."
+  ],
+  "piano_landing": [
+    "A piano, standing on the landing in the open air. There's a card on it:",
+    "\"THIS IS THE PIANO. ANNIE CARRIED THE MULE. DON'T ASK.\""
+  ],
+  "landing_store": [
+    { "speaker": "Ezra", "text": "River goods at river prices. Oilskins for the wet, poles for the snags, apple butter for the soul." }
+  ],
+  "arrive_marvelous": [
+    "You come alongside the Marvelous as the sun goes down: a white wedding cake of a boat with a red paddlewheel churning.",
+    "Mike Fink's keelboat bumps in behind you, and he's laughing so hard he nearly falls in.",
+    "Wranglers on the deck. And from the salon up top, faint and wheezing, a calliope playing the same tune over and over."
+  ],
+  "mike_joins": [
+    { "speaker": "Mike Fink", "text": "HA! Beat me fair and square! Nobody's done that since Annie, and she cheats by being enormous." },
+    { "speaker": "Mike Fink", "text": "Well, a deal's a deal. Mike Fink's your man. Besides, I've always wanted to punch a calliope." },
+    { "speaker": "Cordwood Pete", "text": "Glad to have you." },
+    { "speaker": "Mike Fink", "text": "Course you are." }
+  ],
+  "mike_joined": [
+    { "speaker": "Mike Fink", "text": "I fight with a pole and I fight with my fists. Mostly fists. When I wind up a haymaker, stand clear." },
+    { "speaker": "Mike Fink", "text": "And Pete: you and me, side by side, we'll jam 'em up like logs at a river bend." }
+  ],
+  "sign_hold": [
+    "STAIRS DOWN: CARGO. KEEP OUT. -- S.Q."
+  ],
+  "sign_salon": [
+    "STAIRS UP: THE SALON. SHOWS NIGHTLY."
+  ],
+  "cage_marvelous": [
+    "An empty show cage, labelled GENUINE WAMPUS CAT. Its lock has been picked, neatly, with a hairpin."
+  ],
+  "crate_marvelous": [
+    "Crates stencilled Q.A.A.: QUILL'S AUTHENTIC AMERICANA. TONIC. HANDBILLS. ONE TRUE APPLE."
+  ],
+  "hold_cage": [
+    "A jackalope, a wampus kitten, a squonk weeping quietly in the corner. The cages run the length of the hold.",
+    "Their doors all hang off one long iron bar, and the bar runs to a lever at the far end."
+  ],
+  "hold_lever": [
+    "A big iron lever, labelled ALL CAGES. You throw it.",
+    "Every cage door in the hold swings open at once. Critters pour past you, up the stairs and over the rail, hooting and splashing into the river.",
+    { "speaker": "Cordwood Pete", "text": "Go on, git! Go be stories!" }
+  ],
+  "hold_lever_again": [
+    "The lever's thrown and the cages are empty. Somewhere out on the river, something is still hooting."
+  ],
+  "arrive_salon": [
+    "The salon: red velvet, gilt, a little stage with painted pines. And on the stage, under a sign that says THE GIRL WHO HAS SEEN PAUL BUNYAN, stands Tess.",
+    { "speaker": "Tess", "text": "{lead}! Don't come any closer! The calliope... every time anybody moves, it starts playing!" },
+    "In the middle of the floor the calliope engine wheezes and swings its brass pipes round towards you."
+  ],
+  "stage": [
+    "A little stage with painted pines for a backdrop and footlights along the front. Small boots have scuffed the boards."
+  ],
+  "piano_salon": [
+    "The salon piano. Someone has written on the music in pencil: TELL IT OUT LOUD."
+  ],
+  "tess_on_stage": [
+    { "speaker": "Tess", "text": "Stop the calliope! It won't let anybody off the stage!" }
+  ],
+  "calliope_beaten": [
+    "The calliope gives one long, sour note, and every pipe on it blows its cap at once.",
+    "Silence. Real silence, for the first time since you came aboard."
+  ],
+  "tess_rescue": [
+    { "speaker": "Tess", "text": "{lead}! You came!" },
+    "Tess jumps down off the stage and hangs on to you like a burr.",
+    { "speaker": "Tess", "text": "It was wonderful. For one night. Then he wouldn't let me go home." },
+    { "speaker": "{lead}", "text": "Where's Quill?" },
+    { "speaker": "Tess", "text": "Gone. He took a little boat off the back when you came aboard. He said..." },
+    { "speaker": "Tess", "text": "He said, \"Tell Ada I'm going west, for the biggest story there is. One that'll blow every other story clean away.\"" },
+    { "speaker": "Tess", "text": "A cyclone, {lead}. He's going to catch a cyclone." },
+    { "speaker": "Polly Ann", "text": "You can't catch a cyclone." },
+    { "speaker": "Mike Fink", "text": "You can't catch Mike Fink either, and look what happened." },
+    { "speaker": "Tess", "text": "Miss Ada was here too! Last night. She snuck aboard and told me to be brave, and then the wranglers chased her and she jumped right in the river." },
+    { "speaker": "{lead}", "text": "She WHAT?" },
+    { "speaker": "Tess", "text": "She was laughing. She said she'd see you out west." },
+    { "speaker": "{lead}", "text": "...Of course she did. Come on, Tess. Let's get you home." }
+  ]
+}

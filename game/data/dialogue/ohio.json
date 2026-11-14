@@ -1,0 +1,143 @@
+{
+  // The Ohio Valley: Appleseed Orchard, the Blight Rows, the Grafting House, and the first flashback.
+  "arrive_orchard": [
+    "The Ohio country. Apple trees run down to the creek in long green rows, and the air smells of cider.",
+    "But across the creek, the far rows have gone grey.",
+    { "speaker": "Cordwood Pete", "text": "Smells like apples. And something worse." },
+    { "speaker": "Polly Ann", "text": "Every apple on those far trees is the same red. That isn't natural." }
+  ],
+  "sign_orchard": [
+    "APPLESEED ORCHARD. PLANTED BY HAND, ONE SEED AT A TIME.",
+    "A newer board is nailed across it: PROPERTY OF QUILL'S AUTHENTIC AMERICANA. HOME OF THE ONE TRUE APPLE."
+  ],
+  "johnny_intro": [
+    { "speaker": "Johnny Appleseed", "text": "Mind your feet, friend, there's seeds everywhere. John Chapman. Folks call me Johnny Appleseed, on account of the obvious." },
+    { "speaker": "{lead}", "text": "We're looking for my gran. Ada." },
+    { "speaker": "Johnny Appleseed", "text": "Ada? Ada Marsh? She was born in that cabin by the creek. I planted the tree in her yard the spring she came along, so they'd grow up together." },
+    { "speaker": "Johnny Appleseed", "text": "She climbed it before she could rightly walk. Argued with it, too." },
+    { "speaker": "Johnny Appleseed", "text": "She came through two weeks back, white-haired and fit to spit. Silas Quill's grafting every tree in this valley over to one apple. His One True Apple, he calls it." },
+    { "speaker": "Johnny Appleseed", "text": "Says folks shouldn't have to choose. But an orchard that grows only one apple is half dead already. Blight gets into it like water into a cracked boot." },
+    { "speaker": "Johnny Appleseed", "text": "Here. Seeds. Press one into any turned plot and see what grows. Things come up quick round me, when they're wanted." },
+    "Johnny gives you a pouch of apple seeds. They're warm.",
+    { "speaker": "Johnny Appleseed", "text": "And go on, eat an apple off Ada's tree, there in the yard. Those apples remember things." }
+  ],
+  "johnny_waiting": [
+    { "speaker": "Johnny Appleseed", "text": "Plant where the earth's turned. The grey rows are east, past the creek, and the Grafting House is on the far side of them." }
+  ],
+  "johnny_after_flashback": [
+    { "speaker": "Johnny Appleseed", "text": "You've the look of somebody who just ate a memory." },
+    { "speaker": "{lead}", "text": "Gran and Silas Quill. They were friends." },
+    { "speaker": "Johnny Appleseed", "text": "Thick as thieves, the pair of them, and twice as loud. Then he went one way and she went the other. The Grafting House is past the blight, across the creek. Grow yourself a bridge." }
+  ],
+  "johnny_blessing": [
+    { "speaker": "Johnny Appleseed", "text": "Hear that? The bees are back." },
+    { "speaker": "Johnny Appleseed", "text": "Cut the tape off a tree and it'll remember what it was. Every one different. That's how an orchard ought to be." },
+    { "speaker": "Johnny Appleseed", "text": "Ada went on downriver after Silas, to the Mississippi. He's got himself a boat now. A showboat, calls it the Marvelous." },
+    { "speaker": "Johnny Appleseed", "text": "Take this along: scatter seeds round your friends when they're hurting, and let the blossom do the rest." },
+    { "speaker": "Johnny Appleseed", "text": "And when you're hard pressed, call on me. I'll plant you an orchard right where you stand." }
+  ],
+  "johnny_after": [
+    { "speaker": "Johnny Appleseed", "text": "Fill your legend gauge and call on me. I'll be there quicker than a seed takes." }
+  ],
+  "hetty_hello": [
+    { "speaker": "Hetty", "text": "Apples! Mixed, not matched. None of that one-true nonsense at my stand." }
+  ],
+  "poster_apple": [
+    "QUILL'S ONE TRUE APPLE! WHY CHOOSE? Every apple identical. Every bite authentic. Coming soon to every orchard in America."
+  ],
+  "poster_apple_again": [
+    "ONE TRUE APPLE. Somebody has drawn a worm coming out of it, waving."
+  ],
+  "apple_crates": [
+    "Crate after crate of apples, every one the same red, stencilled ONE TRUE APPLE. They don't smell of anything at all."
+  ],
+  "plot_bare": [
+    "A mound of turned earth with a marker stick: PLANT HERE, in a careful hand. You haven't anything to plant."
+  ],
+  "plot_bare_creek": [
+    "A turned plot right on the creek bank. The marker says: FOR A BRIDGE. You haven't anything to plant."
+  ],
+  "plot_plant_apple": [
+    "You press one of Johnny's seeds into the earth.",
+    "The ground shivers. A shoot, a sapling, a tree, heavy with apples of every colour, in less time than it takes to tell it.",
+    { "speaker": "Cordwood Pete", "text": "...Well. Sure." },
+    "Standing in its shade, your hurts begin to ease."
+  ],
+  "plot_plant_bridge": [
+    "You press a seed into the bank.",
+    "Roots pour out of the earth and across the water, knotting themselves into a bridge thick enough to drive a wagon over.",
+    { "speaker": "Polly Ann", "text": "John would want one of those for the tunnel." }
+  ],
+  "apple_heal": [
+    "An apple tree you planted yourself. Stand in its shade a while and your hurts ease."
+  ],
+  "chest_orchard": [
+    "Tucked in the roots: an old tin box. You found Doc's Elixir!"
+  ],
+  "grans_tree": [
+    "An old, enormous apple tree with a rope swing on one bough. Carved low on the trunk: A.M. AGE 6.",
+    "Higher up: A.M. AGE 9. Higher still, cut deep: A.M. + S.Q.",
+    { "speaker": "{lead}", "text": "S.Q.?" }
+  ],
+  "grans_tree_apple": [
+    "Gran's tree, heavy with apples. Johnny said they remember things.",
+    "You pick one and take a bite. It tastes of summer, and woodsmoke, and somebody laughing a long way off..."
+  ],
+  "grans_tree_after": [
+    "A.M. + S.Q., carved deep into Gran's tree. They were friends. Good ones."
+  ],
+  "back_from_long_ago": [
+    "You're standing under the old tree with an apple core in your hand. The swing is still moving.",
+    { "speaker": "Cordwood Pete", "text": "You went somewhere just then. Where'd you go?" },
+    { "speaker": "{lead}", "text": "Gran's eleven. And Silas Quill is her best friend." },
+    { "speaker": "Polly Ann", "text": "Doesn't change what he's doing now." },
+    { "speaker": "{lead}", "text": "No. But it might change how we stop him." }
+  ],
+  "arrive_rows": [
+    "Past the creek the orchard goes grey. The trees are bound up with tape at every joint, and every apple on them is the same size, the same shine, the same red.",
+    { "speaker": "Polly Ann", "text": "And something's moving between the rows." }
+  ],
+  "graft_bench": [
+    "A grafting bench: cut twigs bound in tape, a knife, and a stack of printed labels. AUTHENTIC. AUTHENTIC. AUTHENTIC."
+  ],
+  "graft_ledger": [
+    "A ledger, open, in a fine copperplate hand:",
+    "\"Valley 4 of 31 converted to the One True Apple. NOTE: the old woman was here. Cut three grafts and wrote STOP IT, SILAS on the wall. Have the wall painted.\"",
+    { "speaker": "{lead}", "text": "Gran." }
+  ],
+  "arrive_grafting_house": [
+    "Inside the long barn the air is thick and sweet. Trees in tubs, bound up in tape, row after row of them.",
+    "At the far end something huge creaks as it turns towards the door."
+  ],
+  "grafted_tree_beaten": [
+    "The Grafted Tree shudders. All down its trunk the tape splits and falls away, and its branches spring out every which way.",
+    "Its apples change as you watch: red, yellow, green, russet, striped.",
+    "Outside, through the barn door, the grey is draining out of the grass."
+  ],
+  "long_ago_start": [
+    "The same orchard, long ago. The trees are young. So is everybody.",
+    { "speaker": "Silas", "text": "Ada! Jackalopes in your mother's orchard again!" },
+    { "speaker": "Ada", "text": "Then we run them off, and you can tell me the one about the hodag after." },
+    { "speaker": "Silas", "text": "Only if you let me finish it this time." },
+    { "speaker": "Ada", "text": "I'll let you finish it if you tell it right." },
+    "(You're young Ada now, with Silas Quill beside you. See off the jackalopes, then sit down by the fire.)"
+  ],
+  "long_ago_sapling": [
+    "A young apple tree, hardly taller than Ada. Somebody has tied a ribbon round it, and carved A.M. AGE 6 very low on the trunk."
+  ],
+  "long_ago_fire": [
+    "The fire crackles. Ada and Silas sit with their boots nearly in it.",
+    { "speaker": "Silas", "text": "Once there was a cat so big..." },
+    { "speaker": "Ada", "text": "That's not how it goes." },
+    { "speaker": "Silas", "text": "It is when I tell it." },
+    { "speaker": "Ada", "text": "Then tell it bigger." },
+    { "speaker": "Silas", "text": "...a cat so big it wore the Ohio River for a belt, and when it purred the steamboats had to tie up till it stopped." },
+    "Ada laughs so hard she nearly falls in the fire.",
+    { "speaker": "Silas", "text": "Ada. When I'm grown I'm going to write them all down. Every story in the country. So nobody ever forgets a single one." },
+    { "speaker": "Ada", "text": "You write them down and they'll stop growing." },
+    { "speaker": "Silas", "text": "Then I'll write them down so big they won't need to." },
+    { "speaker": "Ada", "text": "Promise me you'll tell them out loud, too. Every time." },
+    { "speaker": "Silas", "text": "...I promise." },
+    "The fire burns down. The orchard fades."
+  ]
+}

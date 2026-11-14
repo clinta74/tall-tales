@@ -26,4 +26,5 @@ public sealed record GameContent
     public WorldAtlas World { get; init; } = new();
     public Notebook Notebook { get; init; } = new();
     public ActBook Acts { get; init; } = new();
+    public SetPieceBook SetPieces { get; init; } = new();
 }

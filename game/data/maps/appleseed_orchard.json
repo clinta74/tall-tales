@@ -1,0 +1,66 @@
+{
+  "id": "appleseed_orchard",
+  "name": "Appleseed Orchard",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTT",
+    "TT..............................~~........TT",
+    "TT.RRRRRRRR......#..............~~........TT",
+    "TT.RRRRRRRR......#..............~~........TT",
+    "TT.WWWWWWWW......#..............~~........TT",
+    "TT.WWWDWWWW......#..............~~........TT",
+    "TT...............#..............~~........TT",
+    "TT..**...........#..............~~TTTTTTTTTT",
+    "TT..**,,....***..#..............~~........TT",
+    "TT....,,.........#..............~~........TT",
+    "TT.###,,##########..............~~........TT",
+    "TT....,,........................~~........TT",
+    "TT....,,........................~~........TT",
+    "TT....,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+    "TT....,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+    "TT..................,,..........~~........TT",
+    "TT..................,,..........~~........TT",
+    "TT..a..a..a..a..a...,,...a..a...~~..a..a..TT",
+    "TT..................,,..........~~........TT",
+    "TT..................,,..........~~........TT",
+    "TT..a..a..a..a..a...,,...a..a...~~........TT",
+    "TT..................,,..........~~..a..a..TT",
+    "TT..................,,..........~~........TT",
+    "TT..a..a..a..a..a...,,...a..a...~~........TT",
+    "TT..................,,..........~~........TT",
+    "TT..................,,..........~~..a..a..TT",
+    "TT..a..a..a..a..a...,,...a..a...~~........TT",
+    "TTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTT~~TTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTT~~TTTTTTTTTT"
+  ],
+  "spawns": {"from_world": [20, 27], "from_rows": [41, 14], "grans_tree": [13, 10]},
+  "changes": [
+    {"flag": "grown:orchard_bridge", "at": [32, 3], "rows": ["==", "=="]}
+  ],
+  "scenes": [
+    {"dialogue": "arrive_orchard", "flag": "seen:orchard"},
+    {"dialogue": "back_from_long_ago", "flag": "seen:orchard_after_flashback", "after": "flashback_orchard_done"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "johnny", "at": [26, 6], "look": "johnny", "dialogue": "johnny_intro", "repeat": "johnny_waiting", "sets": "has_seeds", "when": [{"flag": "johnny_blessing", "dialogue": "johnny_after"}, {"flag": "defeated:grafted_tree", "dialogue": "johnny_blessing", "sets": "johnny_blessing"}, {"flag": "flashback_orchard_done", "dialogue": "johnny_after_flashback"}]},
+    {"kind": "camp", "id": "camp_johnny", "at": [24, 8], "dialogue": "camp_rest"},
+    {"kind": "thing", "id": "plot_heal", "at": [28, 9], "look": "plot", "dialogue": "plot_bare", "hiddenIf": "grown:orchard_heal", "when": [{"flag": "has_seeds", "dialogue": "plot_plant_apple", "sets": "grown:orchard_heal"}]},
+    {"kind": "thing", "id": "apple_heal", "at": [28, 9], "look": "young_apple", "dialogue": "apple_heal", "showIf": "grown:orchard_heal", "heals": 6},
+    {"kind": "thing", "id": "plot_bridge", "at": [31, 4], "look": "plot", "dialogue": "plot_bare_creek", "hiddenIf": "grown:orchard_bridge", "when": [{"flag": "has_seeds", "dialogue": "plot_plant_bridge", "sets": "grown:orchard_bridge"}]},
+    {"kind": "chest", "id": "chest_nook", "at": [37, 4], "dialogue": "chest_orchard", "repeat": "chest_empty", "gives": "elixir"},
+    {"kind": "thing", "id": "grans_tree", "at": [13, 8], "look": "grans_tree", "dialogue": "grans_tree", "when": [{"flag": "flashback_orchard_done", "dialogue": "grans_tree_after"}, {"flag": "talked:appleseed_orchard/johnny", "dialogue": "grans_tree_apple", "sets": "ate_grans_apple"}]},
+    {"kind": "npc", "id": "hetty", "at": [11, 16], "look": "farmer", "dialogue": "hetty_hello", "shop": "hetty"},
+    {"kind": "thing", "id": "poster_apple", "at": [19, 13], "look": "poster", "dialogue": "poster_apple", "repeat": "poster_apple_again"},
+    {"kind": "thing", "id": "crates_orchard", "at": [28, 16], "look": "apple_crates", "dialogue": "apple_crates"},
+    {"kind": "sign", "id": "sign_orchard", "at": [22, 25], "dialogue": "sign_orchard"}
+  ],
+  "exits": [
+    {"at": [20, 29], "size": [2, 1], "to": "world"},
+    {"at": [43, 14], "size": [1, 2], "to": "blight_rows", "spawn": "from_orchard"}
+  ],
+  "enemies": [
+    {"kind": "blightling", "at": [37, 20]},
+    {"kind": "blightling", "at": [38, 24]},
+    {"kind": "jackalope", "at": [9, 25]}
+  ]
+}

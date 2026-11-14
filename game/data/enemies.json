@@ -54,5 +54,38 @@
     "windUp": 0.8, "attackTime": 0.45, "recover": 1.2,
     "sweepRange": 34, "sweepPower": 15,
     "xp": 260, "money": 150
+  },
+
+  // Act III. Blightlings are grafted saplings that got up and walked; snoligosters swim the
+  // Mississippi shallows.
+  "blightling": {
+    "name": "Blightling", "look": "blightling",
+    "hp": 80, "attack": 18, "defense": 9, "power": 14,
+    "speed": 34, "chaseSpeed": 70, "sight": 96, "attackRange": 40, "attackSpeed": 220,
+    "windUp": 0.5, "attackTime": 0.28, "recover": 0.8,
+    "xp": 22, "money": 10, "drop": "apple", "dropChance": 0.25
+  },
+  "snoligoster": {
+    "name": "Snoligoster", "look": "snoligoster",
+    "hp": 95, "attack": 20, "defense": 10, "power": 15,
+    "speed": 46, "chaseSpeed": 100, "sight": 110, "attackRange": 48, "attackSpeed": 300,
+    "windUp": 0.45, "attackTime": 0.28, "recover": 0.75,
+    "xp": 26, "money": 14, "drop": "apple_butter", "dropChance": 0.12
+  },
+  "grafted_tree": {
+    "name": "The Grafted Tree", "look": "grafted_tree", "boss": true, "scale": 2,
+    "hp": 760, "attack": 22, "defense": 16, "power": 20,
+    "speed": 14, "chaseSpeed": 30, "sight": 170, "attackRange": 70, "attackSpeed": 170,
+    "windUp": 0.9, "attackTime": 0.45, "recover": 1.1,
+    "sweepRange": 44, "sweepPower": 18,
+    "xp": 360, "money": 180
+  },
+  "calliope_engine": {
+    "name": "The Calliope Engine", "look": "calliope_engine", "boss": true, "scale": 2,
+    "hp": 880, "attack": 24, "defense": 18, "power": 22,
+    "speed": 28, "chaseSpeed": 56, "sight": 180, "attackRange": 90, "attackSpeed": 290,
+    "windUp": 0.75, "attackTime": 0.45, "recover": 1.1,
+    "sweepRange": 40, "sweepPower": 18,
+    "xp": 420, "money": 220
   }
 }

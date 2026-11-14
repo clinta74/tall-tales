@@ -295,5 +295,13 @@
   "mabel_night": [
     { "speaker": "Mabel", "text": "Can't sleep. Nobody can. That calliope's still going round my head." },
     { "speaker": "Mabel", "text": "Quill bought every bottle I had and paid in his own paper money. 'Good at any of my shows!' I'll sell you something for real money, if you like." }
+  ],
+
+  "tess_home": [
+    { "speaker": "Tess", "text": "I told everybody about the Marvelous. I told it so big Grandpa had to sit down." },
+    { "speaker": "Tess", "text": "When I'm grown I'm going to tell it to somebody's grandchildren. And I'm going to make it even bigger." }
+  ],
+  "hollis_tess_home": [
+    { "speaker": "Old Hollis", "text": "You brought her home. ...Thank you, {lead}. Ada's kin, all right. Ada's kin through and through." }
   ]
 }

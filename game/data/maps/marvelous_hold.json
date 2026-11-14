@@ -1,0 +1,43 @@
+{
+  "id": "marvelous_hold",
+  "name": "The Marvelous: Below Decks",
+  "ambient": "#585a78",
+  "rows": [
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    "XWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWX",
+    "XWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWX",
+    "X_________W______________________X",
+    "X_________W______________________X",
+    "X_________W______________________X",
+    "X_________W______________________X",
+    "X_________W___________W__________X",
+    "X_________W___________W__________X",
+    "X_________W___________W__________X",
+    "X_________W___________W__________X",
+    "X_____________________W__________X",
+    "X_____________________W__________X",
+    "X_____________________W__________X",
+    "X_____________________W__________X",
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  ],
+  "spawns": {"stairs": [2, 12]},
+  "entities": [
+    {"kind": "thing", "id": "hold_cage_1", "at": [14, 4], "look": "cage", "dialogue": "hold_cage", "hiddenIf": "hold_freed"},
+    {"kind": "thing", "id": "hold_cage_2", "at": [17, 4], "look": "cage", "dialogue": "hold_cage", "hiddenIf": "hold_freed"},
+    {"kind": "thing", "id": "hold_cage_3", "at": [26, 4], "look": "cage", "dialogue": "hold_cage", "hiddenIf": "hold_freed"},
+    {"kind": "thing", "id": "hold_cage_4", "at": [29, 4], "look": "cage", "dialogue": "hold_cage", "hiddenIf": "hold_freed"},
+    {"kind": "thing", "id": "hold_cage_5", "at": [26, 12], "look": "cage", "dialogue": "hold_cage", "hiddenIf": "hold_freed"},
+    {"kind": "thing", "id": "hold_lever", "at": [30, 11], "look": "crate", "dialogue": "hold_lever", "repeat": "hold_lever_again", "sets": "hold_freed"},
+    {"kind": "thing", "id": "hold_crates", "at": [5, 5], "look": "crate", "dialogue": "crate_marvelous"},
+    {"kind": "thing", "id": "hold_crates_2", "at": [7, 9], "look": "apple_crates", "dialogue": "apple_crates"}
+  ],
+  "exits": [
+    {"at": [1, 11], "size": [1, 2], "to": "marvelous_deck", "spawn": "from_hold"}
+  ],
+  "enemies": [
+    {"kind": "snoligoster", "at": [15, 9]},
+    {"kind": "wrangler", "at": [19, 12]},
+    {"kind": "snoligoster", "at": [27, 8]},
+    {"kind": "wrangler", "at": [30, 13]}
+  ]
+}

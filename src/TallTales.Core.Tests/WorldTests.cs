@@ -195,9 +195,19 @@ public class WorldTests
         shops.Load(File.ReadAllText(Path.Combine(data, "shops.json")), "shops.json");
         var world = new WorldAtlas();
         world.Load(File.ReadAllText(Path.Combine(data, "world.json")), "world.json");
+        var notebook = new Story.Notebook();
+        notebook.Load(File.ReadAllText(Path.Combine(data, "notebook.json")), "notebook.json");
+        var acts = new Story.ActBook();
+        acts.Load(File.ReadAllText(Path.Combine(data, "acts.json")), "acts.json");
+        var pieces = new Story.SetPieceBook();
+        pieces.Load(File.ReadAllText(Path.Combine(data, "setpieces.json")), "setpieces.json");
 
         Assert.NotEmpty(maps);
-        Assert.Empty(WorldCheck.Problems(new GameContent { Maps = maps, Dialogue = book, Characters = characters, Enemies = enemies, Techs = techs, Quests = quests, Legends = legends, Items = items, Shops = shops, World = world }));
+        Assert.Empty(WorldCheck.Problems(new GameContent
+        {
+            Maps = maps, Dialogue = book, Characters = characters, Enemies = enemies, Techs = techs, Quests = quests, Legends = legends,
+            Items = items, Shops = shops, World = world, Notebook = notebook, Acts = acts, SetPieces = pieces,
+        }));
     }
 
     internal static string RepoRoot()

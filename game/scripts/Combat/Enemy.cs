@@ -80,7 +80,7 @@ public partial class Enemy : Combatant
         {
             // Sliding to a stop, knocked flying by the last hit.
             Velocity = Knockback;
-            MoveAndSlide();
+            Slide();
             return;
         }
 
@@ -92,7 +92,7 @@ public partial class Enemy : Combatant
 
         var velocity = new Vector2(intent.Velocity.X, intent.Velocity.Y);
         Velocity = velocity + Knockback;
-        MoveAndSlide();
+        Slide();
 
         if (intent.Facing != NVector2.Zero) Sprite.Pose(FacingRules.FromMovement(intent.Facing.X, intent.Facing.Y, Sprite.Facing), walking: velocity != Vector2.Zero);
         else Sprite.Pose(Sprite.Facing, walking: velocity != Vector2.Zero);

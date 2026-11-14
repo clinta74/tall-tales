@@ -1,5 +1,6 @@
 using Godot;
 using TallTales.Core.Dialogue;
+using TallTales.Core.Items;
 using TallTales.Core.Legends;
 using TallTales.Core.Maps;
 using TallTales.Core.Movement;
@@ -36,6 +37,10 @@ public partial class GameRoot : Node
     readonly Lantern lantern = new() { Name = "Lantern" };
     SaveScreen saves = null!;
     ActCard actCard = null!;
+    RaceScreen raceScreen = null!;
+
+    /// <summary>The real party, put away while a flashback is played; null otherwise.</summary>
+    (PartyRoster Roster, Inventory Pack, int Gauge)? present;
     NameScreen nameScreen = null!;
     readonly Random luck = new();
 
@@ -64,6 +69,18 @@ public partial class GameRoot : Node
         saves = GetNode<SaveScreen>("SaveScreen");
         actCard = GetNode<ActCard>("ActCard");
         nameScreen = GetNode<NameScreen>("NameScreen");
+        raceScreen = new RaceScreen { Name = "RaceScreen" };
+        AddChild(raceScreen);
+        feat.Bless = (heal, shield) =>
+        {
+            foreach (var member in party.OnField.Where(m => !m.IsDown))
+            {
+                member.State.Hp += heal;
+                member.Shield(shield);
+                if (heal > 0) DamageNumber.Spawn(member.GetParent(), member.GlobalPosition + new Vector2(0, -22), $"+{heal}", new Color("90e070"));
+            }
+            party.NotifyChanged();
+        };
 
         party.Start(GameData.Characters.Lead, camera);
         lantern.Follow = () => party.Leader;
@@ -148,6 +165,52 @@ public partial class GameRoot : Node
         var scene = map.Layout.Scenes.FirstOrDefault(sc => !GameData.Flags.Has(sc.Flag) && (sc.After is null || GameData.Flags.Has(sc.After)));
         if (scene is null) return;
         Say(GameData.Dialogue[scene.Dialogue], () => SetFlag(scene.Flag));
+    }
+
+    /// <summary>Waits until no conversation is open and the party isn't between maps.</summary>
+    async Task Settle()
+    {
+        while (dialogue.IsOpen || travelling || actCard.IsShowing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+    }
+
+    /// <summary>
+    /// A flashback: the real party is put away and the story is played as the flashback's party,
+    /// at the same level as the lead, on the flashback's map.
+    /// </summary>
+    async Task BeginFlashback(FlashbackDef flashback)
+    {
+        await Settle();
+        var level = party.Roster.Roster.Max(m => m.Level);
+        present = (party.Roster, party.Pack, party.Gauge.Value);
+        var young = new PartyRoster(GameData.Characters[flashback.Party[0]]);
+        young.Roster[0].CatchUp(level);
+        foreach (var id in flashback.Party.Skip(1)) young.Join(GameData.Characters[id]);
+        var pack = new Inventory();
+        pack.Add("tonic", 3);
+        await fade.Out();
+        party.Load(young, pack, 0);
+        await Travel(flashback.To.Map, flashback.To.Spawn, Facing.Up, fadeOut: false);
+    }
+
+    /// <summary>Back to the present: the real party as it was, where the flashback began.</summary>
+    async Task EndFlashback(FlashbackDef flashback)
+    {
+        await Settle();
+        if (present is not { } was) return;
+        present = null;
+        await fade.Out();
+        party.Load(was.Roster, was.Pack, was.Gauge);
+        await Travel(flashback.Back.Map, flashback.Back.Spawn, Facing.Down, fadeOut: false);
+    }
+
+    /// <summary>A race: win and the party goes on to the finish; either way it can be run again from the start flag.</summary>
+    async Task Race(RaceDef race)
+    {
+        await Settle();
+        var won = await raceScreen.Run(race);
+        GameData.Flags.Clear(race.On);
+        SetFlag(won ? race.Won : race.Lost);
+        if (won) await Travel(race.To.Map, race.To.Spawn, Facing.Up);
     }
 
     /// <summary>Shows an act's card once nothing else is on screen.</summary>
@@ -319,6 +382,16 @@ public partial class GameRoot : Node
     {
         if (!GameData.Flags.Set(flag)) return;
         if (GameData.Acts.OpenedBy(flag) is { } act) Run(OpenAct(act));
+        switch (GameData.SetPieces.StartedBy(flag))
+        {
+            case FlashbackDef flashback when present is null:
+                Run(BeginFlashback(flashback));
+                break;
+            case RaceDef race:
+                Run(Race(race));
+                break;
+        }
+        if (GameData.SetPieces.EndedBy(flag) is { } ended && present is not null) Run(EndFlashback(ended));
         if (map is not null)
         {
             map.Refresh(GameData.Flags, party.Roster);
@@ -457,6 +530,9 @@ public partial class GameRoot : Node
                 break;
             case "gauge" when int.TryParse(arg, out var value):
                 party.Gauge.Value = value;
+                break;
+            case "unflag":
+                GameData.Flags.Clear(arg);
                 break;
             case "goto" when arg.Split('/') is [var mapId, var spawn]:
                 Run(Travel(mapId, spawn, Facing.Down));

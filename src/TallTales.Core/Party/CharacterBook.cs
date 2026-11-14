@@ -14,6 +14,12 @@ public sealed record CharacterDef(string Id, string Name, string Look, int MaxHp
 {
     public bool IsLead => Id == CharacterBook.LeadId;
 
+    /// <summary>Leads the party in a flashback, standing in for the lead (young Ada).</summary>
+    public bool StandIn { get; init; }
+
+    /// <summary>Whether they can head a party: the lead, or someone standing in for them.</summary>
+    public bool CanLead => IsLead || StandIn;
+
     public IReadOnlyList<string> Techs { get; init; } = Techs ?? [];
 
     public StatGrowth Growth { get; init; } = Growth ?? StatGrowth.None;
@@ -76,7 +82,10 @@ public sealed class CharacterBook
                 characters[id] = new CharacterDef(id, Text(c, "name", id, source), Text(c, "look", id, source),
                     Positive(c, "hp", id, source), Positive(c, "energy", id, source),
                     Positive(c, "attack", id, source), Positive(c, "defense", id, source), Ids(c, "techs", id, source),
-                    Growth(c, id, source), Ids(c, "starts", id, source));
+                    Growth(c, id, source), Ids(c, "starts", id, source))
+                {
+                    StandIn = c.TryGetProperty("standIn", out var si) && si.ValueKind == JsonValueKind.True,
+                };
             }
         }
         if (!characters.ContainsKey(LeadId)) throw new FormatException($"{source}: there's no '{LeadId}' character.");

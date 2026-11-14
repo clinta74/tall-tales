@@ -32,7 +32,11 @@
   "tops": false,
   "edgeWhenNot": [
    "Water",
-   "Bridge"
+   "Bridge",
+   "CurrentNorth",
+   "CurrentEast",
+   "CurrentSouth",
+   "CurrentWest"
   ]
  },
  "Bridge": {
@@ -42,7 +46,11 @@
   "masked": true,
   "tops": false,
   "edgeWhen": [
-   "Water"
+   "Water",
+   "CurrentNorth",
+   "CurrentEast",
+   "CurrentSouth",
+   "CurrentWest"
   ]
  },
  "Floor": {
@@ -128,6 +136,80 @@
  "Void": {
   "row": 14,
   "variants": 1,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "CurrentNorth": {
+  "row": 15,
+  "variants": 1,
+  "frames": 4,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Water",
+   "Bridge",
+   "CurrentNorth",
+   "CurrentEast",
+   "CurrentSouth",
+   "CurrentWest"
+  ]
+ },
+ "CurrentEast": {
+  "row": 16,
+  "variants": 1,
+  "frames": 4,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Water",
+   "Bridge",
+   "CurrentNorth",
+   "CurrentEast",
+   "CurrentSouth",
+   "CurrentWest"
+  ]
+ },
+ "CurrentSouth": {
+  "row": 17,
+  "variants": 1,
+  "frames": 4,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Water",
+   "Bridge",
+   "CurrentNorth",
+   "CurrentEast",
+   "CurrentSouth",
+   "CurrentWest"
+  ]
+ },
+ "CurrentWest": {
+  "row": 18,
+  "variants": 1,
+  "frames": 4,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Water",
+   "Bridge",
+   "CurrentNorth",
+   "CurrentEast",
+   "CurrentSouth",
+   "CurrentWest"
+  ]
+ },
+ "Deck": {
+  "row": 19,
+  "variants": 2,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Blight": {
+  "row": 20,
+  "variants": 4,
   "frames": 1,
   "masked": false,
   "tops": false

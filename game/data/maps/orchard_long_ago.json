@@ -1,0 +1,41 @@
+{
+  "id": "orchard_long_ago",
+  "name": "The Orchard, Long Ago",
+  "ambient": "#e8c898",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TT..........................TT",
+    "TT.RRRRRRRR.................TT",
+    "TT.RRRRRRRR.................TT",
+    "TT.WWWWWWWW.................TT",
+    "TT.WWWDWWWW.................TT",
+    "TT............a.............TT",
+    "TT..........................TT",
+    "TT....,,....................TT",
+    "TT....,,....................TT",
+    "TT....,,....................TT",
+    "TT....,,....a...a...a...a...TT",
+    "TT....,,....................TT",
+    "TT....,,....................TT",
+    "TT....,,,,,,,,,,,,,,,,,,,,..TT",
+    "TT..........................TT",
+    "TT..........a...a...a...a...TT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "spawns": {"start": [7, 13]},
+  "scenes": [
+    {"dialogue": "long_ago_start", "flag": "seen:long_ago"}
+  ],
+  "entities": [
+    {"kind": "thing", "id": "long_ago_fire", "at": [20, 9], "look": "campfire", "dialogue": "long_ago_fire", "sets": "flashback_orchard_done"},
+    {"kind": "thing", "id": "long_ago_sapling", "at": [14, 8], "look": "young_apple", "dialogue": "long_ago_sapling"}
+  ],
+  "exits": [],
+  "enemies": [
+    {"kind": "jackalope", "at": [12, 14]},
+    {"kind": "jackalope", "at": [18, 16]},
+    {"kind": "jackalope", "at": [23, 12]}
+  ]
+}
