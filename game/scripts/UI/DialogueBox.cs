@@ -121,7 +121,7 @@ public partial class DialogueBox : CanvasLayer
                 return;
             }
         }
-        if (!e.IsActionPressed("interact")) return;
+        if (!e.IsActionPressed("interact") && e is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) return;
         GetViewport().SetInputAsHandled();
         if (!LineDone) text.VisibleCharacters = -1;
         else if (Choices is { } list) Answer(list[picked]);

@@ -103,6 +103,9 @@ public partial class GameRoot : Node
         hud.Watch(party);
         hud.ShowGauge = () => KnownLegends().Any();
         GetNode<TacticsScreen>("TacticsScreen").Watch(party);
+        var techBar = new TechBar { Name = "TechBar" };
+        AddChild(techBar);
+        techBar.Watch(party);
         var techs = GetNode<TechMenu>("TechMenu");
         techs.Watch(party);
         techs.Legends = KnownLegends;

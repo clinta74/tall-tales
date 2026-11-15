@@ -124,6 +124,37 @@ public partial class PartyMember : Combatant
 
     static Vector2 MoveInput => Input.GetVector("move_left", "move_right", "move_up", "move_down");
 
+    /// <summary>What a mouse click told the one being steered to do: walk somewhere, or go and attack or talk to something.</summary>
+    sealed class MouseOrder
+    {
+        public List<Vector2> Route = [];
+        public Node2D? Target;
+        public bool Attack;
+        public double Repath;
+        public double Stuck;
+        public Vector2 LastSpot;
+    }
+
+    MouseOrder? mouse;
+
+    /// <summary>Walks along a route of waypoints (from a click on the ground).</summary>
+    public void GoTo(List<Vector2> route) => mouse = route.Count == 0 ? null : new MouseOrder { Route = route, LastSpot = GlobalPosition };
+
+    /// <summary>Goes after an enemy and keeps attacking it until it's down (from a click on it).</summary>
+    public void Pursue(Enemy enemy) => mouse = new MouseOrder { Target = enemy, Attack = true, LastSpot = GlobalPosition };
+
+    /// <summary>Walks up to someone or something and talks to it or uses it (from a click on it).</summary>
+    public void Approach(FieldEntity entity) => mouse = new MouseOrder { Target = entity, LastSpot = GlobalPosition };
+
+    /// <summary>Drops any mouse order.</summary>
+    public void StopMouse() => mouse = null;
+
+    /// <summary>Whether a mouse order is being carried out.</summary>
+    public bool FollowingMouse => mouse is not null;
+
+    /// <summary>Turns to face a point (aiming a tech at the cursor).</summary>
+    public void Aim(Vector2 at) => Face(at - GlobalPosition);
+
     public override void _PhysicsProcess(double delta)
     {
         var dt = (float)delta;
@@ -177,6 +208,9 @@ public partial class PartyMember : Combatant
     void Steer(float delta)
     {
         var input = !Controls.IsLocked ? MoveInput : Vector2.Zero;
+        // The keys or stick always win over a click.
+        if (input != Vector2.Zero) mouse = null;
+        else if (!Controls.IsLocked && mouse is not null) input = MouseSteer(delta);
         var rate = input == Vector2.Zero ? Deceleration : Acceleration;
         Velocity = Velocity.MoveToward(input * Speed, rate * delta);
         Slide();
@@ -184,6 +218,67 @@ public partial class PartyMember : Combatant
         var facing = FacingRules.FromMovement(input.X, input.Y, Sprite.Facing);
         Sprite.Pose(facing, walking: input != Vector2.Zero && IsMoving);
     }
+
+    /// <summary>
+    /// Which way a mouse order wants to go this tick (length up to 1). On reaching an enemy it
+    /// attacks; on reaching someone or something it talks to it or uses it. Gives up if it stops
+    /// getting anywhere.
+    /// </summary>
+    Vector2 MouseSteer(float delta)
+    {
+        var order = mouse!;
+        if (order.Target is { } target)
+        {
+            if (!IsInstanceValid(target) || !target.IsInsideTree() || target is Enemy { IsDown: true })
+            {
+                mouse = null;
+                return Vector2.Zero;
+            }
+            var to = target.GlobalPosition - GlobalPosition;
+            var reach = target is Enemy enemy ? 16 + 6 * enemy.Def.Scale : ProbeReach + 5;
+            if (to.Length() <= reach)
+            {
+                Velocity = Vector2.Zero;
+                Face(to);
+                if (order.Attack)
+                {
+                    if (CanAct) OnCombo(combo.Press());
+                }
+                else
+                {
+                    mouse = null;
+                    if (target is FieldEntity entity && CanAct) entity.Interact(this);
+                }
+                return Vector2.Zero;
+            }
+            order.Repath -= delta;
+            if (order.Repath <= 0 && Field is { } field)
+            {
+                order.Route = field.Path(GlobalPosition, target.GlobalPosition);
+                order.Repath = 0.35;
+            }
+        }
+        // Getting nowhere (walking into someone, say) for long enough: give up.
+        order.Stuck = GlobalPosition.DistanceTo(order.LastSpot) < 0.4f ? order.Stuck + delta : 0;
+        order.LastSpot = GlobalPosition;
+        if (order.Stuck > 0.5)
+        {
+            mouse = null;
+            return Vector2.Zero;
+        }
+        while (order.Route.Count > 0 && GlobalPosition.DistanceTo(order.Route[0]) < 3) order.Route.RemoveAt(0);
+        if (order.Route.Count == 0)
+        {
+            if (order.Target is null) mouse = null;
+            return Vector2.Zero;
+        }
+        var way = order.Route[0] - GlobalPosition;
+        // Ease in on the last waypoint rather than overshooting it.
+        return order.Route.Count == 1 && way.Length() < 12 ? way / 12 : way.Normalized();
+    }
+
+    /// <summary>The map this member is on.</summary>
+    FieldMap? Field => GetParent()?.GetParent() as FieldMap;
 
     /// <summary>Takes a new order from the party's brain for this member.</summary>
     public void Command(CompanionOrder order)
@@ -271,6 +366,7 @@ public partial class PartyMember : Combatant
     {
         if (!IsControlled || Controls.IsLocked || IsDown) return;
 
+        if (e.IsActionPressed("attack") || e.IsActionPressed("dodge")) mouse = null;
         if (e.IsActionPressed("attack"))
         {
             if (CanAct) OnCombo(combo.Press());
@@ -290,7 +386,7 @@ public partial class PartyMember : Combatant
     void OnCombo(ComboEvent events)
     {
         if (events.HasFlag(ComboEvent.HitEnded)) Hitbox.End();
-        if (events.HasFlag(ComboEvent.SwingStarted) && IsControlled)
+        if (events.HasFlag(ComboEvent.SwingStarted) && IsControlled && mouse is null)
         {
             // Each swing can be aimed with the stick.
             var aim = MoveInput;
@@ -402,6 +498,7 @@ public partial class PartyMember : Combatant
     /// <summary>Puts the character down at a spot, standing still and facing a direction.</summary>
     public void Place(Vector2 position, Facing facing)
     {
+        mouse = null;
         Position = position;
         FollowPoint = position;
         Order = CompanionOrder.Follow;

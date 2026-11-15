@@ -285,14 +285,105 @@ public partial class PartyController : Node
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (Roster is null || Controls.IsLocked) return;
+        if (Roster is null || Controls.IsLocked || GetTree().Paused) return;
         var step = e.IsActionPressed("switch_next") ? 1 : e.IsActionPressed("switch_prev") ? -1 : 0;
         if (step != 0 && Switch(step)) GetViewport().SetInputAsHandled();
+        else if (e is InputEventMouseButton { Pressed: true } click && Mouse(click)) GetViewport().SetInputAsHandled();
+        else if (e is InputEventMouseButton { Pressed: false, ButtonIndex: MouseButton.Left }) holding = false;
     }
+
+    // ---- The mouse -------------------------------------------------------------------------------
+
+    /// <summary>The tech each member has picked with the mouse wheel, by member id.</summary>
+    readonly Dictionary<string, string> picked = new();
+
+    /// <summary>Held down on the ground: the leader keeps walking towards the pointer.</summary>
+    bool holding;
+    double holdRepath;
+
+    /// <summary>The tech the mouse wheel has picked for a member (their first, until they pick another).</summary>
+    public TechChoice? PickedTech(PartyMember member)
+    {
+        var choices = TechChoices(member);
+        if (choices.Count == 0) return null;
+        return choices.FirstOrDefault(c => picked.GetValueOrDefault(member.State.Id) == c.Tech.Id) is { Tech: not null } found ? found : choices[0];
+    }
+
+    /// <summary>Left: walk there, or go and attack or talk to what's there. Wheel: pick a tech. Right: use it, at the pointer.</summary>
+    bool Mouse(InputEventMouseButton click)
+    {
+        var leader = Leader;
+        if (leader.IsDown || !leader.IsInsideTree()) return false;
+        // Where the click landed in the world (from the click itself, so scripted clicks work too).
+        var at = leader.GetCanvasTransform().AffineInverse() * click.Position;
+        switch (click.ButtonIndex)
+        {
+            case MouseButton.Left:
+                if (EnemyAt(at) is { } enemy)
+                {
+                    leader.Pursue(enemy);
+                    ClickMark.Show(leader.GetParent(), enemy.GlobalPosition, ClickMark.Kind.Attack);
+                }
+                else if (EntityAt(at, leader) is { } entity)
+                {
+                    leader.Approach(entity);
+                    ClickMark.Show(leader.GetParent(), entity.GlobalPosition, ClickMark.Kind.Talk);
+                }
+                else
+                {
+                    WalkLeaderTo(at);
+                    ClickMark.Show(leader.GetParent(), at, ClickMark.Kind.Walk);
+                    holding = true;
+                    holdRepath = 0.25;
+                }
+                return true;
+            case MouseButton.WheelUp or MouseButton.WheelDown:
+                var choices = TechChoices(leader);
+                if (choices.Count == 0) return true;
+                var now = choices.ToList().FindIndex(c => c.Tech.Id == PickedTech(leader)?.Tech.Id);
+                var next = (now + (click.ButtonIndex == MouseButton.WheelDown ? 1 : -1) + choices.Count) % choices.Count;
+                picked[leader.State.Id] = choices[next].Tech.Id;
+                Sound.Play("move");
+                Changed?.Invoke();
+                return true;
+            case MouseButton.Right:
+                if (PickedTech(leader) is not { } choice) return true;
+                leader.StopMouse();
+                leader.Aim(at);
+                QueueTech(leader, choice.Tech);
+                return true;
+        }
+        return false;
+    }
+
+    void WalkLeaderTo(Vector2 at)
+    {
+        if (Leader.GetParent()?.GetParent() is FieldMap field) Leader.GoTo(field.Path(Leader.GlobalPosition, at));
+    }
+
+    /// <summary>An enemy (still up) under the pointer, judged by its body rather than its feet.</summary>
+    Enemy? EnemyAt(Vector2 at) =>
+        Enemies().Where(e => IsInstanceValid(e) && !e.IsDown)
+            .Select(e => (Enemy: e, Distance: (e.GlobalPosition + new Vector2(0, -8 * e.Def.Scale)).DistanceTo(at), Reach: 11 * e.Def.Scale + 4))
+            .Where(c => c.Distance <= c.Reach).OrderBy(c => c.Distance).Select(c => c.Enemy).FirstOrDefault();
+
+    /// <summary>Someone or something to talk to or use under the pointer.</summary>
+    static FieldEntity? EntityAt(Vector2 at, PartyMember leader) =>
+        leader.GetParent()?.GetChildren().OfType<FieldEntity>()
+            .Select(e => (Entity: e, Distance: (e.GlobalPosition + new Vector2(0, -8 * e.Data.Scale)).DistanceTo(at)))
+            .Where(c => c.Distance <= 12 * c.Entity.Data.Scale + 2).OrderBy(c => c.Distance).Select(c => c.Entity).FirstOrDefault();
 
     public override void _PhysicsProcess(double delta)
     {
         if (Roster is null || !Leader.IsInsideTree()) return;
+
+        // Holding the button down on the ground: keep walking at the pointer.
+        if (holding && !Input.IsMouseButtonPressed(MouseButton.Left)) holding = false;
+        if (holding && !Controls.IsLocked && (holdRepath -= delta) <= 0)
+        {
+            holdRepath = 0.2;
+            WalkLeaderTo(Leader.GetGlobalMousePosition());
+        }
 
         if (pendingTech is { } pending)
         {

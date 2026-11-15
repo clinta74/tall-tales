@@ -116,7 +116,8 @@ public partial class ActCard : CanvasLayer
 
     public override void _Input(InputEvent e)
     {
-        if (!IsShowing || done is null || !(e.IsActionPressed("interact") || e.IsActionPressed("ui_accept"))) return;
+        if (!IsShowing || done is null || !(e.IsActionPressed("interact") || e.IsActionPressed("ui_accept")
+            || e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })) return;
         GetViewport().SetInputAsHandled();
         if (!LineDone) text.VisibleCharacters = -1;
         else if (++index < lines.Count) ShowLine();

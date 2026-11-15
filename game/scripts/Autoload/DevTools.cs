@@ -4,7 +4,8 @@ namespace TallTales.Game;
 
 /// <summary>
 /// Scripted input and screenshots for checking the game without a person at the keyboard. Pass
-/// steps after <c>--</c>, comma-separated (<c>read</c> reads a conversation through):
+/// steps after <c>--</c>, comma-separated (<c>read</c> reads a conversation through; <c>click:x/y</c>,
+/// <c>rclick:x/y</c> and <c>wheel:up|down</c> are the mouse, on a map tile):
 /// <code>tales -- --steps=wait:1,move_right:0.8,interact,wait:0.5,shot:C:/tmp/a.png,quit</code>
 /// <list type="bullet">
 /// <item><c>action:seconds</c> holds an input action that long; a bare <c>action</c> taps it</item>
@@ -68,6 +69,23 @@ public partial class DevTools : Node
                             await Wait(0.15);
                         }
                         await Wait(0.3);
+                        break;
+                    case "click" or "rclick" when arg?.Split('/') is [var cx, var cy]:
+                        // A mouse click on a tile (x/y, fractions allowed), without moving the real pointer.
+                        var world = new Vector2(float.Parse(cx, System.Globalization.CultureInfo.InvariantCulture) * 16 + 8,
+                            float.Parse(cy, System.Globalization.CultureInfo.InvariantCulture) * 16 + 8);
+                        var screen = GetViewport().CanvasTransform * world;
+                        var button = name == "click" ? MouseButton.Left : MouseButton.Right;
+                        Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = button, Pressed = true, Position = screen, GlobalPosition = screen });
+                        await Wait(0.05);
+                        Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = button, Pressed = false, Position = screen, GlobalPosition = screen });
+                        await Wait(0.05);
+                        break;
+                    case "wheel":
+                        var wheel = arg == "up" ? MouseButton.WheelUp : MouseButton.WheelDown;
+                        Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = wheel, Pressed = true });
+                        Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = wheel, Pressed = false });
+                        await Wait(0.05);
                         break;
                     case "quit":
                         GetTree().Quit();

@@ -170,6 +170,27 @@ public partial class FieldMap : Node2D
             : throw new KeyNotFoundException($"Map '{Layout.Id}' has no spawn '{spawn}'.");
 
     /// <summary>Where a character's feet go to stand on a cell.</summary>
+    /// <summary>
+    /// Waypoints for walking from one spot to another (click-to-move): round anything solid,
+    /// straight where it can be, ending on the spot itself if you can stand there, or walking on
+    /// into it if it's an exit (a door). Empty when there's no way.
+    /// </summary>
+    public List<Vector2> Path(Vector2 from, Vector2 to)
+    {
+        static GridPoint Cell(Vector2 v) => new((int)Mathf.Floor(v.X / Tile), (int)Mathf.Floor(v.Y / Tile));
+        var start = Cell(from);
+        var goal = Cell(to);
+        if (PathFinder.Find(Layout, start, goal) is not { } cells) return [];
+        var points = PathFinder.Smooth(Layout, start, cells).Select(StandingSpot).ToList();
+        if (PathFinder.CanStand(Layout, goal))
+        {
+            if (points.Count > 0) points[^1] = to;
+            else points.Add(to);
+        }
+        else if (Layout.Exits.Any(e => e.Contains(goal))) points.Add(to);
+        return points;
+    }
+
     public static Vector2 StandingSpot(GridPoint cell) => new(cell.X * Tile + Tile / 2, cell.Y * Tile + Tile - 4);
 
     void AddEntity(MapEntity entity, WorldFlags flags)
