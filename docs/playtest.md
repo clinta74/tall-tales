@@ -17,6 +17,7 @@ in [`plan.md`](plan.md) · `done` (say which commit) · `won't` (say why)
 | PT-3 | Houses need more diversity, inside and out; build them from sections that can be assembled | partly |
 | PT-4 | Movement should be 8-directional or 360°, which may mean revamping the character models | partly |
 | PT-5 | Mouse support: click to move and attack, mouse wheel to pick a tech, right click to use it, and an on-screen timer while techs cool down | open |
+| PT-6 | You can't tell which buildings you can go into; maybe show an open door ajar on the ones that are | open |
 
 ### PT-1: Act I is short
 
@@ -84,3 +85,19 @@ the fight; a tech cooling down only shows "ready in Ns" inside that menu.
 - A tech bar on the HUD showing the chosen tech and each tech's cooldown as a sweep or countdown,
   so you can see them come back.
 - Aiming at the cursor ties in with PT-4: with mouse aim, attacks need more than four directions.
+
+### PT-6: Telling locked buildings from open ones
+
+**What's there now.** Every house has a door drawn on it, but only a few go anywhere: Gran's house
+at the Crossroads, the Grafting House, the Almanac Press and the Marvel Works. The rest are just
+pictures. A door you can use is a map exit on the door tile, and nothing about the house's art
+says which kind it is.
+
+**Ideas.**
+- The art tool draws a door ajar (swung half open, dark inside, a little lamplight) on buildings
+  whose door is an exit, and a shut door on the rest. The game knows which: a building with an
+  exit on one of its door cells. The building's art name would carry it (`cabin_8x4_r2_d3o`), so
+  the tool renders both kinds.
+- Optionally, a shut door says so when you walk up to it ("Locked." or something from the
+  townsfolk: "Mabel's not open till the stage comes in"), so trying it isn't a dead end.
+- Ties in with PT-3: more houses with interiors means more open doors.
