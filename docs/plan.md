@@ -8,6 +8,8 @@ for a **Great Feat** and teaches the party new **Legend Techs**.
 Built with Godot 4.7 (.NET) and C#. Rules live in `src/TallTales.Core` (plain C#, unit tested);
 Godot nodes in `game/` turn those rules into something you can see and play.
 
+Playtest notes, and what's become of each, are in [`playtest.md`](playtest.md).
+
 **Status key:** `[ ]` not started · `[~]` in progress · `[x]` done · `[-]` dropped (say why)
 
 ---
