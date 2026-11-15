@@ -29,3 +29,6 @@ exports/
 
 # Python
 __pycache__/
+
+# Background test runs (tools/play-steps.ps1)
+game/override.cfg

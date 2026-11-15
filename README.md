@@ -216,7 +216,9 @@ Drive the game with scripted input and take screenshots. Steps are `action:secon
 `flag:name`, `unflag:name`, `gauge:amount`, `smite:power` (hit every enemy), `give:item`, `money:amount`, `xp:amount`,
 `where` (print the leader's position), `name:Name` (rename the lead), `read` (read whatever's being
 said through to the end, taking the first answer to any choice) and `quit`. Add `--save-dir=path` to keep test
-saves out of the real save folder, and `--skip-intro` to skip the opening card and naming:
+saves out of the real save folder, and `--skip-intro` to skip the opening card and naming.
+`tools\play-steps.ps1 -Steps "..."` does all that and runs the game in the background (a small
+window that never takes the keyboard focus), so you can keep working while it plays:
 
 ```bash
 .\tales -- --steps=wait:1,move_right:1,interact,wait:1,shot:C:/temp/shot.png,quit
