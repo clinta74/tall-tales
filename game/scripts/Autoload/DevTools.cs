@@ -70,12 +70,12 @@ public partial class DevTools : Node
                         }
                         await Wait(0.3);
                         break;
-                    case "click" or "rclick" when arg?.Split('/') is [var cx, var cy]:
+                    case "click" or "rclick" or "mclick" when arg?.Split('/') is [var cx, var cy]:
                         // A mouse click on a tile (x/y, fractions allowed), without moving the real pointer.
                         var world = new Vector2(float.Parse(cx, System.Globalization.CultureInfo.InvariantCulture) * 16 + 8,
                             float.Parse(cy, System.Globalization.CultureInfo.InvariantCulture) * 16 + 8);
                         var screen = GetViewport().CanvasTransform * world;
-                        var button = name == "click" ? MouseButton.Left : MouseButton.Right;
+                        var button = name switch { "click" => MouseButton.Left, "mclick" => MouseButton.Middle, _ => MouseButton.Right };
                         Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = button, Pressed = true, Position = screen, GlobalPosition = screen });
                         await Wait(0.05);
                         Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = button, Pressed = false, Position = screen, GlobalPosition = screen });

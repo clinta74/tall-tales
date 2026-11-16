@@ -1,11 +1,13 @@
 using Godot;
+using TallTales.Core.Options;
 
 namespace TallTales.Game;
 
 /// <summary>
 /// The options, from the title screen or the pause menu: music and sound volume, text speed,
-/// fullscreen, and the keys. Up and down pick a row, left and right change it, interact opens the
-/// keys (or, there, waits for the new key). Everything is kept as soon as it's changed.
+/// fullscreen, the keys, and the mouse buttons. Up and down pick a row, left and right change it,
+/// interact opens the keys or the mouse page (or, there, waits for the new key or button).
+/// Everything is kept as soon as it's changed.
 /// </summary>
 public partial class OptionsScreen : CanvasLayer
 {
@@ -17,8 +19,10 @@ public partial class OptionsScreen : CanvasLayer
     Label hint = null!;
     List<Row> rows = [];
     int index;
+    /// <summary>On the keys or the mouse page rather than the main one.</summary>
     bool keys;
     string? waitingFor;
+    MouseUse? waitingForMouse;
     Action? closed;
 
     public bool IsOpen => root.Visible;
@@ -71,6 +75,7 @@ public partial class OptionsScreen : CanvasLayer
                 d => { Settings.TextSpeed = Math.Clamp(Settings.TextSpeed + d, 0, Settings.TextSpeeds.Length - 1); Changed(); }, null),
             new(() => "Display", () => Settings.Fullscreen ? "Fullscreen" : "Window", _ => { Settings.Fullscreen = !Settings.Fullscreen; Changed(); }, null),
             new(() => "Controls", () => "›", null, ShowKeys),
+            new(() => "Mouse", () => "›", null, ShowMouse),
             new(() => "Back", () => "", null, Close),
         ];
         index = 0;
@@ -85,6 +90,23 @@ public partial class OptionsScreen : CanvasLayer
         rows = Settings.Rebindable
             .Select(r => new Row(() => r.Name, () => waitingFor == r.Action ? "press a key..." : Settings.KeyName(r.Action), null, () => waitingFor = r.Action))
             .Append(new Row(() => "Reset to defaults", () => "", null, () => { Settings.ResetKeys(); Draw(); }))
+            .Append(new Row(() => "Back", () => "", null, ShowMain))
+            .ToList();
+        index = 0;
+        Draw();
+    }
+
+    void ShowMouse()
+    {
+        keys = true;
+        title.Text = "Mouse";
+        hint.Text = "Left / Right: change    Interact: click a button for it    Back: done";
+        rows = Settings.MouseUses
+            .Select(r => new Row(() => r.Name,
+                () => waitingForMouse == r.Use ? "click a button..." : Settings.MouseName(Settings.Mouse[r.Use]),
+                d => { Settings.Mouse.Cycle(r.Use, d); Settings.Save(); Sound.Play("move"); },
+                () => waitingForMouse = r.Use))
+            .Append(new Row(() => "Reset to defaults", () => "", null, () => { Settings.ResetMouse(); Draw(); }))
             .Append(new Row(() => "Back", () => "", null, ShowMain))
             .ToList();
         index = 0;
@@ -122,6 +144,25 @@ public partial class OptionsScreen : CanvasLayer
     public override void _Input(InputEvent e)
     {
         if (!IsOpen) return;
+        if (waitingForMouse is { } mouseUse)
+        {
+            if (e is InputEventMouseButton { Pressed: true } click && Settings.ChoiceOf(click.ButtonIndex) is var button && button != MouseButtonChoice.Off)
+            {
+                Settings.Mouse.Bind(mouseUse, button);
+                Settings.Save();
+                waitingForMouse = null;
+                Sound.Play("confirm");
+                Draw();
+            }
+            else if (e.IsActionPressed("ui_cancel") || e.IsActionPressed("menu") || e is InputEventKey { Pressed: true, PhysicalKeycode: Key.Escape })
+            {
+                waitingForMouse = null;
+                Sound.Play("cancel");
+                Draw();
+            }
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if (waitingFor is { } action)
         {
             if (e is InputEventKey { Pressed: true, Echo: false } key)

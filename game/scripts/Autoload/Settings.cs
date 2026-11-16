@@ -1,10 +1,12 @@
 using Godot;
+using TallTales.Core.Options;
 
 namespace TallTales.Game;
 
 /// <summary>
 /// The player's options, kept in <c>user://settings.cfg</c> apart from the saves: music and sound
-/// volume, how fast text types, windowed or fullscreen, and any keys they've rebound.
+/// volume, how fast text types, windowed or fullscreen, any keys they've rebound, and what the
+/// mouse buttons do.
 /// </summary>
 public partial class Settings : Node
 {
@@ -30,6 +32,13 @@ public partial class Settings : Node
     public static int TextSpeed { get; set; } = 1;
     public static bool Fullscreen { get; set; }
 
+    /// <summary>What each mouse button does on the field.</summary>
+    public static MouseBindings Mouse { get; } = new();
+
+    /// <summary>The mouse uses, and what they're called in the options.</summary>
+    public static readonly (MouseUse Use, string Name)[] MouseUses =
+        [(MouseUse.Move, "Walk / talk"), (MouseUse.Attack, "Attack"), (MouseUse.Tech, "Use tech"), (MouseUse.PickTech, "Pick tech")];
+
     /// <summary>Characters a second dialogue types out at; 0 shows each line at once.</summary>
     public static float CharactersPerSecond => TextSpeeds[Math.Clamp(TextSpeed, 0, TextSpeeds.Length - 1)].Speed;
 
@@ -51,6 +60,9 @@ public partial class Settings : Node
                 var code = (long)config.GetValue("keys", action, 0L);
                 if (code != 0) Bind(action, (Key)code, save: false);
             }
+            foreach (var (use, _) in MouseUses)
+                if (config.HasSectionKey("mouse", use.ToString()) && Enum.TryParse<MouseButtonChoice>((string)config.GetValue("mouse", use.ToString()), out var button))
+                    Mouse.Bind(use, button);
         }
         Apply();
     }
@@ -79,6 +91,7 @@ public partial class Settings : Node
             if (key is not null && (Defaults.GetValueOrDefault(action) is not { } d || d.PhysicalKeycode != key.PhysicalKeycode))
                 config.SetValue("keys", action, (long)key.PhysicalKeycode);
         }
+        foreach (var (use, button) in Mouse.All) config.SetValue("mouse", use.ToString(), button.ToString());
         config.Save(File);
     }
 
@@ -107,6 +120,46 @@ public partial class Settings : Node
             if (Defaults.GetValueOrDefault(action) is { } key) Bind(action, key.PhysicalKeycode, save: false);
         Save();
     }
+
+    /// <summary>Every mouse button back to what it did at first.</summary>
+    public static void ResetMouse()
+    {
+        Mouse.Reset();
+        Save();
+    }
+
+    /// <summary>Which of the choosable buttons a Godot mouse button is (both ways of the wheel are the wheel).</summary>
+    public static MouseButtonChoice ChoiceOf(MouseButton button) => button switch
+    {
+        MouseButton.Left => MouseButtonChoice.Left,
+        MouseButton.Right => MouseButtonChoice.Right,
+        MouseButton.Middle => MouseButtonChoice.Middle,
+        MouseButton.WheelUp or MouseButton.WheelDown => MouseButtonChoice.Wheel,
+        MouseButton.Xbutton1 => MouseButtonChoice.Back,
+        MouseButton.Xbutton2 => MouseButtonChoice.Forward,
+        _ => MouseButtonChoice.Off,
+    };
+
+    /// <summary>The Godot button for a choice, to ask whether it's held down (None for the wheel and Off).</summary>
+    public static MouseButton ButtonOf(MouseButtonChoice choice) => choice switch
+    {
+        MouseButtonChoice.Left => MouseButton.Left,
+        MouseButtonChoice.Right => MouseButton.Right,
+        MouseButtonChoice.Middle => MouseButton.Middle,
+        MouseButtonChoice.Back => MouseButton.Xbutton1,
+        MouseButtonChoice.Forward => MouseButton.Xbutton2,
+        _ => MouseButton.None,
+    };
+
+    /// <summary>A mouse button's name for the options screen.</summary>
+    public static string MouseName(MouseButtonChoice choice) => choice switch
+    {
+        MouseButtonChoice.Off => "-",
+        MouseButtonChoice.Wheel => "Wheel",
+        MouseButtonChoice.Back => "Back button",
+        MouseButtonChoice.Forward => "Forward button",
+        _ => $"{choice} click",
+    };
 
     /// <summary>A key's name for the options screen.</summary>
     public static string KeyName(string action) =>

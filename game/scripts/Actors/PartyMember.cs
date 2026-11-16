@@ -149,6 +149,20 @@ public partial class PartyMember : Combatant
     /// <summary>Drops any mouse order.</summary>
     public void StopMouse() => mouse = null;
 
+    /// <summary>Swings (or carries on the combo) towards a spot, from where they stand; caught in a net, it's a struggle instead.</summary>
+    public void SwingAt(Vector2 at)
+    {
+        mouse = null;
+        if (net is not null && IsInstanceValid(net))
+        {
+            Struggle();
+            return;
+        }
+        if (!CanAct) return;
+        Aim(at);
+        OnCombo(combo.Press());
+    }
+
     /// <summary>Whether a mouse order is being carried out.</summary>
     public bool FollowingMouse => mouse is not null;
 

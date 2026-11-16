@@ -19,6 +19,7 @@ in [`plan.md`](plan.md) · `done` (say which commit) · `won't` (say why)
 | PT-5 | Mouse support: click to move and attack, mouse wheel to pick a tech, right click to use it, and an on-screen timer while techs cool down | done |
 | PT-6 | You can't tell which buildings you can go into; maybe show an open door ajar on the ones that are | done |
 | PT-7 | Music is too loud by default; it could also be higher fidelity, keeping the feel but losing the cheap low-end-synth sound | done |
+| PT-8 | Mouse buttons should be settable in the options: left click to move, right click to attack, middle click for the tech, the wheel to pick one | done |
 
 ### PT-1: Act I is short
 
@@ -254,3 +255,14 @@ the instruments are panned apart, with a small room reverb. The boom is gone: th
 tune below 150 Hz went from about 75–80% to 2–26%, with more presence where the lead sits. Every
 tune is levelled to the same loudness and loops without a seam. Godot compresses them on import
 (QOA), so the bigger files don't swell the build.
+
+### PT-8: Mouse buttons in the options
+
+**Done.** Options has a Mouse page beside Controls with four uses: Walk / talk, Attack, Use tech
+and Pick tech. Each can go on the left, right or middle button, the wheel, the back or forward
+side button, or off. Left and right step through them, or interact and then click the button you
+want. Giving a button to one use swaps it with whatever had it, so no button ever does two things.
+The defaults are left to walk (or go and talk to, or attack, what you click on), right to attack
+(go after the enemy under the pointer, or swing towards it; caught in a net, it struggles),
+middle to use the picked tech at the pointer, and the wheel to pick a tech. The tech bar's hint
+follows whatever's set, and the choice is kept with the other options.

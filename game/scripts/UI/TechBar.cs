@@ -1,4 +1,5 @@
 using Godot;
+using TallTales.Core.Options;
 using TallTales.Core.Techs;
 
 namespace TallTales.Game;
@@ -6,7 +7,7 @@ namespace TallTales.Game;
 /// <summary>
 /// The leader's techs in the bottom right corner, always on show in the field: each one's energy
 /// cost and, while it cools down, a bar running back up and the seconds left. The one picked with
-/// the mouse wheel (right click uses it) is marked. Hidden while anything else has the screen.
+/// the mouse (see <see cref="Settings.Mouse"/>) is marked. Hidden while anything else has the screen.
 /// </summary>
 public partial class TechBar : CanvasLayer
 {
@@ -67,7 +68,20 @@ public partial class TechBar : CanvasLayer
                 DrawString(font, new Vector2(origin.X + Width - 36, y + 8), right, HorizontalAlignment.Right, 32, 9, colour);
                 y += Row;
             }
-            DrawString(font, new Vector2(origin.X + 4, y + 8), "Wheel: pick  R-click: use", HorizontalAlignment.Left, Width - 8, 9, new Color(Ui.Text, 0.5f));
+            DrawString(font, new Vector2(origin.X + 4, y + 8), Hint(), HorizontalAlignment.Left, Width - 8, 9, new Color(Ui.Text, 0.5f));
         }
+    }
+
+    /// <summary>Which buttons pick and use a tech, as the options have them.</summary>
+    static string Hint()
+    {
+        static string Short(MouseButtonChoice b) => b switch
+        {
+            MouseButtonChoice.Wheel => "Wheel", MouseButtonChoice.Left => "L-click", MouseButtonChoice.Right => "R-click",
+            MouseButtonChoice.Middle => "M-click", MouseButtonChoice.Back => "Back", MouseButtonChoice.Forward => "Fwd", _ => "",
+        };
+        var pick = Short(Settings.Mouse[MouseUse.PickTech]);
+        var use = Short(Settings.Mouse[MouseUse.Tech]);
+        return string.Join("  ", new[] { pick == "" ? "" : $"{pick}: pick", use == "" ? "" : $"{use}: use" }.Where(t => t != ""));
     }
 }

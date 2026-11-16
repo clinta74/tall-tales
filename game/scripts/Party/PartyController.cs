@@ -2,6 +2,7 @@ using Godot;
 using TallTales.Core.Items;
 using TallTales.Core.Legends;
 using TallTales.Core.Movement;
+using TallTales.Core.Options;
 using TallTales.Core.Party;
 using TallTales.Core.Tactics;
 using TallTales.Core.Techs;
@@ -289,7 +290,7 @@ public partial class PartyController : Node
         var step = e.IsActionPressed("switch_next") ? 1 : e.IsActionPressed("switch_prev") ? -1 : 0;
         if (step != 0 && Switch(step)) GetViewport().SetInputAsHandled();
         else if (e is InputEventMouseButton { Pressed: true } click && Mouse(click)) GetViewport().SetInputAsHandled();
-        else if (e is InputEventMouseButton { Pressed: false, ButtonIndex: MouseButton.Left }) holding = false;
+        else if (e is InputEventMouseButton { Pressed: false } up && Settings.ChoiceOf(up.ButtonIndex) == Settings.Mouse[MouseUse.Move]) holding = false;
     }
 
     // ---- The mouse -------------------------------------------------------------------------------
@@ -309,16 +310,20 @@ public partial class PartyController : Node
         return choices.FirstOrDefault(c => picked.GetValueOrDefault(member.State.Id) == c.Tech.Id) is { Tech: not null } found ? found : choices[0];
     }
 
-    /// <summary>Left: walk there, or go and attack or talk to what's there. Wheel: pick a tech. Right: use it, at the pointer.</summary>
+    /// <summary>
+    /// Does whatever the options give that button (see <see cref="Settings.Mouse"/>); by default left
+    /// walks there (or goes to attack or talk to what's there), right attacks, middle uses the picked
+    /// tech at the pointer, and the wheel picks a tech.
+    /// </summary>
     bool Mouse(InputEventMouseButton click)
     {
         var leader = Leader;
         if (leader.IsDown || !leader.IsInsideTree()) return false;
         // Where the click landed in the world (from the click itself, so scripted clicks work too).
         var at = leader.GetCanvasTransform().AffineInverse() * click.Position;
-        switch (click.ButtonIndex)
+        switch (Settings.Mouse.UseOf(Settings.ChoiceOf(click.ButtonIndex)))
         {
-            case MouseButton.Left:
+            case MouseUse.Move:
                 if (EnemyAt(at) is { } enemy)
                 {
                     leader.Pursue(enemy);
@@ -333,20 +338,28 @@ public partial class PartyController : Node
                 {
                     WalkLeaderTo(at);
                     ClickMark.Show(leader.GetParent(), at, ClickMark.Kind.Walk);
-                    holding = true;
+                    holding = Settings.ButtonOf(Settings.Mouse[MouseUse.Move]) != MouseButton.None;
                     holdRepath = 0.25;
                 }
                 return true;
-            case MouseButton.WheelUp or MouseButton.WheelDown:
+            case MouseUse.Attack:
+                if (EnemyAt(at) is { } foe)
+                {
+                    leader.Pursue(foe);
+                    ClickMark.Show(leader.GetParent(), foe.GlobalPosition, ClickMark.Kind.Attack);
+                }
+                else leader.SwingAt(at);
+                return true;
+            case MouseUse.PickTech:
                 var choices = TechChoices(leader);
                 if (choices.Count == 0) return true;
                 var now = choices.ToList().FindIndex(c => c.Tech.Id == PickedTech(leader)?.Tech.Id);
-                var next = (now + (click.ButtonIndex == MouseButton.WheelDown ? 1 : -1) + choices.Count) % choices.Count;
+                var next = (now + (click.ButtonIndex == MouseButton.WheelUp ? -1 : 1) + choices.Count) % choices.Count;
                 picked[leader.State.Id] = choices[next].Tech.Id;
                 Sound.Play("move");
                 Changed?.Invoke();
                 return true;
-            case MouseButton.Right:
+            case MouseUse.Tech:
                 if (PickedTech(leader) is not { } choice) return true;
                 leader.StopMouse();
                 leader.Aim(at);
@@ -378,7 +391,7 @@ public partial class PartyController : Node
         if (Roster is null || !Leader.IsInsideTree()) return;
 
         // Holding the button down on the ground: keep walking at the pointer.
-        if (holding && !Input.IsMouseButtonPressed(MouseButton.Left)) holding = false;
+        if (holding && Settings.ButtonOf(Settings.Mouse[MouseUse.Move]) is var held && (held == MouseButton.None || !Input.IsMouseButtonPressed(held))) holding = false;
         if (holding && !Controls.IsLocked && (holdRepath -= delta) <= 0)
         {
             holdRepath = 0.2;
