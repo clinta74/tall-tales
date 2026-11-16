@@ -35,9 +35,9 @@
     {"at": [1, 11], "size": [1, 2], "to": "marvelous_deck", "spawn": "from_hold"}
   ],
   "enemies": [
-    {"kind": "snoligoster", "at": [15, 9]},
+    {"pool": {"river_rat": 5, "snoligoster": 1}, "at": [15, 9]},
     {"kind": "wrangler", "at": [19, 12]},
-    {"kind": "snoligoster", "at": [27, 8]},
+    {"pool": {"river_rat": 5, "snoligoster": 1}, "at": [27, 8]},
     {"kind": "wrangler", "at": [30, 13]}
   ]
 }

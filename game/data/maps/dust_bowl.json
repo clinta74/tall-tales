@@ -56,12 +56,12 @@
     {"at": [43, 10], "size": [1, 1], "to": "almanac_press", "spawn": "door"}
   ],
   "enemies": [
-    {"kind": "hoop_snake", "at": [9, 11]},
-    {"kind": "dust_devil", "at": [20, 13]},
-    {"kind": "hoop_snake", "at": [26, 6]},
-    {"kind": "dust_devil", "at": [35, 17]},
+    {"pool": {"coyote_4": 4, "plains_wolf": 3, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "grizzly": 1, "bison": 1, "hoop_snake": 2}, "at": [9, 11]},
+    {"pool": {"coyote_4": 4, "plains_wolf": 3, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "grizzly": 1, "bison": 1, "dust_devil": 2}, "at": [20, 13]},
+    {"pool": {"coyote_4": 4, "plains_wolf": 3, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "grizzly": 1, "bison": 1, "hoop_snake": 2}, "at": [26, 6]},
+    {"pool": {"coyote_4": 4, "plains_wolf": 3, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "grizzly": 1, "bison": 1, "dust_devil": 2}, "at": [35, 17]},
     {"kind": "rustler", "at": [38, 12]},
     {"kind": "rustler", "at": [44, 15]},
-    {"kind": "dust_devil", "at": [10, 24]}
+    {"pool": {"coyote_4": 4, "plains_wolf": 3, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "grizzly": 1, "bison": 1, "dust_devil": 2}, "at": [10, 24]}
   ]
 }

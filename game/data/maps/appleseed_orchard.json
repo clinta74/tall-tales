@@ -59,8 +59,8 @@
     {"at": [43, 14], "size": [1, 2], "to": "blight_rows", "spawn": "from_orchard"}
   ],
   "enemies": [
-    {"kind": "blightling", "at": [37, 20]},
-    {"kind": "blightling", "at": [38, 24]},
-    {"kind": "jackalope", "at": [9, 25]}
+    {"pool": {"coyote_3": 3, "raccoon": 3, "bobcat_3": 2, "cottonmouth": 2, "black_bear_3": 1, "panther_3": 1, "blightling": 2}, "at": [37, 20]},
+    {"pool": {"coyote_3": 3, "raccoon": 3, "bobcat_3": 2, "cottonmouth": 2, "black_bear_3": 1, "panther_3": 1, "blightling": 2}, "at": [38, 24]},
+    {"pool": {"coyote_3": 3, "raccoon": 3, "bobcat_3": 2, "cottonmouth": 2, "black_bear_3": 1, "panther_3": 1, "jackalope": 2}, "at": [9, 25]}
   ]
 }

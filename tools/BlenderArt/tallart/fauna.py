@@ -51,10 +51,10 @@ def coyote():
     return _canine("#b08a5a", "#7a5a38", "#e8d8b8", 1.1, ear=0.075, snout=0.12, bushy=0.05)
 
 
-def bobcat():
-    """A bobcat: tawny and spotted, tufted ears, a stub of a tail."""
-    fur = s.material("#a87a4a", pattern=("clumps", "#5a3a22", 12.0, 0.6))
-    pale = s.material("#e8d8b8")
+def bobcat(fur_colour="#a87a4a", spots="#5a3a22", pale_colour="#e8d8b8", size=1.2, tufts=0.06):
+    """A bobcat: tawny and spotted, tufted ears, a stub of a tail. (A lynx is greyer, with longer tufts.)"""
+    fur = s.material(fur_colour, pattern=("clumps", spots, 12.0, 0.6))
+    pale = s.material(pale_colour)
     root = joint("root", (0, 0, 0))
     body = joint("body", (0, 0, 0), root)
     s.ball((0, 0.02, 0.27), (0.12, 0.24, 0.11), fur, body)
@@ -64,20 +64,20 @@ def bobcat():
     s.ball((0, -0.36, 0.35), (0.06, 0.04, 0.04), pale, head)
     for x in (-1, 1):
         s.cylinder((0.07 * x, -0.25, 0.49), 0.04, 0.1, fur, head, radius_top=0.0, segments=8)
-        s.limb((0.07 * x, -0.25, 0.54), (0.075 * x, -0.25, 0.6), 0.008, s.material("#1a1414"), head)  # ear tufts
+        s.limb((0.07 * x, -0.25, 0.54), (0.075 * x, -0.25, 0.54 + tufts), 0.008, s.material("#1a1414"), head)  # ear tufts
         s.ball((0.13 * x, -0.27, 0.33), (0.03, 0.04, 0.05), pale, head)  # cheek ruffs
         s.ball((0.045 * x, -0.36, 0.41), 0.016, s.material("#d8e040", glow=True), head)
     legs = critters._legs(body, {"fl": (-0.07, -0.15, 0.22), "fr": (0.07, -0.15, 0.22),
                                  "bl": (-0.07, 0.17, 0.22), "br": (0.07, 0.17, 0.22)}, 0.2, 0.035, fur, hoof=fur)
     tail = joint("tail", (0, 0.24, 0.33), body)
     s.ball((0, 0.27, 0.35), (0.035, 0.05, 0.035), fur, tail)
-    root.scale = (1.2, 1.2, 1.2)
+    root.scale = (size, size, size)
     return dict(root=root, body=body, head=head, legs=legs, tail=tail, lie=0.12), critters.beast
 
 
-def wild_boar():
-    """A wild boar: a barrel of bristles on short legs, a ridge down the back, two tusks."""
-    hide = s.material("#4a3a30", pattern=("clumps", "#2e241e", 10.0, 0.6))
+def wild_boar(hide_colour="#4a3a30", dark="#2e241e", size=1.25, collar=None):
+    """A wild boar: a barrel of bristles on short legs, a ridge down the back, two tusks. (A javelina is greyer and smaller, with a pale collar.)"""
+    hide = s.material(hide_colour, pattern=("clumps", dark, 10.0, 0.6))
     bristle = s.material("#2a201a")
     tusk = s.material("#f0e8d8")
     root = joint("root", (0, 0, 0))
@@ -94,15 +94,18 @@ def wild_boar():
         s.ball((0.06 * x, -0.42, 0.32), 0.015, s.material("#e85030", glow=True), head)
     legs = critters._legs(body, {"fl": (-0.09, -0.16, 0.17), "fr": (0.09, -0.16, 0.17),
                                  "bl": (-0.09, 0.2, 0.17), "br": (0.09, 0.2, 0.17)}, 0.15, 0.04, hide, hoof=bristle)
+    if collar:
+        s.cylinder((0, -0.2, 0.3), 0.16, 0.05, s.material(collar), body, rotation=(math.pi / 2, 0, 0), segments=14)
     tail = joint("tail", (0, 0.33, 0.33), body)
     s.limb((0, 0.33, 0.33), (0, 0.38, 0.22), 0.012, hide, tail)
-    root.scale = (1.25, 1.25, 1.25)
+    root.scale = (size, size, size)
     return dict(root=root, body=body, head=head, legs=legs, tail=tail, lie=0.16), critters.beast
 
 
-def rattlesnake():
-    """A timber rattlesnake: banded, coiled, head up and the rattle shaking."""
-    scales = s.material("#8a7a4a", pattern=("stripes", "#3a2e1e", 18, 0.55))
+def rattlesnake(colour="#8a7a4a", bands="#3a2e1e", rattle_on=True, mouth=None):
+    """A timber rattlesnake: banded, coiled, head up and the rattle shaking. Other snakes by colour: a
+    copperhead, a cottonmouth (mouth open, white inside), a diamondback."""
+    scales = s.material(colour, pattern=("stripes", bands, 18, 0.55))
     root = joint("root", (0, 0, 0))
     body = joint("body", (0, 0, 0), root)
     segments = []
@@ -117,9 +120,11 @@ def rattlesnake():
     s.limb((0, -0.17, 0.16), (0, -0.22, 0.15), 0.004, s.material("#c83a3a"), head)  # the tongue
     for x in (-0.025, 0.025):
         s.ball((x, -0.15, 0.18), 0.01, s.material("#e8c040", glow=True), head)
+    if mouth:
+        s.ball((0, -0.15, 0.15), (0.03, 0.03, 0.015), s.material(mouth), head)
     rattle = joint("rattle", (0, 0.42, 0.08), body)
-    for i in range(3):
-        s.ball((0, 0.42 + 0.025 * i, 0.08 + 0.03 * i), 0.018, s.material("#c8b088"), rattle)
+    for i in range(3 if rattle_on else 1):
+        s.ball((0, 0.42 + 0.025 * i, 0.08 + 0.03 * i), 0.018 if rattle_on else 0.012, s.material("#c8b088" if rattle_on else colour), rattle)
     root.scale = (2.1, 2.1, 2.1)
 
     def slither(rig, anim, frame, frames):
@@ -140,9 +145,9 @@ def rattlesnake():
     return dict(root=root, body=body, head=head, segments=segments, rattle=rattle), slither
 
 
-def wolf_spider():
-    """A wolf spider, big as a dinner plate: hairy, striped, eight legs and a cluster of eyes."""
-    hair = s.material("#5a4a3a", pattern=("stripes", "#2e241c", 10, 0.6))
+def wolf_spider(colour="#5a4a3a", stripes="#2e241c", size=1.4):
+    """A wolf spider, big as a dinner plate: hairy, striped, eight legs and a cluster of eyes. (A tarantula is bigger and hairier.)"""
+    hair = s.material(colour, pattern=("stripes", stripes, 10, 0.6))
     dark = s.material("#2a201a")
     root = joint("root", (0, 0, 0))
     body = joint("body", (0, 0, 0.08), root)
@@ -157,7 +162,7 @@ def wolf_spider():
         s.limb((0.06 * x, y, 0.12), knee, 0.016, hair, leg)
         s.limb(knee, (0.3 * x, y * 2.2, 0.0), 0.012, dark, leg)
         legs.append((leg, x, i))
-    root.scale = (1.4, 1.4, 1.4)
+    root.scale = (size, size, size)
 
     def scuttle(rig, anim, frame, frames):
         p = 2 * math.pi * frame / max(1, frames)
@@ -177,14 +182,14 @@ def wolf_spider():
     return dict(root=root, body=body, legs=legs), scuttle
 
 
-def black_bear():
-    """A black bear: big, round-backed, brown-muzzled, slow until it isn't."""
-    fur = s.material("#2a2420", pattern=("clumps", "#1a1612", 7.0, 0.55))
-    muzzle = s.material("#8a6a4a")
+def black_bear(fur_colour="#2a2420", dark="#1a1612", muzzle_colour="#8a6a4a", size=1.55, hump=0.12):
+    """A black bear: big, round-backed, brown-muzzled, slow until it isn't. (A grizzly is brown, bigger, with a shoulder hump.)"""
+    fur = s.material(fur_colour, pattern=("clumps", dark, 7.0, 0.55))
+    muzzle = s.material(muzzle_colour)
     root = joint("root", (0, 0, 0))
     body = joint("body", (0, 0, 0), root)
     s.ball((0, 0.04, 0.32), (0.2, 0.32, 0.2), fur, body)
-    s.ball((0, 0.1, 0.42), (0.17, 0.16, 0.12), fur, body)  # the hump
+    s.ball((0, -0.06, 0.4 + hump * 0.4), (0.17, 0.16, hump), fur, body)  # the hump
     head = joint("head", (0, -0.28, 0.36), body)
     s.ball((0, -0.32, 0.38), (0.13, 0.12, 0.12), fur, head)
     s.ball((0, -0.43, 0.35), (0.07, 0.07, 0.06), muzzle, head)
@@ -195,7 +200,7 @@ def black_bear():
     legs = critters._legs(body, {"fl": (-0.11, -0.18, 0.24), "fr": (0.11, -0.18, 0.24),
                                  "bl": (-0.11, 0.22, 0.24), "br": (0.11, 0.22, 0.24)}, 0.22, 0.06, fur,
                           hoof=fur, foot_scale=(0.07, 0.09, 0.04))
-    root.scale = (1.55, 1.55, 1.55)
+    root.scale = (size, size, size)
     return dict(root=root, body=body, head=head, legs=legs, lie=0.2), critters.beast
 
 

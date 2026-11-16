@@ -58,7 +58,7 @@
     {"at": [32, 7], "to": "station_store", "spawn": "door", "sign": "shop"}
   ],
   "enemies": [
-    {"kind": "hoop_snake", "at": [8, 22]},
-    {"kind": "dust_devil", "at": [33, 21]}
+    {"pool": {"coyote_4": 4, "plains_wolf": 2, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "hoop_snake": 2}, "at": [8, 22]},
+    {"pool": {"coyote_4": 4, "plains_wolf": 2, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "dust_devil": 2}, "at": [33, 21]}
   ]
 }

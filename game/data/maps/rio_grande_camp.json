@@ -56,7 +56,7 @@
     {"at": [22, 0], "size": [2, 1], "to": "the_mesas", "spawn": "from_camp"}
   ],
   "enemies": [
-    {"kind": "hoop_snake", "at": [6, 11]},
-    {"kind": "hoop_snake", "at": [32, 25]}
+    {"pool": {"coyote_4": 3, "scorpion": 3, "tarantula": 2, "diamondback": 3, "javelina": 2, "hoop_snake": 2}, "at": [6, 11]},
+    {"pool": {"coyote_4": 3, "scorpion": 3, "tarantula": 2, "diamondback": 3, "javelina": 2, "hoop_snake": 2}, "at": [32, 25]}
   ]
 }

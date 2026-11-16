@@ -64,8 +64,8 @@
     {"at": [39, 8], "to": "company_store", "spawn": "door", "sign": "shop"}
   ],
   "enemies": [
-    {"kind": "teakettler", "at": [5, 21]},
-    {"kind": "teakettler", "at": [41, 21]},
-    {"kind": "snallygaster", "at": [42, 9]}
+    {"pool": {"mill_rat": 4, "crow": 3, "bobcat_5": 2, "rattlesnake_5": 2, "black_bear_5": 1, "teakettler": 1}, "at": [5, 21]},
+    {"pool": {"mill_rat": 4, "crow": 3, "bobcat_5": 2, "rattlesnake_5": 2, "black_bear_5": 1, "teakettler": 1}, "at": [41, 21]},
+    {"pool": {"mill_rat": 4, "crow": 3, "bobcat_5": 2, "rattlesnake_5": 2, "black_bear_5": 1, "snallygaster": 1}, "at": [42, 9]}
   ]
 }

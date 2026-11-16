@@ -52,8 +52,8 @@
     {"at": [22, 29], "size": [2, 1], "to": "world"}
   ],
   "enemies": [
-    {"kind": "snoligoster", "at": [6, 7]},
-    {"kind": "snoligoster", "at": [24, 7]},
-    {"kind": "snoligoster", "at": [40, 8]}
+    {"pool": {"cottonmouth": 3, "river_rat": 3, "snapping_turtle": 2, "alligator": 1, "snoligoster": 2}, "at": [6, 7]},
+    {"pool": {"cottonmouth": 3, "river_rat": 3, "snapping_turtle": 2, "alligator": 1, "snoligoster": 2}, "at": [24, 7]},
+    {"pool": {"cottonmouth": 3, "river_rat": 3, "snapping_turtle": 2, "alligator": 1, "snoligoster": 2}, "at": [40, 8]}
   ]
 }

@@ -12,7 +12,7 @@ in [`plan.md`](plan.md) · `done` (say which commit) · `won't` (say why)
 
 | ID | Note | Status |
 |---|---|---|
-| PT-1 | Act I is a little short: there should be longer journeys and travel with other mobs | partly |
+| PT-1 | Act I is a little short: there should be longer journeys and travel with other mobs | done |
 | PT-2 | The pond in town should be shaped more like a boot print | done |
 | PT-3 | Houses need more diversity, inside and out; build them from sections that can be assembled | done |
 | PT-4 | Movement should be 8-directional or 360°, which may mean revamping the character models | done |
@@ -104,8 +104,19 @@ folklore critter turns up now and then, and a road you walk twice isn't the same
 - **Spawn pools.** A map's enemy can be a `"pool"` of kinds by weight, with a `"chance"` of anything
   at all, rolled each time you arrive; the Creek Road, the North Road and Whisperpine use them.
   "Heavy" enemies hardly budge when hit and can't be lassoed.
-- Still to do: the same for Acts II to V (the table above), and the thrown-attack critters
-  (agropelter, net-throwing wranglers).
+
+**Done for Acts II to V (2026-11-15).** 22 more animals drawn (lynx, badger, moose, cave bat,
+eastern panther, copperhead, cottonmouth, raccoon, snapping turtle, river rat, alligator, buzzard,
+grizzly, bison, bark scorpion, tarantula, diamondback, javelina, mountain lion, crow, shore crab,
+herring gull), and 39 animal enemies made from them and the Act I ones, each as tough as its act
+(the same bobcat is stronger in Act III than in Act I). On the open maps of every act, the spots
+where a folklore critter always stood are now pools of that region's animals with the critter
+still among them, rarer: 42 spots across 13 maps. Quill's men, the bosses and the inside of his
+works and Hall are as they were; the blightlings stay common in the Blight Rows, since the blight's
+the story there.
+
+Still to do: the critters that throw things (the agropelter, Grady's net-throwers), which need
+thrown attacks; and new roads like Act I's in the later regions, if they want them.
 
 ### PT-2: The pond should look like a boot print
 

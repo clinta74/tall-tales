@@ -59,7 +59,7 @@
     {"at": [22, 8], "to": "chandlery", "spawn": "door", "sign": "shop"}
   ],
   "enemies": [
-    {"kind": "glawackus", "at": [9, 21]},
-    {"kind": "glawackus", "at": [24, 10]}
+    {"pool": {"coyote_5": 3, "crab": 3, "gull": 3, "black_bear_5": 1, "glawackus": 1}, "at": [9, 21]},
+    {"pool": {"coyote_5": 3, "crab": 3, "gull": 3, "black_bear_5": 1, "glawackus": 1}, "at": [24, 10]}
   ]
 }

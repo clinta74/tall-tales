@@ -60,12 +60,12 @@
     {"at": [24, 0], "size": [2, 1], "to": "cyclone_corral", "spawn": "from_mesas"}
   ],
   "enemies": [
-    {"kind": "sidehill_gouger", "at": [33, 27]},
-    {"kind": "hoop_snake", "at": [12, 25]},
+    {"pool": {"coyote_4": 2, "scorpion": 3, "tarantula": 3, "diamondback": 3, "javelina": 2, "mountain_lion": 1, "sidehill_gouger": 2}, "at": [33, 27]},
+    {"pool": {"coyote_4": 2, "scorpion": 3, "tarantula": 3, "diamondback": 3, "javelina": 2, "mountain_lion": 1, "hoop_snake": 2}, "at": [12, 25]},
     {"kind": "rustler", "at": [17, 17]},
-    {"kind": "sidehill_gouger", "at": [27, 16]},
+    {"pool": {"coyote_4": 2, "scorpion": 3, "tarantula": 3, "diamondback": 3, "javelina": 2, "mountain_lion": 1, "sidehill_gouger": 2}, "at": [27, 16]},
     {"kind": "rustler", "at": [20, 6]},
-    {"kind": "sidehill_gouger", "at": [33, 5]},
-    {"kind": "hoop_snake", "at": [12, 4]}
+    {"pool": {"coyote_4": 2, "scorpion": 3, "tarantula": 3, "diamondback": 3, "javelina": 2, "mountain_lion": 1, "sidehill_gouger": 2}, "at": [33, 5]},
+    {"pool": {"coyote_4": 2, "scorpion": 3, "tarantula": 3, "diamondback": 3, "javelina": 2, "mountain_lion": 1, "hoop_snake": 2}, "at": [12, 4]}
   ]
 }
