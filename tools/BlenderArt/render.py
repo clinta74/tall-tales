@@ -68,8 +68,8 @@ if not preview and wanted("props"):
 if wanted("buildings"):
     maps_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "game", "data", "maps")
     anchors = {}
-    for name, (w, h, roof, doors, style) in buildings.all_shapes(maps_dir).items():
-        img, anchor = buildings.cabin(w, h, roof, doors, style)
+    for name, (w, h, roof, doors, style, opens) in buildings.all_shapes(maps_dir).items():
+        img, anchor = buildings.cabin(w, h, roof, doors, style, opens)
         anchors[name] = dict(anchor=list(anchor))
         shown.append(img)
         stage.save_png(img, os.path.join(out_dir, "sprites", "buildings", f"{name}.png"))

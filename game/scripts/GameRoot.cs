@@ -341,6 +341,13 @@ public partial class GameRoot : Node
             else Run(Travel(exit.ToMap, exit.ToSpawn, FacingFrom(exit, layout)));
         };
         map.EntityInteracted += OnEntityInteracted;
+        map.DoorTried += () =>
+        {
+            // A knock, and one of the ways a shut door says no.
+            Sound.Play("knock");
+            var lines = GameData.Dialogue["door_shut"];
+            Say([lines[luck.Next(lines.Count)]]);
+        };
         mapHost.AddChild(map);
 
         var arrival = at ?? map.SpawnPosition(spawn!);

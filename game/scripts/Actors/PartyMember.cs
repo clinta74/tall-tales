@@ -539,7 +539,8 @@ public partial class PartyMember : Combatant
             entity.Interact(this);
             return true;
         }
-        return false;
+        // Nobody to talk to: maybe a door, and a shut one says so.
+        return Field?.TryDoor(GlobalPosition + FacingVector * ProbeReach) ?? false;
     }
 
     /// <summary>Bodies on <paramref name="layer"/> just in front of the character's feet.</summary>

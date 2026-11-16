@@ -10,14 +10,24 @@ namespace TallTales.Core.Maps;
 /// <param name="Style">How it's built (see <see cref="MapLayout.BuildingStyle"/>): a log cabin unless the map says otherwise.</param>
 public sealed record Building(GridPoint At, int Width, int Height, int RoofRows, IReadOnlyList<int> Doors, string Style = "cabin")
 {
-    /// <summary>The name of the picture for this shape; the art tool renders one per name it finds in the maps.</summary>
-    public string ArtName => $"{Style}_{Width}x{Height}_r{RoofRows}_d{string.Join("-", Doors)}";
+    /// <summary>The doors (columns, as in <see cref="Doors"/>) that lead inside: drawn standing ajar, the rest shut.</summary>
+    public IReadOnlyList<int> OpenDoors { get; init; } = [];
+
+    /// <summary>
+    /// The name of the picture for this shape; the art tool renders one per name it finds in the
+    /// maps. A door that leads inside is marked with an "o" (<c>cabin_8x4_r2_d3o</c>).
+    /// </summary>
+    public string ArtName => $"{Style}_{Width}x{Height}_r{RoofRows}_d{string.Join("-", Doors.Select(d => OpenDoors.Contains(d) ? $"{d}o" : $"{d}"))}";
 
     public bool Contains(GridPoint p) => p.X >= At.X && p.X < At.X + Width && p.Y >= At.Y && p.Y < At.Y + Height;
 }
 
 public static class Buildings
 {
+    /// <summary>Whether a door leads inside: an exit on it, or on the doorstep just below it.</summary>
+    public static bool LeadsInside(MapLayout map, GridPoint door) =>
+        map.Exits.Any(e => e.Contains(door) || e.Contains(new GridPoint(door.X, door.Y + 1)));
+
     static bool IsPart(TileKind kind) => kind is TileKind.Roof or TileKind.Wall or TileKind.Door;
 
     /// <summary>
@@ -79,6 +89,9 @@ public static class Buildings
                 if (!expected) return null;
                 if (kind == TileKind.Door) doors.Add(col);
             }
-        return new Building(new GridPoint(left, top), width, height, roofRows, doors, map.BuildingStyle);
+        return new Building(new GridPoint(left, top), width, height, roofRows, doors, map.BuildingStyle)
+        {
+            OpenDoors = doors.Where(d => LeadsInside(map, new GridPoint(left + d, top + height - 1))).ToList(),
+        };
     }
 }

@@ -429,6 +429,12 @@ def fx_save():
     return echo(seq(sine(784, 0.12) * decay(_n(0.12), 10), sine(1175, 0.3) * decay(_n(0.3), 7)) * 0.45, 0.15, 0.3)
 
 
+def fx_knock():
+    """Two raps on a wooden door."""
+    rap = mix(sweep(240, 150, 0.07, "triangle") * decay(_n(0.07), 45) * 0.8, lowpass(noise(0.03, 13), 0.4) * decay(_n(0.03), 120) * 0.5)
+    return seq(rap, np.zeros(_n(0.09)), rap * 0.85)
+
+
 def fx_step():
     return noise(0.03, 12) * decay(_n(0.03), 120) * 0.15
 

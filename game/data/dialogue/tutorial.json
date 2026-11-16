@@ -82,6 +82,13 @@
   "chest_cabin": [
     "You found a Snake Oil Tonic!"
   ],
+  "door_shut": [
+    "The door's shut tight. Nobody answers.",
+    "Locked. Somebody inside is snoring.",
+    "You knock. A voice says they've already bought one, thank you.",
+    "The door's bolted. A cat looks out of the window at you, unimpressed.",
+    "Nobody's home. There's a note on the door: GONE TO SEE THE LEGENDS. BACK SOON."
+  ],
   "chest_empty": [
     "It's empty."
   ],

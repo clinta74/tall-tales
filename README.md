@@ -168,7 +168,9 @@ face and swing eight ways.
   `"after"` a flag), on the title (`"title"`, also the act cards) and while a boss is after the party
   (`"boss"`).
 - **Buildings:** a map's `"buildings"` says how its houses are built: `"cabin"` (the default),
-  `"sod"`, `"brick"` or `"clapboard"`.
+  `"sod"`, `"brick"` or `"clapboard"`. A door with an exit on it, or on its doorstep, leads inside and is
+  drawn standing ajar; every other door is drawn shut, and trying one says so (`"door_shut"` in
+  `tutorial.json`, one line picked at random).
 - Broken references (an exit to a missing map, an unknown conversation or character) are reported at launch
   and fail the `Shipped_game_data_is_consistent` test.
 

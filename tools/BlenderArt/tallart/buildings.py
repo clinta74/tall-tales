@@ -66,19 +66,33 @@ def find(rows):
     return found
 
 
-def art_name(width, height, roof, doors, style="cabin"):
-    return f"{style}_{width}x{height}_r{roof}_d{'-'.join(str(d) for d in doors)}"
+def art_name(width, height, roof, doors, style="cabin", open_doors=()):
+    marks = [f"{d}o" if d in open_doors else str(d) for d in doors]
+    return f"{style}_{width}x{height}_r{roof}_d{'-'.join(marks)}"
+
+
+def _leads_inside(exits, x, y):
+    """A door leads inside if an exit is on it or on the doorstep below (as the game decides)."""
+    for e in exits:
+        ex, ey = e["at"]
+        w, h = e.get("size", [1, 1])
+        for cy in (y, y + 1):
+            if ex <= x < ex + w and ey <= cy < ey + h:
+                return True
+    return False
 
 
 def all_shapes(maps_dir):
-    """Every building picture the maps need: name -> (width, height, roof rows, doors, style)."""
+    """Every building picture the maps need: name -> (width, height, roof rows, doors, style, open doors)."""
     shapes = {}
     for name in sorted(os.listdir(maps_dir)):
         if name.endswith(".json"):
             data = _map(os.path.join(maps_dir, name))
             style = data.get("buildings", "cabin")
-            for (_, _, w, h, roof, doors) in find(data["rows"]):
-                shapes[art_name(w, h, roof, doors, style)] = (w, h, roof, doors, style)
+            exits = data.get("exits", [])
+            for (left, top, w, h, roof, doors) in find(data["rows"]):
+                opens = tuple(d for d in doors if _leads_inside(exits, left + d, top + h - 1))
+                shapes[art_name(w, h, roof, doors, style, opens)] = (w, h, roof, doors, style, opens)
     return shapes
 
 
@@ -99,7 +113,7 @@ STYLES = {
 
 # ---- Drawing them --------------------------------------------------------------------------
 
-def cabin(width, height, roof_rows, doors, style="cabin"):
+def cabin(width, height, roof_rows, doors, style="cabin", open_doors=()):
     """A house filling a footprint ``width`` cells across and ``height`` deep on screen, built in ``style`` (see STYLES)."""
     s.clear_subject()
     look = STYLES[style]
@@ -168,11 +182,22 @@ def cabin(width, height, roof_rows, doors, style="cabin"):
         return -w / 2 + (c + 0.5) * (w / width)
 
     door_h = min(wall_h * 0.78, 1.25)
+    planks = s.material("#8a5a32", pattern=("stripes", "#6a4428", 22, 0.6))
     for c in doors:
         x = column_x(c)
         s.box((x, -0.03, 0.16 + door_h / 2), (0.62, 0.06, door_h), wood)
-        s.box((x, -0.06, 0.16 + door_h / 2), (0.5, 0.04, door_h - 0.1), s.material("#8a5a32", pattern=("stripes", "#6a4428", 22, 0.6)))
-        s.box((x + 0.15, -0.09, 0.16 + door_h * 0.48), (0.06, 0.03, 0.06), s.material("#e0c050"))
+        if c in open_doors:
+            # Standing ajar: dark inside, a little lamplight on the floor, the door swung out on
+            # its hinge so you can see it's the way in.
+            s.box((x, -0.068, 0.16 + (door_h - 0.1) / 2), (0.5, 0.01, door_h - 0.1), s.material("#120c0a"))
+            s.box((x + 0.06, -0.075, 0.21), (0.32, 0.01, 0.07), s.material("#ffb050", glow=True))
+            swing = 1.1
+            hinge = x - 0.25
+            s.box((hinge + 0.25 * math.cos(swing), -0.06 - 0.25 * math.sin(swing), 0.16 + door_h / 2 - 0.05),
+                  (0.5, 0.05, door_h - 0.1), planks, rotation=(0, 0, -swing))
+        else:
+            s.box((x, -0.06, 0.16 + door_h / 2), (0.5, 0.04, door_h - 0.1), planks)
+            s.box((x + 0.15, -0.09, 0.16 + door_h * 0.48), (0.06, 0.03, 0.06), s.material("#e0c050"))
         s.box((x, -0.06, 0.16 + door_h + 0.04), (0.74, 0.08, 0.08), trim)  # lintel
         s.box((x, -0.3, 0.06), (0.7, 0.4, 0.12), stone)  # step
     taken = set(doors) | {d + 1 for d in doors} | {d - 1 for d in doors}

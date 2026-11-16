@@ -191,6 +191,26 @@ public partial class FieldMap : Node2D
         return points;
     }
 
+    /// <summary>A door was tried that doesn't lead anywhere (it's shut).</summary>
+    public event Action? DoorTried;
+
+    /// <summary>
+    /// Tries a door at a spot: if there's a door there that doesn't lead inside, it's shut, and
+    /// whoever tried it gets told so. Returns whether there was a shut door to try.
+    /// </summary>
+    public bool TryDoor(Vector2 at)
+    {
+        var cell = new GridPoint((int)Mathf.Floor(at.X / Tile), (int)Mathf.Floor(at.Y / Tile));
+        // The probe lands just short of the wall, so look up a cell as well.
+        foreach (var c in new[] { cell, new GridPoint(cell.X, cell.Y - 1) })
+        {
+            if (!Layout.InBounds(c) || Layout.CellAt(c).Ground != TileKind.Door || Buildings.LeadsInside(Layout, c)) continue;
+            DoorTried?.Invoke();
+            return true;
+        }
+        return false;
+    }
+
     public static Vector2 StandingSpot(GridPoint cell) => new(cell.X * Tile + Tile / 2, cell.Y * Tile + Tile - 4);
 
     void AddEntity(MapEntity entity, WorldFlags flags)

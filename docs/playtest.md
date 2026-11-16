@@ -17,7 +17,7 @@ in [`plan.md`](plan.md) · `done` (say which commit) · `won't` (say why)
 | PT-3 | Houses need more diversity, inside and out; build them from sections that can be assembled | partly |
 | PT-4 | Movement should be 8-directional or 360°, which may mean revamping the character models | done |
 | PT-5 | Mouse support: click to move and attack, mouse wheel to pick a tech, right click to use it, and an on-screen timer while techs cool down | done |
-| PT-6 | You can't tell which buildings you can go into; maybe show an open door ajar on the ones that are | open |
+| PT-6 | You can't tell which buildings you can go into; maybe show an open door ajar on the ones that are | done |
 | PT-7 | Music is too loud by default; it could also be higher fidelity, keeping the feel but losing the cheap low-end-synth sound | done |
 
 ### PT-1: Act I is short
@@ -121,6 +121,12 @@ click uses it, aimed at the pointer. The **tech bar** in the bottom right shows 
 the one picked, each one's energy cost, and while it cools down a bar filling back up and the
 seconds left. Clicks also read dialogue and act cards on. Keys and stick still work as before and
 always override a click.
+
+**Done (2026-11-15).** A door that leads inside (an exit on it or on its doorstep: Gran's house,
+the Grafting House, the Almanac Press) is drawn standing ajar, dark inside with lamplight on the
+floor; every other door is drawn shut. The building's art name marks the open ones
+(`cabin_6x4_r2_d2o`), so the art tool renders both. Trying a shut door gets a knock and one of a
+few answers ("Locked. Somebody inside is snoring.") instead of nothing.
 
 ### PT-7: Music too loud, and too lo-fi
 

@@ -19,4 +19,18 @@ public class PresentationTests
     {
         Assert.Throws<MapFormatException>(() => MapLayout.Parse("""{ "id": "c", "buildings": "igloo", "rows": [ "RR", "WD" ], "spawns": { "in": [0, 0] } }"""));
     }
+
+    [Fact]
+    public void A_door_with_a_way_in_is_drawn_ajar()
+    {
+        var map = MapLayout.Parse("""
+            { "id": "d", "rows": [ "RRRRRR", "WDWWDW", "......" ], "spawns": { "in": [0, 2] },
+              "exits": [ { "at": [1, 2], "to": "inside", "spawn": "door" } ] }
+            """);
+        var house = Buildings.Find(map).Single();
+        Assert.Equal([1], house.OpenDoors);
+        Assert.Equal("cabin_6x2_r1_d1o-4", house.ArtName);
+        Assert.True(Buildings.LeadsInside(map, new GridPoint(1, 1)));
+        Assert.False(Buildings.LeadsInside(map, new GridPoint(4, 1)));
+    }
 }
