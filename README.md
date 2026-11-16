@@ -63,7 +63,13 @@ templates, from the editor's Editor > Manage Export Templates):
 | Tech menu (↑ ↓ to pick, tech again to use): techs, then items, then legends | K | Y |
 | Switch character (previous / next) | Q / R (Tab also goes to next) | LB / RB |
 | Tactics screen (how the others fight) | T | Back / Select |
-| Pause (Resume, Party, Tactics, Quests, Load, Quit) | Esc | Start |
+| Pause (Resume, Party, Tactics, Quests, Notebook, Load, Options, Quit) | Esc | Start |
+
+With the mouse: **left click** walks there (round anything in the way; hold it to keep walking at
+the pointer), or goes and attacks an enemy, or walks up to someone or something and talks to it;
+it also reads dialogue on. The **mouse wheel** picks a tech and **right click** uses it, aimed at
+the pointer. The tech bar in the bottom right shows each tech's cost and its cooldown. Characters
+face and swing eight ways.
 
 ## Content
 

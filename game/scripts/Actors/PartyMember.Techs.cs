@@ -113,8 +113,9 @@ public partial class PartyMember
                 TechFlash.Ring(GetParent(), GlobalPosition, tech.Reach, heal: false, tech.Active + 0.1);
                 break;
             case TechArea.Front:
-                var size = FacingVector.X != 0 ? new Vector2(tech.Reach, tech.Width) : new Vector2(tech.Width, tech.Reach);
-                Hitbox.Begin(new RectangleShape2D { Size = size }, new Transform2D(0, chest + FacingVector * (tech.Reach / 2 + 4)), () => Hitting(GlobalPosition));
+                // Out ahead along whichever of the eight ways they face.
+                Hitbox.Begin(new RectangleShape2D { Size = new Vector2(tech.Reach, tech.Width) },
+                    new Transform2D(FacingVector.Angle(), chest + FacingVector * (tech.Reach / 2 + 4)), () => Hitting(GlobalPosition));
                 // A lasso goes out as a rope; anything else is a swing.
                 if (tech.Pulls) TechFlash.Rope(GetParent(), GlobalPosition + chest, GlobalPosition + chest + FacingVector * tech.Reach, tech.Active + 0.15);
                 else swing.Play(FacingVector, tech.Active + 0.15, heavy: true, reach: Math.Max(16, tech.Reach * 0.7f));

@@ -120,7 +120,7 @@ public partial class PartyMember : Combatant
     /// <summary>Free to start something new: not knocked out, stunned, dodging, using a tech or helping someone up.</summary>
     bool CanAct => !IsDown && Stunned <= 0 && dodging <= 0 && helping <= 0 && casting is null;
 
-    Vector2 FacingVector => Facing.Step() is var (x, y) ? new Vector2(x, y) : Vector2.Down;
+    Vector2 FacingVector => Facing.Direction() is var (x, y) ? new Vector2(x, y) : Vector2.Down;
 
     static Vector2 MoveInput => Input.GetVector("move_left", "move_right", "move_up", "move_down");
 
@@ -397,20 +397,20 @@ public partial class PartyMember : Combatant
         if (events.HasFlag(ComboEvent.HitStarted) && combo.Current is { } step)
         {
             var heavy = combo.Step == combo.Steps.Count;
-            Hitbox.Begin(SwingArea(FacingVector, heavy), () => new Hit(step.Power, Attack, step.Knockback, GlobalPosition));
+            var (shape, at) = SwingArea(FacingVector, heavy);
+            Hitbox.Begin(shape, at, () => new Hit(step.Power, Attack, step.Knockback, GlobalPosition));
             swing.Play(FacingVector, step.Active + 0.12, heavy);
         }
     }
 
-    /// <summary>The area a swing covers: in front, about chest height, a little bigger for the heavy swing.</summary>
-    static Rect2 SwingArea(Vector2 direction, bool heavy)
+    /// <summary>The area a swing covers: in front (any of the eight ways), about chest height, a little bigger for the heavy swing.</summary>
+    static (Shape2D Shape, Transform2D At) SwingArea(Vector2 direction, bool heavy)
     {
         // Wide across the way the character faces, shallower along it.
         var across = heavy ? 24f : 20f;
         var along = heavy ? 18f : 14f;
-        var size = direction.X != 0 ? new Vector2(along, across) : new Vector2(across, along);
         var centre = new Vector2(0, -7) + direction * (heavy ? 13 : 11);
-        return new Rect2(centre - size / 2, size);
+        return (new RectangleShape2D { Size = new Vector2(along, across) }, new Transform2D(direction.Angle(), centre));
     }
 
     /// <summary>Dashes in <paramref name="direction"/> (or the way they face, for none) if free to.</summary>

@@ -13,11 +13,12 @@ in [`plan.md`](plan.md) · `done` (say which commit) · `won't` (say why)
 | ID | Note | Status |
 |---|---|---|
 | PT-1 | Act I is a little short: there should be longer journeys and travel with other mobs | open |
-| PT-2 | The pond in town should be shaped more like a boot print | open |
+| PT-2 | The pond in town should be shaped more like a boot print | done |
 | PT-3 | Houses need more diversity, inside and out; build them from sections that can be assembled | partly |
-| PT-4 | Movement should be 8-directional or 360°, which may mean revamping the character models | partly |
-| PT-5 | Mouse support: click to move and attack, mouse wheel to pick a tech, right click to use it, and an on-screen timer while techs cool down | open |
+| PT-4 | Movement should be 8-directional or 360°, which may mean revamping the character models | done |
+| PT-5 | Mouse support: click to move and attack, mouse wheel to pick a tech, right click to use it, and an on-screen timer while techs cool down | done |
 | PT-6 | You can't tell which buildings you can go into; maybe show an open door ajar on the ones that are | open |
+| PT-7 | Music is too loud by default; it could also be higher fidelity, keeping the feel but losing the cheap low-end-synth sound | open |
 
 ### PT-1: Act I is short
 
@@ -41,6 +42,9 @@ flower border.
 **Ideas.** Redraw it as a sole and heel with a toe end and the line of boot nails along one edge
 (rocks or reeds), big enough that it reads from the screen. The water tile's banks already follow
 whatever shape the water is.
+
+**Done (2026-11-15).** The pond is now Paul's boot print: a rounded toe up by the road, the
+wide sole, a narrow waist at the arch and the heel, with stones round the rim for the boot nails.
 
 ### PT-3: Houses need more diversity, inside and out
 
@@ -73,6 +77,13 @@ go one of those four ways.
 - Core rules that use facing (`FacingRules`, `Lurker.IsBehind`, swing posts) would need updating
   and retesting.
 
+**Done (2026-11-15).** Eight facings: every character and critter sheet is rendered in eight
+directions (the four there were, then the diagonals), and `Facing` has eight values. Characters
+turn to the nearest of the eight as they walk (holding a facing until the way they're going is
+well past the line between two, so they don't flicker), and swings, techs, the lasso, talking and
+the Hidebehind's "behind you" all go along the true diagonal. A sheet drawn before this still
+works, showing a diagonal side-on. Movement itself was already any angle.
+
 ### PT-5: Mouse support and tech timers
 
 **What's there now.** No mouse input at all. Techs are picked from the tech menu (K), which pauses
@@ -101,3 +112,31 @@ says which kind it is.
 - Optionally, a shut door says so when you walk up to it ("Locked." or something from the
   townsfolk: "Mabel's not open till the stage comes in"), so trying it isn't a dead end.
 - Ties in with PT-3: more houses with interiors means more open doors.
+
+**Done (2026-11-15).** Left click walks there, round obstacles (a grid pathfinder in Core,
+`PathFinder`); holding it keeps walking at the pointer. Clicking an enemy walks up and keeps
+attacking it until it's down; clicking someone or something walks up and talks to it or uses it. A
+ring on the ground shows each click. The mouse wheel picks one of the leader's techs and right
+click uses it, aimed at the pointer. The **tech bar** in the bottom right shows the leader's techs,
+the one picked, each one's energy cost, and while it cools down a bar filling back up and the
+seconds left. Clicks also read dialogue and act cards on. Keys and stick still work as before and
+always override a click.
+
+### PT-7: Music too loud, and too lo-fi
+
+**What's there now.** Music and sound effects both start at 80% (`Settings`), so the music sits
+as loud as the effects. The tunes are synthesised by `tools/Audio/synth.py` as 22 kHz mono 16-bit
+WAVs: hard-edged square-wave leads (which alias, so they buzz), a triangle bass, a noise drum kit,
+one simple echo, and every note at the same strength on the beat.
+
+**Ideas.**
+- Start music lower than the effects (around 50%), or mix the tracks quieter to begin with.
+- Higher fidelity without losing the chiptune-ish folk feel:
+  - 44.1 kHz and stereo, with the voices panned a little apart.
+  - Band-limited oscillators (PolyBLEP) so the squares stop buzzing, and a gentle low-pass on them.
+  - Warmer voices for the folk instruments: a plucked string (Karplus-Strong) for banjo and guitar,
+    a bowed-sounding lead with vibrato and a soft attack for the fiddle, a breathy whistle.
+  - Some life in the playing: notes a little louder or softer, a touch of swing, slides into notes.
+  - A small room reverb in place of the single echo, and a limiter on the master so it's even.
+- Keep the files small: Godot can compress imported WAVs (QOA), which suits longer 44.1 kHz stereo
+  tracks.

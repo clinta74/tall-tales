@@ -175,7 +175,7 @@ public partial class PartyController : Node
         return OnField.FirstOrDefault(b => b.State.Id == id);
     }
 
-    static Vector2 FacingStep(PartyMember member) => member.Facing.Step() is var (x, y) ? new Vector2(x, y) : Vector2.Down;
+    static Vector2 FacingStep(PartyMember member) => member.Facing.Direction() is var (x, y) ? new Vector2(x, y) : Vector2.Down;
 
     /// <summary>A companion's techs as their brain weighs them.</summary>
     TechKit Kit(PartyMember body)

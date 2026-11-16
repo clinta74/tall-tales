@@ -149,7 +149,7 @@ public partial class Enemy : Combatant
     /// <returns>Who it's after: always the one being steered.</returns>
     PartyMember Lurk(PartyMember steered, float delta)
     {
-        var facing = steered.Facing.Step() is var (fx, fy) ? new NVector2(fx, fy) : NVector2.UnitY;
+        var facing = steered.Facing.Direction() is var (fx, fy) ? new NVector2(fx, fy) : NVector2.UnitY;
         var step = lurker!.Tick(steered.State.Id, ToCore(steered.GlobalPosition), facing, ToCore(GlobalPosition), delta);
         Home = new Vector2(step.Spot.X, step.Spot.Y);
         if (step.Slip)

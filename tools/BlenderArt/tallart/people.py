@@ -1,9 +1,10 @@
 """
 People: one chibi body, rigged at the hips, waist, neck, shoulders, elbows and knees, dressed per
-look and posed through every animation in each of the four facings.
+look and posed through every animation in each of the eight facings.
 
 Sheet layout (shared with critters, and read by the game's CharacterSprite): 8 frame columns;
-rows go animation by animation, four facings each (Down, Up, Left, Right), in the order of
+rows go animation by animation, eight facings each (Down, Up, Left, Right, DownLeft, DownRight,
+UpLeft, UpRight), in the order of
 ``ANIMS``. Frames are 32x64 texels at scale 1 (critters 48x64), feet 4 texels above the bottom; the top is headroom for hats and swings.
 """
 import math
@@ -102,7 +103,8 @@ LOOKS = {
 # Quill, drawn big for his last stand in the Hall.
 LOOKS["quill_boss"] = LOOKS["quill"]
 
-FACINGS = [0.0, math.pi, -math.pi / 2, math.pi / 2]  # Down, Up, Left, Right
+# Down, Up, Left, Right, then DownLeft, DownRight, UpLeft, UpRight (the order of Facing in the game).
+FACINGS = [0.0, math.pi, -math.pi / 2, math.pi / 2, -math.pi / 4, math.pi / 4, -3 * math.pi / 4, 3 * math.pi / 4]
 
 
 def sheet(name, scale=1.0):
@@ -114,7 +116,7 @@ def sheet(name, scale=1.0):
 def anim_sheet(rig, scale, pose_fn, frame_w=FRAME_W, frame_h=FRAME_H, foot=FOOT):
     """Renders every animation in every facing into one sheet (see the module notes for layout)."""
     w, h = int(frame_w * scale), int(frame_h * scale)
-    rows = 4 * len(ANIMS)
+    rows = len(FACINGS) * len(ANIMS)
     out = np.zeros((h * rows, w * COLUMNS, 4), dtype=np.uint8)
     row = 0
     for anim, frames in ANIMS:

@@ -214,8 +214,9 @@ public partial class CharacterSprite : AnimatedSprite2D
     void Rebuild()
     {
         if (sheet is null) return;
+        var facings = FacingsOf(sheet);
         frameWidth = sheet.GetWidth() / Columns;
-        frameHeight = sheet.GetHeight() / (Animations.Length * 4);
+        frameHeight = sheet.GetHeight() / (Animations.Length * facings);
         var texels = WorldHeight / frameHeight;
         Scale = new Vector2(texels, texels);
         // Feet stand FootTexels up from the bottom of the frame (in an unscaled sheet).
@@ -225,17 +226,17 @@ public partial class CharacterSprite : AnimatedSprite2D
 
         var frames = new SpriteFrames();
         frames.RemoveAnimation("default");
-        var row = 0;
-        foreach (var (name, count) in Animations)
+        for (var a = 0; a < Animations.Length; a++)
         {
+            var (name, count) = Animations[a];
             foreach (var facing in Enum.GetValues<Facing>())
             {
                 var animation = AnimationName(name, facing);
                 frames.AddAnimation(animation);
                 frames.SetAnimationSpeed(animation, name == "walk" ? WalkFps : IdleFps);
                 frames.SetAnimationLoop(animation, name is "idle" or "walk");
+                var row = a * facings + RowOf(facing, facings);
                 for (var column = 0; column < count; column++) frames.AddFrame(animation, Cell(column, row));
-                row++;
             }
         }
         SpriteFrames = frames;
@@ -250,13 +251,24 @@ public partial class CharacterSprite : AnimatedSprite2D
     /// <summary>One frame of a sheet: standing, facing <paramref name="facing"/>.</summary>
     public static AtlasTexture Still(Texture2D sheet, Facing facing = Facing.Down)
     {
-        var (w, h) = (sheet.GetWidth() / Columns, sheet.GetHeight() / (Animations.Length * 4));
-        return new AtlasTexture { Atlas = sheet, Region = new Rect2(0, (int)facing * h, w, h) };
+        var size = FrameSize(sheet);
+        return new AtlasTexture { Atlas = sheet, Region = new Rect2(0, RowOf(facing, FacingsOf(sheet)) * size.Y, size.X, size.Y) };
     }
 
     /// <summary>The size of one frame of a sheet, in texels.</summary>
     public static Vector2I FrameSize(Texture2D sheet) =>
-        new(sheet.GetWidth() / Columns, sheet.GetHeight() / (Animations.Length * 4));
+        new(sheet.GetWidth() / Columns, sheet.GetHeight() / (Animations.Length * FacingsOf(sheet)));
+
+    /// <summary>
+    /// How many facings a sheet holds: eight, or four for a sheet drawn before the diagonals. Told
+    /// apart by shape: a four-facing frame is never more than twice as tall as it is wide (people
+    /// are 32x64, critters 48x64), and read as four-facing, an eight-facing sheet's frames would be.
+    /// </summary>
+    public static int FacingsOf(Texture2D sheet) =>
+        sheet.GetHeight() / (Animations.Length * 4f) / (sheet.GetWidth() / (float)Columns) > 2.2f ? 8 : 4;
+
+    /// <summary>The row of a facing within an animation's block: on a four-facing sheet, a diagonal shows side-on.</summary>
+    static int RowOf(Facing facing, int facings) => (int)(facings == 8 ? facing : facing.Cardinal());
 
     static StringName AnimationName(string name, Facing facing) => $"{name}_{facing.ToString().ToLowerInvariant()}";
 }
