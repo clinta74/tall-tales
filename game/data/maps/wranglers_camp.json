@@ -50,9 +50,9 @@
   ],
   "enemies": [
     {"kind": "critter_wagon", "at": [18, 5], "flag": "defeated:critter_wagon", "dialogue": "wagon_beaten"},
-    {"kind": "wrangler", "at": [12, 9]},
+    {"kind": "netter", "at": [12, 9]},
     {"kind": "wrangler", "at": [20, 14]},
-    {"kind": "wrangler", "at": [26, 9]},
+    {"kind": "netter", "at": [26, 9]},
     {"kind": "jackalope", "at": [8, 16]},
     {"kind": "jackalope", "at": [28, 21]}
   ]

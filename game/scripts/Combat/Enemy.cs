@@ -127,6 +127,11 @@ public partial class Enemy : Combatant
             case EnemyMood.Notice:
                 notice.Flash(0.6);
                 break;
+            case EnemyMood.Attack when intent.Throw is { } aim:
+                // Let fly at whoever it's after, from where it stands.
+                Sprite.Perform(Act.Attack, 0.3, from: 1);
+                Projectile.Throw(GetParent(), GlobalPosition, new Vector2(aim.X, aim.Y), Def.Throw!, Def.Attack);
+                break;
             case EnemyMood.Attack when intent.Sweeping:
                 Sprite.Perform(Act.Attack, Def.AttackTime, from: 1);
                 // Radius in the enemy's own (scaled) space, so it covers SweepRange in the world.

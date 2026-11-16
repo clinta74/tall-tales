@@ -238,7 +238,14 @@ public partial class FieldMap : Node2D
     }
 
     /// <summary>Enemies come back every time the party arrives on the map.</summary>
-    void AddEnemy(EnemySpawn spawn, string kind, EnemyBook book)
+    /// <summary>Puts an enemy down at a cell (for testing); the caller wires it up like the map's own.</summary>
+    public Enemy SpawnEnemy(string kind, GridPoint at, EnemyBook book)
+    {
+        AddEnemy(new EnemySpawn(kind, at), kind, book);
+        return enemies[^1];
+    }
+
+    Enemy AddEnemy(EnemySpawn spawn, string kind, EnemyBook book)
     {
         var enemy = EnemyScene.Instantiate<Enemy>();
         enemy.Name = $"{kind}_{spawn.At.X}_{spawn.At.Y}";
@@ -247,6 +254,7 @@ public partial class FieldMap : Node2D
         enemy.Position = enemy.Home = StandingSpot(spawn.At);
         Actors.AddChild(enemy);
         enemies.Add(enemy);
+        return enemy;
     }
 
     void AddExit(MapExit exit)

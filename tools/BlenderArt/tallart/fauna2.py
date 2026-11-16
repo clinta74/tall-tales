@@ -383,7 +383,101 @@ def crab():
     return dict(root=root, body=body, claws=claws), scuttle
 
 
+# ---- Folklore ----------------------------------------------------------------------------------
+
+def agropelter():
+    """
+    The agropelter: an ape-ish thing of the northern woods that lives in hollow trees and hurls
+    dead branches at woodsmen. Wiry and hunched, all bristles, with a long sour face and arms
+    like whips that hang to the ground.
+    """
+    fur = s.material("#4a4038", pattern=("clumps", "#2a241e", 11.0, 0.55))
+    face = s.material("#a8a090")
+    dark = s.material("#1e1a16")
+    root = joint("root", (0, 0, 0))
+    body = joint("body", (0, 0, 0), root)
+    # A lean chest leaning forward over short bowed legs.
+    s.ball((0, 0.02, 0.42), (0.13, 0.11, 0.2), fur, body, rotation=(0.35, 0, 0))
+    s.ball((0, 0.05, 0.28), (0.1, 0.09, 0.09), fur, body)
+    for x in (-1, 1):
+        s.ball((0.07 * x, -0.04, 0.58), (0.05, 0.04, 0.03), s.material("#5e5246"), body)  # bristling shoulders
+    head = joint("head", (0, -0.08, 0.62), body)
+    s.ball((0, -0.1, 0.66), (0.075, 0.07, 0.085), fur, head)
+    s.ball((0, -0.16, 0.62), (0.05, 0.045, 0.075), face, head)  # the long sour face
+    s.box((0, -0.2, 0.6), (0.05, 0.01, 0.006), dark, head)       # a scowl
+    for x in (-1, 1):
+        s.ball((0.028 * x, -0.2, 0.675), 0.018, s.material("#ff5020", glow=True), head)
+        s.box((0.026 * x, -0.2, 0.69), (0.03, 0.01, 0.008), dark, head, rotation=(0, 0.35 * x, 0))  # a frown
+        s.cylinder((0.06 * x, -0.08, 0.73), 0.022, 0.05, fur, head, radius_top=0.0, segments=6)    # tufted ears
+    for k in range(5):
+        s.cylinder((-0.04 + 0.02 * k, -0.04, 0.74), 0.01, 0.06, fur, head, radius_top=0.0, segments=5,
+                   rotation=(-0.4, 0.3 * (k - 2), 0))  # a crest of bristles
+    arms = {}
+    for x, name in ((-1, "left"), (1, "right")):
+        # Arms like whips: long, thin, knotted at the elbow, hanging to the ground.
+        sh = joint(f"arm_{name}", (0.13 * x, -0.04, 0.55), body)
+        s.limb((0.13 * x, -0.04, 0.55), (0.17 * x, -0.07, 0.3), 0.025, fur, sh, end_radius=0.02)
+        s.ball((0.17 * x, -0.07, 0.3), 0.024, fur, sh)
+        s.limb((0.17 * x, -0.07, 0.3), (0.18 * x, -0.1, 0.06), 0.018, fur, sh, end_radius=0.014)
+        s.ball((0.18 * x, -0.11, 0.05), (0.035, 0.04, 0.022), face, sh)  # big knuckly hands
+        arms[name] = sh
+    legs = {}
+    for x, name in ((-1, "left"), (1, "right")):
+        hip = joint(f"leg_{name}", (0.06 * x, 0.06, 0.26), body)
+        s.limb((0.06 * x, 0.06, 0.26), (0.09 * x, 0.02, 0.13), 0.03, fur, hip, end_radius=0.025)
+        s.limb((0.09 * x, 0.02, 0.13), (0.07 * x, 0.06, 0.02), 0.025, fur, hip, end_radius=0.02)
+        s.ball((0.07 * x, 0.02, 0.015), (0.03, 0.055, 0.018), face, hip)
+        legs[name] = hip
+    root.scale = (1.4, 1.4, 1.4)
+
+    def pelt(rig, anim, frame, frames):
+        p = 2 * math.pi * frame / max(1, frames)
+        a, l, body, head = rig["arms"], rig["legs"], rig["body"], rig["head"]
+        if anim == "idle":
+            shift(body, dz=0.01 * math.sin(p))
+            rot(a["left"], x=0.1 * math.sin(p), y=-0.1)
+            rot(a["right"], x=-0.1 * math.sin(p), y=0.1)
+            rot(head, z=0.25 * math.sin(p / 2))
+        elif anim == "walk":
+            # A bow-legged, knuckling lope.
+            sw = 0.55 * math.sin(p)
+            rot(l["left"], x=sw)
+            rot(l["right"], x=-sw)
+            rot(a["left"], x=-sw * 0.8)
+            rot(a["right"], x=sw * 0.8)
+            shift(body, dz=0.02 * abs(math.cos(p)))
+            rot(body, z=0.08 * math.sin(p))
+        elif anim == "attack":
+            # Reach back over the shoulder, then whip the arm over and let fly.
+            arm, lean = [(2.3, 0.12), (3.0, 0.2), (-1.3, -0.25), (-0.6, -0.1)][frame]
+            rot(a["right"], x=arm)
+            rot(a["left"], x=-0.4 * (1 if frame >= 2 else -1))
+            rot(body, x=-lean)
+            shift(body, dy=-0.04 if frame >= 2 else 0.03)
+        elif anim == "cast":
+            # Arms up, hooting at you.
+            rot(a["left"], x=-2.6, y=-0.3)
+            rot(a["right"], x=-2.6, y=0.3)
+            rot(head, x=-0.3)
+            shift(body, dz=0.02 * frame)
+        elif anim == "hurt":
+            rot(body, x=0.3)
+            shift(body, dy=0.06)
+            rot(a["left"], x=-1.0)
+            rot(a["right"], x=-1.0)
+            rot(head, x=-0.4)
+        elif anim == "down":
+            rig["root"].rotation_euler = (0, 0, math.pi / 2)
+            rot(body, y=math.pi / 2 * 0.92)
+            shift(body, dz=-0.1)
+            rot(a["left"], x=-1.4)
+            rot(a["right"], x=0.6)
+
+    return dict(root=root, body=body, head=head, arms=arms, legs=legs), pelt
+
+
 BUILDERS = {
+    "agropelter": agropelter,
     "lynx": lynx, "copperhead": copperhead, "cottonmouth": cottonmouth, "diamondback": diamondback,
     "grizzly": grizzly, "javelina": javelina, "tarantula": tarantula,
     "panther": panther, "mountain_lion": mountain_lion, "badger": badger, "moose": moose, "bison": bison,

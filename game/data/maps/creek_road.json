@@ -57,9 +57,9 @@
     {"pool": {"wolf": 5, "coyote": 2, "wolf_spider": 3, "rattlesnake": 2, "bobcat": 2, "jackalope": 1, "whirling_whimpus": 1}, "at": [37, 9]},
     {"pool": {"wolf": 5, "coyote": 2, "wolf_spider": 3, "rattlesnake": 2, "bobcat": 2, "jackalope": 1, "whirling_whimpus": 1}, "at": [40, 24]},
     {"pool": {"wolf": 5, "coyote": 2, "wolf_spider": 3, "rattlesnake": 2, "bobcat": 2, "jackalope": 1, "whirling_whimpus": 1}, "at": [47, 21]},
-    {"pool": {"wolf": 4, "wolf_spider": 3, "wild_boar": 3, "bobcat": 2, "black_bear": 1, "splinter_cat": 1}, "at": [53, 7]},
-    {"pool": {"wolf": 4, "wolf_spider": 3, "wild_boar": 3, "bobcat": 2, "black_bear": 1, "splinter_cat": 1}, "at": [56, 18]},
-    {"pool": {"wolf": 4, "wolf_spider": 3, "wild_boar": 3, "bobcat": 2, "black_bear": 1, "splinter_cat": 1}, "at": [60, 25], "chance": 0.7},
+    {"pool": {"wolf": 4, "wolf_spider": 3, "wild_boar": 3, "bobcat": 2, "black_bear": 1, "splinter_cat": 1, "agropelter": 1}, "at": [53, 7]},
+    {"pool": {"wolf": 4, "wolf_spider": 3, "wild_boar": 3, "bobcat": 2, "black_bear": 1, "splinter_cat": 1, "agropelter": 1}, "at": [56, 18]},
+    {"pool": {"wolf": 4, "wolf_spider": 3, "wild_boar": 3, "bobcat": 2, "black_bear": 1, "splinter_cat": 1, "agropelter": 1}, "at": [60, 25], "chance": 0.7},
     {"pool": {"wolf": 5, "coyote": 2, "wolf_spider": 3, "rattlesnake": 2, "bobcat": 2, "jackalope": 1, "whirling_whimpus": 1}, "at": [50, 15]}
   ]
 }

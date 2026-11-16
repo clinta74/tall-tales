@@ -54,7 +54,7 @@ public partial class DevTools : Node
                         var error = GetViewport().GetTexture().GetImage().SavePng(arg);
                         GD.Print(error == Error.Ok ? $"[dev] saved {arg}" : $"[dev] couldn't save {arg}: {error}");
                         break;
-                    case "join" or "goto" or "place" or "hurt" or "ko" or "wipe" or "flag" or "gauge" or "smite" or "give" or "money" or "xp" or "where" or "name":
+                    case "join" or "goto" or "place" or "hurt" or "ko" or "wipe" or "flag" or "gauge" or "smite" or "spawn" or "give" or "money" or "xp" or "where" or "name":
                         Command?.Invoke(name, arg ?? "");
                         await Wait(0.05);
                         break;

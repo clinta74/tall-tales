@@ -62,7 +62,7 @@
   "enemies": [
     {"pool": {"coyote_4": 2, "scorpion": 3, "tarantula": 3, "diamondback": 3, "javelina": 2, "mountain_lion": 1, "sidehill_gouger": 2}, "at": [33, 27]},
     {"pool": {"coyote_4": 2, "scorpion": 3, "tarantula": 3, "diamondback": 3, "javelina": 2, "mountain_lion": 1, "hoop_snake": 2}, "at": [12, 25]},
-    {"kind": "rustler", "at": [17, 17]},
+    {"kind": "net_rustler", "at": [17, 17]},
     {"pool": {"coyote_4": 2, "scorpion": 3, "tarantula": 3, "diamondback": 3, "javelina": 2, "mountain_lion": 1, "sidehill_gouger": 2}, "at": [27, 16]},
     {"kind": "rustler", "at": [20, 6]},
     {"pool": {"coyote_4": 2, "scorpion": 3, "tarantula": 3, "diamondback": 3, "javelina": 2, "mountain_lion": 1, "sidehill_gouger": 2}, "at": [33, 5]},

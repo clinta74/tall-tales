@@ -32,7 +32,8 @@ public readonly record struct Senses(Vector2 Self, Vector2 Home, Vector2? Target
 /// <param name="Facing">Which way it's looking (not normalized; zero means no change).</param>
 /// <param name="Hitting">Whether its attack can hit right now.</param>
 /// <param name="Sweeping">The attack is a sweep all round rather than a lunge.</param>
-public readonly record struct EnemyIntent(EnemyMood Mood, Vector2 Velocity, Vector2 Facing, bool Hitting, bool Sweeping = false);
+/// <param name="Throw">On the one tick it lets go of a throw: the way it's thrown (see <see cref="EnemyDef.Throw"/>).</param>
+public readonly record struct EnemyIntent(EnemyMood Mood, Vector2 Velocity, Vector2 Facing, bool Hitting, bool Sweeping = false, Vector2? Throw = null);
 
 /// <summary>
 /// An enemy's decisions, without the engine: it wanders near home, notices anyone who comes within
@@ -54,6 +55,12 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
 
     /// <summary>The attack being wound up is a sweep, not a lunge.</summary>
     bool sweep;
+
+    /// <summary>The attack being wound up is a throw.</summary>
+    bool throwing;
+
+    /// <summary>Seconds until it can throw again.</summary>
+    float throwCooldown;
 
     /// <summary>Heading home after giving up a chase; it doesn't look for trouble until it's there.</summary>
     bool returning;
@@ -77,6 +84,7 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
     {
         timer -= delta;
         blind = MathF.Max(0, blind - delta);
+        throwCooldown = MathF.Max(0, throwCooldown - delta);
         var toTarget = senses.Target is { } t ? t - senses.Self : (Vector2?)null;
         var distance = toTarget?.Length() ?? float.PositiveInfinity;
         var sight = blind > 0 ? 0 : Def.Sight * SightScale;
@@ -121,6 +129,15 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
                 if (distance <= Def.AttackRange || distance <= Def.SweepRange)
                 {
                     sweep = distance <= Def.SweepRange;
+                    throwing = false;
+                    Enter(EnemyMood.WindUp, Def.WindUp);
+                    return Stand(toTarget.Value);
+                }
+                // Too far to reach, near enough to throw at.
+                if (Def.Throw is { } th && throwCooldown <= 0 && distance <= th.Range)
+                {
+                    sweep = false;
+                    throwing = true;
                     Enter(EnemyMood.WindUp, Def.WindUp);
                     return Stand(toTarget.Value);
                 }
@@ -129,11 +146,18 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
             case EnemyMood.WindUp:
                 if (timer > 0) return Stand(toTarget ?? Vector2.Zero);
                 lunge = toTarget is { } aim && aim != Vector2.Zero ? Vector2.Normalize(aim) : Vector2.UnitY;
+                if (throwing)
+                {
+                    // Let go: it stands while it throws, then recovers like after any attack.
+                    throwCooldown = Def.Throw!.Cooldown;
+                    Enter(EnemyMood.Attack, 0.15f);
+                    return new EnemyIntent(EnemyMood.Attack, Vector2.Zero, lunge, Hitting: false, Throw: lunge);
+                }
                 Enter(EnemyMood.Attack, Def.AttackTime);
                 return Attacking();
 
             case EnemyMood.Attack:
-                if (timer > 0) return Attacking();
+                if (timer > 0) return throwing ? Stand(lunge) : Attacking();
                 Enter(EnemyMood.Recover, Def.Recover);
                 return Stand(Vector2.Zero);
 

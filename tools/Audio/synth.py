@@ -439,6 +439,22 @@ def fx_step():
     return noise(0.03, 12) * decay(_n(0.03), 120) * 0.15
 
 
+def fx_throw():
+    """Something heavy flung end over end: a low, wobbling whoosh."""
+    x = noise(0.3, 14)
+    x = lowpass(x, 0.12) - lowpass(x, 0.02)
+    wobble = 0.6 + 0.4 * np.sin(np.linspace(0, 7 * math.pi, len(x)))
+    return x * np.sin(np.linspace(0, math.pi, len(x))) * wobble * 1.6
+
+
+def fx_snare():
+    """A net dropping over someone: a rope swish and the thump of its weights."""
+    swish = noise(0.16, 15)
+    swish = (swish - lowpass(swish, 0.3)) * np.sin(np.linspace(0, math.pi, len(swish))) * 0.45
+    thump = sweep(150, 70, 0.1, "triangle") * decay(_n(0.1), 30) * 0.6
+    return seq(swish, thump)
+
+
 SFX = {name[3:]: fn for name, fn in globals().items() if name.startswith("fx_")}
 
 

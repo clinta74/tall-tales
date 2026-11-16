@@ -367,6 +367,13 @@ public partial class PartyMember : Combatant
         if (!IsControlled || Controls.IsLocked || IsDown) return;
 
         if (e.IsActionPressed("attack") || e.IsActionPressed("dodge")) mouse = null;
+        if (net is not null && IsInstanceValid(net) && (e.IsActionPressed("attack") || e.IsActionPressed("dodge")))
+        {
+            // Thrashing about in the net works it loose sooner.
+            Struggle();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if (e.IsActionPressed("attack"))
         {
             if (CanAct) OnCombo(combo.Press());
@@ -439,8 +446,9 @@ public partial class PartyMember : Combatant
         dodging = 0;
         helping = 0;
         helpingUp = null;
-        Stunned = HurtStun;
+        Stunned = Math.Max(HurtStun, hit.Stuns);
         Invulnerable = HurtInvulnerable;
+        if (hit.Stuns > HurtStun && !State.IsKnockedOut) Netted(hit.Stuns);
         HitStop.Freeze(this, 0.07);
         Hurt?.Invoke(this);
         if (!State.IsKnockedOut) return;
@@ -484,6 +492,27 @@ public partial class PartyMember : Combatant
         var wasDown = State.IsKnockedOut;
         State.Restore();
         if (wasDown) StandUp();
+    }
+
+    /// <summary>The net over them, while they're caught in one.</summary>
+    NetWrap? net;
+
+    /// <summary>Caught in a thrown net: held still for a while, unless they struggle free.</summary>
+    void Netted(double seconds)
+    {
+        if (net is not null && IsInstanceValid(net)) net.QueueFree();
+        net = new NetWrap { Seconds = seconds };
+        AddChild(net);
+        DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -32), "NETTED", new Color("e0d0a0"));
+    }
+
+    void Struggle()
+    {
+        const double Each = 0.22;
+        Stunned = Math.Max(0, Stunned - Each);
+        net!.Seconds -= Each;
+        net.Shake();
+        if (Stunned <= 0) net.QueueFree();
     }
 
     void StandUp()

@@ -44,8 +44,8 @@
     {"at": [18, 20], "size": [4, 1], "to": "world"}
   ],
   "enemies": [
-    {"kind": "wrangler", "at": [8, 12]},
+    {"kind": "netter", "at": [8, 12]},
     {"kind": "wrangler", "at": [30, 15]},
-    {"kind": "wrangler", "at": [33, 9]}
+    {"kind": "netter", "at": [33, 9]}
   ]
 }

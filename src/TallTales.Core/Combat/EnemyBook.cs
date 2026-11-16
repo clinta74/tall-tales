@@ -2,6 +2,20 @@ using System.Text.Json;
 
 namespace TallTales.Core.Combat;
 
+/// <summary>
+/// Something an enemy throws from a distance: a branch (the agropelter), a net (Grady's men).
+/// </summary>
+/// <param name="Kind">What it looks like in flight: "branch" or "net".</param>
+/// <param name="Range">How far off it'll throw from.</param>
+/// <param name="Speed">How fast it flies, pixels a second.</param>
+/// <param name="Power">Damage when it hits.</param>
+/// <param name="Holds">Seconds it holds whoever it hits still (a net); 0 for none.</param>
+/// <param name="Cooldown">Seconds before it throws again.</param>
+public sealed record ThrowDef(string Kind, float Range, float Speed, int Power, float Holds, float Cooldown)
+{
+    public static readonly IReadOnlyList<string> Kinds = ["branch", "net"];
+}
+
 /// <summary>A kind of enemy: its stats and how it behaves.</summary>
 /// <param name="Look">Character sheet, same format as the party's.</param>
 /// <param name="Power">Base damage of its attack.</param>
@@ -39,6 +53,9 @@ public sealed record EnemyDef(
 
     /// <summary>Big and heavy (a bear, a hugag): hits hardly knock it back, and a lasso won't haul it.</summary>
     public bool Heavy { get; init; }
+
+    /// <summary>What it throws, if it throws anything (see <see cref="ThrowDef"/>).</summary>
+    public ThrowDef? Throw { get; init; }
 
     /// <summary>How much of a hit's knockback it takes.</summary>
     public float KnockbackTaken => Heavy ? 0.3f : 1;
@@ -92,9 +109,18 @@ public sealed class EnemyBook
                 {
                     Lurks = e.TryGetProperty("lurks", out var lurks) && lurks.ValueKind == JsonValueKind.True,
                     Heavy = e.TryGetProperty("heavy", out var heavy) && heavy.ValueKind == JsonValueKind.True,
+                    Throw = e.TryGetProperty("throws", out var throws) ? ReadThrow(throws, id, source) : null,
                 };
             }
         }
+    }
+
+    static ThrowDef ReadThrow(JsonElement t, string id, string source)
+    {
+        var read = new Reader(t, id, source);
+        var kind = read.Text("kind");
+        if (!ThrowDef.Kinds.Contains(kind)) throw new FormatException($"{source}: enemy '{id}' throws '{kind}'; it can throw {string.Join(", ", ThrowDef.Kinds)}.");
+        return new ThrowDef(kind, read.Number("range"), read.Number("speed"), (int)read.Number("power"), read.Number("holds", 0), read.Number("cooldown", 2.5f));
     }
 
     readonly record struct Reader(JsonElement E, string Id, string Source)

@@ -327,12 +327,7 @@ public partial class GameRoot : Node
 
         map = new FieldMap();
         map.Build(layout, GameData.Flags, party.Roster, GameData.Enemies);
-        foreach (var enemy in map.Enemies)
-        {
-            enemy.Targets = () => party.OnField;
-            enemy.Steered = () => party.Leader;
-            enemy.Defeated += OnEnemyDefeated;
-        }
+        foreach (var enemy in map.Enemies) Wire(enemy);
         var enemies = map.Enemies;
         party.Enemies = () => enemies.Where(e => IsInstanceValid(e));
         map.ExitReached += exit =>
@@ -451,6 +446,13 @@ public partial class GameRoot : Node
         var lines = new List<DialogueLine> { new(null, line) };
         if (afterJoin is not null) lines.AddRange(GameData.Dialogue[afterJoin]);
         Say(lines, () => SetFlag($"joined:{character.Id}"));
+    }
+
+    void Wire(Enemy enemy)
+    {
+        enemy.Targets = () => party.OnField;
+        enemy.Steered = () => party.Leader;
+        enemy.Defeated += OnEnemyDefeated;
     }
 
     void OnEnemyDefeated(Enemy enemy)
@@ -682,6 +684,10 @@ public partial class GameRoot : Node
             case "flag":
                 SetFlag(arg);
                 map?.Refresh(GameData.Flags, party.Roster);
+                break;
+            case "spawn" when arg.Split('/') is [var kind, var sx, var sy] && GameData.Enemies.Contains(kind) && map is not null &&
+                              int.TryParse(sx, out var x) && int.TryParse(sy, out var y):
+                Wire(map.SpawnEnemy(kind, new GridPoint(x, y), GameData.Enemies));
                 break;
             case "smite" when int.TryParse(arg, out var power) && map is not null:
                 foreach (var enemy in map.Enemies.Where(e => IsInstanceValid(e) && !e.IsDown).ToList())

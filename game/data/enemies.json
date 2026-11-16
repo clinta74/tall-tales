@@ -28,6 +28,17 @@
     "xp": 10, "money": 9, "drop": "tonic", "dropChance": 0.15
   },
 
+  // Grady's net men hang back and throw a weighted net that holds whoever it drops on still
+  // (struggle, with attack or dodge, to work loose sooner); up close they club like the rest.
+  "netter": {
+    "name": "Wrangler Netter", "look": "wrangler",
+    "hp": 48, "attack": 11, "defense": 5, "power": 8,
+    "speed": 45, "chaseSpeed": 70, "sight": 120, "attackRange": 30, "attackSpeed": 180,
+    "windUp": 0.6, "attackTime": 0.25, "recover": 0.9,
+    "throws": { "kind": "net", "range": 110, "speed": 150, "power": 4, "holds": 1.6, "cooldown": 4 },
+    "xp": 11, "money": 9, "drop": "tonic", "dropChance": 0.15
+  },
+
   // Act IV. Quill's men out west are tougher than the wranglers back east.
   "rustler": {
     "name": "Rustler", "look": "wrangler",
@@ -35,6 +46,15 @@
     "speed": 46, "chaseSpeed": 84, "sight": 104, "attackRange": 40, "attackSpeed": 230,
     "windUp": 0.45, "attackTime": 0.3, "recover": 0.75,
     "xp": 30, "money": 20, "drop": "jerky", "dropChance": 0.2
+  },
+
+  "net_rustler": {
+    "name": "Rustler Netter", "look": "wrangler",
+    "hp": 105, "attack": 22, "defense": 10, "power": 13,
+    "speed": 46, "chaseSpeed": 78, "sight": 128, "attackRange": 32, "attackSpeed": 200,
+    "windUp": 0.55, "attackTime": 0.25, "recover": 0.8,
+    "throws": { "kind": "net", "range": 120, "speed": 165, "power": 8, "holds": 1.8, "cooldown": 3.5 },
+    "xp": 32, "money": 20, "drop": "jerky", "dropChance": 0.2
   },
 
   // Bosses. "sweepRange" swaps the lunge for a sweep all round when someone is that close;
@@ -275,6 +295,24 @@
   // Act I's folklore critters, seen now and then among the animals: the splinter cat charges
   // head first in a long straight line; the whirling whimpus spins on the path; the hugag is as big
   // as a moose and can't be knocked about.
+  // The agropelter lives in hollow trees and hurls dead branches at anyone passing under: it
+  // keeps its distance and throws, and only fights hand to hand if you get in close.
+  "agropelter": {
+    "name": "Agropelter", "look": "agropelter",
+    "hp": 60, "attack": 12, "defense": 5, "power": 9,
+    "speed": 28, "chaseSpeed": 56, "sight": 150, "attackRange": 28, "attackSpeed": 200,
+    "windUp": 0.55, "attackTime": 0.3, "recover": 0.9,
+    "throws": { "kind": "branch", "range": 130, "speed": 190, "power": 12, "cooldown": 2.2 },
+    "xp": 20, "money": 5, "drop": "coffee", "dropChance": 0.3
+  },
+  "agropelter_2": {
+    "name": "Agropelter", "look": "agropelter",
+    "hp": 90, "attack": 16, "defense": 8, "power": 14,
+    "speed": 28, "chaseSpeed": 56, "sight": 150, "attackRange": 28, "attackSpeed": 200,
+    "windUp": 0.5, "attackTime": 0.3, "recover": 0.9,
+    "throws": { "kind": "branch", "range": 135, "speed": 200, "power": 18, "cooldown": 2 },
+    "xp": 40, "money": 8, "drop": "flapjack", "dropChance": 0.3
+  },
   "splinter_cat": {
     "name": "Splinter Cat", "look": "splinter_cat",
     "hp": 70, "attack": 13, "defense": 6, "power": 13,

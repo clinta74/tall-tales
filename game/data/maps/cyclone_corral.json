@@ -56,9 +56,9 @@
     {"at": [18, 29], "size": [4, 1], "to": "the_mesas", "spawn": "from_corral"}
   ],
   "enemies": [
-    {"kind": "rustler", "at": [12, 24]},
+    {"kind": "net_rustler", "at": [12, 24]},
     {"kind": "rustler", "at": [27, 25]},
-    {"kind": "rustler", "at": [14, 17]},
+    {"kind": "net_rustler", "at": [14, 17]},
     {"kind": "rustler", "at": [26, 9]},
     {"kind": "corralled_cyclone", "at": [20, 12], "flag": "defeated:corralled_cyclone", "dialogue": "cyclone_beaten"}
   ]
