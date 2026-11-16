@@ -70,13 +70,17 @@ rest:
 with ordinary animals of the place (snakes, spiders, scorpions and the like), so that a jackalope
 or a splinter cat is a sighting, not a chore. That goes for every act, not only Act I:
 
-| Region | Common animals | Folklore, now and then |
-|---|---|---|
-| Crossroads, Whisperpine (I) | timber wolf, black bear (big, slow), wild boar, rattlesnake, wolf spider, crows | jackalope, splinter cat, whirling whimpus, hugag |
-| Northwoods, Appalachia (II) | grey wolf, bobcat, copperhead, cave bats | wampus cat, agropelter |
-| Ohio Valley, Mississippi (III) | cottonmouth, snapping turtle, alligator, river rats | snoligoster |
-| Plains, Pecos country (IV) | coyote, rattlesnake, scorpion, tarantula, buzzards | hoop snake, sidehill gouger, dust devil |
-| Steel Valley, the coast (V) | mill rats, crows, crabs, gulls | teakettler, snallygaster, glawackus, squonk |
+| Region (land) | Common animals, by the climate | Big and dangerous, less often | Folklore, now and then |
+|---|---|---|---|
+| Crossroads, Whisperpine (I): Midwest farmland and pine woods | timber wolf, coyote, bobcat, wild boar, timber rattlesnake, wolf spider, crows | black bear | jackalope, splinter cat, whirling whimpus, hugag |
+| Northwoods (II): cold northern forest and lakes | grey wolf, bobcat, lynx, badger | black bear, moose | hodag, agropelter |
+| Appalachia (II): wooded mountains and hollows | bobcat, copperhead, timber rattlesnake, cave bats | black bear, eastern panther (the East's mountain lion) | wampus cat |
+| Ohio Valley (III): orchards and river bottoms | coyote, bobcat, cottonmouth, raccoons, crows | black bear, eastern panther | snoligoster |
+| Mississippi (III): river and bayou | cottonmouth, snapping turtle, river rats | alligator | snoligoster |
+| Great Plains (IV): grass and dust | coyote, plains wolf, prairie rattlesnake, badger, buzzards | grizzly, bison bull | hoop snake, dust devil |
+| Pecos country (IV): desert and mesas | coyote, scorpion, tarantula, diamondback rattlesnake, javelina | mountain lion | hoop snake, sidehill gouger |
+| Steel Valley (V): Allegheny hills and mill town | bobcat, timber rattlesnake, mill rats, crows | black bear | teakettler, snallygaster |
+| New England coast (V): rocky shore and fog | coyote, crabs, gulls | black bear | glawackus, squonk |
 
 Quill's men (wranglers, rustlers, foremen, ushers) stay as they are: they're the story's.
 
