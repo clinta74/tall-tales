@@ -66,6 +66,25 @@ rest:
 - Also: a pack of jackalopes on the new roads (more of them at once rather than new kinds), and
   wampus cats deeper in the Woods at night as a harder, optional fight.
 
+**Direction (2026-11-15): folklore critters rare, real animals common.** Most fights should be
+with ordinary animals of the place (snakes, spiders, scorpions and the like), so that a jackalope
+or a splinter cat is a sighting, not a chore. That goes for every act, not only Act I:
+
+| Region | Common animals | Folklore, now and then |
+|---|---|---|
+| Crossroads, Whisperpine (I) | timber wolf, black bear (big, slow), wild boar, rattlesnake, wolf spider, crows | jackalope, splinter cat, whirling whimpus, hugag |
+| Northwoods, Appalachia (II) | grey wolf, bobcat, copperhead, cave bats | wampus cat, agropelter |
+| Ohio Valley, Mississippi (III) | cottonmouth, snapping turtle, alligator, river rats | snoligoster |
+| Plains, Pecos country (IV) | coyote, rattlesnake, scorpion, tarantula, buzzards | hoop snake, sidehill gouger, dust devil |
+| Steel Valley, the coast (V) | mill rats, crows, crabs, gulls | teakettler, snallygaster, glawackus, squonk |
+
+Quill's men (wranglers, rustlers, foremen, ushers) stay as they are: they're the story's.
+
+**Making rare things rare.** Enemies are placed by hand on each map today, so the same critters
+are always in the same places. A map could instead give a spot a weighted pool, such as
+`{"pool": {"wolf": 6, "rattlesnake": 3, "splinter_cat": 1}}`, rolled each time you arrive. Then a
+folklore critter turns up now and then, and a road you walk twice isn't the same walk.
+
 ### PT-2: The pond should look like a boot print
 
 **What's there now.** Tess says Paul Bunyan stepped there, and the notebook says "sort of" shaped
