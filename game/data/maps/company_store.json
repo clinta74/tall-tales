@@ -1,0 +1,25 @@
+{
+  "id": "company_store",
+  "name": "The Company Store",
+  "ambient": "#eadcc4",
+  "rows": [
+    "XXXXXXXXXXXXXX",
+    "XKKKKKKKKKKKKX",
+    "XKKKKKKKKKKKKX",
+    "XGG_GGGGF_GGGX",
+    "X____________X",
+    "X_CCCCC_CCCC_X",
+    "X____________X",
+    "Xe__UUUUUU___X",
+    "Xe__UUUUUU__eX",
+    "X__________ctX",
+    "XXXXXX__XXXXXX"
+  ],
+  "spawns": {"door": [6, 9]},
+  "entities": [
+    {"kind": "npc", "id": "katarina", "at": [4, 4], "look": "storekeeper", "dialogue": "company_store", "shop": "company_store"}
+  ],
+  "exits": [
+    {"at": [6, 10], "size": [2, 1], "to": "mill_town", "spawn": "from_store"}
+  ]
+}

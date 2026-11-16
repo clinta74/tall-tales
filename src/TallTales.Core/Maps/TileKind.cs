@@ -74,6 +74,15 @@ public enum TileKind
     Plaster,
     /// <summary>A sooty brick wall, for mills and works.</summary>
     Brick,
+    /// <summary>Indoors: a plank table; a length of shop counter (a row makes one long counter); a barrel; a fireplace in the back wall.</summary>
+    Table,
+    Counter,
+    Barrel,
+    Fireplace,
+    /// <summary>A woven rug on the floor.</summary>
+    Rug,
+    /// <summary>Store shelving: jars, tins, sacks and cloth rather than books.</summary>
+    StoreShelf,
 }
 
 /// <summary>The solid part of a tile in tile pixels, from (Left, Top) up to but not including (Right, Bottom).</summary>
@@ -99,6 +108,11 @@ public static class TileKinds
         TileKind.Shelf => new(0, 6, 16, 16),
         TileKind.Stove => new(2, 6, 14, 16),
         TileKind.Chair => new(4, 9, 12, 16),
+        TileKind.Table => new(1, 7, 15, 16),
+        TileKind.Counter => new(0, 6, 16, 16),
+        TileKind.Barrel => new(3, 8, 13, 16),
+        TileKind.Fireplace => new(0, 4, 16, 16),
+        TileKind.StoreShelf => new(0, 6, 16, 16),
         TileKind.Tree or TileKind.AppleTree or TileKind.BlightTree => new(2, 8, 14, 16),
         TileKind.Bush => new(1, 6, 15, 16),
         TileKind.Stump => new(3, 7, 13, 16),
@@ -126,5 +140,6 @@ public static class TileKinds
     /// </summary>
     public static bool IsObject(TileKind kind) => kind is TileKind.Tree or TileKind.AppleTree or TileKind.BlightTree or TileKind.Bush or TileKind.Stump
         or TileKind.Bed or TileKind.Shelf or TileKind.Stove or TileKind.Chair
+        or TileKind.Table or TileKind.Counter or TileKind.Barrel or TileKind.Fireplace or TileKind.StoreShelf
         or TileKind.Fence or TileKind.Rock or TileKind.Cactus;
 }

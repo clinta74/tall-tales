@@ -1,119 +1,149 @@
 {
- "cabin_8x4_r2_d3": {
+ "cabin_8x4_r2_d3_v2": {
   "anchor": [
    144,
    160
   ]
  },
- "cabin_10x6_r3_d4o": {
+ "cabin_10x6_r3_d4o_v3": {
   "anchor": [
    176,
    224
   ]
  },
- "sod_10x7_r3_d5o": {
+ "sod_10x7_r3_d5o_v3": {
   "anchor": [
    176,
    256
   ]
  },
- "clapboard_8x5_r2_d4": {
+ "clapboard_8x5_r2_d4_v3": {
   "anchor": [
    144,
    192
   ]
  },
- "clapboard_7x5_r2_d3": {
+ "clapboard_7x5_r2_d3o_v0_shop": {
   "anchor": [
    128,
    192
   ]
  },
- "clapboard_8x5_r2_d3": {
+ "clapboard_8x5_r2_d3_v2": {
   "anchor": [
    144,
    192
   ]
  },
- "cabin_16x4_r2_d8": {
+ "clapboard_7x5_r2_d3_v2": {
+  "anchor": [
+   128,
+   192
+  ]
+ },
+ "cabin_16x4_r2_d8_v3": {
   "anchor": [
    272,
    160
   ]
  },
- "brick_9x5_r2_d4": {
+ "brick_9x5_r2_d4o_v2_shop": {
   "anchor": [
    160,
    192
   ]
  },
- "brick_8x5_r2_d4": {
+ "brick_8x5_r2_d4_v1": {
   "anchor": [
    144,
    192
   ]
  },
- "brick_7x4_r2_d3": {
+ "brick_7x4_r2_d3_v2": {
   "anchor": [
    128,
    160
   ]
  },
- "brick_8x4_r2_d3": {
+ "brick_7x4_r2_d3_v3": {
+  "anchor": [
+   128,
+   160
+  ]
+ },
+ "brick_8x4_r2_d3_v1": {
   "anchor": [
    144,
    160
   ]
  },
- "cabin_7x5_r3_d3": {
+ "cabin_7x5_r3_d3_v1": {
   "anchor": [
    128,
    192
   ]
  },
- "cabin_6x4_r2_d2": {
-  "anchor": [
-   112,
-   160
-  ]
- },
- "cabin_7x4_r2_d3": {
-  "anchor": [
-   128,
-   160
-  ]
- },
- "cabin_6x4_r2_d3": {
-  "anchor": [
-   112,
-   160
-  ]
- },
- "sod_8x4_r2_d3": {
+ "cabin_8x4_r2_d3_v0": {
   "anchor": [
    144,
    160
   ]
  },
- "sod_10x4_r2_d4": {
+ "cabin_6x4_r2_d2_v3": {
+  "anchor": [
+   112,
+   160
+  ]
+ },
+ "cabin_7x4_r2_d3_v2": {
+  "anchor": [
+   128,
+   160
+  ]
+ },
+ "cabin_6x4_r2_d3_v0": {
+  "anchor": [
+   112,
+   160
+  ]
+ },
+ "sod_8x4_r2_d3_v3": {
+  "anchor": [
+   144,
+   160
+  ]
+ },
+ "sod_10x4_r2_d4o_v3_shop": {
   "anchor": [
    176,
    160
   ]
  },
- "sod_6x4_r2_d2": {
+ "sod_6x4_r2_d2_v0": {
   "anchor": [
    112,
    160
   ]
  },
- "cabin_9x4_r2_d4": {
+ "cabin_8x4_r2_d3_v1": {
+  "anchor": [
+   144,
+   160
+  ]
+ },
+ "cabin_9x4_r2_d4_v3": {
   "anchor": [
    160,
    160
   ]
  },
- "cabin_6x4_r2_d2o": {
+ "cabin_6x4_r2_d2o_v1": {
+  "anchor": [
+   112,
+   160
+  ]
+ },
+ "cabin_6x4_r2_d3o_v3_shop": {
   "anchor": [
    112,
    160

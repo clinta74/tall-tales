@@ -305,5 +305,15 @@
   "edgeWhenNot": [
    "Brick"
   ]
+ },
+ "Rug": {
+  "row": 32,
+  "variants": 1,
+  "frames": 1,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Rug"
+  ]
  }
 }

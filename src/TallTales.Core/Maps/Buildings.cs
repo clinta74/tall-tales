@@ -14,19 +14,54 @@ public sealed record Building(GridPoint At, int Width, int Height, int RoofRows,
     public IReadOnlyList<int> OpenDoors { get; init; } = [];
 
     /// <summary>
-    /// The name of the picture for this shape; the art tool renders one per name it finds in the
-    /// maps. A door that leads inside is marked with an "o" (<c>cabin_8x4_r2_d3o</c>).
+    /// Which of the <see cref="Buildings.Variants"/> ways of building this shape it is (a porch,
+    /// dormers, flower boxes, its paint), so two houses of the same size side by side differ.
     /// </summary>
-    public string ArtName => $"{Style}_{Width}x{Height}_r{RoofRows}_d{string.Join("-", Doors.Select(d => OpenDoors.Contains(d) ? $"{d}o" : $"{d}"))}";
+    public int Variant { get; init; }
+
+    /// <summary>A sign hung by its door (from the exit that goes in there): "shop", or null for none.</summary>
+    public string? Sign { get; init; }
+
+    /// <summary>
+    /// The name of the picture for this shape; the art tool renders one per name it finds in the
+    /// maps. A door that leads inside is marked with an "o", and the variant comes last
+    /// (<c>cabin_8x4_r2_d3o_v1</c>).
+    /// </summary>
+    public string ArtName =>
+        $"{Style}_{Width}x{Height}_r{RoofRows}_d{string.Join("-", Doors.Select(d => OpenDoors.Contains(d) ? $"{d}o" : $"{d}"))}_v{Variant}"
+        + (Sign is null ? "" : $"_{Sign}");
 
     public bool Contains(GridPoint p) => p.X >= At.X && p.X < At.X + Width && p.Y >= At.Y && p.Y < At.Y + Height;
 }
 
 public static class Buildings
 {
+    /// <summary>How many ways there are of building each shape.</summary>
+    public const int Variants = 4;
+
+    /// <summary>
+    /// The variant for a building, from its map and where it stands, so it's the same every time
+    /// and neighbours differ. The art tool works it out the same way (<c>buildings.variant_for</c>).
+    /// </summary>
+    public static int VariantFor(string mapId, GridPoint at)
+    {
+        // A proper mix, so houses set out at even spacing along a street don't all come out the same.
+        unchecked
+        {
+            var h = (uint)mapId.Sum(c => c) * 2654435761u + (uint)at.X * 40503u + (uint)at.Y * 9973u;
+            h ^= h >> 13;
+            h *= 2246822519u;
+            h ^= h >> 16;
+            return (int)(h % Variants);
+        }
+    }
+
     /// <summary>Whether a door leads inside: an exit on it, or on the doorstep just below it.</summary>
-    public static bool LeadsInside(MapLayout map, GridPoint door) =>
-        map.Exits.Any(e => e.Contains(door) || e.Contains(new GridPoint(door.X, door.Y + 1)));
+    public static bool LeadsInside(MapLayout map, GridPoint door) => WayIn(map, door) is not null;
+
+    /// <summary>The exit a door leads in through (on it, or on its doorstep), if any.</summary>
+    public static MapExit? WayIn(MapLayout map, GridPoint door) =>
+        map.Exits.FirstOrDefault(e => e.Contains(door) || e.Contains(new GridPoint(door.X, door.Y + 1)));
 
     static bool IsPart(TileKind kind) => kind is TileKind.Roof or TileKind.Wall or TileKind.Door;
 
@@ -92,6 +127,8 @@ public static class Buildings
         return new Building(new GridPoint(left, top), width, height, roofRows, doors, map.BuildingStyle)
         {
             OpenDoors = doors.Where(d => LeadsInside(map, new GridPoint(left + d, top + height - 1))).ToList(),
+            Variant = VariantFor(map.Id, new GridPoint(left, top)),
+            Sign = doors.Select(d => WayIn(map, new GridPoint(left + d, top + height - 1))?.Sign).FirstOrDefault(sign => sign is not null),
         };
     }
 }

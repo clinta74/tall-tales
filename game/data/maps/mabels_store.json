@@ -1,0 +1,25 @@
+{
+  "id": "mabels_store",
+  "name": "Mabel's Store",
+  "ambient": "#eadcc4",
+  "rows": [
+    "XXXXXXXXXXXXXX",
+    "XWWWWWWWWWWWWX",
+    "XWWWWWWWWWWWWX",
+    "XGGG_GF_GGG_GX",
+    "X____________X",
+    "X_CCCCCCCC___X",
+    "X____________X",
+    "Xtc___UUUU__eX",
+    "Xc____UUUU__eX",
+    "Xe___________X",
+    "XXXXXX__XXXXXX"
+  ],
+  "spawns": {"door": [6, 9]},
+  "entities": [
+    {"kind": "npc", "id": "mabel", "at": [5, 4], "look": "storekeeper", "dialogue": "mabel_hello", "shop": "mabel", "when": [{"flag": "john_henry_raced", "dialogue": "mabel_night"}]}
+  ],
+  "exits": [
+    {"at": [6, 10], "size": [2, 1], "to": "tutorial_town", "spawn": "from_store"}
+  ]
+}

@@ -170,7 +170,12 @@ face and swing eight ways.
 - **Buildings:** a map's `"buildings"` says how its houses are built: `"cabin"` (the default),
   `"sod"`, `"brick"` or `"clapboard"`. A door with an exit on it, or on its doorstep, leads inside and is
   drawn standing ajar; every other door is drawn shut, and trying one says so (`"door_shut"` in
-  `tutorial.json`, one line picked at random).
+  `tutorial.json`, one line picked at random). Each house is one of four variants (porch, dormers, flower boxes,
+  paint), picked from its map and place so neighbours differ. An exit with `"sign": "shop"` hangs a
+  shop sign (a money bag) by the door it goes in at.
+- **Indoor tiles:** `t` a table, `C` a length of counter (a row joins up), `G` store shelves, `e` a
+  barrel, `F` a fireplace (all on floor), `U` a rug, with `h` bookshelves, `S` a stove, `B` a bed and
+  `c` a chair as before.
 - Broken references (an exit to a missing map, an unknown conversation or character) are reported at launch
   and fail the `Shipped_game_data_is_consistent` test.
 

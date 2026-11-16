@@ -23,7 +23,7 @@ public class BuildingTests
         Assert.Equal(new GridPoint(1, 1), building.At);
         Assert.Equal((4, 4, 2), (building.Width, building.Height, building.RoofRows));
         Assert.Equal([1, 3], building.Doors);
-        Assert.Equal("cabin_4x4_r2_d1-3", building.ArtName);
+        Assert.Equal($"cabin_4x4_r2_d1-3_v{Buildings.VariantFor("b", new(1, 1))}", building.ArtName);
         Assert.True(building.Contains(new(4, 4)));
         Assert.False(building.Contains(new(5, 4)));
     }

@@ -1,0 +1,25 @@
+{
+  "id": "chandlery",
+  "name": "Harbour Chandlery",
+  "ambient": "#eadcc4",
+  "rows": [
+    "XXXXXXXXXXXXXX",
+    "XPPPPPPPPPPPPX",
+    "XPPPPPPPPPPPPX",
+    "XG_GGGSG_GGGGX",
+    "X____________X",
+    "X___CCCCCCCC_X",
+    "Xe___________X",
+    "Xe_UUUUU__ct_X",
+    "X__UUUUU____cX",
+    "X___________eX",
+    "XXXXXX__XXXXXX"
+  ],
+  "spawns": {"door": [6, 9]},
+  "entities": [
+    {"kind": "npc", "id": "chandler", "at": [8, 4], "look": "sailor", "dialogue": "chandlery", "shop": "chandlery"}
+  ],
+  "exits": [
+    {"at": [6, 10], "size": [2, 1], "to": "harbour", "spawn": "from_store"}
+  ]
+}

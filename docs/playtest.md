@@ -14,7 +14,7 @@ in [`plan.md`](plan.md) · `done` (say which commit) · `won't` (say why)
 |---|---|---|
 | PT-1 | Act I is a little short: there should be longer journeys and travel with other mobs | open |
 | PT-2 | The pond in town should be shaped more like a boot print | done |
-| PT-3 | Houses need more diversity, inside and out; build them from sections that can be assembled | partly |
+| PT-3 | Houses need more diversity, inside and out; build them from sections that can be assembled | done |
 | PT-4 | Movement should be 8-directional or 360°, which may mean revamping the character models | done |
 | PT-5 | Mouse support: click to move and attack, mouse wheel to pick a tech, right click to use it, and an on-screen timer while techs cool down | done |
 | PT-6 | You can't tell which buildings you can go into; maybe show an open door ajar on the ones that are | done |
@@ -61,6 +61,19 @@ wide sole, a narrow waist at the arch and the heel, with stones round the rim fo
   or let the tool vary them by a seed, so no two houses on a street match.
 - Interiors for the houses you'd expect to go into (Hollis's, Mabel's store, the Rail Camp
   commissary), assembled the same way from floor, wall and furniture pieces.
+
+**Done (2026-11-15).**
+- Outside, every house is assembled from sections by its **variant** (one of four, from its map and
+  place, so neighbours differ): its paint and roofing within the town's style, a front porch,
+  dormers in a deep enough roof, flower boxes under the windows, a woodpile and barrels, and
+  which end the chimney's at. Core and the art tool work the variant out the same way.
+- A shop hangs a **sign with a money bag** by its door: an exit that goes in with `"sign": "shop"`.
+- Inside, new furniture tiles (table, counter, store shelves, barrels, fireplace, rug) and a shop
+  room assembled from them in a few arrangements. Mabel's store at the Crossroads, the Station
+  Store, the Company Store and the Harbour Chandlery are now buildings you go into, with the
+  shopkeeper behind the counter.
+- Still to do: homes to go into (Hollis's and others), and shops in other towns (the Rail Camp
+  commissary, the Landing).
 
 ### PT-4: 8-directional or 360° movement
 

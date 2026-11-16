@@ -734,6 +734,28 @@ def brick(mask, seed):
     return t
 
 
+RUG = hexes("#5a1e1a", "#8a2e24", "#b8483a", "#e0b860")
+
+
+def rug(mask, seed):
+    """A woven rug: a red field with a diamond pattern, and a gold border wherever it ends."""
+    t = Tile(RUG[1], seed)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            d = abs((x % 16) - 8) + abs((y % 16) - 8)
+            if d in (6, 7):
+                t.px[y, x] = RUG[2]
+            elif d < 2:
+                t.px[y, x] = RUG[3]
+    t.speckle([RUG[0]], 40, sizes=(1,))
+    for side in (N, E, S, W):
+        if not mask & side:
+            continue
+        for x, y, k in _side_cells(side, np.full(SIZE, 4)):
+            t.px[y, x] = RUG[3] if k in (1, 2) else RUG[0]
+    return t
+
+
 KINDS = {
     "Grass": dict(variants=4, make=lambda v, m, f: grass(10 + v)),
     "Path": dict(variants=2, mask="edgeWhen", kinds=["Grass", "Flowers"], make=lambda v, m, f: path(m, 20 + v)),
@@ -770,6 +792,7 @@ KINDS = {
     "Marble": dict(variants=2, make=lambda v, m, f: marble(270 + v)),
     "Plaster": dict(variants=1, mask="edgeWhenNot", kinds=["Plaster"], make=lambda v, m, f: plaster(m, 280)),
     "Brick": dict(variants=1, mask="edgeWhenNot", kinds=["Brick"], make=lambda v, m, f: brick(m, 290)),
+    "Rug": dict(variants=1, mask="edgeWhenNot", kinds=["Rug"], make=lambda v, m, f: rug(m, 300)),
     "Mesa": dict(variants=3, tops=True, mask="edgeWhenNot", kinds=["Mesa"],
                  make=lambda v, m, f: cliff(m, 230, rock=MESA, moss=DESERT_EDGE) if v == 0
                  else cliff_top(m, 231, lip=v == 2, top=MESA_TOP, moss=MESA[0])),

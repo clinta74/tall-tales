@@ -34,7 +34,7 @@
     "wwwwwwwwwwwwwwwwwwww,,wwwwwwwwwwwwwwwwwwwwww",
     "wwwwwwwwwwwwwwwwwwww,,wwwwwwwwwwwwwwwwwwwwww"
   ],
-  "spawns": {"from_world": [20, 26], "from_bowl": [41, 14]},
+  "spawns": {"from_world": [20, 26], "from_bowl": [41, 14], "from_store": [32, 8]},
   "weather": [
     {"kind": "dust", "until": "fog_loosed"},
     {"kind": "fog", "flag": "fog_loosed", "until": "defeated:printed_storm"},
@@ -46,7 +46,6 @@
   "entities": [
     {"kind": "npc", "id": "febold", "at": [9, 10], "look": "febold", "dialogue": "febold_intro", "repeat": "febold_waiting", "sets": "fog_loosed", "when": [{"flag": "febold_blessing", "dialogue": "febold_after"}, {"flag": "defeated:printed_storm", "dialogue": "febold_blessing", "sets": "febold_blessing"}]},
     {"kind": "npc", "id": "olga", "at": [15, 11], "look": "farmer", "dialogue": "olga_hello", "when": [{"flag": "febold_blessing", "dialogue": "olga_after"}]},
-    {"kind": "npc", "id": "station_clerk", "at": [33, 10], "look": "clerk", "dialogue": "station_store", "shop": "sod_store"},
     {"kind": "thing", "id": "windmill", "at": [25, 9], "look": "windmill", "dialogue": "windmill"},
     {"kind": "thing", "id": "weathervane", "at": [12, 8], "look": "weathervane", "dialogue": "weathervane", "when": [{"flag": "febold_blessing", "dialogue": "weathervane_after"}]},
     {"kind": "thing", "id": "poster_almanac", "at": [19, 12], "look": "poster", "dialogue": "poster_almanac", "repeat": "poster_almanac_again"},
@@ -55,7 +54,8 @@
   ],
   "exits": [
     {"at": [20, 29], "size": [2, 1], "to": "world"},
-    {"at": [43, 14], "size": [1, 2], "to": "dust_bowl", "spawn": "from_station"}
+    {"at": [43, 14], "size": [1, 2], "to": "dust_bowl", "spawn": "from_station"},
+    {"at": [32, 7], "to": "station_store", "spawn": "door", "sign": "shop"}
   ],
   "enemies": [
     {"kind": "hoop_snake", "at": [8, 22]},

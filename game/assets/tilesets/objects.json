@@ -421,5 +421,120 @@
    }
   ],
   "masked": false
+ },
+ "Table": {
+  "variants": [
+   {
+    "x": 13,
+    "y": 5,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     40
+    ]
+   },
+   {
+    "x": 14,
+    "y": 5,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     40
+    ]
+   }
+  ],
+  "masked": false
+ },
+ "Counter": {
+  "variants": [
+   {
+    "x": 15,
+    "y": 5,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     40
+    ]
+   },
+   {
+    "x": 0,
+    "y": 8,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     40
+    ]
+   }
+  ],
+  "masked": false
+ },
+ "Barrel": {
+  "variants": [
+   {
+    "x": 1,
+    "y": 8,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     34
+    ]
+   },
+   {
+    "x": 2,
+    "y": 8,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     34
+    ]
+   }
+  ],
+  "masked": false
+ },
+ "Fireplace": {
+  "variants": [
+   {
+    "x": 3,
+    "y": 8,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     56
+    ]
+   }
+  ],
+  "masked": false
+ },
+ "StoreShelf": {
+  "variants": [
+   {
+    "x": 4,
+    "y": 8,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     56
+    ]
+   },
+   {
+    "x": 5,
+    "y": 8,
+    "w": 1,
+    "h": 2,
+    "anchor": [
+     16,
+     56
+    ]
+   }
+  ],
+  "masked": false
  }
 }

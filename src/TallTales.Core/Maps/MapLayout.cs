@@ -75,8 +75,11 @@ public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string 
 /// A strip of cells that moves the party to another map's spawn point, or opens the world map
 /// when it leads to <see cref="World.WorldAtlas.ExitId"/>.
 /// </summary>
-public sealed record MapExit(GridPoint At, int Width, int Height, string ToMap, string ToSpawn)
+/// <param name="Sign">A sign hung by the door this exit goes in at ("shop": a sign with a money bag).</param>
+public sealed record MapExit(GridPoint At, int Width, int Height, string ToMap, string ToSpawn, string? Sign = null)
 {
+    public static readonly IReadOnlyList<string> Signs = ["shop"];
+
     public bool ToWorld => ToMap == World.WorldAtlas.ExitId;
 
     public bool Contains(GridPoint p) => p.X >= At.X && p.X < At.X + Width && p.Y >= At.Y && p.Y < At.Y + Height;
@@ -361,7 +364,9 @@ public sealed class MapLayout
         var size = e.Size ?? [1, 1];
         if (size.Length != 2) throw new MapFormatException($"Map '{mapId}' exit to '{to}' needs a size of [width, height].");
         var spawn = to == World.WorldAtlas.ExitId ? e.Spawn ?? "" : Required(e.Spawn, $"spawn of exit to '{to}' in '{mapId}'");
-        return new MapExit(Point(e.At, $"exit to '{to}'", mapId), size[0], size[1], to, spawn);
+        if (e.Sign is { } sign && !MapExit.Signs.Contains(sign))
+            throw new MapFormatException($"Map '{mapId}' exit to '{to}' has a sign '{sign}'; signs can be {string.Join(", ", MapExit.Signs)}.");
+        return new MapExit(Point(e.At, $"exit to '{to}'", mapId), size[0], size[1], to, spawn, e.Sign);
     }
 
     static bool IsColour(string text) =>
@@ -417,5 +422,5 @@ public sealed class MapLayout
         List<BranchFile>? When, string? HiddenIf, float? Scale, string? Gives, string? Shop, string? Sets,
         string? JoinsAfter, string? ShowIf, int? Heals, int[]? Swing, string? SwingWith);
 
-    sealed record ExitFile(int[]? At, int[]? Size, string? To, string? Spawn);
+    sealed record ExitFile(int[]? At, int[]? Size, string? To, string? Spawn, string? Sign);
 }

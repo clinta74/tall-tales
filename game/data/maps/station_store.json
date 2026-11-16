@@ -1,0 +1,25 @@
+{
+  "id": "station_store",
+  "name": "Station Store",
+  "ambient": "#eadcc4",
+  "rows": [
+    "XXXXXXXXXXXXXX",
+    "XWWWWWWWWWWWWX",
+    "XWWWWWWWWWWWWX",
+    "XG_GGGSG_GGGGX",
+    "X____________X",
+    "X___CCCCCCCC_X",
+    "Xe___________X",
+    "Xe_UUUUU__ct_X",
+    "X__UUUUU____cX",
+    "X___________eX",
+    "XXXXXX__XXXXXX"
+  ],
+  "spawns": {"door": [6, 9]},
+  "entities": [
+    {"kind": "npc", "id": "station_clerk", "at": [8, 4], "look": "clerk", "dialogue": "station_store", "shop": "sod_store"}
+  ],
+  "exits": [
+    {"at": [6, 10], "size": [2, 1], "to": "sod_house_station", "spawn": "from_store"}
+  ]
+}

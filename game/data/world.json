@@ -6,7 +6,7 @@
   "regions": {
     "crossroads": {
       "name": "Crossroads", "text": "A frontier town where every road in the country seems to meet.",
-      "at": [-93.5, 40.5], "entry": ["tutorial_town", "from_world"], "maps": ["tutorial_town", "tutorial_woods", "grans_house", "wranglers_camp"]
+      "at": [-93.5, 40.5], "entry": ["tutorial_town", "from_world"], "maps": ["tutorial_town", "tutorial_woods", "grans_house", "wranglers_camp", "mabels_store"]
     },
     "northwoods": {
       "name": "The Northwoods", "text": "Pine forest to the edge of the sky. Paul Bunyan's camp.",
@@ -19,7 +19,7 @@
       "opensWith": "paul_axe_returned"
     },
     "plains": { "name": "Great Plains", "text": "Wheat to the horizon, and weather that's supposed to change its mind. Febold Feboldson's country.",
-                "at": [-99.5, 41.5], "entry": ["sod_house_station", "from_world"], "maps": ["sod_house_station", "dust_bowl", "almanac_press"],
+                "at": [-99.5, 41.5], "entry": ["sod_house_station", "from_world"], "maps": ["sod_house_station", "dust_bowl", "almanac_press", "station_store"],
                 "opensWith": "tess_rescued" },
     "southwest": { "name": "Pecos Country", "text": "Cactus, cattle and cyclones. Pecos Bill rides here, and Sluefoot Sue.",
                    "at": [-103.0, 31.0], "entry": ["rio_grande_camp", "from_world"], "maps": ["rio_grande_camp", "the_mesas", "cyclone_corral"],
@@ -28,10 +28,10 @@
               "at": [-84.0, 39.6], "entry": ["appleseed_orchard", "from_world"], "maps": ["appleseed_orchard", "blight_rows", "grafting_house"],
               "opensWith": "grans_letter_read" },
     "steel": { "name": "Steel Valley", "text": "Mills and molten steel. Joe Magarac was poured here, and Quill's Marvel Works casts its iron.",
-               "at": [-79.9, 40.9], "entry": ["mill_town", "from_world"], "maps": ["mill_town", "marvel_works"],
+               "at": [-79.9, 40.9], "entry": ["mill_town", "from_world"], "maps": ["mill_town", "marvel_works", "company_store"],
                "opensWith": "seen:after_press" },
     "coast": { "name": "New England Coast", "text": "Fog, gales and Old Stormalong's great ship. Somewhere out in the fog is Quill's Hall.",
-               "at": [-70.4, 42.6], "entry": ["harbour", "from_world"], "maps": ["harbour", "fogbanks", "hall_of_americana", "hall_stacks"],
+               "at": [-70.4, 42.6], "entry": ["harbour", "from_world"], "maps": ["harbour", "fogbanks", "hall_of_americana", "hall_stacks", "chandlery"],
                "opensWith": "canoe_landed" },
     "river": { "name": "The Mississippi", "text": "The big river, all the way down to New Orleans. Annie Christmas poles her keelboat here, and Mike Fink says he's the king of it.",
                "at": [-90.6, 36.2], "entry": ["the_landing", "from_world"], "maps": ["the_landing", "marvelous_deck", "marvelous_hold", "marvelous_salon"],

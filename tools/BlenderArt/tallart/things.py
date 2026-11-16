@@ -509,10 +509,11 @@ def objects_atlas():
         "Stove": dict(variants=[stove()]),
         "Chair": dict(variants=[chair()]),
     }
-    from . import act3, act4, act5
+    from . import act3, act4, act5, furniture
     kinds.update(act3.objects())
     kinds.update(act4.objects())
     kinds.update(act5.objects())
+    kinds.update(furniture.objects())
     columns = 16
     placed, manifest = [], {}
     x = y = shelf = 0
