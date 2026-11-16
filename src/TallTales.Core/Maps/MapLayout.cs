@@ -19,7 +19,34 @@ public sealed record MapScene(string Dialogue, string Flag, string? After = null
 /// <summary>Where an enemy stands when the party arrives on the map.</summary>
 /// <param name="Flag">Set when it's beaten; it doesn't come back after that. Null for enemies that come back every visit.</param>
 /// <param name="Dialogue">What's said once it's beaten (a boss dropping something, say).</param>
-public sealed record EnemySpawn(string Kind, GridPoint At, string? Flag = null, string? Dialogue = null);
+public sealed record EnemySpawn(string Kind, GridPoint At, string? Flag = null, string? Dialogue = null)
+{
+    /// <summary>
+    /// For a spot that varies: the kinds that can turn up there and how often, by weight (a
+    /// wolf 6, a splinter cat 1). Empty for a spot that's always <see cref="Kind"/>.
+    /// </summary>
+    public IReadOnlyList<(string Kind, int Weight)> Pool { get; init; } = [];
+
+    /// <summary>How likely anything is there at all on a visit, 0 to 1 (1: always).</summary>
+    public float Chance { get; init; } = 1;
+
+    /// <summary>Every kind that can turn up at this spot.</summary>
+    public IEnumerable<string> Kinds => Pool.Count > 0 ? Pool.Select(p => p.Kind) : [Kind];
+
+    /// <summary>What turns up this visit, or null for nothing.</summary>
+    public string? Roll(Random random)
+    {
+        if (Chance < 1 && random.NextDouble() >= Chance) return null;
+        if (Pool.Count == 0) return Kind;
+        var pick = random.Next(Pool.Sum(p => p.Weight));
+        foreach (var (kind, weight) in Pool)
+        {
+            if (pick < weight) return kind;
+            pick -= weight;
+        }
+        return Pool[^1].Kind;
+    }
+}
 
 /// <summary>
 /// A change of light over a map while a story flag holds: from <paramref name="Flag"/> being set
@@ -354,8 +381,26 @@ public sealed class MapLayout
 
     static EnemySpawn Enemy(EnemyFile e, string mapId)
     {
+        if (e.Pool is { } pool)
+        {
+            if (e.Kind is not null) throw new MapFormatException($"Map '{mapId}' has an enemy with both a \"kind\" and a \"pool\"; give one.");
+            if (pool.Count == 0 || pool.Values.Any(w => w <= 0))
+                throw new MapFormatException($"Map '{mapId}' has an enemy pool that needs kinds with weights above 0.");
+            if (e.Flag is not null) throw new MapFormatException($"Map '{mapId}' has an enemy pool with a \"flag\"; a one-off enemy has to be one kind.");
+            var at = Point(e.At, "enemy pool", mapId);
+            var chance = e.Chance ?? 1;
+            if (chance is <= 0 or > 1) throw new MapFormatException($"Map '{mapId}' enemy pool at ({at.X}, {at.Y}) needs a \"chance\" above 0, up to 1.");
+            var entries = pool.Select(p => (p.Key, p.Value)).ToList();
+            return new EnemySpawn(entries[0].Key, at) { Pool = entries, Chance = chance };
+        }
         var kind = Required(e.Kind, $"enemies[].kind in '{mapId}'");
-        return new EnemySpawn(kind, Point(e.At, $"enemy '{kind}'", mapId), e.Flag, e.Dialogue);
+        var spawn = new EnemySpawn(kind, Point(e.At, $"enemy '{kind}'", mapId), e.Flag, e.Dialogue);
+        if (e.Chance is { } c)
+        {
+            if (c is <= 0 or > 1) throw new MapFormatException($"Map '{mapId}' enemy '{kind}' needs a \"chance\" above 0, up to 1.");
+            spawn = spawn with { Chance = c };
+        }
+        return spawn;
     }
 
     static MapExit Exit(ExitFile e, string mapId)
@@ -414,7 +459,7 @@ public sealed class MapLayout
 
     sealed record SceneFile(string? Dialogue, string? Flag, string? After);
 
-    sealed record EnemyFile(string? Kind, int[]? At, string? Flag, string? Dialogue);
+    sealed record EnemyFile(string? Kind, int[]? At, string? Flag, string? Dialogue, Dictionary<string, int>? Pool, float? Chance);
 
     sealed record BranchFile(string? Flag, string? Dialogue, string? Sets);
 

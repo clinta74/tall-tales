@@ -216,5 +216,86 @@
     "speed": 60, "chaseSpeed": 110, "sight": 400, "attackRange": 46, "attackSpeed": 260,
     "windUp": 0.7, "attackTime": 0.3, "recover": 0.9,
     "xp": 900
+  },
+
+  // Act I's animals: what most fights on the roads and in the woods are with. Wolves and coyotes
+  // run in quick; bobcats pounce; boars charge and can't stop; rattlesnakes strike fast from close;
+  // wolf spiders scuttle; a black bear is rarer, heavy, and swipes all round.
+  "wolf": {
+    "name": "Timber Wolf", "look": "wolf",
+    "hp": 48, "attack": 10, "defense": 4, "power": 8,
+    "speed": 42, "chaseSpeed": 96, "sight": 110, "attackRange": 40, "attackSpeed": 260,
+    "windUp": 0.45, "attackTime": 0.3, "recover": 0.75,
+    "xp": 8, "drop": "tonic", "dropChance": 0.08
+  },
+  "coyote": {
+    "name": "Coyote", "look": "coyote",
+    "hp": 34, "attack": 8, "defense": 3, "power": 7,
+    "speed": 46, "chaseSpeed": 104, "sight": 120, "attackRange": 36, "attackSpeed": 240,
+    "windUp": 0.4, "attackTime": 0.28, "recover": 0.7,
+    "xp": 6
+  },
+  "bobcat": {
+    "name": "Bobcat", "look": "bobcat",
+    "hp": 40, "attack": 10, "defense": 4, "power": 9,
+    "speed": 40, "chaseSpeed": 100, "sight": 90, "attackRange": 46, "attackSpeed": 320,
+    "windUp": 0.35, "attackTime": 0.25, "recover": 0.8,
+    "xp": 8
+  },
+  "wild_boar": {
+    "name": "Wild Boar", "look": "wild_boar",
+    "hp": 70, "attack": 11, "defense": 7, "power": 11,
+    "speed": 30, "chaseSpeed": 80, "sight": 80, "attackRange": 72, "attackSpeed": 330,
+    "windUp": 0.6, "attackTime": 0.35, "recover": 1.0,
+    "xp": 11, "drop": "tonic", "dropChance": 0.12
+  },
+  "rattlesnake": {
+    "name": "Timber Rattlesnake", "look": "rattlesnake",
+    "hp": 26, "attack": 11, "defense": 3, "power": 9,
+    "speed": 22, "chaseSpeed": 50, "sight": 60, "attackRange": 30, "attackSpeed": 300,
+    "windUp": 0.5, "attackTime": 0.15, "recover": 0.9,
+    "xp": 7
+  },
+  "wolf_spider": {
+    "name": "Wolf Spider", "look": "wolf_spider",
+    "hp": 30, "attack": 9, "defense": 3, "power": 7,
+    "speed": 36, "chaseSpeed": 90, "sight": 80, "attackRange": 34, "attackSpeed": 260,
+    "windUp": 0.4, "attackTime": 0.25, "recover": 0.7,
+    "xp": 6
+  },
+  "black_bear": {
+    "name": "Black Bear", "look": "black_bear", "heavy": true,
+    "hp": 160, "attack": 14, "defense": 8, "power": 14,
+    "speed": 26, "chaseSpeed": 72, "sight": 90, "attackRange": 30, "attackSpeed": 150,
+    "windUp": 0.7, "attackTime": 0.4, "recover": 1.0,
+    "sweepRange": 30, "sweepPower": 13,
+    "xp": 30, "drop": "tonic", "dropChance": 0.35
+  },
+
+  // Act I's folklore critters, seen now and then among the animals: the splinter cat charges
+  // head first in a long straight line; the whirling whimpus spins on the path; the hugag is as big
+  // as a moose and can't be knocked about.
+  "splinter_cat": {
+    "name": "Splinter Cat", "look": "splinter_cat",
+    "hp": 70, "attack": 13, "defense": 6, "power": 13,
+    "speed": 40, "chaseSpeed": 110, "sight": 130, "attackRange": 110, "attackSpeed": 420,
+    "windUp": 0.7, "attackTime": 0.4, "recover": 1.2,
+    "xp": 22, "money": 6, "drop": "coffee", "dropChance": 0.3
+  },
+  "whirling_whimpus": {
+    "name": "Whirling Whimpus", "look": "whirling_whimpus",
+    "hp": 60, "attack": 12, "defense": 5, "power": 10,
+    "speed": 34, "chaseSpeed": 74, "sight": 100, "attackRange": 26, "attackSpeed": 120,
+    "windUp": 0.6, "attackTime": 0.6, "recover": 1.0,
+    "sweepRange": 34, "sweepPower": 11,
+    "xp": 18, "money": 5
+  },
+  "hugag": {
+    "name": "Hugag", "look": "hugag", "heavy": true, "scale": 2,
+    "hp": 220, "attack": 15, "defense": 10, "power": 15,
+    "speed": 18, "chaseSpeed": 46, "sight": 80, "attackRange": 50, "attackSpeed": 200,
+    "windUp": 0.8, "attackTime": 0.4, "recover": 1.1,
+    "sweepRange": 40, "sweepPower": 14,
+    "xp": 45, "money": 12, "drop": "elixir", "dropChance": 0.5
   }
 }

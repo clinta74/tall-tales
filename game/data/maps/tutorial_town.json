@@ -41,7 +41,6 @@
     {"dialogue": "great_telling_arrive", "flag": "seen:great_telling", "after": "quill_laughed"}
   ],
   "entities": [
-    {"kind": "obstacle", "id": "rockfall", "at": [21, 2], "dialogue": "rockfall_alone", "hiddenIf": "road_cleared", "when": [{"flag": "defeated:critter_wagon", "dialogue": "rockfall_clear", "sets": "road_cleared"}]},
     {"kind": "npc", "id": "hollis", "at": [12, 9], "look": "elder", "dialogue": "hollis_intro", "repeat": "hollis_repeat", "when": [{"flag": "tess_rescued", "dialogue": "hollis_tess_home"}, {"flag": "grans_letter_read", "dialogue": "hollis_letter_again"}, {"flag": "john_henry_raced", "dialogue": "hollis_night", "sets": "grans_letter_read"}, {"flag": "told:wagon/taller", "dialogue": "hollis_told_taller"}, {"flag": "told:wagon/tall", "dialogue": "hollis_told_tall"}, {"flag": "told:wagon/plain", "dialogue": "hollis_told_plain"}, {"flag": "defeated:critter_wagon", "dialogue": "hollis_after"}]},
     {"kind": "npc", "id": "amos", "at": [8, 20], "look": "farmer", "dialogue": "amos_intro", "repeat": "amos_repeat", "when": [{"flag": "john_henry_raced", "dialogue": "amos_night"}]},
     {"kind": "npc", "id": "tess", "at": [27, 21], "look": "kid", "hiddenIf": "john_henry_raced", "dialogue": "tess_intro", "repeat": "tess_repeat", "when": [{"flag": "told:wagon/taller", "dialogue": "tess_told_taller"}, {"flag": "told:wagon/tall", "dialogue": "tess_told_tall"}, {"flag": "told:wagon/plain", "dialogue": "tess_told_plain"}]},
@@ -68,8 +67,8 @@
   ],
   "exits": [
     {"at": [21, 27], "size": [2, 1], "to": "world"},
-    {"at": [21, 0], "size": [2, 1], "to": "northwoods_edge", "spawn": "from_town"},
-    {"at": [43, 13], "size": [1, 2], "to": "tutorial_woods", "spawn": "from_town"},
+    {"at": [21, 0], "size": [2, 1], "to": "north_road", "spawn": "from_town"},
+    {"at": [43, 13], "size": [1, 2], "to": "creek_road", "spawn": "from_town"},
     {"at": [7, 8], "to": "grans_house", "spawn": "door"},
     {"at": [31, 8], "to": "mabels_store", "spawn": "door", "sign": "shop"}
   ]

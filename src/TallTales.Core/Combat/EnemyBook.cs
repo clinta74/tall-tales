@@ -36,6 +36,12 @@ public sealed record EnemyDef(
 
     /// <summary>Stalks whoever's being steered from behind, hidden while it's at their back (the Hidebehind; see <see cref="Lurker"/>).</summary>
     public bool Lurks { get; init; }
+
+    /// <summary>Big and heavy (a bear, a hugag): hits hardly knock it back, and a lasso won't haul it.</summary>
+    public bool Heavy { get; init; }
+
+    /// <summary>How much of a hit's knockback it takes.</summary>
+    public float KnockbackTaken => Heavy ? 0.3f : 1;
 }
 
 /// <summary>Every kind of enemy, loaded from <c>game/data/enemies.json</c>: an object of id → enemy.</summary>
@@ -85,6 +91,7 @@ public sealed class EnemyBook
                     Math.Min(1, read.Number("dropChance", 0)))
                 {
                     Lurks = e.TryGetProperty("lurks", out var lurks) && lurks.ValueKind == JsonValueKind.True,
+                    Heavy = e.TryGetProperty("heavy", out var heavy) && heavy.ValueKind == JsonValueKind.True,
                 };
             }
         }

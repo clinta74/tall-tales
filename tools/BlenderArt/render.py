@@ -32,7 +32,7 @@ shown = []
 # Sheets for things drawn bigger in game are rendered bigger, so they stay one texel per pixel.
 SCALES = {"paul": 2, "babe": 2, "hodag": 2, "steam_drill": 2, "critter_wagon": 2, "grafted_tree": 2, "calliope_engine": 2,
           "printed_storm": 2, "corralled_cyclone": 2, "the_press": 2, "hidebehind": 2, "quill_boss": 2,
-          "stormalong": 2}
+          "stormalong": 2, "hugag": 2}
 for name in list(people.LOOKS) + list(critters.BUILDERS):
     if wanted(name):
         make = people.sheet if name in people.LOOKS else critters.sheet

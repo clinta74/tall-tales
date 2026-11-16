@@ -37,10 +37,7 @@
     "TTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTT",
     "TTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
-  "spawns": {
-    "from_town": [21, 31],
-    "from_den": [45, 12]
-  },
+  "spawns": {"from_town": [21, 31], "from_den": [45, 12]},
   "entities": [
     {"kind": "sign", "id": "sign_northwoods", "at": [23, 27], "dialogue": "sign_northwoods"},
     {"kind": "camp", "id": "camp_bunyan", "at": [18, 9], "dialogue": "camp_rest"},
@@ -51,7 +48,7 @@
     {"kind": "thing", "id": "initials_pine", "at": [31, 5], "look": "initials_pine", "dialogue": "initials_pine", "repeat": "initials_pine_again"}
   ],
   "exits": [
-    {"at": [21, 33], "size": [2, 1], "to": "tutorial_town", "spawn": "from_north"},
+    {"at": [21, 33], "size": [2, 1], "to": "north_road", "spawn": "from_north"},
     {"at": [47, 12], "size": [1, 2], "to": "hodag_den", "spawn": "from_camp"}
   ],
   "enemies": [

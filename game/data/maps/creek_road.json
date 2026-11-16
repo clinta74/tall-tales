@@ -1,0 +1,65 @@
+{
+  "id": "creek_road",
+  "name": "Miller's Creek Road",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    ".###########...................~~~....T....b.......bT.b.T...T...",
+    ".#wwwwwwwww#RRRRRRRRR..........~~~T....T....b..bbT...T.T...TT...",
+    ".#wwwwwwwww#RRRRRRRRR..RRRRRR..~~~....bT..T...T....b.TTTTT....bb",
+    ".#wwwwwwwww#RRRRRRRRR..RRRRRR..~~~...b..o...Tb.T.......TT.....bT",
+    ".#wwwwwwwww#WWWWWWWWW..WWWWWW...~~~T..........T.......bT.T..T...",
+    ".#wwwwwwwww#WWWWDWWWW..WWDWWW...~~~.T..................T.T......",
+    ".#wwwwwwwww#....,........,......~~~..T...TT.....b...............",
+    ".#wwwwwwwww#....,.....T.T,.......~~~....T.b....TT.o..TbTb...T.T.",
+    ".#wwwwwwwww#....,........,......~~~b.....b........TT.b...T.....b",
+    ".#####.#####....,.....b..,......~~~...............T.Tb...b....T.",
+    "................,......T.,.....~~~.....T.............bTT....b..b",
+    ",,,,,,,,,,,,,,,,,,,,,...........~~~.T....T.,,,,,,,,,,,,,,,,,,,,,",
+    ",,,,,,,,,,,,,,,,,,,,,...........~~~.T......,,,,,,,,,,,,,,,,,,,,,",
+    ".........T...T.T..b,,......T....~~~........,,......TTTT..T.T....",
+    ".......T....T......,,...........~~~........,,...TTT....b.TTbT.T.",
+    "...................,,,,,,,,,,,,=====,,,,,,,,,..T.TT..T.b......TT",
+    "...................,,,,,,,,,,,,=====,,,,,,,,,T......T.TT........",
+    "...#####.####.........T.........~~~T........Tb.....T.b.T....b.bb",
+    "...#........#...................~~~.T.......T......T.T.TTT.TbT.b",
+    "...#......T.#....T.....T........~~~......T.......TT.TT.bbTb.TTT.",
+    "...#........#...................~~~TT.T....bT........T...b.b..T.",
+    "...#........#...........o.......~~~....T.....T.....b...T...T....",
+    "...##########...................~~~.......TT.....b...T........T.",
+    ".........T.........b...........~~~..b........T....T.bT.b.......b",
+    ".............T...T............~~~.T.....T........TTT.......T....",
+    "..............T..............~~~......T.T........T.....T......T.",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "spawns": {"from_town": [1, 13], "from_woods": [62, 13]},
+  "scenes": [
+    {"dialogue": "arrive_creek", "flag": "seen:creek_road"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "pruitt", "at": [15, 12], "look": "farmer", "dialogue": "pruitt_hello", "repeat": "pruitt_again", "when": [{"flag": "defeated:critter_wagon", "dialogue": "pruitt_after"}]},
+    {"kind": "thing", "id": "broken_posts", "at": [6, 11], "look": "bent_post", "dialogue": "broken_posts"},
+    {"kind": "thing", "id": "chicken_run", "at": [8, 23], "look": "crate", "dialogue": "chicken_run"},
+    {"kind": "sign", "id": "sign_creek_west", "at": [2, 16], "dialogue": "sign_creek_west"},
+    {"kind": "sign", "id": "sign_creek", "at": [35, 16], "dialogue": "sign_creek"},
+    {"kind": "camp", "id": "camp_creek", "at": [37, 19], "dialogue": "camp_rest"},
+    {"kind": "chest", "id": "chest_creek", "at": [58, 24], "dialogue": "chest_creek", "repeat": "chest_empty", "gives": "coffee"}
+  ],
+  "exits": [
+    {"at": [0, 13], "size": [1, 2], "to": "tutorial_town", "spawn": "from_woods"},
+    {"at": [63, 13], "size": [1, 2], "to": "tutorial_woods", "spawn": "from_town"}
+  ],
+  "enemies": [
+    {"pool": {"coyote": 5, "rattlesnake": 3, "wolf": 2, "jackalope": 2}, "at": [8, 15], "chance": 0.6},
+    {"pool": {"coyote": 5, "rattlesnake": 3, "wolf": 2, "jackalope": 2}, "at": [24, 22]},
+    {"pool": {"coyote": 5, "rattlesnake": 3, "wolf": 2, "jackalope": 2}, "at": [15, 25], "chance": 0.5},
+    {"pool": {"wolf": 5, "coyote": 2, "wolf_spider": 3, "rattlesnake": 2, "bobcat": 2, "jackalope": 1, "whirling_whimpus": 1}, "at": [37, 9]},
+    {"pool": {"wolf": 5, "coyote": 2, "wolf_spider": 3, "rattlesnake": 2, "bobcat": 2, "jackalope": 1, "whirling_whimpus": 1}, "at": [40, 24]},
+    {"pool": {"wolf": 5, "coyote": 2, "wolf_spider": 3, "rattlesnake": 2, "bobcat": 2, "jackalope": 1, "whirling_whimpus": 1}, "at": [47, 21]},
+    {"pool": {"wolf": 4, "wolf_spider": 3, "wild_boar": 3, "bobcat": 2, "black_bear": 1, "splinter_cat": 1}, "at": [53, 7]},
+    {"pool": {"wolf": 4, "wolf_spider": 3, "wild_boar": 3, "bobcat": 2, "black_bear": 1, "splinter_cat": 1}, "at": [56, 18]},
+    {"pool": {"wolf": 4, "wolf_spider": 3, "wild_boar": 3, "bobcat": 2, "black_bear": 1, "splinter_cat": 1}, "at": [60, 25], "chance": 0.7},
+    {"pool": {"wolf": 5, "coyote": 2, "wolf_spider": 3, "rattlesnake": 2, "bobcat": 2, "jackalope": 1, "whirling_whimpus": 1}, "at": [50, 15]}
+  ]
+}

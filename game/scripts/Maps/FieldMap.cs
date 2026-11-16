@@ -89,7 +89,10 @@ public partial class FieldMap : Node2D
         AddChild(ambient);
 
         foreach (var entity in layout.Entities.Where(e => EntityInteraction.IsPresent(e, party, flags))) AddEntity(entity, flags);
-        foreach (var spawn in layout.Enemies.Where(e => EntityInteraction.IsPresent(e, flags))) AddEnemy(spawn, enemyBook);
+        // Spots with a pool roll what's there each time the party arrives.
+        var rolls = new Random();
+        foreach (var spawn in layout.Enemies.Where(e => EntityInteraction.IsPresent(e, flags)))
+            if (spawn.Roll(rolls) is { } kind) AddEnemy(spawn, kind, enemyBook);
         foreach (var exit in layout.Exits) AddExit(exit);
         AddEdges();
     }
@@ -235,11 +238,11 @@ public partial class FieldMap : Node2D
     }
 
     /// <summary>Enemies come back every time the party arrives on the map.</summary>
-    void AddEnemy(EnemySpawn spawn, EnemyBook book)
+    void AddEnemy(EnemySpawn spawn, string kind, EnemyBook book)
     {
         var enemy = EnemyScene.Instantiate<Enemy>();
-        enemy.Name = $"{spawn.Kind}_{spawn.At.X}_{spawn.At.Y}";
-        enemy.Def = book[spawn.Kind];
+        enemy.Name = $"{kind}_{spawn.At.X}_{spawn.At.Y}";
+        enemy.Def = book[kind];
         enemy.Spawn = spawn;
         enemy.Position = enemy.Home = StandingSpot(spawn.At);
         Actors.AddChild(enemy);

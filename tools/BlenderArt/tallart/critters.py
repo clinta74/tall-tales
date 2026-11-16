@@ -389,3 +389,5 @@ from . import act4  # noqa: E402
 BUILDERS.update(act4.BUILDERS)
 from . import act5  # noqa: E402
 BUILDERS.update(act5.BUILDERS)
+from . import fauna  # noqa: E402
+BUILDERS.update(fauna.BUILDERS)

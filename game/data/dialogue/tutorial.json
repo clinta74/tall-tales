@@ -72,12 +72,12 @@
     }
   ],
   "sign_east": [
-    "EAST: Whisperpine Woods.",
+    "EAST: Miller's Creek, the Pruitt place, and on to Whisperpine Woods.",
     "Someone has scratched underneath: \"keep to the path\"."
   ],
   "sign_north": [
-    "NORTH ROAD: closed by rockfall.",
-    "Beyond it, faintly painted: \"Northwoods. Bunyan Camp, 300 mi.\""
+    "NORTH ROAD: up over the ridge. Closed at the top by rockfall.",
+    "Under it, faintly painted: \"Northwoods. Bunyan Camp, 300 mi.\""
   ],
   "chest_cabin": [
     "You found a Snake Oil Tonic!"
@@ -88,6 +88,64 @@
     "You knock. A voice says they've already bought one, thank you.",
     "The door's bolted. A cat looks out of the window at you, unimpressed.",
     "Nobody's home. There's a note on the door: GONE TO SEE THE LEGENDS. BACK SOON."
+  ],
+  "arrive_creek": [
+    "The road east runs down between fields gone to seed and over Miller's Creek on a plank bridge. Past the creek, the trees close in.",
+    { "speaker": "{lead}", "text": "Gran walked this road every week, she said, to buy eggs off the Pruitts. She said the coyotes here could sing in harmony." },
+    "Somewhere up the creek, something howls. Then something else answers it, a third higher.",
+    { "speaker": "{lead}", "text": "...Probably just echoes." }
+  ],
+  "sign_creek_west": [
+    "PRUITT FARM. EGGS. NO WOLVES."
+  ],
+  "sign_creek": [
+    "MILLER'S CREEK. Someone has carved under it, very small: \"the cat did the fence posts\"."
+  ],
+  "pruitt_hello": [
+    { "speaker": "Ezekiel Pruitt", "text": "Ada's grandchild? Well, I'll be. She used to buy a dozen eggs off me every Tuesday and tell me a lie for each one." },
+    { "speaker": "Ezekiel Pruitt", "text": "Watch the road. The wolves have got bold this year, and there's coyotes in the wheat, and snakes in the stone walls." },
+    { "speaker": "Ezekiel Pruitt", "text": "And something's been knocking my fence posts flat. Snapped clean through, every one, like somebody took a sledge to them." },
+    { "speaker": "Ezekiel Pruitt", "text": "Ada said it'd be a splinter cat. Head like a mallet. Runs at trees for its supper. I said I'd believe it when I saw it." },
+    { "speaker": "Ezekiel Pruitt", "text": "Haven't seen it. But I don't go out after dark any more, either." }
+  ],
+  "pruitt_again": [
+    { "speaker": "Ezekiel Pruitt", "text": "Keep to the road. And if you see a cat with a head like a hammer, run sideways. Ada said they can't turn." }
+  ],
+  "pruitt_after": [
+    { "speaker": "Ezekiel Pruitt", "text": "Heard you sent those wranglers packing. Good. They were after my hens for bait." },
+    { "speaker": "Ezekiel Pruitt", "text": "Fence posts are still getting flattened, mind. I'm starting to think Ada wasn't lying." }
+  ],
+  "broken_posts": [
+    "Fence posts, snapped off clean at knee height and flung into the wheat. The splinters are all on one side, as if something ran straight through them, head first."
+  ],
+  "chicken_run": [
+    "The Pruitts' chicken run. The hens look at you suspiciously. There's a wolf's pawprint in the dust outside the wire, the size of your hand."
+  ],
+  "chest_creek": [
+    "Wedged in the roots by the creek, a trapper's tin: a packet of Camp Coffee, still dry."
+  ],
+  "arrive_north_road": [
+    "The North Road climbs out of the Crossroads in long switchbacks, between bands of grey rock and dark pines.",
+    "Up at the top, where the road goes over the ridge, there's a heap of boulders across it.",
+    { "speaker": "{lead}", "text": "Gran went this way. She'd have climbed over them, knowing her." }
+  ],
+  "sign_north_road": [
+    "NORTH ROAD. STEEP. BEARS. Someone has crossed out BEARS and written MORE BEARS."
+  ],
+  "trapper_hello": [
+    { "speaker": "Trapper Jake", "text": "Heading up? Mind yourself past the second bend. There's a black bear works this side of the ridge, and the wolves follow her for scraps." },
+    { "speaker": "Trapper Jake", "text": "And there's something bigger than the bear. Grey, tall as a hayloft, leans on trees to sleep 'cause it can't lie down. A hugag, my pa called it." },
+    { "speaker": "Trapper Jake", "text": "I've only seen it the once. You don't forget it. It leaned on my cabin." }
+  ],
+  "trapper_again": [
+    { "speaker": "Trapper Jake", "text": "Bear on the high bends, wolves with her. Hugag, sometimes. Don't lean on anything." }
+  ],
+  "lookout": [
+    "A lookout post at the edge of the cliff. Down below, the Crossroads: Gran's cabin, Mabel's store, the boot-shaped pond.",
+    "From up here, it really does look like a boot print."
+  ],
+  "chest_north_road": [
+    "Under a lip of rock, an oilcloth bundle: a Snake Oil Tonic, and a note in Gran's hand: \"For whoever comes after me. Don't tell your mother.\""
   ],
   "chest_empty": [
     "It's empty."

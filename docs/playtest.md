@@ -12,7 +12,7 @@ in [`plan.md`](plan.md) · `done` (say which commit) · `won't` (say why)
 
 | ID | Note | Status |
 |---|---|---|
-| PT-1 | Act I is a little short: there should be longer journeys and travel with other mobs | open |
+| PT-1 | Act I is a little short: there should be longer journeys and travel with other mobs | partly |
 | PT-2 | The pond in town should be shaped more like a boot print | done |
 | PT-3 | Houses need more diversity, inside and out; build them from sections that can be assembled | done |
 | PT-4 | Movement should be 8-directional or 360°, which may mean revamping the character models | done |
@@ -88,6 +88,24 @@ Quill's men (wranglers, rustlers, foremen, ushers) stay as they are: they're the
 are always in the same places. A map could instead give a spot a weighted pool, such as
 `{"pool": {"wolf": 6, "rattlesnake": 3, "splinter_cat": 1}}`, rolled each time you arrive. Then a
 folklore critter turns up now and then, and a road you walk twice isn't the same walk.
+
+**Done for Act I (2026-11-15).**
+- **Two new roads.** The **Creek Road** now lies between the Crossroads and Whisperpine: the Pruitt
+  farm (fields, a barn, the chicken run, fence posts a splinter cat's been through), Miller's Creek
+  with its bridge, and the woods thickening toward Whisperpine. The **North Road** is now a
+  switchback climb between bands of cliff, with a trapper, a lookout over the town and the boot
+  pond, and the rockfall moved to the gap at the top of the ridge, so Act I includes the climb and
+  ends up there with the giant on the skyline.
+- **Animals.** Timber wolf, coyote, bobcat, wild boar (charges), timber rattlesnake (strikes fast),
+  wolf spider, and the black bear (heavy, swipes all round, less often).
+- **Folklore, now and then.** The splinter cat (a long charge it can't turn out of), the whirling
+  whimpus (spins), and the hugag (huge and heavy, rare, up on the ridge). Jackalopes stay common in
+  Whisperpine.
+- **Spawn pools.** A map's enemy can be a `"pool"` of kinds by weight, with a `"chance"` of anything
+  at all, rolled each time you arrive; the Creek Road, the North Road and Whisperpine use them.
+  "Heavy" enemies hardly budge when hit and can't be lassoed.
+- Still to do: the same for Acts II to V (the table above), and the thrown-attack critters
+  (agropelter, net-throwing wranglers).
 
 ### PT-2: The pond should look like a boot print
 

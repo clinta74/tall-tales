@@ -84,7 +84,10 @@ face and swing eight ways.
   its `"afterJoin"` conversation if it has one; with `"joinsAfter": "<flag>"` they only join once
   that flag is set. Whoever joins comes in at the party's highest level.
 - **Enemies:** `game/data/enemies.json` (stats, speeds, sight, attack timings). Maps place them
-  under `"enemies"`; they come back each time the party enters the map. One with `"lurks": true`
+  under `"enemies"`; they come back each time the party enters the map. A spot can be a `"pool"`
+  instead of one `"kind"`, kinds by weight (`{"wolf": 5, "splinter_cat": 1}`), rolled on each
+  arrival, and any spot can have a `"chance"` (0 to 1) of anything being there at all. A
+  `"heavy"` enemy (a bear) hardly budges when hit and can't be lassoed. One with `"lurks": true`
   (the Hidebehind) stalks whoever you're steering from behind, where nothing can hit it; turn to
   face it and it slips behind you again, but switch who you steer and it's caught in the open for
   a moment.

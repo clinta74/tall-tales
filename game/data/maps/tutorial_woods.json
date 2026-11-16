@@ -47,13 +47,15 @@
     {"kind": "thing", "id": "giant_stump", "at": [36, 22], "look": "giant_stump", "dialogue": "giant_stump", "repeat": "giant_stump_again"}
   ],
   "exits": [
-    {"at": [0, 14], "size": [1, 2], "to": "tutorial_town", "spawn": "from_woods"},
+    {"at": [0, 14], "size": [1, 2], "to": "creek_road", "spawn": "from_woods"},
     {"at": [47, 20], "size": [1, 2], "to": "wranglers_camp", "spawn": "from_woods"}
   ],
   "enemies": [
-    {"kind": "jackalope", "at": [26, 7]},
-    {"kind": "jackalope", "at": [28, 10]},
-    {"kind": "jackalope", "at": [36, 18]},
-    {"kind": "jackalope", "at": [43, 17]}
+    {"pool": {"jackalope": 3, "wolf": 3, "wolf_spider": 2, "rattlesnake": 1}, "at": [26, 7]},
+    {"pool": {"jackalope": 3, "coyote": 2, "wolf_spider": 2}, "at": [28, 10]},
+    {"pool": {"wolf": 4, "wolf_spider": 3, "wild_boar": 3, "bobcat": 2, "black_bear": 1, "splinter_cat": 1}, "at": [36, 18]},
+    {"pool": {"jackalope": 2, "wolf": 3, "bobcat": 2, "splinter_cat": 1}, "at": [43, 17]},
+    {"pool": {"wolf": 5, "coyote": 2, "wolf_spider": 3, "rattlesnake": 2, "bobcat": 2, "jackalope": 1, "whirling_whimpus": 1}, "at": [11, 24], "chance": 0.7},
+    {"pool": {"wolf": 4, "wolf_spider": 3, "wild_boar": 3, "bobcat": 2, "black_bear": 1, "splinter_cat": 1}, "at": [33, 25], "chance": 0.7}
   ]
 }

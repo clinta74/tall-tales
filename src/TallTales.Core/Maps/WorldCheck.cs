@@ -115,8 +115,8 @@ public static class WorldCheck
 
             foreach (var enemy in map.Enemies)
             {
-                if (!enemies.Contains(enemy.Kind))
-                    problems.Add($"Map '{map.Id}' has an enemy '{enemy.Kind}' at ({enemy.At.X}, {enemy.At.Y}), which isn't a kind of enemy.");
+                foreach (var kind in enemy.Kinds.Where(k => !enemies.Contains(k)))
+                    problems.Add($"Map '{map.Id}' has an enemy '{kind}' at ({enemy.At.X}, {enemy.At.Y}), which isn't a kind of enemy.");
                 if (enemy.Dialogue is { } said && !dialogue.Contains(said))
                     problems.Add($"Map '{map.Id}' enemy '{enemy.Kind}' uses dialogue '{said}', which doesn't exist.");
             }

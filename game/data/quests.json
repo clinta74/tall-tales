@@ -10,7 +10,7 @@
       { "id": "woods", "goal": "Gran went east, into Whisperpine Woods. Follow her.", "done": "joined:pete" },
       { "id": "camp", "goal": "Find the wranglers' camp, east along the woods path.", "done": "seen:wranglers_camp" },
       { "id": "wagon", "goal": "Stop the wranglers and their boss.", "done": "defeated:critter_wagon" },
-      { "id": "road", "goal": "Gran went north. Clear the rockfall off the north road out of the Crossroads.", "done": "road_cleared" }
+      { "id": "road", "goal": "Gran went north. Climb the North Road out of the Crossroads and clear the rockfall at the top.", "done": "road_cleared" }
     ]
   },
   "paul": {

@@ -46,7 +46,8 @@ public partial class Enemy : Combatant
     public override int Attack => Def.Attack;
     public override int Defense => Def.Defense;
     public override bool IsDown => hp <= 0;
-    protected override bool ResistsPull => Def.Boss;
+    protected override bool ResistsPull => Def.Boss || Def.Heavy;
+    protected override float KnockbackTaken => Def.KnockbackTaken;
     protected override uint HurtLayer => PhysicsLayers.EnemyHurt;
     protected override uint TargetLayer => PhysicsLayers.PartyHurt;
     protected override Color DamageColor => DamageNumber.Dealt;

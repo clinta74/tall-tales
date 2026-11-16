@@ -76,7 +76,7 @@ public abstract partial class Combatant : CharacterBody2D
         Sprite.Flash();
         Sprite.Perform(Act.Hurt, 0.28);
         var away = GlobalPosition - hit.From;
-        Knockback = (away == Vector2.Zero ? Vector2.Down : away.Normalized()) * hit.Knockback;
+        Knockback = (away == Vector2.Zero ? Vector2.Down : away.Normalized()) * hit.Knockback * KnockbackTaken;
         // A pull hauls it in, to slide to a stop just in front of whoever pulled.
         if (hit.Pulls && !ResistsPull && away != Vector2.Zero)
             Knockback = -away.Normalized() * TechRules.PullSpeed(away.Length(), KnockbackFriction);
@@ -88,6 +88,9 @@ public abstract partial class Combatant : CharacterBody2D
 
     /// <summary>Too big to haul about with a rope.</summary>
     protected virtual bool ResistsPull => false;
+
+    /// <summary>How much of a hit's knockback this takes (a bear hardly budges).</summary>
+    protected virtual float KnockbackTaken => 1;
 
     /// <summary>Can't be hurt for a while (Johnny Appleseed's orchard round the party).</summary>
     public void Shield(double seconds) => Invulnerable = Math.Max(Invulnerable, seconds);
