@@ -33,6 +33,39 @@ Road is only the rockfall at the top of town. Gran's house is one room. Nothing 
   couple of small ones of its own (a hugag, a splinter cat) and mixed groups.
 - A side errand or two in town (Amos's fence, Mabel's delivery) that sends the party out and back.
 
+**Mob review (2026-11-15).** Act I has two kinds of ordinary enemy, about nine fights in all:
+jackalopes (four in the Woods, two at the camp) and wranglers (three at the camp), then Boss
+Grady's Critter Wagon. Every act after brings two to four new kinds:
+
+| Act | Ordinary enemies | Bosses |
+|---|---|---|
+| I | jackalope, wrangler | Critter Wagon |
+| II | wampus cat (and jackalopes again) | hodag, Runaway Steam Drill |
+| III | blightling, snoligoster, wrangler | Grafted Tree, Calliope Engine |
+| IV | hoop snake, dust devil, sidehill gouger, rustler | Printed Storm, Corralled Cyclone |
+| V | foreman, teakettler, snallygaster, type man, glawackus, squonk, usher | the Press, Quill, the Hidebehind |
+
+What enemies can do today: wander, notice, chase, wind up, then lunge or sweep all round; some
+roll or charge from range (the hoop snake's long lunge). Nothing throws anything, and nothing
+behaves differently from that pattern except the Hidebehind.
+
+Candidates for Act I, all lumberjack and backwoods "fearsome critters", the same stock as the
+rest:
+- **Splinter cat:** smashes trees head first. A charger: a long, fast lunge across the clearing
+  that it can't turn out of, so you sidestep it. Works with what's there now.
+- **Whirling whimpus:** spins on a woodland path till it's a blur. A sweeper, the first one you
+  meet, teaching you to back off from a spin. Works with what's there now.
+- **Hugag:** huge and slow, leans on trees to sleep, can't lie down. A big, tough, slow mob that
+  shrugs off knockback. Needs knockback resistance for an ordinary enemy (only bosses have it).
+- **Agropelter:** drops branches on travellers from up a tree. Ranged, throwing from cover.
+  Needs projectiles (a new system).
+- **Tote-road shagamaw:** walks on bear's front feet and moose's hind feet. Wanders in odd zigzags,
+  so it's hard to get the jump on. Needs a different way of wandering (small).
+- **Wrangler net-thrower:** one of Grady's men with a net. Catches you and holds you still
+  briefly. Needs projectiles, and the party being held (enemies can already stun them by hitting).
+- Also: a pack of jackalopes on the new roads (more of them at once rather than new kinds), and
+  wampus cats deeper in the Woods at night as a harder, optional fight.
+
 ### PT-2: The pond should look like a boot print
 
 **What's there now.** Tess says Paul Bunyan stepped there, and the notebook says "sort of" shaped
