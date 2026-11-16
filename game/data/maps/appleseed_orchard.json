@@ -55,7 +55,7 @@
     {"kind": "sign", "id": "sign_orchard", "at": [22, 25], "dialogue": "sign_orchard"}
   ],
   "exits": [
-    {"at": [20, 29], "size": [2, 1], "to": "world"},
+    {"at": [20, 29], "size": [2, 1], "to": "zane_trace", "spawn": "from_hub"},
     {"at": [43, 14], "size": [1, 2], "to": "blight_rows", "spawn": "from_orchard"}
   ],
   "enemies": [

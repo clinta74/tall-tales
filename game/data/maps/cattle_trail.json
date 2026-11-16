@@ -1,0 +1,80 @@
+{
+  "id": "cattle_trail",
+  "name": "The Cattle Trail",
+  "rows": [
+    "fuuuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuuuuuu,,uuuuuuuuuuufuuf",
+    "fuuuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuuuuuu,,uuuuuuuufuuuuuf",
+    "fuu.o......uuuuuuuu,,uuuuuuuuuuuuuuf",
+    "fuu...o....uuuuuuuu,,uuuuuuuuuuuuuuf",
+    "fuu.o...b.buuuuuuuu,,ufffffffffffuuf",
+    "fuu.....b..uuuuuuuu,,ufwwwwwwwwwfuuf",
+    "fuu........uuuuuuuu,,ufwwwwwwwwwfuuf",
+    "fuu........uuuuuuuu,,ufwwwwwwwwwfuuf",
+    "fuu........uuuuuuuu,,ufwwwwwwwwwfuuf",
+    "fuu.......buuuuuuuu,,ufwwwwwwwwwfuuf",
+    "fuu...o....uuuuuuuu,,ufwwwwwwwwwfuuf",
+    "fuuuuuuuuuuuuuuuuuu,,ufwwwwwwwwwfuuf",
+    "fuuuuuuuuuuuuuuuuuu,,ufwwwwwwwwwfuuf",
+    "fuuuuuuuuuuuuuuuuuu,,ufffffffffffuuf",
+    "fuuuuuuuufuuuuuuuuu,,uuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuuuuuu,,uuuRRRRRRuuuuuf",
+    "fuuuuuuuuuuuuuuuuuu,,uuuRRRRRRuuuuuf",
+    "fuuuuuuuuuuuuuuuuuu,,uuuWWWWWWuuuuuf",
+    "fuuuuuuuuuuuuuuuuuu,,uuuWWDWWWuuuuuf",
+    "fufuuuuuuuuuuuuuu,,,,uuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuuuu,,,uuuuuuuuuuuuuuuf",
+    "fuuffffffffffuuuu,,uuuuuuuuuuuuuuuuf",
+    "fuufwwwwwwwwfuuuu,,uuuuuuuuuuuuuuuuf",
+    "fuufwwwwwwwwfuuuu,,uuuuuuuuuuuuuuuuf",
+    "fuufwwwwwwwwfuuuu,,uuuuuuuuuuuuuuuuf",
+    "fuufwwwwwwwwfuuuu,,ufuo....o...uuuuf",
+    "fuufwwwwwwwwfuuuu,,uuu....b....uuuuf",
+    "fuufwwwwwwwwfuuuu,,uuu.........uuuuf",
+    "fuufwwwwwwwwfuuuu,,uuu..b......uuuuf",
+    "fuufwwwwwwwwfuuuu,,uuub........uuuuf",
+    "fuufwwwwwwwwfuuuu,,uuu...b....buuuuf",
+    "fuufwwwwwwwwfuuuu,,uuu........ouuuuf",
+    "fuuffffffffffuuuu,,uuuuuuuuuuuuufuuf",
+    "fuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuufu,,uuuuuuuuuuuuuuuuf",
+    "fuuuuuuuuufuuuuuu,,uuuuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuuuf",
+    "fuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuuuf"
+  ],
+  "spawns": {"from_world": [17, 42], "from_hub": [19, 1]},
+  "scenes": [
+    {"dialogue": "arrive_cattle_trail", "flag": "seen:cattle_trail"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "drover_tom", "at": [14, 33], "look": "cowhand", "dialogue": "drover_tom_hello", "repeat": "drover_tom_again"},
+    {"kind": "sign", "id": "sign_cattle_trail", "at": [20, 41], "dialogue": "sign_cattle_trail"},
+    {"kind": "camp", "id": "camp_cattle_trail", "at": [22, 26], "dialogue": "camp_rest"},
+    {"kind": "chest", "id": "chest_cattle_trail", "at": [6, 8], "dialogue": "chest_cattle_trail", "repeat": "chest_empty", "gives": "jerky"}
+  ],
+  "exits": [
+    {"at": [17, 43], "size": [2, 1], "to": "world"},
+    {"at": [19, 0], "size": [2, 1], "to": "sod_house_station", "spawn": "from_world"}
+  ],
+  "buildings": "sod",
+  "weather": [
+    {"kind": "dust", "until": "fog_loosed"},
+    {"kind": "fog", "flag": "fog_loosed", "until": "defeated:printed_storm"},
+    {"kind": "rain", "flag": "defeated:printed_storm", "until": "febold_blessing"}
+  ],
+  "enemies": [
+    {"pool": {"coyote_4": 4, "plains_wolf": 2, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "hoop_snake": 1}, "at": [13, 40]},
+    {"pool": {"coyote_4": 4, "plains_wolf": 2, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "hoop_snake": 1}, "at": [21, 34]},
+    {"pool": {"coyote_4": 4, "plains_wolf": 2, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "hoop_snake": 1}, "at": [13, 29], "chance": 0.7},
+    {"pool": {"coyote_4": 4, "plains_wolf": 2, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "hoop_snake": 1}, "at": [21, 24]},
+    {"pool": {"coyote_4": 4, "plains_wolf": 3, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "hoop_snake": 1, "grizzly": 1}, "at": [15, 21]},
+    {"pool": {"coyote_4": 4, "plains_wolf": 3, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "hoop_snake": 1, "grizzly": 1}, "at": [23, 16], "chance": 0.7},
+    {"pool": {"coyote_4": 4, "plains_wolf": 3, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "hoop_snake": 1, "grizzly": 1}, "at": [15, 10]},
+    {"pool": {"coyote_4": 4, "plains_wolf": 3, "prairie_rattler": 3, "badger_4": 2, "buzzard": 2, "hoop_snake": 1, "grizzly": 1}, "at": [23, 4]}
+  ]
+}

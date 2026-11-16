@@ -139,5 +139,26 @@
     { "speaker": "Ada", "text": "Promise me you'll tell them out loud, too. Every time." },
     { "speaker": "Silas", "text": "...I promise." },
     "The fire burns down. The orchard fades."
+  ],
+
+  // Zane's Trace, west to the orchard.
+  "arrive_zane_trace": [
+    "Zane's Trace runs west through the Ohio country, between rail fences and old woodlots, and every mile or so there's an apple tree growing where nobody planted one.",
+    { "speaker": "{lead}", "text": "Johnny Appleseed. Gran said you could follow him across three states by the orchards." }
+  ],
+  "sign_zane_trace": [
+    "ZANE'S TRACE. APPLESEED ORCHARD, NORTH.",
+    "Someone has drawn a little apple beside it, wearing a tin pot for a hat."
+  ],
+  "hester_larkin_hello": [
+    { "speaker": "Hester Larkin", "text": "Off to the orchard? Take an apple from any tree on the Trace. He'd want you to. Just not the grey ones." },
+    { "speaker": "Hester Larkin", "text": "Grey apples, grey leaves, grey right down to the root. It started in the orchard last spring and it's been creeping out along the road ever since." },
+    { "speaker": "Hester Larkin", "text": "And the coons have got cheeky, and there's a black bear eats my windfalls. I don't grudge her. I grudge the grey." }
+  ],
+  "hester_larkin_again": [
+    { "speaker": "Hester Larkin", "text": "Any apple but the grey ones. And leave the windfalls for the bear." }
+  ],
+  "chest_zane_trace": [
+    "Under a flat stone by the woodlot: a crock of apple butter, sealed with wax."
   ]
 }

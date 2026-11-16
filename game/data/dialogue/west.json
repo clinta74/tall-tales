@@ -239,5 +239,45 @@
     { "speaker": "Ada", "text": "I'm going west. I'll tell them wrong. One day you'll laugh." },
     "He drives off in the dark with the press. She watches until she can't hear the wheels. Then she sits down by the fire, alone, and tells herself a story.",
     "It's a different one every time."
+  ],
+
+  // The roads into the West: the Cattle Trail and the Pecos Trail.
+  "arrive_cattle_trail": [
+    "The trail runs out across the plains toward Sod House Station, straight as a ruler, through grass that hasn't seen rain in a long while.",
+    "The wind brings dust, and the dust brings everything else.",
+    { "speaker": "{lead}", "text": "Gran said out here you could watch your dog run away for three days." }
+  ],
+  "sign_cattle_trail": [
+    "SOD HOUSE STATION, 6 MI. WATER: NONE. (SEE ALMANAC.)"
+  ],
+  "drover_tom_hello": [
+    { "speaker": "Drover Tom", "text": "Lost the herd in a dust storm a week back. Found most of 'em. Found a hoop snake too, which I wasn't looking for." },
+    { "speaker": "Drover Tom", "text": "It takes its tail in its mouth and rolls at you like a wagon wheel. Step aside at the last second and it goes right on by into a fence post. Post was dead by morning." },
+    { "speaker": "Drover Tom", "text": "Coyotes, rattlers, a few wolves. And buzzards, which ain't dangerous, only discouraging." }
+  ],
+  "drover_tom_again": [
+    { "speaker": "Drover Tom", "text": "Hoop snake comes rolling, you step aside. Don't mind the buzzards. They're only hopeful." }
+  ],
+  "chest_cattle_trail": [
+    "In the lee of a fence post, half buried in dust: a twist of jerky in wax paper."
+  ],
+  "arrive_pecos_trail": [
+    "The trail drops into Pecos country between red mesas, over sand and rock and a gulch so deep the bottom's always in the shade.",
+    { "speaker": "{lead}", "text": "Pecos Bill dug the Rio Grande with a stick, Gran said. I always thought she was joking. I'm less sure out here." }
+  ],
+  "sign_pecos_trail": [
+    "RIO GRANDE CAMP, 5 MI. MIND THE GULCH.",
+    "Under it, branded into the wood: a big curly P."
+  ],
+  "lou_pettigrew_hello": [
+    { "speaker": "Lou Pettigrew", "text": "Thirty years I've panned this country. Found gold twice and lost it both times at cards. That's prospecting." },
+    { "speaker": "Lou Pettigrew", "text": "Keep to the bridge over the gulch; it's sound, I built it. Scorpions under every rock, tarantulas out after dark, and diamondbacks thick as a fire hose." },
+    { "speaker": "Lou Pettigrew", "text": "And javelinas. Don't laugh. They come in a bunch, and they don't like you." }
+  ],
+  "lou_pettigrew_again": [
+    { "speaker": "Lou Pettigrew", "text": "Scorpions under the rocks. Javelinas in a bunch. And mind the gulch." }
+  ],
+  "chest_pecos_trail": [
+    "In a coffee can under a cairn, beside a claim notice nobody ever filed: a bottle of smelling salts, and a nugget of fool's gold."
   ]
 }

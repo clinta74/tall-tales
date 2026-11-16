@@ -53,7 +53,7 @@
     {"kind": "sign", "id": "sign_station", "at": [22, 24], "dialogue": "sign_station"}
   ],
   "exits": [
-    {"at": [20, 29], "size": [2, 1], "to": "world"},
+    {"at": [20, 29], "size": [2, 1], "to": "cattle_trail", "spawn": "from_hub"},
     {"at": [43, 14], "size": [1, 2], "to": "dust_bowl", "spawn": "from_station"},
     {"at": [32, 7], "to": "station_store", "spawn": "door", "sign": "shop"}
   ],

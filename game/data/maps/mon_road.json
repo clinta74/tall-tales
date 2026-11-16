@@ -1,0 +1,79 @@
+{
+  "id": "mon_road",
+  "name": "The Monongahela Road",
+  "ambient": "#d4c6b8",
+  "rows": [
+    "^^..................T.zz..........^^",
+    "^^........os..........zz..........^^",
+    "^^To...s.........s....zz......s...^^",
+    "^^s...................zz..........^^",
+    "^^....................zz..........^^",
+    "^^.......T.......s..s.zz.T........^^",
+    "^^..............s.....zz.......o..^^",
+    "^^....................zz..........^^",
+    "^^^^^^^^^^...zzzzzzzzzzz..........^^",
+    "^^^^^^^^^^...zzzzzzzzzz...........^^",
+    "^^^^^^^^^^...zz...................^^",
+    "^^^^^^^^^^s..zz...T...............^^",
+    "^^^^^^^^^^T..zz..o................^^",
+    "^^....T..s...zz......T....s.o.T...^^",
+    "^^s.....o....zz.......o...........^^",
+    "^^...........zz...................^^",
+    "^^...o.....T.zz...................^^",
+    "^^+++++++++++zz+++++++++++++++++++^^",
+    "^^...........zz.....s.............^^",
+    "^^...........zz...................^^",
+    "^^...........zz...................^^",
+    "^^...........zz..s................^^",
+    "^^.s..o......zz.........s^^^^^^^^^^^",
+    "^^..RRRRRRo..zz..........^^^^^^^^^^^",
+    "^^..RRRRRRs..zz..T.......^^^^^^^^^^^",
+    "^^..WWWWWW...zz.......o..^^^^^^^^^^^",
+    "^^..WWWDWW...zzzzzz..........s...o^^",
+    "^^...........zzzzzz...........s...^^",
+    "^^...............zz.............o.^^",
+    "^^~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~^^",
+    "^^~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~^^",
+    "^^~~~~~~~~~~~~~~~==~~~~~~~~~~~~~~~^^",
+    "^^......o........zz...............^^",
+    "^^.........o.....zz.....RRRRRR....^^",
+    "^^^^^^^^^........zz.....RRRRRR....^^",
+    "^^^^^^^^^..s.....zz.....WWWWWW.s..^^",
+    "^^^^^^^^^........zz.....WWWDWW..o.^^",
+    "^^..T.......o....zz.sT............^^",
+    "^^..o............zz.....s........o^^",
+    "^^...............zz...............^^",
+    "^^.T.............zz............T..^^",
+    "^^..T..s.........zz.........T..T..^^",
+    "^^.............s.zz.......T....s..^^",
+    "^^.....ss........zz...............^^"
+  ],
+  "spawns": {"from_world": [17, 42], "from_hub": [22, 1]},
+  "scenes": [
+    {"dialogue": "arrive_mon_road", "flag": "seen:mon_road"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "stosh", "at": [20, 38], "look": "millhand", "dialogue": "stosh_hello", "repeat": "stosh_again"},
+    {"kind": "sign", "id": "sign_mon_road", "at": [20, 41], "dialogue": "sign_mon_road"},
+    {"kind": "camp", "id": "camp_mon_road", "at": [16, 20], "dialogue": "camp_rest"},
+    {"kind": "chest", "id": "chest_mon_road", "at": [30, 4], "dialogue": "chest_mon_road", "repeat": "chest_empty", "gives": "pierogi"}
+  ],
+  "exits": [
+    {"at": [17, 43], "size": [2, 1], "to": "world"},
+    {"at": [22, 0], "size": [2, 1], "to": "mill_town", "spawn": "from_world"}
+  ],
+  "buildings": "brick",
+  "lighting": [
+    {"flag": "joe_blessing", "ambient": "#ffffff"}
+  ],
+  "enemies": [
+    {"pool": {"mill_rat": 4, "crow": 3, "bobcat_5": 2, "rattlesnake_5": 2, "black_bear_5": 1, "teakettler": 1}, "at": [13, 39]},
+    {"pool": {"mill_rat": 4, "crow": 3, "bobcat_5": 2, "rattlesnake_5": 2, "black_bear_5": 1, "teakettler": 1}, "at": [21, 32]},
+    {"pool": {"mill_rat": 4, "crow": 3, "bobcat_5": 2, "rattlesnake_5": 2, "black_bear_5": 1, "teakettler": 1}, "at": [17, 22], "chance": 0.7},
+    {"pool": {"mill_rat": 4, "crow": 3, "bobcat_5": 2, "rattlesnake_5": 2, "black_bear_5": 1, "teakettler": 1}, "at": [17, 23]},
+    {"pool": {"mill_rat": 4, "crow": 3, "bobcat_5": 2, "rattlesnake_5": 2, "black_bear_5": 2, "teakettler": 1}, "at": [9, 16]},
+    {"pool": {"mill_rat": 4, "crow": 3, "bobcat_5": 2, "rattlesnake_5": 2, "black_bear_5": 2, "teakettler": 1}, "at": [13, 5], "chance": 0.7},
+    {"pool": {"mill_rat": 4, "crow": 3, "bobcat_5": 2, "rattlesnake_5": 2, "black_bear_5": 2, "teakettler": 1}, "at": [18, 4]},
+    {"pool": {"mill_rat": 4, "crow": 3, "bobcat_5": 2, "rattlesnake_5": 2, "black_bear_5": 2, "teakettler": 1}, "at": [26, 5]}
+  ]
+}

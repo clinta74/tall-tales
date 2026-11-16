@@ -1,0 +1,61 @@
+{
+  "id": "shore_road",
+  "name": "The Shore Road",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TT..T......T...o..T.TT...TT...T...o......TT...T.T......T",
+    "TT...T..TT....T...T.T...........TT................TTT...",
+    "TT..T...T....o...........o.T..RRRRRR..TT.............TT.",
+    "TT.....T.o.......o..T.TT......RRRRRR............TT......",
+    "TT.....To.TT..T...........o...WWWWWWoT.T.T..............",
+    "TT.oT....T.........T...o.o....WWWDWW....T.T.T..........o",
+    "TT...T............T....T.T..T..........o....T......T....",
+    "TTT....To...T.T.......T.T..........o...T.......T......T.",
+    "TT......TTT..T..........................................",
+    "TT............T.....T.,,,,,,,,,,,,,,,,,,,,.....o...T.T..",
+    "TTT....TT.........T...,,,,,,,,,,,,,,,,,,,,...T..oo.....T",
+    "TToo.T.o....To...T..T.,,................,,..............",
+    "TTo....T.....T........,,....o....T......,,,,,,,,,,,,,,,,",
+    "TT....................,,.T..T....T......,,,,,,,,,,,,,,,,",
+    "TT...T..,,,,,,,,,,,,,,,,...o.T..........................",
+    "TT...T..,,,,,,,,,,,,,,,..o......T..oT.........T.o....T.T",
+    "TT...oT.,,......nnn..........T.T...o.T.T.T....T.........",
+    "TTTT..o.,,...Tnnnnnon....T............T.=T......T..T...o",
+    "TTT.....,,....nn~~~nnn.nnn....o..oT....T=.....T.T...o...",
+    "TT.o....,,....~~~~~~~nnnnnnon...........=...T..n..n.nn.n",
+    "TTo.o...,,....~~~~~~~~n~~~nnnnnnnnnnonnn=nnnnnnnnnnnnnnn",
+    "TT..T.T.,,.T..~~~~~~~~~~~~~n~nnnnnnnnnnn=nnnnnn~nn~n~~n~",
+    "TT......,,.o..~~~~~~~~~~~~~~~~~~~~~~~~~~=~~~~~~~~~~~~~~~",
+    "TT.T.T..,,...T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "TTT.....,,..o.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "TT...o..,,..T.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "TT.T....,,...T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "TT...T..,,....~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  ],
+  "spawns": {"from_world": [8, 28], "from_hub": [54, 14]},
+  "scenes": [
+    {"dialogue": "arrive_shore_road", "flag": "seen:shore_road"}
+  ],
+  "entities": [
+    {"kind": "npc", "id": "ezra_coffin", "at": [42, 17], "look": "sailor", "dialogue": "ezra_coffin_hello", "repeat": "ezra_coffin_again"},
+    {"kind": "sign", "id": "sign_shore_road", "at": [11, 27], "dialogue": "sign_shore_road"},
+    {"kind": "camp", "id": "camp_shore_road", "at": [26, 14], "dialogue": "camp_rest"},
+    {"kind": "chest", "id": "chest_shore_road", "at": [6, 4], "dialogue": "chest_shore_road", "repeat": "chest_empty", "gives": "chowder"}
+  ],
+  "exits": [
+    {"at": [8, 29], "size": [2, 1], "to": "world"},
+    {"at": [55, 14], "size": [1, 2], "to": "harbour", "spawn": "from_world"}
+  ],
+  "buildings": "clapboard",
+  "enemies": [
+    {"pool": {"coyote_5": 3, "crab": 3, "gull": 3, "black_bear_5": 1, "glawackus": 1}, "at": [4, 24]},
+    {"pool": {"coyote_5": 3, "crab": 3, "gull": 3, "black_bear_5": 1, "glawackus": 1}, "at": [4, 16]},
+    {"pool": {"coyote_5": 3, "crab": 3, "gull": 3, "black_bear_5": 1, "glawackus": 1}, "at": [16, 12], "chance": 0.7},
+    {"pool": {"coyote_5": 3, "crab": 3, "gull": 3, "black_bear_5": 1, "glawackus": 1}, "at": [26, 14]},
+    {"pool": {"coyote_5": 3, "crab": 3, "gull": 3, "black_bear_5": 2, "glawackus": 1}, "at": [27, 7]},
+    {"pool": {"coyote_5": 3, "crab": 3, "gull": 3, "black_bear_5": 2, "glawackus": 1}, "at": [36, 15], "chance": 0.7},
+    {"pool": {"coyote_5": 3, "crab": 3, "gull": 3, "black_bear_5": 2, "glawackus": 1}, "at": [36, 14]},
+    {"pool": {"coyote_5": 3, "crab": 3, "gull": 3, "black_bear_5": 2, "glawackus": 1}, "at": [48, 18]}
+  ]
+}

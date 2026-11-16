@@ -43,7 +43,7 @@
     {"kind": "chest", "id": "chest_bunkhouse", "at": [10, 15], "dialogue": "chest_coffee", "repeat": "chest_empty", "gives": "coffee"}
   ],
   "exits": [
-    {"at": [23, 29], "size": [2, 1], "to": "world"},
+    {"at": [23, 29], "size": [2, 1], "to": "greenbrier_road", "spawn": "from_hub"},
     {"at": [23, 4], "size": [2, 1], "to": "big_bend_tunnel", "spawn": "from_camp"}
   ],
   "enemies": [

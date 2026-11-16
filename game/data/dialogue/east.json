@@ -553,5 +553,44 @@
   "fire_quill": [
     { "speaker": "Professor Quill", "text": "I've started a new book. It's blank. I'm going to let other people write in it." },
     { "speaker": "Professor Quill", "text": "Ada says I'm doing it wrong. She says the trick is not to write it down at all. We'll see." }
+  ],
+
+  // The roads into the East: the Monongahela Road and the Shore Road.
+  "arrive_mon_road": [
+    "The road follows the Monongahela up the valley toward Mill Town, past slag heaps and coal tipples, under a sky the colour of an old penny.",
+    "Every few minutes the ground shakes, faintly, as something huge in the mill comes down on something else.",
+    { "speaker": "{lead}", "text": "Gran said Joe Magarac was made of steel, born inside an ore mountain. Then again, she said a lot of things." }
+  ],
+  "sign_mon_road": [
+    "MILL TOWN, 3 MI. QUILL MARVEL WORKS. NO HIRING."
+  ],
+  "stosh_hello": [
+    { "speaker": "Stosh", "text": "Night shift. I walk it every day, both ways, and the crows know me by now. They walk along and talk about me." },
+    { "speaker": "Stosh", "text": "The mill's not right since the Works took it over. Furnaces run cold and the steel comes out wrong. Joe'd never stand for it, if anybody could find him." },
+    { "speaker": "Stosh", "text": "Watch the slag heaps: rats the size of terriers, and timber rattlers on the warm slag. And something up on the tipple whistles like a kettle on the boil. Nobody's seen it. Everybody's heard it." }
+  ],
+  "stosh_again": [
+    { "speaker": "Stosh", "text": "Rats on the slag, rattlers on the warm spots. And the kettle on the tipple. Don't go up there." }
+  ],
+  "chest_mon_road": [
+    "In a lunch pail somebody left on a fence post: two pierogi, still wrapped in a cloth."
+  ],
+  "arrive_shore_road": [
+    "The road comes down out of the pines to the sea and follows the shore toward Stormalong Harbour, over the rocks and along the sand, with the fog coming in.",
+    { "speaker": "{lead}", "text": "Old Stormalong's ship was so big she had to take her masts down to let the moon by. Gran said that. I'll believe it when I see the ship." }
+  ],
+  "sign_shore_road": [
+    "STORMALONG HARBOUR, EAST. FERRY: SUSPENDED (FOG)."
+  ],
+  "ezra_coffin_hello": [
+    { "speaker": "Ezra Coffin", "text": "Ashore for good, they tell me. I tell them I'm only waiting for the fog to lift. It's been waiting longer than I have." },
+    { "speaker": "Ezra Coffin", "text": "Crabs on the rocks and gulls on everything, and the gulls are worse. They'll have the hat off your head." },
+    { "speaker": "Ezra Coffin", "text": "And in the pines, a glawackus. Part bear, part cat, part lion, all temper. Heard it once. Rowed out to sea for the night and was glad to." }
+  ],
+  "ezra_coffin_again": [
+    { "speaker": "Ezra Coffin", "text": "Mind the gulls. Mind the crabs. And if you hear the glawackus, there's a boat on the beach." }
+  ],
+  "chest_shore_road": [
+    "In a lobster pot washed up among the rocks: a tin of chowder, unopened and only a little dented."
   ]
 }

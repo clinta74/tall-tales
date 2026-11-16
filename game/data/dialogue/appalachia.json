@@ -79,5 +79,27 @@
     "And the governor that should have kept it from running wild hasn't blown at all. The linkage has been sawn clean through.",
     { "speaker": "Cordwood Pete", "text": "Somebody wanted it loose." },
     "It's quiet in Big Bend Tunnel for the first time in days. Better tell John Henry, and Polly Ann."
+  ],
+
+  // The Greenbrier Road, up the valley to Big Bend.
+  "arrive_greenbrier_road": [
+    "The road to Big Bend follows the Greenbrier River up between the mountains, over the creeks on log bridges and under the rail line where it's cut into the hill.",
+    { "speaker": "{lead}", "text": "Gran said folk up here could hear a hammer ring three valleys over. I don't hear anything." },
+    "Then, faint and far off: a steady ringing. Steel on steel."
+  ],
+  "sign_greenbrier_road": [
+    "BIG BEND, 9 MI. C&O RAILWAY CAMP.",
+    "Carved under it: \"if you hear the hammer you're close\"."
+  ],
+  "abe_cottle_hello": [
+    { "speaker": "Abe Cottle", "text": "I hew ties for the railroad. Cut a thousand this year, and near every one went down under John Henry's hammer." },
+    { "speaker": "Abe Cottle", "text": "Mind the rocks by the creeks. Copperheads sun on them, the colour of the leaves, and you won't see 'em till they see you." },
+    { "speaker": "Abe Cottle", "text": "And if you hear something scream like a woman up on the ridge at night, that's a panther. Or it's the wampus cat. Either way, don't go and look." }
+  ],
+  "abe_cottle_again": [
+    { "speaker": "Abe Cottle", "text": "Copperheads on the rocks. Panther on the ridge. Don't go and look." }
+  ],
+  "chest_greenbrier_road": [
+    "Tucked in a split stump: a stoppered bottle of elixir, and a note in pencil: \"for the walk up\"."
   ]
 }

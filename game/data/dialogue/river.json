@@ -134,5 +134,26 @@
     { "speaker": "{lead}", "text": "She WHAT?" },
     { "speaker": "Tess", "text": "She was laughing. She said she'd see you out west." },
     { "speaker": "{lead}", "text": "...Of course she did. Come on, Tess. Let's get you home." }
+  ],
+
+  // The Bluff Road, down to the Landing.
+  "arrive_bluff_road": [
+    "The road comes down off the bluffs to the Mississippi in long loops, through cottonwoods and cane, with the river wide and brown beside it the whole way.",
+    { "speaker": "{lead}", "text": "That's not a river. That's a whole country lying down." }
+  ],
+  "sign_bluff_road": [
+    "THE LANDING, 4 MI. DOWNRIVER.",
+    "Chalked under it: GATORS SUN ON THE SLOUGH BRIDGE. GO ROUND. -- A. CHRISTMAS"
+  ],
+  "baptiste_lacroix_hello": [
+    { "speaker": "Baptiste", "text": "Bonjour! You walk to the Landing? Good. The river, she is in a mood this year, and the boats are few." },
+    { "speaker": "Baptiste", "text": "There is a slough across the road, halfway. Gators lie on the bridge for the warm, snapping turtles in the cane, and cottonmouths everywhere a snake can be." },
+    { "speaker": "Baptiste", "text": "And at night, something with a corkscrew tail and a lantern swims the backwater. I do not ask it what it wants." }
+  ],
+  "baptiste_lacroix_again": [
+    { "speaker": "Baptiste", "text": "Gators on the bridge, turtles in the cane. The thing with the lantern, you leave alone." }
+  ],
+  "chest_bluff_road": [
+    "Wrapped in oilcloth in the roots of a cottonwood: a bottle of sarsaparilla, still cold from the river mud."
   ]
 }

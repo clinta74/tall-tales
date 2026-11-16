@@ -49,7 +49,7 @@
     {"kind": "sign", "id": "sign_landing", "at": [24, 26], "dialogue": "sign_landing"}
   ],
   "exits": [
-    {"at": [22, 29], "size": [2, 1], "to": "world"}
+    {"at": [22, 29], "size": [2, 1], "to": "bluff_road", "spawn": "from_hub"}
   ],
   "enemies": [
     {"pool": {"cottonmouth": 3, "river_rat": 3, "snapping_turtle": 2, "alligator": 1, "snoligoster": 2}, "at": [6, 7]},
