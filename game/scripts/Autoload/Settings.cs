@@ -24,7 +24,8 @@ public partial class Settings : Node
         ("switch_next", "Switch next"), ("switch_prev", "Switch back"), ("tactics", "Tactics"), ("menu", "Menu"),
     ];
 
-    public static float MusicVolume { get; set; } = 0.8f;
+    // Music starts well under the effects, so it sits behind the game rather than on top of it.
+    public static float MusicVolume { get; set; } = 0.5f;
     public static float SfxVolume { get; set; } = 0.8f;
     public static int TextSpeed { get; set; } = 1;
     public static bool Fullscreen { get; set; }

@@ -18,7 +18,7 @@ in [`plan.md`](plan.md) · `done` (say which commit) · `won't` (say why)
 | PT-4 | Movement should be 8-directional or 360°, which may mean revamping the character models | done |
 | PT-5 | Mouse support: click to move and attack, mouse wheel to pick a tech, right click to use it, and an on-screen timer while techs cool down | done |
 | PT-6 | You can't tell which buildings you can go into; maybe show an open door ajar on the ones that are | open |
-| PT-7 | Music is too loud by default; it could also be higher fidelity, keeping the feel but losing the cheap low-end-synth sound | open |
+| PT-7 | Music is too loud by default; it could also be higher fidelity, keeping the feel but losing the cheap low-end-synth sound | done |
 
 ### PT-1: Act I is short
 
@@ -140,3 +140,13 @@ one simple echo, and every note at the same strength on the beat.
   - A small room reverb in place of the single echo, and a limiter on the master so it's even.
 - Keep the files small: Godot can compress imported WAVs (QOA), which suits longer 44.1 kHz stereo
   tracks.
+
+**Done (2026-11-15).** Music now starts at 50% (effects stay at 80%). The tunes are re-rendered by
+a new engine (`tools/Audio/music.py`) at 44.1 kHz stereo: the same melodies, played on a bowed
+fiddle (a smoothed saw with a slide into each note and late vibrato), a breathy whistle, a softened
+chip lead for the trail, a music box for the flashbacks, and plucked banjo, guitar and upright bass,
+with brushes on the hoedown. The playing has swing, softer and louder notes and a little looseness;
+the instruments are panned apart, with a small room reverb. The boom is gone: the share of each
+tune below 150 Hz went from about 75–80% to 2–26%, with more presence where the lead sits. Every
+tune is levelled to the same loudness and loops without a seam. Godot compresses them on import
+(QOA), so the bigger files don't swell the build.

@@ -1,7 +1,8 @@
 """
-The game's music and sound effects, synthesised: square and triangle voices with a noise drum
-kit, written as 16-bit mono WAVs into game/assets/audio. Every tune here is original, written
-out below in a small note format.
+The game's music and sound effects, synthesised. Effects are chip-style square, triangle and
+noise voices, 16-bit mono WAVs; the tunes are rendered by music.py as 44.1 kHz stereo with folk
+instruments (fiddle, whistle, banjo, guitar, upright bass, a music box), all into
+game/assets/audio. Every tune here is original, written out below in a small note format.
 
     python tools/Audio/synth.py [game/assets/audio] [only=name,name]
 
@@ -16,6 +17,9 @@ import wave
 
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import music  # noqa: E402  the tunes' engine
+
 RATE = 22050
 
 
@@ -29,6 +33,16 @@ def write(path, samples, peak=0.85):
         w.setsampwidth(2)
         w.setframerate(RATE)
         w.writeframes((s * 32767).astype("<i2").tobytes())
+
+
+def write_stereo(path, frames):
+    """Writes 44.1 kHz stereo music (frames: n x 2, already levelled)."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(music.RATE)
+        w.writeframes((np.clip(frames, -1, 1) * 32767).astype("<i2").tobytes())
 
 
 # ---- Voices ---------------------------------------------------------------------------------
@@ -239,7 +253,8 @@ BOOM_CHICK = [(0, "k"), (1, "h"), (2, "k"), (3, "h")]
 TUNES = {
     # Title and act cards: a slow waltz by the fire.
     "campfire": dict(
-        bpm=92, beats=3, lead="triangle", crackle=True,
+        bpm=92, beats=3, lead="triangle", crackle=True, voice="fiddle", strings="guitar", room=0.28,
+        mix=dict(lead=0.36, comp=0.3, bass=0.3),
         chords="D G D A D G A D Bm G D A Bm G A D".split(),
         melody=["F#4:1 A4:1 D5:1", "D5:1.5 B4:0.5 G4:1", "A4:1 F#4:1 A4:1", "E4:2 r:1",
                 "F#4:1 A4:1 D5:1", "E5:1.5 D5:0.5 B4:1", "A4:1 C#5:1 E5:1", "D5:2 r:1",
@@ -248,7 +263,7 @@ TUNES = {
         bass=[(0, "root", 1)], comp=[(1, 1, 1), (2, 2, 1)]),
     # Towns and camps: a hoedown.
     "crossroads": dict(
-        bpm=126, beats=4, duty=0.25,
+        bpm=126, beats=4, duty=0.25, voice="fiddle", strings="banjo", swing=0.18, room=0.16,
         chords="G C G D G C D G Em C G D Em C D G".split(),
         melody=["D4:0.5 G4:0.5 B4:0.5 G4:0.5 D5:1 B4:1", "C5:0.5 B4:0.5 A4:0.5 G4:0.5 E4:1 G4:1",
                 "D4:0.5 G4:0.5 B4:0.5 D5:0.5 G5:1 D5:1", "E5:0.5 D5:0.5 C5:0.5 B4:0.5 A4:2",
@@ -259,10 +274,10 @@ TUNES = {
                 "B4:0.5 E5:0.5 G5:1 E5:0.5 D5:0.5 B4:1", "C5:0.5 E5:0.5 G5:1 E5:1 C5:1",
                 "D5:1 F#4:0.5 A4:0.5 C5:1 A4:1", "G4:2 r:2"],
         bass=[(0, "root", 1), (1, "fifth", 1), (2, "root", 1), (3, "fifth", 1)],
-        comp=[(1, 1, 0.5), (1.5, 2, 0.5), (3, 1, 0.5), (3.5, 2, 0.5)], drums=BOOM_CHICK),
+        comp=[(1, 1, 0.5), (1.5, 2, 0.5), (3, 1, 0.5), (3.5, 2, 0.5)], drums=[(0, "k"), (1, "b"), (2, "k"), (3, "b"), (3.5, "h")]),
     # Out on the trail.
     "trail": dict(
-        bpm=112, beats=4, duty=0.25,
+        bpm=112, beats=4, duty=0.25, voice="chip", strings="guitar", room=0.18,
         chords="D C G D D C A A Bm G D A Bm G A D".split(),
         melody=["A4:1.5 D5:0.5 F#5:1 E5:1", "E5:1.5 D5:0.5 C5:1 G4:1", "B4:1 D5:1 G5:1 F#5:0.5 E5:0.5", "F#5:2 D5:1 A4:1",
                 "A4:1.5 D5:0.5 F#5:1 A5:1", "G5:1.5 E5:0.5 C5:1 E5:1", "D5:1 C#5:1 B4:1 C#5:1", "A4:3 r:1",
@@ -272,7 +287,8 @@ TUNES = {
         comp=[(0, 0, 2), (2, 1, 2)], drums=FOUR_ROCK),
     # Dens, tunnels, the Works and the Hall.
     "deep_woods": dict(
-        bpm=84, beats=4, lead="triangle",
+        bpm=84, beats=4, lead="triangle", voice="whistle", strings="guitar", room=0.32,
+        mix=dict(lead=0.38, comp=0.24, bass=0.5),
         chords="Em Em C B Em Am B B Am Em C B Am Em B Em".split(),
         melody=["E4:1 G4:1 B4:2", "A4:1 G4:1 F#4:2", "G4:1 E4:1 C5:2", "B4:3 r:1",
                 "E5:1 D5:1 B4:2", "C5:1 B4:1 A4:2", "F#4:1 A4:1 D#5:2", "B4:3 r:1",
@@ -282,7 +298,8 @@ TUNES = {
         drums=[(0, "k"), (2.5, "t"), (3, "t")]),
     # Bosses.
     "showdown": dict(
-        bpm=150, beats=4, duty=0.5, third=True,
+        bpm=150, beats=4, duty=0.5, third=True, voice="fiddle", strings="banjo", room=0.14,
+        mix=dict(lead=0.44, harm=0.8, comp=0.26, bass=0.38, drums=0.55),
         chords="Am Am F G Am Am F E F G Am Am F G E E".split(),
         melody=["A4:0.5 A4:0.5 C5:0.5 A4:0.5 E5:1 D5:0.5 C5:0.5", "B4:0.5 C5:0.5 D5:0.5 E5:0.5 A4:2",
                 "F5:0.5 E5:0.5 D5:0.5 C5:0.5 A4:1 C5:1", "D5:0.5 C5:0.5 B4:0.5 G4:0.5 B4:1 D5:1",
@@ -296,7 +313,8 @@ TUNES = {
         drums=[(0, "k"), (1, "s"), (1.5, "k"), (2, "k"), (3, "s")] + [(i / 2, "h") for i in range(8)]),
     # Flashbacks: a music box.
     "long_ago": dict(
-        bpm=80, beats=3, lead="box",
+        bpm=80, beats=3, lead="box", voice="box", strings="box", room=0.35,
+        mix=dict(lead=0.5, comp=0.35, bass=0.45),
         chords="F Dm Bb C F Am Bb C Dm Bb F C Dm Bb C F".split(),
         melody=["A4:1 C5:1 F5:1", "E5:1.5 D5:0.5 A4:1", "D5:1 F5:1 Bb4:1", "C5:2 G4:1",
                 "A4:1 C5:1 A5:1", "G5:1.5 E5:0.5 C5:1", "D5:1 C5:1 Bb4:1", "C5:3",
@@ -305,14 +323,14 @@ TUNES = {
         bass=[(0, "root", 3)], comp=[(1, 1, 1), (2, 2, 1)]),
     # The Great Telling.
     "great_telling": dict(
-        bpm=100, beats=4, duty=0.5, third=True,
+        bpm=100, beats=4, duty=0.5, third=True, voice="fiddle", strings="guitar", swing=0.1, room=0.26,
         chords="C G Am F C G F G C Em F C Am F G C".split(),
         melody=["E4:1 G4:1 C5:1.5 D5:0.5", "E5:2 D5:1 B4:1", "C5:1 A4:1 E5:1.5 D5:0.5", "C5:3 r:1",
                 "G4:1 C5:1 E5:1 G5:1", "F5:1.5 E5:0.5 D5:2", "C5:1 D5:1 E5:1 F5:1", "D5:3 r:1",
                 "G5:1.5 E5:0.5 C5:1 E5:1", "B4:1.5 G4:0.5 E5:2", "A5:1 G5:1 F5:1 E5:1", "G5:3 r:1",
                 "A5:1.5 G5:0.5 E5:1 C5:1", "D5:1 F5:1 A5:1 G5:1", "F5:1 E5:1 D5:1 B4:1", "C5:3 r:1"],
         bass=[(0, "root", 1), (1, "fifth", 1), (2, "root", 1), (3, "third", 1)],
-        comp=[(0, 2, 1), (1, 1, 1), (2, 2, 1), (3, 1, 1)], drums=[(0, "k"), (1, "h"), (2, "k"), (2.5, "k"), (3, "s")]),
+        comp=[(0, 2, 1), (1, 1, 1), (2, 2, 1), (3, 1, 1)], drums=[(0, "k"), (1, "b"), (2, "k"), (2.5, "k"), (3, "s")]),
 }
 
 
@@ -427,7 +445,7 @@ def main():
             write(os.path.join(out, "sfx", f"{name}.wav"), fn())
     for name, tune in TUNES.items():
         if only is None or name in only:
-            write(os.path.join(out, "music", f"{name}.wav"), render_tune(tune), peak=0.7)
+            write_stereo(os.path.join(out, "music", f"{name}.wav"), music.render(tune))
             print(name, f"{len(tune['chords']) * tune['beats'] * 60 / tune['bpm']:.1f}s")
     print("ok")
 

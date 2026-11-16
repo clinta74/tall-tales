@@ -182,8 +182,10 @@ multiples only (size 9 at 1x, 18 or more at 2x). Run it with any Python that has
 python tools/BlenderArt/font.py
 ```
 
-**Music and sound.** `tools/Audio/synth.py` synthesises every track and sound effect (square and
-triangle voices, a noise drum kit; the tunes are written out in it note by note) into
+**Music and sound.** `tools/Audio/synth.py` synthesises every sound effect (chip-style square,
+triangle and noise voices) and holds every tune, written out note by note with its instruments and
+feel; `tools/Audio/music.py` plays the tunes at 44.1 kHz stereo on fiddle, whistle, banjo, guitar,
+upright bass and music box, with swing, a room reverb and every tune levelled the same, into
 `game/assets/audio`. Add `only=trail,hit` to redo some:
 
 ```bash
