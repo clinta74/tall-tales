@@ -164,14 +164,14 @@ public class CombatTests
     }
 
     [Fact]
-    public void A_hit_stuns_it_and_brings_it_after_the_party()
+    public void A_hit_that_breaks_its_poise_staggers_it_and_brings_it_after_the_party()
     {
         var brain = new EnemyBrain(Critter(), new Random(1));
         var target = Home + new Vector2(100, 0); // out of sight
 
-        brain.Hurt(0.3f);
+        Assert.True(brain.Hurt(0.3f, 999));
         Assert.Equal(EnemyMood.Hurt, Run(brain, Home, target, 0.2f).Mood);
-        Assert.Equal(EnemyMood.Chase, Run(brain, Home, target, 0.2f).Mood);
+        Assert.Equal(EnemyMood.Chase, Run(brain, Home, target, 0.5f).Mood);
     }
 
     [Fact]

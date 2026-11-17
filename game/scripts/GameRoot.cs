@@ -460,9 +460,11 @@ public partial class GameRoot : Node
         var def = enemy.Def;
         Sound.Play("defeat");
         party.Pack.Money += def.Money;
-        var spoils = def.Money > 0 ? $"+{def.Xp} XP  +${def.Money}" : $"+{def.Xp} XP";
+        // What it's worth to whoever's leading (less once they've outgrown it).
+        var xp = Leveling.XpFrom(def.Xp, party.Leader.State.Level, def.Level);
+        var spoils = def.Money > 0 ? $"+{xp} XP  +${def.Money}" : $"+{xp} XP";
         if (def.Xp > 0 || def.Money > 0) DamageNumber.Spawn(enemy.GetParent(), enemy.GlobalPosition + new Vector2(0, -30), spoils, Ui.Accent);
-        foreach (var member in party.GainXp(def.Xp))
+        foreach (var member in party.GainXp(def.Xp, def.Level))
         {
             member.CelebrateLevel();
             Sound.Play("levelup");

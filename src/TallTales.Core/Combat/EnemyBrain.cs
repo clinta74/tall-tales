@@ -37,14 +37,28 @@ public readonly record struct EnemyIntent(EnemyMood Mood, Vector2 Velocity, Vect
 
 /// <summary>
 /// An enemy's decisions, without the engine: it wanders near home, notices anyone who comes within
-/// sight, chases, winds up, lunges, then stands open for a moment. A hit stuns it and makes it
-/// come after the party; it gives up a chase that goes too far from home.
+/// sight, chases, winds up, lunges, then stands open for a moment. Hits wear down its poise and
+/// only stagger it once that breaks; after a stagger it can't be staggered again for a while, so
+/// it always gets its turn. Any hit makes it come after the party; it gives up a chase that goes
+/// too far from home.
 /// </summary>
 public sealed class EnemyBrain(EnemyDef def, Random random)
 {
     const float NoticeTime = 0.45f;
     const float WanderRadius = 40;
     const float Arrived = 3;
+
+    /// <summary>Seconds a broken poise leaves it reeling.</summary>
+    public const float StaggerTime = 0.6f;
+
+    /// <summary>Seconds after a stagger before it can be staggered again (longer for a boss).</summary>
+    public const float StaggerGuard = 2.2f, BossStaggerGuard = 4f;
+
+    /// <summary>Seconds without being hit before its poise comes back.</summary>
+    public const float PoiseRecovers = 2f;
+
+    /// <summary>A counter's wind-up, as a share of its usual one.</summary>
+    public const float CounterWindUp = 0.55f;
 
     public EnemyDef Def { get; } = def;
     public EnemyMood Mood { get; private set; } = EnemyMood.Idle;
@@ -71,6 +85,33 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
     /// <summary>How far it sees as a share of its usual sight: less in fog or dust (see <see cref="Maps.Weather.SightScale"/>).</summary>
     public float SightScale { get; set; } = 1;
 
+    /// <summary>Its poise as a share of what it's defined with (the difficulty's <see cref="Options.DifficultyRules.Poise"/>).</summary>
+    public float PoiseScale { get; set; } = 1;
+
+    /// <summary>Hitting left to do before it staggers; below 0 until it's first needed.</summary>
+    public float Poise { get; private set; } = -1;
+
+    float MaxPoise => MathF.Max(1, Def.Poise * PoiseScale);
+
+    /// <summary>Seconds left in which it can't be staggered again.</summary>
+    public float Steady { get; private set; }
+
+    /// <summary>Seconds since it was last hit.</summary>
+    float sinceHit = float.PositiveInfinity;
+
+    /// <summary>Getting its feet back from a stagger rather than a forced stun.</summary>
+    bool staggered;
+
+    /// <summary>Has circled its prey since it last attacked (a pack hunter).</summary>
+    bool circled;
+
+    /// <summary>Seconds left circling, and which way round.</summary>
+    float circling;
+    float circleWay = 1;
+
+    /// <summary>The attack being wound up is a counter.</summary>
+    public bool Countering { get; private set; }
+
     /// <summary>Whether it's blinded just now.</summary>
     public bool IsBlind => blind > 0;
 
@@ -85,6 +126,9 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
         timer -= delta;
         blind = MathF.Max(0, blind - delta);
         throwCooldown = MathF.Max(0, throwCooldown - delta);
+        Steady = MathF.Max(0, Steady - delta);
+        sinceHit += delta;
+        if (Poise < 0 || sinceHit >= PoiseRecovers) Poise = MaxPoise;
         var toTarget = senses.Target is { } t ? t - senses.Self : (Vector2?)null;
         var distance = toTarget?.Length() ?? float.PositiveInfinity;
         var sight = blind > 0 ? 0 : Def.Sight * SightScale;
@@ -128,16 +172,32 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
                     return GoHome(senses);
                 if (distance <= Def.AttackRange || distance <= Def.SweepRange)
                 {
-                    sweep = distance <= Def.SweepRange;
-                    throwing = false;
-                    Enter(EnemyMood.WindUp, Def.WindUp);
+                    circling = 0;
+                    WindUp(distance, Def.WindUp);
                     return Stand(toTarget.Value);
+                }
+                // A pack hunter circles round before it goes in, so the pack comes from all sides.
+                if (Def.Pack && !circled && distance <= Def.AttackRange * 3.5f)
+                {
+                    circled = true;
+                    circling = 0.7f + random.NextSingle() * 0.8f;
+                    circleWay = random.Next(2) == 0 ? -1 : 1;
+                }
+                if (circling > 0)
+                {
+                    circling -= delta;
+                    var away = Vector2.Normalize(toTarget.Value);
+                    var round = new Vector2(-away.Y, away.X) * circleWay;
+                    // Keeps a little way off while it goes round.
+                    var keep = (distance - Def.AttackRange * 2.2f) / (Def.AttackRange * 2.2f);
+                    return Move(round + away * Math.Clamp(keep, -0.6f, 0.6f), Def.ChaseSpeed * 0.85f);
                 }
                 // Too far to reach, near enough to throw at.
                 if (Def.Throw is { } th && throwCooldown <= 0 && distance <= th.Range)
                 {
                     sweep = false;
                     throwing = true;
+                    Countering = false;
                     Enter(EnemyMood.WindUp, Def.WindUp);
                     return Stand(toTarget.Value);
                 }
@@ -158,11 +218,23 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
 
             case EnemyMood.Attack:
                 if (timer > 0) return throwing ? Stand(lunge) : Attacking();
+                Countering = false;
+                circled = false;
                 Enter(EnemyMood.Recover, Def.Recover);
                 return Stand(Vector2.Zero);
 
+            case EnemyMood.Hurt when timer <= 0 && staggered && Def.Counters && toTarget is { } back && distance <= Def.AttackRange * 1.8f:
+                // Back on its feet and straight at whoever knocked it down.
+                staggered = false;
+                circled = true;
+                WindUp(distance, Def.WindUp * CounterWindUp);
+                Countering = true;
+                return Stand(back);
+
             case EnemyMood.Recover or EnemyMood.Hurt:
                 if (timer > 0) return Stand(Vector2.Zero);
+                staggered = false;
+                circled = false;
                 if (toTarget is null || distance > loseSight) return GoHome(senses);
                 Mood = EnemyMood.Chase;
                 return Think(senses, 0);
@@ -172,12 +244,52 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
         }
     }
 
-    /// <summary>Knocked off its feet for a moment; it'll come after the party once it recovers.</summary>
-    public void Hurt(float stun)
+    /// <summary>
+    /// A hit landed. It takes <paramref name="poiseDamage"/> off its poise, and staggers once that
+    /// breaks; a <paramref name="forced"/> stun (a lasso, a net, being caught in the open) staggers
+    /// it however steady it is. Either way it can't be staggered again for a while. A hit that
+    /// doesn't stagger it doesn't stop it, though anything idling comes after the party.
+    /// </summary>
+    /// <param name="stun">Seconds a stagger lasts, at the least.</param>
+    /// <returns>Whether it staggered.</returns>
+    public bool Hurt(float stun, float poiseDamage, bool forced = false)
     {
-        if (Mood == EnemyMood.Down) return;
+        if (Mood == EnemyMood.Down) return false;
         returning = false;
-        Enter(EnemyMood.Hurt, stun);
+        sinceHit = 0;
+        if (Poise < 0) Poise = MaxPoise;
+        if (!forced)
+        {
+            if (Steady > 0) return Shrug();
+            Poise -= poiseDamage;
+            if (Poise > 0) return Shrug();
+        }
+        Poise = MaxPoise;
+        Steady = Def.Boss ? BossStaggerGuard : StaggerGuard;
+        staggered = !forced;
+        Countering = false;
+        circling = 0;
+        Enter(EnemyMood.Hurt, MathF.Max(stun, StaggerTime));
+        return true;
+    }
+
+    /// <summary>Takes the hit and carries on; anything not yet after the party is now.</summary>
+    bool Shrug()
+    {
+        if (Mood is EnemyMood.Idle or EnemyMood.Wander or EnemyMood.Notice) Mood = EnemyMood.Chase;
+        return false;
+    }
+
+    /// <summary>
+    /// Whether a guarding enemy blocks a hit from <paramref name="toAttacker"/> (the way to whoever
+    /// hit it) while facing <paramref name="facing"/>: only from in front, and not while it's
+    /// attacking, recovering or reeling.
+    /// </summary>
+    public bool Blocks(Vector2 facing, Vector2 toAttacker)
+    {
+        if (!Def.Guards || Mood is EnemyMood.Attack or EnemyMood.Recover or EnemyMood.Hurt or EnemyMood.Down) return false;
+        if (facing == Vector2.Zero || toAttacker == Vector2.Zero) return false;
+        return Vector2.Dot(Vector2.Normalize(facing), Vector2.Normalize(toAttacker)) > 0.35f;
     }
 
     public void Down() => Mood = EnemyMood.Down;
@@ -190,6 +302,14 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
 
     /// <summary>A lunge carries it at the target; a sweep stays put and hits all round.</summary>
     EnemyIntent Attacking() => new(Mood, sweep ? Vector2.Zero : lunge * Def.AttackSpeed, lunge, Hitting: true, Sweeping: sweep);
+
+    void WindUp(float distance, float seconds)
+    {
+        sweep = distance <= Def.SweepRange;
+        throwing = false;
+        Countering = false;
+        Enter(EnemyMood.WindUp, seconds);
+    }
 
     EnemyIntent GoHome(Senses senses)
     {

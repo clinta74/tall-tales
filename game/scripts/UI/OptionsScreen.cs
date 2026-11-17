@@ -4,7 +4,7 @@ using TallTales.Core.Options;
 namespace TallTales.Game;
 
 /// <summary>
-/// The options, from the title screen or the pause menu: music and sound volume, text speed,
+/// The options, from the title screen or the pause menu: difficulty, music and sound volume, text speed,
 /// fullscreen, the keys, and the mouse buttons. Up and down pick a row, left and right change it,
 /// interact opens the keys or the mouse page (or, there, waits for the new key or button).
 /// Everything is kept as soon as it's changed.
@@ -69,6 +69,8 @@ public partial class OptionsScreen : CanvasLayer
         hint.Text = "Left / Right: change    Interact: choose    Back: done";
         rows =
         [
+            new(() => "Difficulty", () => DifficultyRules.Describe(Settings.Difficulty),
+                d => { Settings.Difficulty = (Difficulty)Math.Clamp((int)Settings.Difficulty + d, 0, Enum.GetValues<Difficulty>().Length - 1); Changed(); Sound.Play("move"); }, null),
             new(() => "Music", () => Percent(Settings.MusicVolume), d => { Settings.MusicVolume = Step(Settings.MusicVolume, d); Changed(); }, null),
             new(() => "Sound", () => Percent(Settings.SfxVolume), d => { Settings.SfxVolume = Step(Settings.SfxVolume, d); Changed(); Sound.Play("move"); }, null),
             new(() => "Text speed", () => Settings.TextSpeeds[Settings.TextSpeed].Name,

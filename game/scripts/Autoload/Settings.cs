@@ -32,6 +32,11 @@ public partial class Settings : Node
     public static int TextSpeed { get; set; } = 1;
     public static bool Fullscreen { get; set; }
 
+    /// <summary>How hard the fighting is: how hard enemies hit and how much it takes to stagger them.</summary>
+    public static Difficulty Difficulty { get; set; } = Difficulty.Normal;
+
+    public static DifficultyRules Rules => DifficultyRules.For(Difficulty);
+
     /// <summary>What each mouse button does on the field.</summary>
     public static MouseBindings Mouse { get; } = new();
 
@@ -55,6 +60,7 @@ public partial class Settings : Node
             SfxVolume = (float)config.GetValue("audio", "sfx", SfxVolume);
             TextSpeed = (int)config.GetValue("text", "speed", TextSpeed);
             Fullscreen = (bool)config.GetValue("display", "fullscreen", Fullscreen);
+            if (Enum.TryParse<Difficulty>((string)config.GetValue("game", "difficulty", Difficulty.ToString()), out var difficulty)) Difficulty = difficulty;
             foreach (var (action, _) in Rebindable)
             {
                 var code = (long)config.GetValue("keys", action, 0L);
@@ -85,6 +91,7 @@ public partial class Settings : Node
         config.SetValue("audio", "sfx", SfxVolume);
         config.SetValue("text", "speed", TextSpeed);
         config.SetValue("display", "fullscreen", Fullscreen);
+        config.SetValue("game", "difficulty", Difficulty.ToString());
         foreach (var (action, _) in Rebindable)
         {
             var key = FirstKey(action);

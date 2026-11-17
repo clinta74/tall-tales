@@ -455,6 +455,20 @@ def fx_snare():
     return seq(swish, thump)
 
 
+def fx_block():
+    """A hit turned aside: a dull clack, and a short ring like a staff on a buckle."""
+    clack = mix(sweep(520, 300, 0.05, "square", 0.25) * decay(_n(0.05), 70) * 0.45, noise(0.03, 16) * decay(_n(0.03), 110) * 0.35)
+    ring = mix(sine(1760, 0.18), sine(2350, 0.18) * 0.5) * decay(_n(0.18), 22) * 0.22
+    return mix(clack, ring)
+
+
+def fx_stagger():
+    """Poise broken: a heavy thud with a drop under it."""
+    return mix(sweep(180, 50, 0.22, "sine") * decay(_n(0.22), 12) * 0.8,
+               sweep(320, 90, 0.16, "square", 0.5) * decay(_n(0.16), 22) * 0.35,
+               noise(0.08, 17) * decay(_n(0.08), 50) * 0.4)
+
+
 SFX = {name[3:]: fn for name, fn in globals().items() if name.startswith("fx_")}
 
 

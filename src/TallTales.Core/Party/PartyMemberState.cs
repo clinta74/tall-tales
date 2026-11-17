@@ -8,8 +8,28 @@ public static class Leveling
 {
     public const int MaxLevel = 50;
 
-    /// <summary>XP needed to go from <paramref name="level"/> to the next: 20, 28, 36...</summary>
-    public static int XpToNext(int level) => 12 + 8 * level;
+    /// <summary>
+    /// XP needed to go from <paramref name="level"/> to the next: 26, 39, 54, 71... growing faster
+    /// the higher you go, so the early levels come quickly and the later ones take some earning.
+    /// </summary>
+    public static int XpToNext(int level) => 15 + 10 * level + level * level;
+
+    /// <summary>Levels someone can be above an enemy before it's worth less to them.</summary>
+    public const int XpGrace = 2;
+
+    /// <summary>
+    /// What an enemy worth <paramref name="xp"/> is worth to someone at <paramref name="level"/>:
+    /// all of it up to <see cref="XpGrace"/> levels above the enemy, then a fifth less for each level
+    /// past that, down to a tenth (always at least 1). Old ground stops paying for itself.
+    /// </summary>
+    public static int XpFrom(int xp, int level, int enemyLevel)
+    {
+        if (xp <= 0) return 0;
+        var over = level - enemyLevel - XpGrace;
+        if (over <= 0) return xp;
+        var share = Math.Max(0.1, 1 - 0.2 * over);
+        return Math.Max(1, (int)Math.Round(xp * share));
+    }
 }
 
 /// <summary>One character's running state in the party: level, HP, energy, gear, techs, tactics.</summary>

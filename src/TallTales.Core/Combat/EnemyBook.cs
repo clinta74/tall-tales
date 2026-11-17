@@ -59,6 +59,36 @@ public sealed record EnemyDef(
 
     /// <summary>How much of a hit's knockback it takes.</summary>
     public float KnockbackTaken => Heavy ? 0.3f : 1;
+
+    readonly int? poise;
+    readonly int? level;
+
+    /// <summary>
+    /// How much hitting it takes to stagger it (each hit counts its power): until then it shrugs
+    /// hits off and gets on with what it was doing, wind-ups included. Unless set, a share of its HP:
+    /// a third for most, less for the heavy ones and bosses.
+    /// </summary>
+    public int Poise
+    {
+        get => poise ?? Math.Max(8, (int)MathF.Round(MaxHp * (Boss ? 0.12f : Heavy ? 0.22f : 0.3f)));
+        init => poise = value;
+    }
+
+    /// <summary>Roughly what level party it's a match for; unless set, worked out from its attack.</summary>
+    public int Level
+    {
+        get => level ?? Math.Max(1, (int)MathF.Round((Attack - 10) / 2f) + 1);
+        init => level = value;
+    }
+
+    /// <summary>Blocks hits from in front while it isn't attacking or reeling: get round it, or catch it after it swings.</summary>
+    public bool Guards { get; init; }
+
+    /// <summary>Hunts in a pack: circles round its prey for a moment before it goes in, so a few of them come from all sides.</summary>
+    public bool Pack { get; init; }
+
+    /// <summary>Hits straight back when it gets its feet again after being staggered, with a short wind-up.</summary>
+    public bool Counters { get; init; }
 }
 
 /// <summary>Every kind of enemy, loaded from <c>game/data/enemies.json</c>: an object of id → enemy.</summary>
@@ -110,10 +140,17 @@ public sealed class EnemyBook
                     Lurks = e.TryGetProperty("lurks", out var lurks) && lurks.ValueKind == JsonValueKind.True,
                     Heavy = e.TryGetProperty("heavy", out var heavy) && heavy.ValueKind == JsonValueKind.True,
                     Throw = e.TryGetProperty("throws", out var throws) ? ReadThrow(throws, id, source) : null,
+                    Guards = Flag(e, "guards"),
+                    Pack = Flag(e, "pack"),
+                    Counters = Flag(e, "counters"),
                 };
+                if (e.TryGetProperty("poise", out _)) enemies[id] = enemies[id] with { Poise = (int)read.Number("poise") };
+                if (e.TryGetProperty("level", out _)) enemies[id] = enemies[id] with { Level = (int)read.Number("level") };
             }
         }
     }
+
+    static bool Flag(JsonElement e, string name) => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.True;
 
     static ThrowDef ReadThrow(JsonElement t, string id, string source)
     {

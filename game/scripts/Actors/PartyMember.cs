@@ -452,6 +452,9 @@ public partial class PartyMember : Combatant
 
     protected override void LoseHp(int amount) => State.Hp -= amount;
 
+    /// <summary>Enemies hit as hard as the difficulty says.</summary>
+    protected override float DamageScale(Hit hit) => Settings.Rules.EnemyDamage;
+
     protected override void OnHit(Hit hit, int damage)
     {
         // A hit breaks off a tech; the energy is gone.

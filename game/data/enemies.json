@@ -12,7 +12,7 @@
   },
 
   "wampus_cat": {
-    "name": "Wampus Cat", "look": "wampus_cat",
+    "name": "Wampus Cat", "look": "wampus_cat", "counters": true,
     "hp": 60, "attack": 13, "defense": 6, "power": 11,
     "speed": 50, "chaseSpeed": 95, "sight": 100, "attackRange": 46, "attackSpeed": 260,
     "windUp": 0.4, "attackTime": 0.25, "recover": 0.7,
@@ -21,7 +21,7 @@
 
   // Quill's wranglers: men in dusters with clubs and nets.
   "wrangler": {
-    "name": "Wrangler", "look": "wrangler",
+    "name": "Wrangler", "look": "wrangler", "guards": true,
     "hp": 55, "attack": 11, "defense": 6, "power": 10,
     "speed": 45, "chaseSpeed": 78, "sight": 96, "attackRange": 38, "attackSpeed": 200,
     "windUp": 0.5, "attackTime": 0.3, "recover": 0.85,
@@ -41,7 +41,7 @@
 
   // Act IV. Quill's men out west are tougher than the wranglers back east.
   "rustler": {
-    "name": "Rustler", "look": "wrangler",
+    "name": "Rustler", "look": "wrangler", "guards": true,
     "hp": 120, "attack": 22, "defense": 11, "power": 15,
     "speed": 46, "chaseSpeed": 84, "sight": 104, "attackRange": 40, "attackSpeed": 230,
     "windUp": 0.45, "attackTime": 0.3, "recover": 0.75,
@@ -69,12 +69,12 @@
   },
 
   "hodag": {
-    "name": "Hodag", "look": "hodag", "boss": true, "scale": 2,
+    "name": "Hodag", "look": "hodag", "boss": true, "scale": 2, "counters": true,
     "hp": 260, "attack": 14, "defense": 10, "power": 14,
     "speed": 30, "chaseSpeed": 58, "sight": 150, "attackRange": 72, "attackSpeed": 240,
     "windUp": 0.7, "attackTime": 0.35, "recover": 1.1,
     "sweepRange": 30, "sweepPower": 12,
-    "xp": 120, "money": 80
+    "xp": 60, "money": 80
   },
   "steam_drill": {
     "name": "Runaway Steam Drill", "look": "steam_drill", "boss": true, "scale": 2,
@@ -82,7 +82,7 @@
     "speed": 26, "chaseSpeed": 52, "sight": 170, "attackRange": 90, "attackSpeed": 280,
     "windUp": 0.8, "attackTime": 0.45, "recover": 1.2,
     "sweepRange": 34, "sweepPower": 15,
-    "xp": 260, "money": 150
+    "xp": 90, "money": 150
   },
 
   // Act III. Blightlings are grafted saplings that got up and walked; snoligosters swim the
@@ -107,7 +107,7 @@
     "speed": 14, "chaseSpeed": 30, "sight": 170, "attackRange": 70, "attackSpeed": 170,
     "windUp": 0.9, "attackTime": 0.45, "recover": 1.1,
     "sweepRange": 44, "sweepPower": 18,
-    "xp": 360, "money": 180
+    "xp": 135, "money": 180
   },
   "calliope_engine": {
     "name": "The Calliope Engine", "look": "calliope_engine", "boss": true, "scale": 2,
@@ -115,7 +115,7 @@
     "speed": 28, "chaseSpeed": 56, "sight": 180, "attackRange": 90, "attackSpeed": 290,
     "windUp": 0.75, "attackTime": 0.45, "recover": 1.1,
     "sweepRange": 40, "sweepPower": 18,
-    "xp": 420, "money": 220
+    "xp": 160, "money": 220
   },
 
   // Act IV. Hoop snakes take their tails in their mouths and roll at you; dust devils are little
@@ -148,7 +148,7 @@
     "speed": 30, "chaseSpeed": 60, "sight": 190, "attackRange": 90, "attackSpeed": 280,
     "windUp": 0.75, "attackTime": 0.45, "recover": 1.0,
     "sweepRange": 46, "sweepPower": 20,
-    "xp": 480, "money": 260
+    "xp": 185, "money": 260
   },
   "corralled_cyclone": {
     "name": "The Corralled Cyclone", "look": "corralled_cyclone", "boss": true, "scale": 2,
@@ -156,7 +156,7 @@
     "speed": 22, "chaseSpeed": 48, "sight": 200, "attackRange": 84, "attackSpeed": 300,
     "windUp": 0.8, "attackTime": 0.5, "recover": 1.0,
     "sweepRange": 52, "sweepPower": 22,
-    "xp": 540, "money": 300
+    "xp": 215, "money": 300
   },
 
   // Act V. In Steel Valley: Quill's foremen, teakettlers (critters that whistle steam out of their
@@ -164,7 +164,7 @@
   // Marvel Works built to set type. On the coast: glawackuses, squonks (so ugly they weep themselves
   // away), and the Hall's ushers.
   "foreman": {
-    "name": "Works Foreman", "look": "foreman",
+    "name": "Works Foreman", "look": "foreman", "guards": true,
     "hp": 150, "attack": 25, "defense": 13, "power": 18,
     "speed": 44, "chaseSpeed": 84, "sight": 104, "attackRange": 40, "attackSpeed": 240,
     "windUp": 0.45, "attackTime": 0.3, "recover": 0.75,
@@ -186,14 +186,14 @@
     "xp": 40, "money": 18, "drop": "sarsaparilla", "dropChance": 0.15
   },
   "type_man": {
-    "name": "Type Man", "look": "type_man",
+    "name": "Type Man", "look": "type_man", "guards": true,
     "hp": 175, "attack": 26, "defense": 17, "power": 19,
     "speed": 30, "chaseSpeed": 66, "sight": 100, "attackRange": 40, "attackSpeed": 220,
     "windUp": 0.6, "attackTime": 0.3, "recover": 0.8,
     "xp": 44, "money": 22, "drop": "elixir", "dropChance": 0.12
   },
   "glawackus": {
-    "name": "Glawackus", "look": "glawackus",
+    "name": "Glawackus", "look": "glawackus", "counters": true,
     "hp": 165, "attack": 28, "defense": 14, "power": 21,
     "speed": 42, "chaseSpeed": 104, "sight": 120, "attackRange": 50, "attackSpeed": 300,
     "windUp": 0.5, "attackTime": 0.3, "recover": 0.85,
@@ -208,7 +208,7 @@
     "xp": 40, "money": 16, "drop": "chowder", "dropChance": 0.15
   },
   "usher": {
-    "name": "Hall Usher", "look": "usher",
+    "name": "Hall Usher", "look": "usher", "guards": true,
     "hp": 160, "attack": 28, "defense": 15, "power": 20,
     "speed": 46, "chaseSpeed": 90, "sight": 110, "attackRange": 42, "attackSpeed": 250,
     "windUp": 0.45, "attackTime": 0.3, "recover": 0.7,
@@ -220,43 +220,43 @@
     "speed": 20, "chaseSpeed": 44, "sight": 200, "attackRange": 80, "attackSpeed": 300,
     "windUp": 0.85, "attackTime": 0.45, "recover": 1.0,
     "sweepRange": 50, "sweepPower": 24,
-    "xp": 620, "money": 340
+    "xp": 245, "money": 340
   },
   "quill": {
-    "name": "Professor Silas Quill", "look": "quill_boss", "boss": true, "scale": 2,
+    "name": "Professor Silas Quill", "look": "quill_boss", "boss": true, "scale": 2, "counters": true,
     "hp": 1250, "attack": 31, "defense": 20, "power": 26,
     "speed": 46, "chaseSpeed": 92, "sight": 220, "attackRange": 70, "attackSpeed": 330,
     "windUp": 0.6, "attackTime": 0.3, "recover": 0.8,
     "sweepRange": 40, "sweepPower": 22,
-    "xp": 700, "money": 500
+    "xp": 245, "money": 500
   },
   "hidebehind": {
     "name": "The Hidebehind", "look": "hidebehind", "boss": true, "scale": 2, "lurks": true,
     "hp": 1100, "attack": 32, "defense": 18, "power": 26,
     "speed": 60, "chaseSpeed": 110, "sight": 400, "attackRange": 46, "attackSpeed": 260,
     "windUp": 0.7, "attackTime": 0.3, "recover": 0.9,
-    "xp": 900
+    "xp": 280
   },
 
   // Act I's animals: what most fights on the roads and in the woods are with. Wolves and coyotes
   // run in quick; bobcats pounce; boars charge and can't stop; rattlesnakes strike fast from close;
   // wolf spiders scuttle; a black bear is rarer, heavy, and swipes all round.
   "wolf": {
-    "name": "Timber Wolf", "look": "wolf",
+    "name": "Timber Wolf", "look": "wolf", "pack": true,
     "hp": 48, "attack": 10, "defense": 4, "power": 8,
     "speed": 42, "chaseSpeed": 96, "sight": 110, "attackRange": 40, "attackSpeed": 260,
     "windUp": 0.45, "attackTime": 0.3, "recover": 0.75,
     "xp": 8, "drop": "tonic", "dropChance": 0.08
   },
   "coyote": {
-    "name": "Coyote", "look": "coyote",
+    "name": "Coyote", "look": "coyote", "pack": true,
     "hp": 34, "attack": 8, "defense": 3, "power": 7,
     "speed": 46, "chaseSpeed": 104, "sight": 120, "attackRange": 36, "attackSpeed": 240,
     "windUp": 0.4, "attackTime": 0.28, "recover": 0.7,
     "xp": 6
   },
   "bobcat": {
-    "name": "Bobcat", "look": "bobcat",
+    "name": "Bobcat", "look": "bobcat", "counters": true,
     "hp": 40, "attack": 10, "defense": 4, "power": 9,
     "speed": 40, "chaseSpeed": 100, "sight": 90, "attackRange": 46, "attackSpeed": 320,
     "windUp": 0.35, "attackTime": 0.25, "recover": 0.8,
@@ -284,7 +284,7 @@
     "xp": 6
   },
   "black_bear": {
-    "name": "Black Bear", "look": "black_bear", "heavy": true,
+    "name": "Black Bear", "look": "black_bear", "heavy": true, "counters": true,
     "hp": 160, "attack": 14, "defense": 8, "power": 14,
     "speed": 26, "chaseSpeed": 72, "sight": 90, "attackRange": 30, "attackSpeed": 150,
     "windUp": 0.7, "attackTime": 0.4, "recover": 1.0,
@@ -341,49 +341,49 @@
   // most fights in the open are with these, and the folklore critters turn up among them now and
   // then (see the "pool" spots on each map).
   // Act II's animals: the northern forest and the Appalachian hills.
-  "grey_wolf": {"name": "Grey Wolf", "look": "wolf", "hp": 72, "attack": 14, "defense": 7, "power": 12, "speed": 42, "chaseSpeed": 96, "sight": 110, "attackRange": 40, "attackSpeed": 260, "windUp": 0.45, "attackTime": 0.3, "recover": 0.75, "xp": 16, "money": 4, "drop": "flapjack", "dropChance": 0.08},
-  "bobcat_2": {"name": "Bobcat", "look": "bobcat", "hp": 60, "attack": 14, "defense": 7, "power": 14, "speed": 40, "chaseSpeed": 100, "sight": 90, "attackRange": 46, "attackSpeed": 320, "windUp": 0.35, "attackTime": 0.25, "recover": 0.8, "xp": 16, "money": 4, "drop": "flapjack", "dropChance": 0.08},
-  "lynx": {"name": "Lynx", "look": "lynx", "hp": 69, "attack": 14, "defense": 7, "power": 14, "speed": 40, "chaseSpeed": 100, "sight": 100, "attackRange": 46, "attackSpeed": 320, "windUp": 0.35, "attackTime": 0.25, "recover": 0.8, "xp": 18, "money": 4, "drop": "flapjack", "dropChance": 0.08},
-  "badger": {"name": "Badger", "look": "badger", "hp": 75, "attack": 14, "defense": 9, "power": 14, "speed": 30, "chaseSpeed": 76, "sight": 80, "attackRange": 30, "attackSpeed": 200, "windUp": 0.35, "attackTime": 0.25, "recover": 0.6, "xp": 18, "money": 4, "drop": "flapjack", "dropChance": 0.08},
-  "black_bear_2": {"name": "Black Bear", "look": "black_bear", "heavy": true, "hp": 240, "attack": 18, "defense": 11, "power": 21, "speed": 26, "chaseSpeed": 72, "sight": 90, "attackRange": 30, "attackSpeed": 150, "windUp": 0.7, "attackTime": 0.4, "recover": 1.0, "sweepRange": 30, "sweepPower": 20, "xp": 60, "money": 4, "drop": "flapjack", "dropChance": 0.3},
+  "grey_wolf": {"name": "Grey Wolf", "look": "wolf", "pack": true, "hp": 72, "attack": 14, "defense": 7, "power": 12, "speed": 42, "chaseSpeed": 96, "sight": 110, "attackRange": 40, "attackSpeed": 260, "windUp": 0.45, "attackTime": 0.3, "recover": 0.75, "xp": 16, "money": 4, "drop": "flapjack", "dropChance": 0.08},
+  "bobcat_2": {"name": "Bobcat", "look": "bobcat", "counters": true, "hp": 60, "attack": 14, "defense": 7, "power": 14, "speed": 40, "chaseSpeed": 100, "sight": 90, "attackRange": 46, "attackSpeed": 320, "windUp": 0.35, "attackTime": 0.25, "recover": 0.8, "xp": 16, "money": 4, "drop": "flapjack", "dropChance": 0.08},
+  "lynx": {"name": "Lynx", "look": "lynx", "counters": true, "hp": 69, "attack": 14, "defense": 7, "power": 14, "speed": 40, "chaseSpeed": 100, "sight": 100, "attackRange": 46, "attackSpeed": 320, "windUp": 0.35, "attackTime": 0.25, "recover": 0.8, "xp": 18, "money": 4, "drop": "flapjack", "dropChance": 0.08},
+  "badger": {"name": "Badger", "look": "badger", "counters": true, "hp": 75, "attack": 14, "defense": 9, "power": 14, "speed": 30, "chaseSpeed": 76, "sight": 80, "attackRange": 30, "attackSpeed": 200, "windUp": 0.35, "attackTime": 0.25, "recover": 0.6, "xp": 18, "money": 4, "drop": "flapjack", "dropChance": 0.08},
+  "black_bear_2": {"name": "Black Bear", "look": "black_bear", "counters": true, "heavy": true, "hp": 240, "attack": 18, "defense": 11, "power": 21, "speed": 26, "chaseSpeed": 72, "sight": 90, "attackRange": 30, "attackSpeed": 150, "windUp": 0.7, "attackTime": 0.4, "recover": 1.0, "sweepRange": 30, "sweepPower": 20, "xp": 60, "money": 4, "drop": "flapjack", "dropChance": 0.3},
   "moose": {"name": "Bull Moose", "look": "moose", "heavy": true, "hp": 225, "attack": 17, "defense": 10, "power": 21, "speed": 24, "chaseSpeed": 70, "sight": 80, "attackRange": 72, "attackSpeed": 300, "windUp": 0.8, "attackTime": 0.4, "recover": 1.1, "xp": 56, "money": 4, "drop": "flapjack", "dropChance": 0.3},
   "copperhead": {"name": "Copperhead", "look": "copperhead", "hp": 39, "attack": 15, "defense": 6, "power": 14, "speed": 22, "chaseSpeed": 50, "sight": 60, "attackRange": 30, "attackSpeed": 300, "windUp": 0.5, "attackTime": 0.15, "recover": 0.9, "xp": 14, "money": 4, "drop": "flapjack", "dropChance": 0.08},
   "rattlesnake_2": {"name": "Timber Rattlesnake", "look": "rattlesnake", "hp": 39, "attack": 15, "defense": 6, "power": 14, "speed": 22, "chaseSpeed": 50, "sight": 60, "attackRange": 30, "attackSpeed": 300, "windUp": 0.5, "attackTime": 0.15, "recover": 0.9, "xp": 14, "money": 4, "drop": "flapjack", "dropChance": 0.08},
   "cave_bat": {"name": "Cave Bat", "look": "cave_bat", "hp": 33, "attack": 12, "defense": 5, "power": 9, "speed": 60, "chaseSpeed": 112, "sight": 90, "attackRange": 42, "attackSpeed": 260, "windUp": 0.25, "attackTime": 0.2, "recover": 0.5, "xp": 10, "money": 4, "drop": "flapjack", "dropChance": 0.08},
-  "panther": {"name": "Eastern Panther", "look": "panther", "hp": 90, "attack": 16, "defense": 8, "power": 18, "speed": 40, "chaseSpeed": 112, "sight": 120, "attackRange": 64, "attackSpeed": 380, "windUp": 0.45, "attackTime": 0.3, "recover": 0.9, "xp": 28, "money": 4, "drop": "flapjack", "dropChance": 0.08},
+  "panther": {"name": "Eastern Panther", "look": "panther", "counters": true, "hp": 90, "attack": 16, "defense": 8, "power": 18, "speed": 40, "chaseSpeed": 112, "sight": 120, "attackRange": 64, "attackSpeed": 380, "windUp": 0.45, "attackTime": 0.3, "recover": 0.9, "xp": 28, "money": 4, "drop": "flapjack", "dropChance": 0.08},
 
   // Act III's: the Ohio Valley and the river.
-  "coyote_3": {"name": "Coyote", "look": "coyote", "hp": 71, "attack": 17, "defense": 8, "power": 15, "speed": 46, "chaseSpeed": 104, "sight": 120, "attackRange": 36, "attackSpeed": 240, "windUp": 0.4, "attackTime": 0.28, "recover": 0.7, "xp": 18, "money": 6, "drop": "apple_butter", "dropChance": 0.08},
-  "bobcat_3": {"name": "Bobcat", "look": "bobcat", "hp": 84, "attack": 19, "defense": 9, "power": 19, "speed": 40, "chaseSpeed": 100, "sight": 90, "attackRange": 46, "attackSpeed": 320, "windUp": 0.35, "attackTime": 0.25, "recover": 0.8, "xp": 24, "money": 6, "drop": "apple_butter", "dropChance": 0.08},
+  "coyote_3": {"name": "Coyote", "look": "coyote", "pack": true, "hp": 71, "attack": 17, "defense": 8, "power": 15, "speed": 46, "chaseSpeed": 104, "sight": 120, "attackRange": 36, "attackSpeed": 240, "windUp": 0.4, "attackTime": 0.28, "recover": 0.7, "xp": 18, "money": 6, "drop": "apple_butter", "dropChance": 0.08},
+  "bobcat_3": {"name": "Bobcat", "look": "bobcat", "counters": true, "hp": 84, "attack": 19, "defense": 9, "power": 19, "speed": 40, "chaseSpeed": 100, "sight": 90, "attackRange": 46, "attackSpeed": 320, "windUp": 0.35, "attackTime": 0.25, "recover": 0.8, "xp": 24, "money": 6, "drop": "apple_butter", "dropChance": 0.08},
   "cottonmouth": {"name": "Cottonmouth", "look": "cottonmouth", "hp": 55, "attack": 20, "defense": 8, "power": 19, "speed": 22, "chaseSpeed": 50, "sight": 60, "attackRange": 30, "attackSpeed": 300, "windUp": 0.5, "attackTime": 0.15, "recover": 0.9, "xp": 21, "money": 6, "drop": "apple_butter", "dropChance": 0.08},
   "raccoon": {"name": "Raccoon", "look": "raccoon", "hp": 63, "attack": 17, "defense": 8, "power": 13, "speed": 40, "chaseSpeed": 92, "sight": 80, "attackRange": 30, "attackSpeed": 220, "windUp": 0.35, "attackTime": 0.25, "recover": 0.6, "xp": 15, "money": 6, "drop": "apple_butter", "dropChance": 0.08},
-  "black_bear_3": {"name": "Black Bear", "look": "black_bear", "heavy": true, "hp": 336, "attack": 23, "defense": 13, "power": 29, "speed": 26, "chaseSpeed": 72, "sight": 90, "attackRange": 30, "attackSpeed": 150, "windUp": 0.7, "attackTime": 0.4, "recover": 1.0, "sweepRange": 30, "sweepPower": 27, "xp": 90, "money": 6, "drop": "apple_butter", "dropChance": 0.3},
-  "panther_3": {"name": "Eastern Panther", "look": "panther", "hp": 126, "attack": 21, "defense": 10, "power": 25, "speed": 40, "chaseSpeed": 112, "sight": 120, "attackRange": 64, "attackSpeed": 380, "windUp": 0.45, "attackTime": 0.3, "recover": 0.9, "xp": 42, "money": 6, "drop": "apple_butter", "dropChance": 0.08},
-  "snapping_turtle": {"name": "Snapping Turtle", "look": "snapping_turtle", "hp": 147, "attack": 20, "defense": 17, "power": 25, "speed": 14, "chaseSpeed": 40, "sight": 60, "attackRange": 28, "attackSpeed": 200, "windUp": 0.6, "attackTime": 0.2, "recover": 0.9, "xp": 33, "money": 6, "drop": "apple_butter", "dropChance": 0.08},
+  "black_bear_3": {"name": "Black Bear", "look": "black_bear", "counters": true, "heavy": true, "hp": 336, "attack": 23, "defense": 13, "power": 29, "speed": 26, "chaseSpeed": 72, "sight": 90, "attackRange": 30, "attackSpeed": 150, "windUp": 0.7, "attackTime": 0.4, "recover": 1.0, "sweepRange": 30, "sweepPower": 27, "xp": 90, "money": 6, "drop": "apple_butter", "dropChance": 0.3},
+  "panther_3": {"name": "Eastern Panther", "look": "panther", "counters": true, "hp": 126, "attack": 21, "defense": 10, "power": 25, "speed": 40, "chaseSpeed": 112, "sight": 120, "attackRange": 64, "attackSpeed": 380, "windUp": 0.45, "attackTime": 0.3, "recover": 0.9, "xp": 42, "money": 6, "drop": "apple_butter", "dropChance": 0.08},
+  "snapping_turtle": {"name": "Snapping Turtle", "look": "snapping_turtle", "guards": true, "hp": 147, "attack": 20, "defense": 17, "power": 25, "speed": 14, "chaseSpeed": 40, "sight": 60, "attackRange": 28, "attackSpeed": 200, "windUp": 0.6, "attackTime": 0.2, "recover": 0.9, "xp": 33, "money": 6, "drop": "apple_butter", "dropChance": 0.08},
   "river_rat": {"name": "River Rat", "look": "river_rat", "hp": 46, "attack": 17, "defense": 7, "power": 13, "speed": 46, "chaseSpeed": 102, "sight": 90, "attackRange": 28, "attackSpeed": 220, "windUp": 0.3, "attackTime": 0.2, "recover": 0.5, "xp": 12, "money": 6, "drop": "apple_butter", "dropChance": 0.08},
   "alligator": {"name": "Alligator", "look": "alligator", "heavy": true, "hp": 294, "attack": 22, "defense": 14, "power": 32, "speed": 18, "chaseSpeed": 60, "sight": 80, "attackRange": 58, "attackSpeed": 320, "windUp": 0.8, "attackTime": 0.3, "recover": 1.1, "xp": 78, "money": 6, "drop": "apple_butter", "dropChance": 0.3},
 
   // Act IV's: the plains and Pecos country.
-  "coyote_4": {"name": "Coyote", "look": "coyote", "hp": 88, "attack": 20, "defense": 10, "power": 17, "speed": 46, "chaseSpeed": 104, "sight": 120, "attackRange": 36, "attackSpeed": 240, "windUp": 0.4, "attackTime": 0.28, "recover": 0.7, "xp": 24, "money": 8, "drop": "jerky", "dropChance": 0.08},
-  "plains_wolf": {"name": "Plains Wolf", "look": "wolf", "hp": 125, "attack": 22, "defense": 11, "power": 19, "speed": 42, "chaseSpeed": 96, "sight": 110, "attackRange": 40, "attackSpeed": 260, "windUp": 0.45, "attackTime": 0.3, "recover": 0.75, "xp": 32, "money": 8, "drop": "jerky", "dropChance": 0.08},
+  "coyote_4": {"name": "Coyote", "look": "coyote", "pack": true, "hp": 88, "attack": 20, "defense": 10, "power": 17, "speed": 46, "chaseSpeed": 104, "sight": 120, "attackRange": 36, "attackSpeed": 240, "windUp": 0.4, "attackTime": 0.28, "recover": 0.7, "xp": 24, "money": 8, "drop": "jerky", "dropChance": 0.08},
+  "plains_wolf": {"name": "Plains Wolf", "look": "wolf", "pack": true, "hp": 125, "attack": 22, "defense": 11, "power": 19, "speed": 42, "chaseSpeed": 96, "sight": 110, "attackRange": 40, "attackSpeed": 260, "windUp": 0.45, "attackTime": 0.3, "recover": 0.75, "xp": 32, "money": 8, "drop": "jerky", "dropChance": 0.08},
   "prairie_rattler": {"name": "Prairie Rattlesnake", "look": "rattlesnake", "hp": 68, "attack": 23, "defense": 10, "power": 22, "speed": 22, "chaseSpeed": 50, "sight": 60, "attackRange": 30, "attackSpeed": 300, "windUp": 0.5, "attackTime": 0.15, "recover": 0.9, "xp": 28, "money": 8, "drop": "jerky", "dropChance": 0.08},
-  "badger_4": {"name": "Badger", "look": "badger", "hp": 130, "attack": 22, "defense": 13, "power": 22, "speed": 30, "chaseSpeed": 76, "sight": 80, "attackRange": 30, "attackSpeed": 200, "windUp": 0.35, "attackTime": 0.25, "recover": 0.6, "xp": 36, "money": 8, "drop": "jerky", "dropChance": 0.08},
+  "badger_4": {"name": "Badger", "look": "badger", "counters": true, "hp": 130, "attack": 22, "defense": 13, "power": 22, "speed": 30, "chaseSpeed": 76, "sight": 80, "attackRange": 30, "attackSpeed": 200, "windUp": 0.35, "attackTime": 0.25, "recover": 0.6, "xp": 36, "money": 8, "drop": "jerky", "dropChance": 0.08},
   "buzzard": {"name": "Buzzard", "look": "buzzard", "hp": 62, "attack": 20, "defense": 9, "power": 14, "speed": 50, "chaseSpeed": 112, "sight": 140, "attackRange": 64, "attackSpeed": 300, "windUp": 0.4, "attackTime": 0.25, "recover": 0.6, "xp": 20, "money": 8, "drop": "jerky", "dropChance": 0.08},
-  "grizzly": {"name": "Grizzly", "look": "grizzly", "heavy": true, "hp": 520, "attack": 27, "defense": 16, "power": 38, "speed": 26, "chaseSpeed": 76, "sight": 90, "attackRange": 32, "attackSpeed": 160, "windUp": 0.7, "attackTime": 0.4, "recover": 1.0, "sweepRange": 34, "sweepPower": 36, "xp": 152, "money": 8, "drop": "jerky", "dropChance": 0.3},
+  "grizzly": {"name": "Grizzly", "look": "grizzly", "counters": true, "heavy": true, "hp": 520, "attack": 27, "defense": 16, "power": 38, "speed": 26, "chaseSpeed": 76, "sight": 90, "attackRange": 32, "attackSpeed": 160, "windUp": 0.7, "attackTime": 0.4, "recover": 1.0, "sweepRange": 34, "sweepPower": 36, "xp": 152, "money": 8, "drop": "jerky", "dropChance": 0.3},
   "bison": {"name": "Bison Bull", "look": "bison", "heavy": true, "hp": 468, "attack": 26, "defense": 17, "power": 38, "speed": 22, "chaseSpeed": 72, "sight": 70, "attackRange": 84, "attackSpeed": 360, "windUp": 0.9, "attackTime": 0.4, "recover": 1.2, "xp": 136, "money": 8, "drop": "jerky", "dropChance": 0.3},
   "scorpion": {"name": "Bark Scorpion", "look": "scorpion", "hp": 88, "attack": 22, "defense": 13, "power": 24, "speed": 30, "chaseSpeed": 70, "sight": 70, "attackRange": 32, "attackSpeed": 220, "windUp": 0.55, "attackTime": 0.2, "recover": 0.8, "xp": 28, "money": 8, "drop": "jerky", "dropChance": 0.08},
   "tarantula": {"name": "Tarantula", "look": "tarantula", "hp": 94, "attack": 22, "defense": 11, "power": 19, "speed": 34, "chaseSpeed": 86, "sight": 80, "attackRange": 34, "attackSpeed": 260, "windUp": 0.4, "attackTime": 0.25, "recover": 0.7, "xp": 28, "money": 8, "drop": "jerky", "dropChance": 0.08},
   "diamondback": {"name": "Diamondback", "look": "diamondback", "hp": 68, "attack": 23, "defense": 10, "power": 22, "speed": 22, "chaseSpeed": 50, "sight": 60, "attackRange": 30, "attackSpeed": 300, "windUp": 0.5, "attackTime": 0.15, "recover": 0.9, "xp": 28, "money": 8, "drop": "jerky", "dropChance": 0.08},
-  "javelina": {"name": "Javelina", "look": "javelina", "hp": 135, "attack": 22, "defense": 13, "power": 24, "speed": 30, "chaseSpeed": 80, "sight": 80, "attackRange": 66, "attackSpeed": 320, "windUp": 0.55, "attackTime": 0.35, "recover": 1.0, "xp": 36, "money": 8, "drop": "jerky", "dropChance": 0.08},
-  "mountain_lion": {"name": "Mountain Lion", "look": "mountain_lion", "hp": 156, "attack": 24, "defense": 12, "power": 29, "speed": 40, "chaseSpeed": 112, "sight": 120, "attackRange": 64, "attackSpeed": 380, "windUp": 0.45, "attackTime": 0.3, "recover": 0.9, "xp": 56, "money": 8, "drop": "jerky", "dropChance": 0.08},
+  "javelina": {"name": "Javelina", "look": "javelina", "pack": true, "hp": 135, "attack": 22, "defense": 13, "power": 24, "speed": 30, "chaseSpeed": 80, "sight": 80, "attackRange": 66, "attackSpeed": 320, "windUp": 0.55, "attackTime": 0.35, "recover": 1.0, "xp": 36, "money": 8, "drop": "jerky", "dropChance": 0.08},
+  "mountain_lion": {"name": "Mountain Lion", "look": "mountain_lion", "counters": true, "hp": 156, "attack": 24, "defense": 12, "power": 29, "speed": 40, "chaseSpeed": 112, "sight": 120, "attackRange": 64, "attackSpeed": 380, "windUp": 0.45, "attackTime": 0.3, "recover": 0.9, "xp": 56, "money": 8, "drop": "jerky", "dropChance": 0.08},
 
   // Act V's: Steel Valley and the coast.
-  "bobcat_5": {"name": "Bobcat", "look": "bobcat", "hp": 128, "attack": 25, "defense": 13, "power": 25, "speed": 40, "chaseSpeed": 100, "sight": 90, "attackRange": 46, "attackSpeed": 320, "windUp": 0.35, "attackTime": 0.25, "recover": 0.8, "xp": 40, "money": 10, "drop": "pierogi", "dropChance": 0.08},
+  "bobcat_5": {"name": "Bobcat", "look": "bobcat", "counters": true, "hp": 128, "attack": 25, "defense": 13, "power": 25, "speed": 40, "chaseSpeed": 100, "sight": 90, "attackRange": 46, "attackSpeed": 320, "windUp": 0.35, "attackTime": 0.25, "recover": 0.8, "xp": 40, "money": 10, "drop": "pierogi", "dropChance": 0.08},
   "rattlesnake_5": {"name": "Timber Rattlesnake", "look": "rattlesnake", "hp": 83, "attack": 26, "defense": 12, "power": 25, "speed": 22, "chaseSpeed": 50, "sight": 60, "attackRange": 30, "attackSpeed": 300, "windUp": 0.5, "attackTime": 0.15, "recover": 0.9, "xp": 35, "money": 10, "drop": "pierogi", "dropChance": 0.08},
   "mill_rat": {"name": "Mill Rat", "look": "river_rat", "hp": 70, "attack": 23, "defense": 11, "power": 17, "speed": 46, "chaseSpeed": 102, "sight": 90, "attackRange": 28, "attackSpeed": 220, "windUp": 0.3, "attackTime": 0.2, "recover": 0.5, "xp": 20, "money": 10, "drop": "pierogi", "dropChance": 0.08},
   "crow": {"name": "Crow", "look": "crow", "hp": 77, "attack": 23, "defense": 11, "power": 17, "speed": 50, "chaseSpeed": 112, "sight": 140, "attackRange": 64, "attackSpeed": 300, "windUp": 0.4, "attackTime": 0.25, "recover": 0.6, "xp": 25, "money": 10, "drop": "pierogi", "dropChance": 0.08},
-  "black_bear_5": {"name": "Black Bear", "look": "black_bear", "heavy": true, "hp": 512, "attack": 29, "defense": 17, "power": 39, "speed": 26, "chaseSpeed": 72, "sight": 90, "attackRange": 30, "attackSpeed": 150, "windUp": 0.7, "attackTime": 0.4, "recover": 1.0, "sweepRange": 30, "sweepPower": 36, "xp": 150, "money": 10, "drop": "pierogi", "dropChance": 0.3},
-  "coyote_5": {"name": "Coyote", "look": "coyote", "hp": 109, "attack": 23, "defense": 12, "power": 20, "speed": 46, "chaseSpeed": 104, "sight": 120, "attackRange": 36, "attackSpeed": 240, "windUp": 0.4, "attackTime": 0.28, "recover": 0.7, "xp": 30, "money": 10, "drop": "pierogi", "dropChance": 0.08},
+  "black_bear_5": {"name": "Black Bear", "look": "black_bear", "counters": true, "heavy": true, "hp": 512, "attack": 29, "defense": 17, "power": 39, "speed": 26, "chaseSpeed": 72, "sight": 90, "attackRange": 30, "attackSpeed": 150, "windUp": 0.7, "attackTime": 0.4, "recover": 1.0, "sweepRange": 30, "sweepPower": 36, "xp": 150, "money": 10, "drop": "pierogi", "dropChance": 0.3},
+  "coyote_5": {"name": "Coyote", "look": "coyote", "pack": true, "hp": 109, "attack": 23, "defense": 12, "power": 20, "speed": 46, "chaseSpeed": 104, "sight": 120, "attackRange": 36, "attackSpeed": 240, "windUp": 0.4, "attackTime": 0.28, "recover": 0.7, "xp": 30, "money": 10, "drop": "pierogi", "dropChance": 0.08},
   "crab": {"name": "Shore Crab", "look": "crab", "hp": 115, "attack": 24, "defense": 18, "power": 22, "speed": 30, "chaseSpeed": 70, "sight": 70, "attackRange": 28, "attackSpeed": 180, "windUp": 0.5, "attackTime": 0.2, "recover": 0.7, "xp": 30, "money": 10, "drop": "pierogi", "dropChance": 0.08},
   "gull": {"name": "Herring Gull", "look": "gull", "hp": 77, "attack": 23, "defense": 11, "power": 17, "speed": 50, "chaseSpeed": 112, "sight": 140, "attackRange": 64, "attackSpeed": 300, "windUp": 0.4, "attackTime": 0.25, "recover": 0.6, "xp": 25, "money": 10, "drop": "pierogi", "dropChance": 0.08}
 }

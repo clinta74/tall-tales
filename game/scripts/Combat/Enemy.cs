@@ -54,6 +54,10 @@ public partial class Enemy : Combatant
 
     EnemyBrain brain = null!;
     EnemyMood mood;
+    /// <summary>The last hit staggered it.</summary>
+    bool flinched;
+    /// <summary>The last hit was blocked.</summary>
+    bool blocked;
     NoticeMark notice = null!;
     int hp;
     Lurker? lurker;
@@ -94,6 +98,7 @@ public partial class Enemy : Combatant
 
         // Fog and dust cut how far it sees.
         brain.SightScale = GetParent()?.GetParent() is FieldMap field ? field.Weather.SightScale : 1;
+        brain.PoiseScale = Settings.Rules.Poise;
         var target = Targets().Where(m => !m.IsDown && m.IsInsideTree()).MinBy(m => m.GlobalPosition.DistanceSquaredTo(GlobalPosition));
         if (lurker is not null && Steered() is { IsDown: false } steered && steered.IsInsideTree())
             target = Lurk(steered, dt);
@@ -123,6 +128,8 @@ public partial class Enemy : Combatant
         {
             case EnemyMood.WindUp:
                 Sprite.Hold(Act.Attack, 0);
+                // A counter comes quick: the "!" is the only warning.
+                if (brain.Countering) notice.Flash(0.4);
                 break;
             case EnemyMood.Notice:
                 notice.Flash(0.6);
@@ -168,7 +175,7 @@ public partial class Enemy : Combatant
         if (wasHidden && !step.Hidden)
         {
             // Caught in the open: it reels, and everyone can see it.
-            brain.Hurt(0.7f);
+            brain.Hurt(0.7f, 0, forced: true);
             DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -34 * Def.Scale), "CAUGHT OUT!", new Color("ffe080"));
         }
         wasHidden = step.Hidden;
@@ -189,10 +196,41 @@ public partial class Enemy : Combatant
         Target = null;
     }
 
+    /// <summary>A guarding enemy turns aside most of a hit from in front.</summary>
+    protected override float DamageScale(Hit hit)
+    {
+        var (fx, fy) = Sprite.Facing.Direction();
+        var toAttacker = hit.From - GlobalPosition;
+        blocked = brain.Blocks(new NVector2(fx, fy), ToCore(toAttacker));
+        return blocked ? GuardedShare : 1;
+    }
+
+    /// <summary>How much of a blocked hit gets through, damage and poise both.</summary>
+    const float GuardedShare = 0.25f;
+
+    /// <summary>A heavy blow (a combo's last swing, a big tech) counts this much more against poise.</summary>
+    const float HeavyPoise = 1.5f;
+
+    protected override bool Flinched => flinched;
+
     protected override void OnHit(Hit hit, int damage)
     {
-        brain.Hurt(Math.Max(HurtStun, hit.Stuns));
-        if (hit.Stuns > HurtStun && hp > 0) DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -32 * Def.Scale), "TIED", new Color("e0c080"));
+        var forced = hit.Stuns > HurtStun;
+        var poise = hit.Power * (blocked ? GuardedShare : hit.Knockback >= 200 ? HeavyPoise : 1);
+        flinched = brain.Hurt(Math.Max(HurtStun, hit.Stuns), poise, forced);
+        // Only a stagger knocks it about much; otherwise it leans into the hit and carries on.
+        if (!flinched) Knockback *= blocked ? 0.15f : 0.35f;
+        if (blocked && hp > 0)
+        {
+            Sound.Play("block", -3);
+            DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -32 * Def.Scale), "GUARD", new Color("b8c4d0"));
+        }
+        else if (flinched && !forced && hp > 0)
+        {
+            Sound.Play("stagger", -4);
+            DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -32 * Def.Scale), "STAGGER", new Color("ffd070"));
+        }
+        if (forced && hp > 0) DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -32 * Def.Scale), "TIED", new Color("e0c080"));
         if (hit.Blinds > 0) Blind(hit.Blinds);
         if (hp > 0) return;
 

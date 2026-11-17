@@ -65,6 +65,8 @@ public abstract partial class Combatant : CharacterBody2D
         if (IsDown || Invulnerable > 0) return false;
         var defense = Cracked > 0 ? Damage.Cracked(Defense) : Defense;
         var damage = Damage.Calculate(hit.Power, hit.Attack, defense, Rolls.NextDouble());
+        var scale = DamageScale(hit);
+        if (scale != 1) damage = Math.Max(1, (int)Math.Round(damage * scale));
         LoseHp(damage);
         Sound.Play(this is Enemy ? "hit" : "hurt", -2);
         DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -20), damage.ToString(), Cracked > 0 ? CrackedColor : DamageColor);
@@ -74,17 +76,23 @@ public abstract partial class Combatant : CharacterBody2D
             Cracked = Math.Max(Cracked, hit.Breaks);
         }
         Sprite.Flash();
-        Sprite.Perform(Act.Hurt, 0.28);
         var away = GlobalPosition - hit.From;
         Knockback = (away == Vector2.Zero ? Vector2.Down : away.Normalized()) * hit.Knockback * KnockbackTaken;
         // A pull hauls it in, to slide to a stop just in front of whoever pulled.
         if (hit.Pulls && !ResistsPull && away != Vector2.Zero)
             Knockback = -away.Normalized() * TechRules.PullSpeed(away.Length(), KnockbackFriction);
         OnHit(hit, damage);
+        if (Flinched) Sprite.Perform(Act.Hurt, 0.28);
         return true;
     }
 
     protected abstract void LoseHp(int amount);
+
+    /// <summary>How much of a hit's damage lands, after the stats (an enemy's guard, the difficulty).</summary>
+    protected virtual float DamageScale(Hit hit) => 1;
+
+    /// <summary>Whether the last hit made it flinch (an enemy that keeps its poise doesn't).</summary>
+    protected virtual bool Flinched => true;
 
     /// <summary>Too big to haul about with a rope.</summary>
     protected virtual bool ResistsPull => false;

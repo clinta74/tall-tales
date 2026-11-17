@@ -20,6 +20,7 @@ in [`plan.md`](plan.md) · `done` (say which commit) · `won't` (say why)
 | PT-6 | You can't tell which buildings you can go into; maybe show an open door ajar on the ones that are | done |
 | PT-7 | Music is too loud by default; it could also be higher fidelity, keeping the feel but losing the cheap low-end-synth sound | done |
 | PT-8 | Mouse buttons should be settable in the options: left click to move, right click to attack, middle click for the tech, the wheel to pick one | done |
+| PT-9 | Fighting is too easy and levels come too fast: a fight is running up and clicking quickly | done |
 
 ### PT-1: Act I is short
 
@@ -266,3 +267,25 @@ The defaults are left to walk (or go and talk to, or attack, what you click on),
 (go after the enemy under the pointer, or swing towards it; caught in a net, it struggles),
 middle to use the picked tech at the pointer, and the wheel to pick a tech. The tech bar's hint
 follows whatever's set, and the choice is kept with the other options.
+
+### PT-9: A harder fight
+
+**Done.** A hit used to stun an enemy for longer than the gap between swings, so mashing kept
+anything (bosses too) from ever fighting back. Now:
+
+- **Poise.** Every hit wears down an enemy's poise (by its power, half as much again for a heavy
+  blow like a combo's last swing) and only a broken poise staggers it, with STAGGER and a thud. Until
+  then it carries on, wind-ups included. After a stagger it can't be staggered again for 2.2
+  seconds (4 for a boss), so it always gets its turn. Poise comes back after 2 seconds without being
+  hit. Lassos, nets and the like still hold it whatever its poise.
+- **Harder hits.** On Normal, enemies hit 40% harder than their stats.
+- **Difficulty.** A new first row in Options: Story (hits as the stats say, half the poise), Normal,
+  and Hard (80% harder hits, 40% more poise).
+- **Slower levels.** Each level needs 15 + 10 x level + level squared XP (26, 39, 54, 71...), and
+  an enemy more than two levels below you is worth a fifth less for each level past that, down to a
+  tenth. An enemy's level comes from its attack unless set. A boss is worth about one level.
+- **Smarter enemies.** Wranglers, rustlers, the Works foremen, the Hall ushers, the Type Man and
+  snapping turtles guard from in front (GUARD; a quarter of the damage and poise): get round them
+  or catch them after they swing. Wolves, coyotes and javelinas circle before they go in, so a pack
+  comes from all sides. The cats, badgers, bears, the glawackus, the hodag and Quill hit straight back
+  with a quick wind-up when they get their feet again after a stagger, with a "!" as the only warning.

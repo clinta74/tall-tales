@@ -204,11 +204,16 @@ public partial class PartyController : Node
         member.Restore();
     }
 
-    /// <summary>Shares XP out to everyone on the field still standing.</summary>
+    /// <summary>
+    /// Shares XP out to everyone on the field still standing; from an enemy of
+    /// <paramref name="enemyLevel"/>, each gets what it's worth to them (<see cref="Leveling.XpFrom"/>).
+    /// </summary>
     /// <returns>Who levelled up.</returns>
-    public IReadOnlyList<PartyMember> GainXp(int xp)
+    public IReadOnlyList<PartyMember> GainXp(int xp, int? enemyLevel = null)
     {
-        var levelled = OnField.Where(b => !b.IsDown && b.State.GainXp(xp) > 0).ToList();
+        var levelled = OnField
+            .Where(b => !b.IsDown && b.State.GainXp(enemyLevel is { } level ? Leveling.XpFrom(xp, b.State.Level, level) : xp) > 0)
+            .ToList();
         if (levelled.Count > 0) Changed?.Invoke();
         return levelled;
     }

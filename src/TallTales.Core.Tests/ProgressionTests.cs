@@ -37,16 +37,16 @@ public class ProgressionTests
     {
         var wren = new PartyMemberState(Wren);
         Assert.Equal((1, 100, 20, 10, 5), (wren.Level, wren.MaxHp, wren.MaxEnergy, wren.Attack, wren.Defense));
-        Assert.Equal(20, wren.XpToNext);
+        Assert.Equal(26, wren.XpToNext);
 
-        Assert.Equal(0, wren.GainXp(19));
+        Assert.Equal(0, wren.GainXp(25));
         Assert.Equal(1, wren.GainXp(1));
         Assert.Equal((2, 0, 110, 22, 12, 6), (wren.Level, wren.Xp, wren.MaxHp, wren.MaxEnergy, wren.Attack, wren.Defense));
         Assert.Equal(110, wren.Hp);
 
-        // Enough for two more levels at once (28 + 36), with some left over.
-        Assert.Equal(2, wren.GainXp(70));
-        Assert.Equal((4, 6), (wren.Level, wren.Xp));
+        // Enough for two more levels at once (39 + 54), with some left over.
+        Assert.Equal(2, wren.GainXp(100));
+        Assert.Equal((4, 7), (wren.Level, wren.Xp));
     }
 
     [Fact]
@@ -54,11 +54,11 @@ public class ProgressionTests
     {
         var wren = new PartyMemberState(Wren);
         wren.Hp = 40;
-        wren.GainXp(20);
+        wren.GainXp(26);
         Assert.Equal(50, wren.Hp);
 
         var down = new PartyMemberState(Wren) { Hp = 0 };
-        down.GainXp(20);
+        down.GainXp(26);
         Assert.True(down.IsKnockedOut);
     }
 
@@ -210,7 +210,7 @@ public class ProgressionTests
         party.Join(characters["pete"]);
         party.SwitchLeader(1);
         var wren = party["lead"];
-        wren.GainXp(25);
+        wren.GainXp(31);
         wren.Equip(items["bowie"]);
         wren.Hp = 33;
         wren.Learn("axe_sweep");
