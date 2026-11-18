@@ -194,6 +194,21 @@ public partial class FieldMap : Node2D
         return points;
     }
 
+    /// <summary>Whether someone can stand at a spot (it's on the map and not inside anything solid).</summary>
+    public bool CanStand(Vector2 at) =>
+        PathFinder.CanStand(Layout, new GridPoint((int)Mathf.Floor(at.X / Tile), (int)Mathf.Floor(at.Y / Tile)));
+
+    /// <summary>
+    /// Whether a battle can put someone at a spot: somewhere they can stand, a tile clear of the
+    /// edge of the map, and not on a way out.
+    /// </summary>
+    public bool CanFightAt(Vector2 at)
+    {
+        var cell = new GridPoint((int)Mathf.Floor(at.X / Tile), (int)Mathf.Floor(at.Y / Tile));
+        if (cell.X < 1 || cell.Y < 1 || cell.X >= Layout.Width - 1 || cell.Y >= Layout.Height - 1) return false;
+        return PathFinder.CanStand(Layout, cell) && !Layout.Exits.Any(e => e.Contains(cell));
+    }
+
     /// <summary>A door was tried that doesn't lead anywhere (it's shut).</summary>
     public event Action? DoorTried;
 

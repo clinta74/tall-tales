@@ -21,6 +21,9 @@ in [`plan.md`](plan.md) · `done` (say which commit) · `won't` (say why)
 | PT-7 | Music is too loud by default; it could also be higher fidelity, keeping the feel but losing the cheap low-end-synth sound | done |
 | PT-8 | Mouse buttons should be settable in the options: left click to move, right click to attack, middle click for the tech, the wheel to pick one | done |
 | PT-9 | Fighting is too easy and levels come too fast: a fight is running up and clicking quickly | done |
+| PT-10 | Fights are still won by clicking quickly, and combo techs need room the party never has: try turn-based battles on the map | prototype on Creek Road |
+| PT-11 | Items and legends should be usable in fights and while walking about; the pause menu shouldn't hold the game's own screens | done |
+| PT-12 | The notebook is hard to read, and should have its own key | done |
 
 ### PT-1: Act I is short
 
@@ -289,3 +292,40 @@ anything (bosses too) from ever fighting back. Now:
   or catch them after they swing. Wolves, coyotes and javelinas circle before they go in, so a pack
   comes from all sides. The cats, badgers, bears, the glawackus, the hodag and Quill hit straight back
   with a quick wind-up when they get their feet again after a stagger, with a "!" as the only warning.
+
+### PT-10: Battles on the map (prototype, Creek Road)
+
+**Prototype.** Options has **Fights: Turns / Action** (Turns by default) and **Battle time: Wait /
+Active**. With Turns, a fight on Creek Road becomes a battle where you stand: an enemy spotting the
+party (or being hit by it) starts it; enemies within 150 px join, the rest hold still. The party
+lines up across the way to the enemies, 36 px apart, turned round until there's clear ground (never
+on an exit or the map's edge). Everyone has a time gauge (2.5 s for the party; enemies 2.6 to 5.5 s,
+quicker for fast ones). One turn plays out at a time; with Wait, the gauges also hold while it does.
+Whoever struck first gets a head start.
+
+- **Party turn:** Attack (walk up, whole combo, walk back), Techs (a heal goes from the middle of the
+  party; a combo sends the pair either side of the target so it's in the line between them, and
+  takes the partner's turn too), Items (pick who), Legends, Guard (half damage until their next
+  turn) and Run (the enemies lose track of you for 3 s). Cooldowns don't apply in a battle; energy
+  does.
+- **Enemy turn:** walks up, winds up (the shudder, with a beat to see it), strikes, walks back.
+  Throwers throw from where they stand. A pack goes for the same one. A stagger knocks half a gauge
+  off; a counter-hitter gets a turn straight away once it's back on its feet. Guards still block
+  hits from in front.
+- **Still to look at:** enemies walk straight at their target and can be held up by fences; bosses
+  and set pieces haven't been tried; the numbers (gauge times, enemy damage with no dodging) are a
+  first guess.
+
+### PT-11: Items and legends; the pause menu
+
+**Done.** A **pack** on its own key (I, or Back on a pad): Items (use any consumable on anyone in
+the party, on the field or not), Legends (call one once the gauge is full), Party, Tactics, Quests
+and Notebook. In a battle, items and legends are in each member's commands; in real-time fights the
+quick tech menu (K) still has them. The **pause menu** (Esc) is now just Resume, Load, Options and
+Quit.
+
+### PT-12: The notebook
+
+**Done.** Its own key (N, or the right stick on a pad), as well as in the pack. Titles stay in
+Gran's hand, but the tales and what Wren found out are now in the game's print at twice the size,
+and both the list and the page scroll (left/right or the wheel to read on).

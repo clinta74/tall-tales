@@ -79,9 +79,131 @@ public partial class Enemy : Combatant
         {
             // Bounce off whoever it hit rather than charging on through them.
             brain.Landed();
+            // A battle lunge stops where it connects.
+            battleLunge = 0;
             var away = GlobalPosition - target.GlobalPosition;
             Knockback = (away == Vector2.Zero ? Vector2.Up : away.Normalized()) * 90;
         };
+    }
+
+    // ---- Battles (see BattleDirector) -----------------------------------------------------------
+
+    /// <summary>Spotted the party, or was hit by them, outside a battle: <c>true</c> if they struck first.</summary>
+    public event Action<Enemy, bool>? Engaged;
+
+    /// <summary>Its poise broke.</summary>
+    public event Action<Enemy>? Staggered;
+
+    /// <summary>In a battle: it does nothing of its own accord, only what the battle tells it.</summary>
+    public bool InBattle { get; private set; }
+
+    /// <summary>Held still while a battle goes on that it isn't part of.</summary>
+    public bool Frozen { get; set; }
+
+    /// <summary>Where it's walking to in a battle; null to stand.</summary>
+    public Vector2? BattleGoal { get; set; }
+
+    /// <summary>What it faces while it stands in a battle.</summary>
+    public Vector2? BattleLook { get; set; }
+
+    /// <summary>Reeling from a stagger.</summary>
+    public bool IsReeling => brain.IsReeling;
+
+    /// <summary>Close enough to where it's walking to.</summary>
+    public bool AtGoal => BattleGoal is not { } goal || GlobalPosition.DistanceTo(goal) < 3;
+
+    float battleLunge;
+    float engageAgain;
+    Vector2 lungeWay;
+    bool battleWinding;
+
+    public void JoinBattle()
+    {
+        InBattle = true;
+        Frozen = false;
+        BattleGoal = null;
+        Target = null;
+        Hitbox.End();
+        Sprite.Release();
+        notice.Visible = false;
+    }
+
+    /// <summary>Out of the battle (it ended, or the party ran): <paramref name="lost"/> sends it off home, having lost track of them.</summary>
+    public void LeaveBattle(bool lost)
+    {
+        InBattle = false;
+        BattleGoal = null;
+        BattleLook = null;
+        battleLunge = 0;
+        battleWinding = false;
+        Hitbox.End();
+        notice.Visible = true;
+        if (lost) Blind(BattleRules.Grace);
+    }
+
+    /// <summary>The shudder before it strikes.</summary>
+    public void WindUp()
+    {
+        brain.Battling(EnemyMood.WindUp, Def.WindUp + 1);
+        battleWinding = true;
+        Sprite.Hold(Act.Attack, 0);
+    }
+
+    /// <summary>Lets go: a lunge (or a throw) <paramref name="way"/>.</summary>
+    public void Strike(Vector2 way)
+    {
+        battleWinding = false;
+        brain.Battling(EnemyMood.Attack, Def.AttackTime + 1);
+        if (Def.Throw is { } thrown)
+        {
+            Sprite.Perform(Act.Attack, 0.3, from: 1);
+            Projectile.Throw(GetParent(), GlobalPosition, way, thrown, Def.Attack);
+            return;
+        }
+        Sprite.Perform(Act.Attack, Def.AttackTime, from: 1);
+        Hitbox.Begin(BodyArea.Grow(2), () => new Hit(Def.Power, Def.Attack, LungeKnockback, GlobalPosition));
+        lungeWay = way.Normalized();
+        battleLunge = Def.AttackTime;
+    }
+
+    void EndStrikeQuietly()
+    {
+        battleWinding = false;
+        battleLunge = 0;
+        Hitbox.End();
+        Sprite.Release();
+    }
+
+    /// <summary>Done striking: it can be guarded against again once it's back.</summary>
+    public void EndStrike()
+    {
+        battleWinding = false;
+        battleLunge = 0;
+        Hitbox.End();
+        brain.Battling(EnemyMood.Chase, 0);
+    }
+
+    void BattleTick(float dt)
+    {
+        if (InBattle) brain.Wait(dt);
+        var velocity = Vector2.Zero;
+        if (battleLunge > 0)
+        {
+            battleLunge -= dt;
+            velocity = lungeWay * Def.AttackSpeed;
+            if (battleLunge <= 0) Hitbox.End();
+        }
+        else if (InBattle && !brain.IsReeling && BattleGoal is { } goal && !AtGoal)
+        {
+            var toward = goal - GlobalPosition;
+            velocity = toward.Normalized() * Mathf.Min(Def.ChaseSpeed * BattleRules.MoveScale, toward.Length() * 8);
+        }
+        Velocity = velocity + Knockback;
+        Slide();
+        var look = velocity != Vector2.Zero ? velocity : BattleLook is { } at ? at - GlobalPosition : Vector2.Zero;
+        if (look != Vector2.Zero && battleLunge <= 0) Sprite.Pose(FacingRules.FromMovement(look.X, look.Y, Sprite.Facing), walking: velocity != Vector2.Zero);
+        else if (battleLunge <= 0) Sprite.Pose(Sprite.Facing, walking: false);
+        Sprite.Position = battleWinding ? new Vector2(Time.GetTicksMsec() / 40 % 2 == 0 ? -1 : 1, 0) : Vector2.Zero;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -95,6 +217,11 @@ public partial class Enemy : Combatant
             Slide();
             return;
         }
+        if (InBattle || Frozen)
+        {
+            BattleTick(dt);
+            return;
+        }
 
         // Fog and dust cut how far it sees.
         brain.SightScale = GetParent()?.GetParent() is FieldMap field ? field.Weather.SightScale : 1;
@@ -105,6 +232,12 @@ public partial class Enemy : Combatant
         var intent = brain.Think(new Senses(ToCore(GlobalPosition), ToCore(Home), target is null ? null : ToCore(target.GlobalPosition)), dt);
         // Only counts as after someone once it has noticed them.
         Target = intent.Mood is EnemyMood.Idle or EnemyMood.Wander ? null : target;
+        // After someone and no battle yet (one couldn't start the moment it noticed them): keep asking.
+        if (Target is not null && (engageAgain -= dt) <= 0)
+        {
+            engageAgain = 0.25f;
+            Engaged?.Invoke(this, false);
+        }
         if (intent.Mood != mood) Changed(mood, intent);
 
         var velocity = new Vector2(intent.Velocity.X, intent.Velocity.Y);
@@ -133,6 +266,7 @@ public partial class Enemy : Combatant
                 break;
             case EnemyMood.Notice:
                 notice.Flash(0.6);
+                Engaged?.Invoke(this, false);
                 break;
             case EnemyMood.Attack when intent.Throw is { } aim:
                 // Let fly at whoever it's after, from where it stands.
@@ -230,6 +364,13 @@ public partial class Enemy : Combatant
             Sound.Play("stagger", -4);
             DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -32 * Def.Scale), "STAGGER", new Color("ffd070"));
         }
+        if (flinched && hp > 0)
+        {
+            // A stagger cuts any battle strike short.
+            if (InBattle) EndStrikeQuietly();
+            Staggered?.Invoke(this);
+        }
+        if (!InBattle && !Frozen && hp > 0) Engaged?.Invoke(this, true);
         if (forced && hp > 0) DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -32 * Def.Scale), "TIED", new Color("e0c080"));
         if (hit.Blinds > 0) Blind(hit.Blinds);
         if (hp > 0) return;

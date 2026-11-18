@@ -62,14 +62,28 @@ templates, from the editor's Editor > Manage Export Templates):
 | Dodge | L / Shift | B |
 | Tech menu (↑ ↓ to pick, tech again to use): techs, then items, then legends | K | Y |
 | Switch character (previous / next) | Q / R (Tab also goes to next) | LB / RB |
-| Tactics screen (how the others fight) | T | Back / Select |
-| Pause (Resume, Party, Tactics, Quests, Notebook, Load, Options, Quit) | Esc | Start |
+| Pack: items, legends, party, tactics, quests, notebook | I | Back / Select |
+| Gran's notebook | N | Right stick (press) |
+| Tactics screen (how the others fight) | T | (in the pack) |
+| Pause: Resume, Load, Options, Quit | Esc | Start |
 
-With the mouse: **left click** walks there (round anything in the way; hold it to keep walking at
-the pointer), or goes and attacks an enemy, or walks up to someone or something and talks to it;
-it also reads dialogue on. The **mouse wheel** picks a tech and **right click** uses it, aimed at
-the pointer. The tech bar in the bottom right shows each tech's cost and its cooldown. Characters
-face and swing eight ways.
+With the mouse, by default (Options → Mouse sets each button): **left click** walks there (round
+anything in the way; hold it to keep walking at the pointer), or goes and attacks an enemy, or walks
+up to someone or something and talks to it; it also reads dialogue on. **Right click** attacks, the
+**mouse wheel** picks a tech and **middle click** uses it, aimed at the pointer. Characters face and
+swing eight ways.
+
+### Battles (being tried out on Creek Road)
+
+With **Options → Fights: Turns** (the default), a fight on Creek Road is a battle on the map: an
+enemy spotting you, or you hitting one, starts it where you stand. Enemies close by join in, the
+party fans out facing them, and everyone's time gauge fills (bottom left). When one of the party's
+fills, their commands come up (bottom right): **Attack**, **Techs**, **Items**, **Legends** (once
+the legend gauge is full), **Guard** (half damage until their next turn) and **Run**. Up/down or the
+mouse picks; then left/right (or a click) picks the target. A combo sends the pair to either side of
+the target, so it's caught in the line between them. **Options → Battle time**: *Wait* stops the
+battle while a command is picked; *Active* doesn't. Everywhere else, and with *Fights: Action*,
+fights are real-time.
 
 ## Content
 

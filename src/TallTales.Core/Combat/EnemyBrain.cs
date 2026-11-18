@@ -294,6 +294,33 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
 
     public void Down() => Mood = EnemyMood.Down;
 
+    /// <summary>
+    /// Waiting its turn in a battle: it doesn't move or decide anything, but a stagger wears off,
+    /// its steadiness runs down and its poise comes back as usual.
+    /// </summary>
+    public void Wait(float delta)
+    {
+        timer -= delta;
+        Steady = MathF.Max(0, Steady - delta);
+        sinceHit += delta;
+        if (Poise < 0 || sinceHit >= PoiseRecovers) Poise = MaxPoise;
+        if (Mood is EnemyMood.Down) return;
+        if (Mood is EnemyMood.Hurt or EnemyMood.Recover or EnemyMood.Attack or EnemyMood.WindUp && timer > 0) return;
+        Mood = EnemyMood.Chase;
+        staggered = false;
+        Countering = false;
+    }
+
+    /// <summary>Whether it's reeling from a stagger.</summary>
+    public bool IsReeling => Mood == EnemyMood.Hurt;
+
+    /// <summary>Starts or ends an attack in a battle, so guarding and staggers know what it's doing.</summary>
+    public void Battling(EnemyMood mood, float seconds)
+    {
+        if (Mood is EnemyMood.Down or EnemyMood.Hurt) return;
+        Enter(mood, seconds);
+    }
+
     /// <summary>Its attack connected: the lunge stops there and it recovers.</summary>
     public void Landed()
     {

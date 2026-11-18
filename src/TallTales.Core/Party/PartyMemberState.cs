@@ -180,6 +180,9 @@ public sealed class PartyMemberState
 
     public void StartCooldown(string techId, float seconds) => cooldowns[techId] = seconds;
 
+    /// <summary>Every tech ready again, as far as waiting goes (in a battle, energy is all that limits them).</summary>
+    public void ClearCooldowns() => cooldowns.Clear();
+
     /// <summary>Counts cooldowns down and lets energy trickle back (not while knocked out).</summary>
     public void Tick(float delta, float energyPerSecond)
     {

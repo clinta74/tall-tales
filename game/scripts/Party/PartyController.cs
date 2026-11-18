@@ -65,6 +65,9 @@ public partial class PartyController : Node
 
     public PartyMember Leader => bodies[Roster.Leader.Id];
 
+    /// <summary>A battle on the map is under way (see <see cref="BattleDirector"/>).</summary>
+    public bool InBattle { get; set; }
+
     /// <summary>The bodies of the members on the field, in party order.</summary>
     public IEnumerable<PartyMember> OnField => Roster.Active.Select(m => bodies[m.Id]);
 
@@ -170,7 +173,7 @@ public partial class PartyController : Node
     }
 
     /// <summary>The other half of a combo, if they're on the field.</summary>
-    PartyMember? Partner(PartyMember user, TechDef combo)
+    public PartyMember? Partner(PartyMember user, TechDef combo)
     {
         var id = combo.Users.FirstOrDefault(u => u != user.State.Id);
         return OnField.FirstOrDefault(b => b.State.Id == id);
@@ -380,7 +383,7 @@ public partial class PartyController : Node
     }
 
     /// <summary>An enemy (still up) under the pointer, judged by its body rather than its feet.</summary>
-    Enemy? EnemyAt(Vector2 at) =>
+    public Enemy? EnemyAt(Vector2 at) =>
         Enemies().Where(e => IsInstanceValid(e) && !e.IsDown)
             .Select(e => (Enemy: e, Distance: (e.GlobalPosition + new Vector2(0, -8 * e.Def.Scale)).DistanceTo(at), Reach: 11 * e.Def.Scale + 4))
             .Where(c => c.Distance <= c.Reach).OrderBy(c => c.Distance).Select(c => c.Enemy).FirstOrDefault();
@@ -413,6 +416,9 @@ public partial class PartyController : Node
             }
         }
 
+        // In a battle everyone does as the battle says.
+        if (InBattle) return;
+
         trail.Record(ToCore(Leader.GlobalPosition));
         standingFor = Leader.IsMoving ? 0 : standingFor + delta;
         var targetGap = standingFor > SettleDelay ? StandingGap : WalkingGap;
@@ -436,7 +442,7 @@ public partial class PartyController : Node
     /// Lays a fresh trail through where everyone is standing, in the order they now follow, so
     /// nobody has to cross the party to get to their spot after a switch or a join.
     /// </summary>
-    void ReformTrail()
+    public void ReformTrail()
     {
         var path = Roster.Followers.Where(m => !m.IsKnockedOut).Reverse().Select(m => bodies[m.Id]).Where(b => b.IsInsideTree())
             .Select(b => ToCore(b.GlobalPosition)).Append(ToCore(Leader.GlobalPosition));

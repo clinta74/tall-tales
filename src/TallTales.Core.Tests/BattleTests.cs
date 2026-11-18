@@ -1,0 +1,137 @@
+using System.Numerics;
+using TallTales.Core.Combat;
+
+namespace TallTales.Core.Tests;
+
+public class BattleTests
+{
+    static EnemyDef Wolf()
+    {
+        var book = new EnemyBook();
+        book.Load("""
+            { "wolf": { "name": "Wolf", "look": "wolf", "hp": 60, "attack": 10, "defense": 4, "power": 8,
+                        "speed": 40, "chaseSpeed": 96, "sight": 150, "attackRange": 30, "attackSpeed": 200 },
+              "bear": { "name": "Bear", "look": "bear", "heavy": true, "hp": 200, "attack": 14, "defense": 8, "power": 14,
+                        "speed": 26, "chaseSpeed": 60, "sight": 90, "attackRange": 30, "attackSpeed": 150 } }
+            """, "enemies.json");
+        return book["wolf"];
+    }
+
+    [Fact]
+    public void Gauges_fill_at_their_own_pace_and_stop_when_full()
+    {
+        var clock = new BattleClock();
+        clock.Add("wren", 3);
+        clock.Add("wolf", 2);
+        clock.Tick(1);
+        Assert.Equal(1 / 3f, clock["wren"], 3);
+        Assert.Equal(0.5f, clock["wolf"], 3);
+        clock.Tick(1.5f);
+        Assert.Equal(["wolf"], clock.Ready);
+        clock.Tick(5);
+        Assert.Equal(["wren", "wolf"], clock.Ready);
+        Assert.Equal(1f, clock["wolf"]);
+
+        clock.Spend("wolf");
+        Assert.Equal(0f, clock["wolf"]);
+    }
+
+    [Fact]
+    public void A_held_gauge_doesnt_fill_and_a_stagger_knocks_one_back()
+    {
+        var clock = new BattleClock();
+        clock.Add("wren", 2, start: 0.5f);
+        clock.Add("pete", 2, start: 0.5f);
+        clock.Tick(0.5f, holds: id => id == "pete");
+        Assert.Equal((0.75f, 0.5f), (clock["wren"], clock["pete"]));
+        clock.Knock("wren", 0.5f);
+        Assert.Equal(0.25f, clock["wren"], 3);
+        clock.Knock("wren", 0.5f);
+        Assert.Equal(0f, clock["wren"]);
+        clock.Fill("pete");
+        Assert.True(clock.IsReady("pete"));
+        clock.Remove("pete");
+        Assert.False(clock.Has("pete"));
+        Assert.Equal(["wren"], clock.Ids);
+    }
+
+    [Fact]
+    public void Turns_are_only_tried_out_on_the_prototype_maps()
+    {
+        Assert.True(BattleRules.UsesTurns(FightStyle.Turns, "creek_road"));
+        Assert.False(BattleRules.UsesTurns(FightStyle.Action, "creek_road"));
+        Assert.False(BattleRules.UsesTurns(FightStyle.Turns, "north_road"));
+    }
+
+    [Fact]
+    public void Quick_enemies_get_turns_sooner_than_heavy_ones()
+    {
+        var book = new EnemyBook();
+        book.Load("""
+            { "bear": { "name": "Bear", "look": "bear", "heavy": true, "hp": 200, "attack": 14, "defense": 8, "power": 14,
+                        "speed": 26, "chaseSpeed": 60, "sight": 90, "attackRange": 30, "attackSpeed": 150 } }
+            """, "enemies.json");
+        Assert.True(BattleRules.EnemyFillTime(Wolf()) < BattleRules.EnemyFillTime(book["bear"]));
+        Assert.InRange(BattleRules.EnemyFillTime(Wolf()), 2.6f, 5.5f);
+    }
+
+    [Fact]
+    public void Whoever_strikes_first_gets_a_head_start()
+    {
+        var random = new Random(3);
+        Assert.True(BattleRules.StartingGauge(partyStruckFirst: true, isParty: true, random) >= 0.55f);
+        Assert.True(BattleRules.StartingGauge(partyStruckFirst: true, isParty: false, random) < 0.4f);
+        Assert.True(BattleRules.StartingGauge(partyStruckFirst: false, isParty: false, random) >= 0.55f);
+    }
+
+    [Fact]
+    public void The_party_lines_up_across_the_way_to_the_enemies_with_room_between_them()
+    {
+        var spots = BattleRules.Formation(leader: new Vector2(0, 40), enemies: Vector2.Zero, count: 3);
+        // Pushed back to a fair distance, the leader in the middle and the others either side.
+        Assert.Equal(new Vector2(0, BattleRules.MinDistance), spots[0]);
+        Assert.Equal(BattleRules.MinDistance, spots[1].Y, 3);
+        Assert.Equal(BattleRules.MinDistance, spots[2].Y, 3);
+        Assert.Equal(BattleRules.Spacing, MathF.Abs(spots[1].X), 3);
+        Assert.Equal(-spots[1].X, spots[2].X, 3);
+
+        var far = BattleRules.Formation(new Vector2(300, 0), Vector2.Zero, 1);
+        Assert.Equal(new Vector2(BattleRules.MaxDistance, 0), far[0]);
+    }
+
+    [Fact]
+    public void A_combo_pair_stands_either_side_of_its_target()
+    {
+        var target = new Vector2(100, 100);
+        var (user, partner) = BattleRules.ComboSpots(target, party: new Vector2(100, 200));
+        Assert.Equal(target, (user + partner) / 2);
+        Assert.Equal(2 * BattleRules.ComboSpread, Vector2.Distance(user, partner), 3);
+        // Across the way the party faces it, so the line runs through it side to side.
+        Assert.Equal(user.Y, partner.Y, 3);
+    }
+
+    [Fact]
+    public void Bunched_up_points_are_pushed_apart()
+    {
+        var spread = BattleRules.Spread([Vector2.Zero, new Vector2(2, 0), new Vector2(0, 3)], 20);
+        for (var i = 0; i < spread.Count; i++)
+            for (var j = i + 1; j < spread.Count; j++)
+                Assert.True(Vector2.Distance(spread[i], spread[j]) >= 19.5f);
+    }
+
+    [Fact]
+    public void Waiting_its_turn_it_stands_but_gets_over_a_stagger()
+    {
+        var brain = new EnemyBrain(Wolf(), new Random(1));
+        Assert.True(brain.Hurt(0.35f, 999));
+        Assert.True(brain.IsReeling);
+        brain.Wait(EnemyBrain.StaggerTime + 0.05f);
+        Assert.False(brain.IsReeling);
+        Assert.Equal(EnemyMood.Chase, brain.Mood);
+
+        brain.Battling(EnemyMood.WindUp, 0.5f);
+        Assert.Equal(EnemyMood.WindUp, brain.Mood);
+        brain.Wait(0.2f);
+        Assert.Equal(EnemyMood.WindUp, brain.Mood);
+    }
+}

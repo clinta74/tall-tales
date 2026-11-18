@@ -41,6 +41,7 @@ public partial class GameRoot : Node
     TitleScreen title = null!;
     OptionsScreen options = null!;
     FlightScreen flightScreen = null!;
+    BattleDirector battles = null!;
 
     /// <summary>The real party, put away while a flashback is played; null otherwise.</summary>
     (PartyRoster Roster, Inventory Pack, int Gauge)? present;
@@ -96,7 +97,11 @@ public partial class GameRoot : Node
         party.Start(GameData.Characters.Lead, camera);
         lantern.Follow = () => party.Leader;
         GetNode<Node2D>("MapHost").AddSibling(lantern);
-        party.Wiped += () => Run(PartyWiped());
+        party.Wiped += () =>
+        {
+            battles.Abort();
+            Run(PartyWiped());
+        };
         gameOver.Retry += () => Run(TryAgain());
 
         var hud = GetNode<PartyHud>("PartyHud");
@@ -110,6 +115,22 @@ public partial class GameRoot : Node
         techs.Watch(party);
         techs.Legends = KnownLegends;
         techs.Summon = legend => Run(Summon(legend));
+
+        // The pack, for items, legends and the party's screens while walking about.
+        var pack = new PackMenu { Name = "PackMenu" };
+        AddChild(pack);
+        pack.Watch(party);
+        pack.Legends = KnownLegends;
+        pack.Summon = legend => Run(Summon(legend));
+
+        // Battles on the map, where they're being tried out.
+        var battleMenu = new BattleMenu { Name = "BattleMenu" };
+        AddChild(battleMenu);
+        battles = new BattleDirector { Name = "Battles", Party = party, Camera = camera, Menu = battleMenu, Map = () => map };
+        battles.Legends = KnownLegends;
+        battles.Summon = Summon;
+        battles.Changed += on => techBar.Visible = !on;
+        AddChild(battles);
         GetNode<BossBar>("BossBar").Enemies = () => map?.Enemies ?? (IEnumerable<Enemy>)[];
         GetNode<PartyScreen>("PartyScreen").Watch(party);
         shop.Watch(party);
@@ -318,6 +339,7 @@ public partial class GameRoot : Node
 
     void LoadMap(MapLayout layout, string? spawn, Facing facing, Vector2? at = null)
     {
+        battles.Abort();
         party.LeaveMap();
         if (map is not null)
         {
@@ -332,6 +354,8 @@ public partial class GameRoot : Node
         party.Enemies = () => enemies.Where(e => IsInstanceValid(e));
         map.ExitReached += exit =>
         {
+            // Nobody leaves in the middle of a battle (except by running).
+            if (battles.IsActive) return;
             if (exit.ToWorld) OpenWorldMap(exit, layout);
             else Run(Travel(exit.ToMap, exit.ToSpawn, FacingFrom(exit, layout)));
         };
@@ -450,6 +474,7 @@ public partial class GameRoot : Node
 
     void Wire(Enemy enemy)
     {
+        enemy.Engaged += battles.Begin;
         enemy.Targets = () => party.OnField;
         enemy.Steered = () => party.Leader;
         enemy.Defeated += OnEnemyDefeated;

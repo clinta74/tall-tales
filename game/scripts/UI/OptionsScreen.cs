@@ -1,4 +1,5 @@
 using Godot;
+using TallTales.Core.Combat;
 using TallTales.Core.Options;
 
 namespace TallTales.Game;
@@ -71,6 +72,10 @@ public partial class OptionsScreen : CanvasLayer
         [
             new(() => "Difficulty", () => DifficultyRules.Describe(Settings.Difficulty),
                 d => { Settings.Difficulty = (Difficulty)Math.Clamp((int)Settings.Difficulty + d, 0, Enum.GetValues<Difficulty>().Length - 1); Changed(); Sound.Play("move"); }, null),
+            new(() => "Fights", () => Settings.Fights == FightStyle.Turns ? "Turns (Creek Road)" : "Action",
+                _ => { Settings.Fights = Settings.Fights == FightStyle.Turns ? FightStyle.Action : FightStyle.Turns; Changed(); Sound.Play("move"); }, null),
+            new(() => "Battle time", () => Settings.BattleTime == BattleTime.Wait ? "Wait" : "Active",
+                _ => { Settings.BattleTime = Settings.BattleTime == BattleTime.Wait ? BattleTime.Active : BattleTime.Wait; Changed(); Sound.Play("move"); }, null),
             new(() => "Music", () => Percent(Settings.MusicVolume), d => { Settings.MusicVolume = Step(Settings.MusicVolume, d); Changed(); }, null),
             new(() => "Sound", () => Percent(Settings.SfxVolume), d => { Settings.SfxVolume = Step(Settings.SfxVolume, d); Changed(); Sound.Play("move"); }, null),
             new(() => "Text speed", () => Settings.TextSpeeds[Settings.TextSpeed].Name,

@@ -1,0 +1,576 @@
+using Godot;
+using TallTales.Core.Combat;
+using TallTales.Core.Items;
+using TallTales.Core.Legends;
+using TallTales.Core.Techs;
+using NVector2 = System.Numerics.Vector2;
+
+namespace TallTales.Game;
+
+/// <summary>What a party member was told to do on their turn.</summary>
+public abstract record BattleCommand
+{
+    public sealed record Attack(Enemy Target) : BattleCommand;
+    public sealed record Tech(TechDef Def, Enemy? Target) : BattleCommand;
+    public sealed record Item(ItemDef Def, PartyMember Ally) : BattleCommand;
+    public sealed record Legend(LegendDef Def) : BattleCommand;
+    public sealed record Guard : BattleCommand;
+    public sealed record Run : BattleCommand;
+}
+
+/// <summary>
+/// A battle on the map (where <see cref="BattleRules.UsesTurns"/> says so). An enemy spotting the
+/// party, or the party hitting one, starts it where they stand: enemies close by join, the rest
+/// hold still, and the party fans out in a line facing them. Everyone's gauge fills (see
+/// <see cref="BattleClock"/>); a full one is a turn. An enemy walks up, winds up and strikes. A
+/// party member gets the command menu (<see cref="BattleMenu"/>): attack, a tech, an item, a
+/// legend, or run. One thing happens at a time, and with "wait" battle time the battle stops while
+/// a command is picked. It's over when every enemy in it is down, or the party runs.
+/// </summary>
+public partial class BattleDirector : Node
+{
+    public PartyController Party { get; set; } = null!;
+    public PartyCamera Camera { get; set; } = null!;
+    public BattleMenu Menu { get; set; } = null!;
+    public Func<FieldMap?> Map { get; set; } = () => null;
+
+    /// <summary>Calls on a legend's Great Feat. Set by the game.</summary>
+    public Func<LegendDef, Task> Summon { get; set; } = _ => Task.CompletedTask;
+
+    /// <summary>The legends the party has earned. Set by the game.</summary>
+    public Func<IEnumerable<LegendDef>> Legends { get; set; } = () => [];
+
+    /// <summary>A battle started (true) or ended (false).</summary>
+    public event Action<bool>? Changed;
+
+    public bool IsActive { get; private set; }
+
+    BattleClock clock = new();
+    readonly List<Enemy> foes = [];
+    readonly List<Enemy> frozen = [];
+    readonly Dictionary<Enemy, Vector2> foeSpots = new();
+    readonly Dictionary<string, Vector2> spots = new();
+    readonly Queue<(string Id, Func<Task> Act)> queue = new();
+    readonly HashSet<string> queued = [];
+    readonly HashSet<Enemy> counters = [];
+    readonly Random luck = new();
+    Node2D anchor = null!;
+    Vector2 foeCentre, partyCentre;
+    PartyMember? choosing;
+    PartyMember? packTarget;
+    bool acting, ending, pausedForMenu;
+    double grace;
+
+    public override void _Ready()
+    {
+        anchor = new Node2D { Name = "BattleView" };
+        AddChild(anchor);
+    }
+
+    static string IdOf(Enemy enemy) => $"e{enemy.GetInstanceId()}";
+
+    /// <summary>The gauge of a party member, 0 to 1, for the menu to show.</summary>
+    public float GaugeOf(PartyMember member) => clock[member.State.Id];
+
+    /// <summary>The enemies still up in this battle.</summary>
+    public IEnumerable<Enemy> Foes => foes.Where(e => IsInstanceValid(e) && !e.IsDown);
+
+    // ---- Starting and ending ---------------------------------------------------------------------
+
+    /// <summary>An enemy spotted the party, or was hit by them: a battle starts if this map has them.</summary>
+    public void Begin(Enemy trigger, bool partyFirst)
+    {
+        if (IsActive || grace > 0 || Controls.IsLocked || GetTree().Paused || Map() is not { } field) return;
+        if (!BattleRules.UsesTurns(Settings.Fights, field.Layout.Id) || !IsInstanceValid(trigger) || trigger.IsDown) return;
+        var leader = Party.Leader;
+        if (leader.IsDown || !leader.IsInsideTree()) return;
+
+        IsActive = true;
+        ending = false;
+        clock = new BattleClock();
+        foes.Clear();
+        frozen.Clear();
+        foeSpots.Clear();
+        spots.Clear();
+        counters.Clear();
+        queue.Clear();
+        queued.Clear();
+        packTarget = null;
+        foreach (var enemy in field.Enemies.Where(e => IsInstanceValid(e) && !e.IsDown))
+        {
+            var joins = enemy == trigger
+                || enemy.GlobalPosition.DistanceTo(trigger.GlobalPosition) <= BattleRules.JoinRadius
+                || enemy.GlobalPosition.DistanceTo(leader.GlobalPosition) <= BattleRules.JoinRadius * 0.8f;
+            if (joins) foes.Add(enemy);
+            else
+            {
+                enemy.Frozen = true;
+                frozen.Add(enemy);
+            }
+        }
+
+        Controls.Lock(this);
+        Party.InBattle = true;
+        var members = Party.OnField.Where(m => m.IsInsideTree()).OrderBy(m => m == leader ? 0 : 1).ToList();
+        foeCentre = foes.Aggregate(Vector2.Zero, (sum, e) => sum + e.GlobalPosition) / foes.Count;
+        var line = LineUp(field, leader.GlobalPosition, members.Count);
+        partyCentre = line[0];
+        for (var i = 0; i < members.Count; i++)
+        {
+            var member = members[i];
+            var spot = line[i];
+            spots[member.State.Id] = spot;
+            member.JoinBattle();
+            member.BattleGoal = spot;
+            member.BattleLook = foeCentre;
+            clock.Add(member.State.Id, BattleRules.PartyFillTime, BattleRules.StartingGauge(partyFirst, isParty: true, luck));
+        }
+        // The enemies draw in round the middle of them, keeping roughly where they were.
+        var drawn = foes.Select(e =>
+        {
+            var off = e.GlobalPosition - foeCentre;
+            return ToCore(foeCentre + off.LimitLength(BattleRules.FoeRadius));
+        }).ToList();
+        var spread = BattleRules.Spread(drawn, 24);
+        for (var i = 0; i < foes.Count; i++)
+        {
+            var foe = foes[i];
+            var spot = ToGodot(spread[i]);
+            if (!field.CanFightAt(spot)) spot = foe.GlobalPosition;
+            foeSpots[foe] = spot;
+            foe.JoinBattle();
+            foe.BattleGoal = spot;
+            foe.BattleLook = partyCentre;
+            foe.Defeated += OnFoeDown;
+            foe.Staggered += OnStaggered;
+            clock.Add(IdOf(foe), BattleRules.EnemyFillTime(foe.Def), BattleRules.StartingGauge(partyFirst, isParty: false, luck));
+        }
+
+        // The camera takes in the whole battle.
+        anchor.GlobalPosition = Camera.Target?.GlobalPosition ?? leader.GlobalPosition;
+        Camera.Target = anchor;
+        CreateTween().TweenProperty(anchor, "global_position", (foeCentre + partyCentre) / 2, 0.45)
+            .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
+        Sound.Play("notice");
+        DamageNumber.Spawn(leader.GetParent(), leader.GlobalPosition + new Vector2(0, -34), partyFirst ? "FIRST STRIKE!" : "BATTLE!", Ui.Accent);
+        Menu.ShowStatus(this, members);
+        Changed?.Invoke(true);
+    }
+
+    /// <summary>
+    /// Where the party lines up: across the way from the enemies to the leader if there's room
+    /// there, or turned a little further round each try until there is. Anyone who still can't
+    /// fit stands where the leader is.
+    /// </summary>
+    List<Vector2> LineUp(FieldMap field, Vector2 leader, int count)
+    {
+        var way = leader - foeCentre;
+        if (way.LengthSquared() < 1) way = Vector2.Down;
+        var reach = way.Length();
+        foreach (var turn in new[] { 0, 30, -30, 60, -60, 90, -90, 135, -135, 180 })
+        {
+            var from = foeCentre + way.Rotated(Mathf.DegToRad(turn)).Normalized() * reach;
+            var line = BattleRules.Formation(ToCore(from), ToCore(foeCentre), count).Select(ToGodot).ToList();
+            if (line.All(p => field.CanFightAt(p) && ClearLine(field, leader, p))) return line;
+        }
+        // Nowhere has room for the whole line: each takes the nearest free ground to their place in it.
+        var first = BattleRules.Formation(ToCore(leader), ToCore(foeCentre), count).Select(ToGodot).ToList();
+        var taken = new List<Vector2>();
+        foreach (var p in first)
+        {
+            var spot = NearestFree(field, p, taken, leader) ?? leader;
+            taken.Add(spot);
+        }
+        return taken;
+    }
+
+    /// <summary>The nearest spot to <paramref name="p"/>, within a few tiles, where someone can stand and nobody already is.</summary>
+    static Vector2? NearestFree(FieldMap field, Vector2 p, List<Vector2> taken, Vector2 leader)
+    {
+        bool Free(Vector2 at) => field.CanFightAt(at) && taken.All(t => t.DistanceTo(at) >= 20) && ClearLine(field, leader, at);
+        if (Free(p)) return p;
+        for (var ring = 1; ring <= 4; ring++)
+            for (var i = 0; i < 8 * ring; i++)
+            {
+                var at = p + Vector2.FromAngle(Mathf.Tau * i / (8 * ring)) * ring * 12;
+                if (Free(at)) return at;
+            }
+        return null;
+    }
+
+    /// <summary>Whether someone can walk straight from one spot to the other without anything solid in the way.</summary>
+    static bool ClearLine(FieldMap field, Vector2 from, Vector2 to)
+    {
+        var steps = Mathf.CeilToInt(from.DistanceTo(to) / 6);
+        for (var i = 1; i <= steps; i++)
+            if (!field.CanStand(from.Lerp(to, (float)i / steps))) return false;
+        return true;
+    }
+
+    /// <summary>Over: everyone free again. <paramref name="ran"/>: the enemies left standing lose track of the party.</summary>
+    void End(bool ran)
+    {
+        if (!IsActive) return;
+        IsActive = false;
+        Menu.Close();
+        Menu.HideStatus();
+        choosing = null;
+        Unpause();
+        queue.Clear();
+        queued.Clear();
+        foreach (var foe in foes.Where(IsInstanceValid))
+        {
+            foe.Defeated -= OnFoeDown;
+            foe.Staggered -= OnStaggered;
+            if (!foe.IsDown) foe.LeaveBattle(lost: ran);
+        }
+        foreach (var enemy in frozen.Where(IsInstanceValid)) enemy.Frozen = false;
+        foes.Clear();
+        frozen.Clear();
+        foreach (var member in Party.OnField) member.LeaveBattle();
+        Party.InBattle = false;
+        Party.ReformTrail();
+        Camera.Target = Party.Leader;
+        Controls.Unlock(this);
+        grace = BattleRules.Grace;
+        Changed?.Invoke(false);
+    }
+
+    /// <summary>The party was wiped out: the game-over screen takes it from here.</summary>
+    public void Abort() => End(ran: false);
+
+    void OnFoeDown(Enemy foe)
+    {
+        foe.Defeated -= OnFoeDown;
+        foe.Staggered -= OnStaggered;
+        clock.Remove(IdOf(foe));
+        counters.Remove(foe);
+    }
+
+    void OnStaggered(Enemy foe)
+    {
+        clock.Knock(IdOf(foe), BattleRules.StaggerKnock);
+        // Cats and bears hit straight back once they get their feet.
+        if (foe.Def.Counters) counters.Add(foe);
+    }
+
+    // ---- Each frame ------------------------------------------------------------------------------
+
+    public override void _Process(double delta)
+    {
+        if (!IsActive)
+        {
+            grace = Math.Max(0, grace - delta);
+            return;
+        }
+        if (Camera.Target != anchor) Camera.Target = anchor;
+        if (Menu.IsOpen && Settings.BattleTime == BattleTime.Wait)
+        {
+            // Back from the pause menu while picking: hold the battle again.
+            Pause();
+            return;
+        }
+        if (choosing is { IsDown: true })
+        {
+            Menu.Close();
+            choosing = null;
+        }
+
+        if (!Foes.Any())
+        {
+            if (!acting && !ending) Run(Win());
+            return;
+        }
+        if (Party.OnField.All(m => m.IsDown)) return;
+
+        foreach (var foe in counters.ToList())
+        {
+            if (!IsInstanceValid(foe) || foe.IsDown) counters.Remove(foe);
+            else if (!foe.IsReeling)
+            {
+                clock.Fill(IdOf(foe));
+                counters.Remove(foe);
+            }
+        }
+
+        clock.Tick((float)delta, Held);
+        foreach (var foe in Foes.Where(f => clock.IsReady(IdOf(f)) && !queued.Contains(IdOf(f)) && !f.IsReeling).ToList())
+            Enqueue(IdOf(foe), () => EnemyTurn(foe));
+
+        if (choosing is null && !Menu.IsOpen && (Settings.BattleTime == BattleTime.Active || !acting))
+        {
+            var ready = Party.OnField.FirstOrDefault(m => !m.IsDown && clock.IsReady(m.State.Id) && !queued.Contains(m.State.Id));
+            if (ready is not null) Choose(ready);
+        }
+
+        // Someone picking a command goes first (with "wait" battle time, the next turn waits for them).
+        if (!acting && queue.Count > 0 && (Settings.BattleTime == BattleTime.Active || !Menu.IsOpen)) Run(Next());
+    }
+
+    bool Held(string id)
+    {
+        // With "wait" battle time the gauges stand still while anyone's turn plays out.
+        if (acting && Settings.BattleTime == BattleTime.Wait) return true;
+        if (queued.Contains(id) || choosing?.State.Id == id) return true;
+        if (Party.OnField.FirstOrDefault(m => m.State.Id == id) is { } member) return member.IsDown;
+        return foes.FirstOrDefault(f => IsInstanceValid(f) && IdOf(f) == id) is { IsReeling: true };
+    }
+
+    void Choose(PartyMember member)
+    {
+        choosing = member;
+        member.Guarding = false;
+        // Turns are what spaces techs out in a battle, not cooldowns.
+        foreach (var m in Party.OnField) m.State.ClearCooldowns();
+        member.Spotlight();
+        Menu.Open(member, this, command =>
+        {
+            choosing = null;
+            Unpause();
+            Enqueue(member.State.Id, () => Do(member, command));
+        });
+        if (Settings.BattleTime == BattleTime.Wait) Pause();
+    }
+
+    void Pause()
+    {
+        if (GetTree().Paused) return;
+        GetTree().Paused = true;
+        pausedForMenu = true;
+    }
+
+    void Unpause()
+    {
+        if (!pausedForMenu) return;
+        pausedForMenu = false;
+        GetTree().Paused = false;
+    }
+
+    void Enqueue(string id, Func<Task> act)
+    {
+        queued.Add(id);
+        queue.Enqueue((id, act));
+    }
+
+    async Task Next()
+    {
+        var (id, act) = queue.Dequeue();
+        acting = true;
+        try
+        {
+            await act();
+        }
+        catch (Exception e)
+        {
+            GD.PushError($"[battle] {e}");
+        }
+        finally
+        {
+            queued.Remove(id);
+            clock.Spend(id);
+            acting = false;
+        }
+    }
+
+    async Task Win()
+    {
+        ending = true;
+        await Seconds(0.9);
+        End(ran: false);
+    }
+
+    // ---- The party's turns ----------------------------------------------------------------------
+
+    async Task Do(PartyMember member, BattleCommand command)
+    {
+        if (member.IsDown || !IsActive) return;
+        switch (command)
+        {
+            case BattleCommand.Attack attack:
+                await Attack(member, Alive(attack.Target));
+                break;
+            case BattleCommand.Tech tech when tech.Def.IsCombo:
+                await Combo(member, tech.Def, Alive(tech.Target));
+                break;
+            case BattleCommand.Tech tech:
+                await Tech(member, tech.Def, Alive(tech.Target));
+                break;
+            case BattleCommand.Item item:
+                Party.UseItem(item.Def, item.Ally.State);
+                member.BattleLook = item.Ally.GlobalPosition;
+                await Seconds(0.5);
+                member.BattleLook = foeCentre;
+                break;
+            case BattleCommand.Legend legend:
+                await Summon(legend.Def);
+                break;
+            case BattleCommand.Guard:
+                member.Guarding = true;
+                DamageNumber.Spawn(member.GetParent(), member.GlobalPosition + new Vector2(0, -30), "GUARD", new Color("b8c4d0"));
+                Sound.Play("block", -4);
+                await Seconds(0.3);
+                break;
+            case BattleCommand.Run:
+                Sound.Play("cancel");
+                DamageNumber.Spawn(member.GetParent(), member.GlobalPosition + new Vector2(0, -30), "GOT AWAY", Ui.Text);
+                await Seconds(0.3);
+                End(ran: true);
+                break;
+        }
+    }
+
+    /// <summary>The target if it's still up, or the nearest enemy that is.</summary>
+    Enemy? Alive(Enemy? target) =>
+        target is not null && IsInstanceValid(target) && !target.IsDown ? target : Foes.MinBy(f => f.GlobalPosition.DistanceSquaredTo(partyCentre));
+
+    async Task Attack(PartyMember member, Enemy? target)
+    {
+        if (target is null) return;
+        var way = (member.GlobalPosition - target.GlobalPosition).Normalized();
+        member.BattleGoal = target.GlobalPosition + way * (12 + 6 * target.Def.Scale);
+        await Until(() => member.AtGoal || target.IsDown || member.IsDown, 1.8);
+        if (!target.IsDown && !member.IsDown)
+        {
+            member.BattleGoal = null;
+            member.BattleAttack(target.GlobalPosition + new Vector2(0, -6));
+            await Until(() => !member.Busy, 3);
+        }
+        await GoBack(member);
+    }
+
+    async Task Tech(PartyMember member, TechDef tech, Enemy? target)
+    {
+        Vector2 aim;
+        if (tech.Effect == TechEffect.Heal || target is null)
+        {
+            // Into the middle of the party, so a heal reaches everyone.
+            member.BattleGoal = partyCentre;
+            aim = foeCentre;
+        }
+        else
+        {
+            var way = (member.GlobalPosition - target.GlobalPosition).Normalized();
+            var stand = tech.Area == TechArea.Around ? 10 : Math.Clamp(tech.Reach * 0.5f, 14, 34);
+            member.BattleGoal = target.GlobalPosition + way * stand;
+            aim = target.GlobalPosition;
+        }
+        await Until(() => member.AtGoal || member.IsDown, 1.8);
+        if (member.IsDown) return;
+        member.BattleGoal = null;
+        member.Aim(aim);
+        if (member.TryTech(tech, aim) == TechReadiness.Ready) await Until(() => !member.Busy, 4);
+        await GoBack(member);
+    }
+
+    /// <summary>The two halves of a combo go either side of the target, so it's in the line between them.</summary>
+    async Task Combo(PartyMember member, TechDef tech, Enemy? target)
+    {
+        if (Party.Partner(member, tech) is not { IsDown: false } partner || target is null) return;
+        var (mine, theirs) = BattleRules.ComboSpots(ToCore(target.GlobalPosition), ToCore(partyCentre));
+        member.BattleGoal = ToGodot(mine);
+        partner.BattleGoal = ToGodot(theirs);
+        await Until(() => (member.AtGoal && partner.AtGoal) || member.IsDown || partner.IsDown || target.IsDown, 2.2);
+        member.BattleGoal = partner.BattleGoal = null;
+        if (!member.IsDown && !partner.IsDown && Party.UseTech(member, tech) == TechReadiness.Ready)
+        {
+            // It takes the partner's turn too.
+            clock.Spend(partner.State.Id);
+            await Until(() => !member.Busy && !partner.Busy, 4);
+        }
+        await Task.WhenAll(GoBack(member), GoBack(partner));
+    }
+
+    async Task GoBack(PartyMember member)
+    {
+        if (member.IsDown) return;
+        member.BattleGoal = spots.GetValueOrDefault(member.State.Id, partyCentre);
+        member.BattleLook = foeCentre;
+        // Off they go; the next turn needn't wait for them to get all the way back.
+        await Seconds(0.25);
+    }
+
+    // ---- The enemies' turns ---------------------------------------------------------------------
+
+    async Task EnemyTurn(Enemy foe)
+    {
+        if (!IsInstanceValid(foe) || foe.IsDown || !IsActive) return;
+        await Until(() => !foe.IsReeling, 2);
+        var targets = Party.OnField.Where(m => !m.IsDown).ToList();
+        if (targets.Count == 0 || foe.IsDown) return;
+
+        // A pack goes for the same one; anything else for one of the two nearest.
+        PartyMember target;
+        if (foe.Def.Pack && packTarget is { IsDown: false } prey && targets.Contains(prey)) target = prey;
+        else target = targets.OrderBy(m => m.GlobalPosition.DistanceSquaredTo(foe.GlobalPosition)).Take(2).ElementAt(luck.Next(Math.Min(2, targets.Count)));
+        if (foe.Def.Pack) packTarget = target;
+
+        if (foe.Def.Throw is not null)
+        {
+            foe.BattleLook = target.GlobalPosition;
+            foe.WindUp();
+            await Seconds(foe.Def.WindUp + 0.2);
+            if (!foe.IsDown && !foe.IsReeling)
+            {
+                foe.Strike(target.GlobalPosition - foe.GlobalPosition);
+                await Seconds(0.9);
+            }
+            foe.EndStrike();
+            return;
+        }
+
+        var way = (foe.GlobalPosition - target.GlobalPosition).Normalized();
+        foe.BattleGoal = target.GlobalPosition + way * (foe.Def.AttackRange * 0.6f + 6 * foe.Def.Scale);
+        await Until(() => foe.AtGoal || foe.IsDown || foe.IsReeling, 2.5);
+        foe.BattleGoal = null;
+        if (!foe.IsDown && !foe.IsReeling && !target.IsDown)
+        {
+            foe.BattleLook = target.GlobalPosition;
+            // The shudder is the warning, with a beat to see it.
+            foe.WindUp();
+            await Seconds(foe.Def.WindUp + 0.15);
+            if (!foe.IsDown && !foe.IsReeling)
+            {
+                foe.Strike(target.GlobalPosition - foe.GlobalPosition);
+                await Seconds(foe.Def.AttackTime + 0.1);
+            }
+            foe.EndStrike();
+            await Seconds(0.2);
+        }
+        if (IsInstanceValid(foe) && !foe.IsDown)
+        {
+            foe.BattleGoal = foeSpots.GetValueOrDefault(foe, foe.GlobalPosition);
+            foe.BattleLook = partyCentre;
+        }
+        await Seconds(0.2);
+    }
+
+    // ---- Waiting --------------------------------------------------------------------------------
+
+    /// <summary>Waits (in battle time, so not while it's paused) until <paramref name="done"/> or the time runs out.</summary>
+    async Task Until(Func<bool> done, double limit)
+    {
+        double waited = 0;
+        while (!done() && waited < limit)
+        {
+            await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+            if (!GetTree().Paused) waited += GetPhysicsProcessDeltaTime();
+        }
+    }
+
+    Task Seconds(double seconds) => Until(() => false, seconds);
+
+    static async void Run(Task task)
+    {
+        try
+        {
+            await task;
+        }
+        catch (Exception e)
+        {
+            GD.PushError($"[battle] {e}");
+        }
+    }
+
+    static NVector2 ToCore(Vector2 v) => new(v.X, v.Y);
+    static Vector2 ToGodot(NVector2 v) => new(v.X, v.Y);
+}

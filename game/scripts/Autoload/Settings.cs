@@ -1,4 +1,5 @@
 using Godot;
+using TallTales.Core.Combat;
 using TallTales.Core.Options;
 
 namespace TallTales.Game;
@@ -23,7 +24,8 @@ public partial class Settings : Node
     [
         ("move_up", "Up"), ("move_down", "Down"), ("move_left", "Left"), ("move_right", "Right"),
         ("interact", "Talk / confirm"), ("attack", "Attack"), ("tech", "Techs"), ("dodge", "Dodge"),
-        ("switch_next", "Switch next"), ("switch_prev", "Switch back"), ("tactics", "Tactics"), ("menu", "Menu"),
+        ("switch_next", "Switch next"), ("switch_prev", "Switch back"), ("pack", "Pack"), ("notebook", "Notebook"),
+        ("tactics", "Tactics"), ("menu", "Pause"),
     ];
 
     // Music starts well under the effects, so it sits behind the game rather than on top of it.
@@ -36,6 +38,12 @@ public partial class Settings : Node
     public static Difficulty Difficulty { get; set; } = Difficulty.Normal;
 
     public static DifficultyRules Rules => DifficultyRules.For(Difficulty);
+
+    /// <summary>Turn-based battles on the map (where they're being tried out), or real-time fights.</summary>
+    public static FightStyle Fights { get; set; } = FightStyle.Turns;
+
+    /// <summary>In a battle, whether time stops while a command is picked.</summary>
+    public static BattleTime BattleTime { get; set; } = BattleTime.Wait;
 
     /// <summary>What each mouse button does on the field.</summary>
     public static MouseBindings Mouse { get; } = new();
@@ -61,6 +69,8 @@ public partial class Settings : Node
             TextSpeed = (int)config.GetValue("text", "speed", TextSpeed);
             Fullscreen = (bool)config.GetValue("display", "fullscreen", Fullscreen);
             if (Enum.TryParse<Difficulty>((string)config.GetValue("game", "difficulty", Difficulty.ToString()), out var difficulty)) Difficulty = difficulty;
+            if (Enum.TryParse<FightStyle>((string)config.GetValue("game", "fights", Fights.ToString()), out var fights)) Fights = fights;
+            if (Enum.TryParse<BattleTime>((string)config.GetValue("game", "battle_time", BattleTime.ToString()), out var time)) BattleTime = time;
             foreach (var (action, _) in Rebindable)
             {
                 var code = (long)config.GetValue("keys", action, 0L);
@@ -92,6 +102,8 @@ public partial class Settings : Node
         config.SetValue("text", "speed", TextSpeed);
         config.SetValue("display", "fullscreen", Fullscreen);
         config.SetValue("game", "difficulty", Difficulty.ToString());
+        config.SetValue("game", "fights", Fights.ToString());
+        config.SetValue("game", "battle_time", BattleTime.ToString());
         foreach (var (action, _) in Rebindable)
         {
             var key = FirstKey(action);

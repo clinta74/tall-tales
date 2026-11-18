@@ -205,9 +205,11 @@ public partial class PartyMember : Combatant
             Velocity = lunging ? FacingVector * combo.Current!.Lunge : Vector2.Zero;
             Slide();
             Sprite.Pose(Facing, walking: false);
-            // A companion keeps the combo going as far as their tactics say.
-            if (!IsControlled && Order.Kind == OrderKind.Attack && combo.Step < Order.ComboLength) OnCombo(combo.Press());
+            // A companion keeps the combo going as far as their tactics say; in a battle, the whole combo.
+            if (InBattle ? combo.Step < battleSwings : !IsControlled && Order.Kind == OrderKind.Attack && combo.Step < Order.ComboLength)
+                OnCombo(combo.Press());
         }
+        else if (InBattle) BattleStand(dt);
         else if (IsControlled) Steer(dt);
         else Obey(dt);
     }
@@ -343,11 +345,11 @@ public partial class PartyMember : Combatant
     }
 
     /// <summary>Walks straight to a point at full speed, stopping on it.</summary>
-    void Walk(Vector2 point, float delta)
+    void Walk(Vector2 point, float delta, float pace = 1)
     {
         var toward = point - GlobalPosition;
         var distance = toward.Length();
-        var wanted = distance < Arrived ? Vector2.Zero : toward / distance * Mathf.Min(Speed, distance * CatchUp);
+        var wanted = distance < Arrived ? Vector2.Zero : toward / distance * Mathf.Min(Speed * pace, distance * CatchUp);
         Velocity = Velocity.MoveToward(wanted, (wanted == Vector2.Zero ? Deceleration : Acceleration * 2) * delta);
         Slide();
         var moving = Velocity.LengthSquared() > 100;
@@ -452,8 +454,11 @@ public partial class PartyMember : Combatant
 
     protected override void LoseHp(int amount) => State.Hp -= amount;
 
-    /// <summary>Enemies hit as hard as the difficulty says.</summary>
-    protected override float DamageScale(Hit hit) => Settings.Rules.EnemyDamage;
+    /// <summary>Enemies hit as hard as the difficulty says; half that against someone guarding in a battle.</summary>
+    protected override float DamageScale(Hit hit) => Settings.Rules.EnemyDamage * (Guarding ? 0.5f : 1);
+
+    /// <summary>Braced in a battle until their next turn: hits do half.</summary>
+    public bool Guarding { get; set; }
 
     protected override void OnHit(Hit hit, int damage)
     {
@@ -539,6 +544,69 @@ public partial class PartyMember : Combatant
         Knockback = Vector2.Zero;
         Invulnerable = 1;
         Rose?.Invoke(this);
+    }
+
+    // ---- Battles (see BattleDirector) -----------------------------------------------------------
+
+    /// <summary>In a battle: they only move and act when the battle says.</summary>
+    public bool InBattle { get; private set; }
+
+    /// <summary>Where they're walking to in a battle; null to stand.</summary>
+    public Vector2? BattleGoal { get; set; }
+
+    /// <summary>What they face while they stand in a battle.</summary>
+    public Vector2? BattleLook { get; set; }
+
+    /// <summary>How many swings of the combo to carry through in a battle attack.</summary>
+    int battleSwings;
+
+    /// <summary>Close enough to where they're walking to.</summary>
+    public bool AtGoal => BattleGoal is not { } goal || GlobalPosition.DistanceTo(goal) < 3;
+
+    /// <summary>Swinging, using a tech, reeling or caught in a net: not ready to do anything else.</summary>
+    public bool Busy => combo.IsAttacking || casting is not null || Stunned > 0 || dodging > 0 || helping > 0;
+
+    /// <summary>Their turn: the marker over their head shows whose.</summary>
+    public void Spotlight() => marker.Flash(1.0);
+
+    public void JoinBattle()
+    {
+        InBattle = true;
+        mouse = null;
+        BattleGoal = null;
+        dodgeOrderFor = 0;
+        OnCombo(combo.Cancel());
+    }
+
+    public void LeaveBattle()
+    {
+        InBattle = false;
+        Guarding = false;
+        BattleGoal = null;
+        BattleLook = null;
+        Order = CompanionOrder.Follow;
+        FollowPoint = GlobalPosition;
+    }
+
+    /// <summary>The whole combo at whatever they face (they've walked up to it first).</summary>
+    public void BattleAttack(Vector2 at)
+    {
+        if (!CanAct) return;
+        Aim(at);
+        battleSwings = combo.Steps.Count;
+        OnCombo(combo.Press());
+    }
+
+    void BattleStand(float delta)
+    {
+        if (BattleGoal is { } goal && !AtGoal)
+        {
+            Walk(goal, delta, BattleRules.MoveScale);
+            return;
+        }
+        Velocity = Velocity.MoveToward(Vector2.Zero, Deceleration * delta);
+        Slide();
+        if (BattleLook is { } at) Face(at - GlobalPosition);
     }
 
     /// <summary>Puts the character down at a spot, standing still and facing a direction.</summary>

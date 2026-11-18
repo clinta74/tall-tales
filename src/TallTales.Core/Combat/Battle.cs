@@ -1,0 +1,190 @@
+using System.Numerics;
+
+namespace TallTales.Core.Combat;
+
+/// <summary>How fights go: in real time, or as a battle on the map where everyone takes turns.</summary>
+public enum FightStyle { Turns, Action }
+
+/// <summary>In a battle, whether time stops while the player picks a command or keeps running.</summary>
+public enum BattleTime { Wait, Active }
+
+/// <summary>
+/// The time gauges of a battle: everyone's fills at their own pace, and whoever's is full gets a
+/// turn. A full gauge stops filling until it's spent; a stagger knocks one back.
+/// </summary>
+public sealed class BattleClock
+{
+    sealed class Gauge(float fillTime, float value)
+    {
+        public float FillTime = fillTime;
+        public float Value = value;
+        public bool Held;
+    }
+
+    readonly Dictionary<string, Gauge> gauges = new();
+    readonly List<string> order = [];
+
+    public IEnumerable<string> Ids => order;
+
+    /// <param name="fillTime">Seconds to fill from empty.</param>
+    /// <param name="start">How full it starts, 0 to 1.</param>
+    public void Add(string id, float fillTime, float start = 0)
+    {
+        if (gauges.ContainsKey(id)) return;
+        gauges[id] = new Gauge(MathF.Max(0.1f, fillTime), Math.Clamp(start, 0, 1));
+        order.Add(id);
+    }
+
+    public void Remove(string id)
+    {
+        gauges.Remove(id);
+        order.Remove(id);
+    }
+
+    public bool Has(string id) => gauges.ContainsKey(id);
+
+    /// <summary>How full a gauge is, 0 to 1.</summary>
+    public float this[string id] => gauges.TryGetValue(id, out var g) ? g.Value : 0;
+
+    public bool IsReady(string id) => gauges.TryGetValue(id, out var g) && g.Value >= 1;
+
+    /// <summary>Whoever's gauge is full, in the order they joined.</summary>
+    public IEnumerable<string> Ready => order.Where(IsReady);
+
+    /// <summary>
+    /// Fills every gauge that isn't held (someone knocked out, or busy taking their turn) and isn't
+    /// already full.
+    /// </summary>
+    public void Tick(float delta, Func<string, bool>? holds = null)
+    {
+        foreach (var id in order)
+        {
+            var g = gauges[id];
+            g.Held = holds?.Invoke(id) ?? false;
+            if (g.Held || g.Value >= 1) continue;
+            g.Value = MathF.Min(1, g.Value + delta / g.FillTime);
+        }
+    }
+
+    /// <summary>Their turn is taken: back to empty.</summary>
+    public void Spend(string id)
+    {
+        if (gauges.TryGetValue(id, out var g)) g.Value = 0;
+    }
+
+    /// <summary>Knocks a gauge back by a share of a full one (a stagger).</summary>
+    public void Knock(string id, float share)
+    {
+        if (gauges.TryGetValue(id, out var g)) g.Value = MathF.Max(0, g.Value - share);
+    }
+
+    /// <summary>A turn straight away (a counter).</summary>
+    public void Fill(string id)
+    {
+        if (gauges.TryGetValue(id, out var g)) g.Value = 1;
+    }
+}
+
+/// <summary>The rules of a battle on the map: who joins, how fast turns come, where everyone stands.</summary>
+public static class BattleRules
+{
+    /// <summary>The maps battles happen on while they're being tried out; elsewhere fights stay real-time.</summary>
+    public static readonly IReadOnlySet<string> TurnMaps = new HashSet<string> { "creek_road" };
+
+    /// <summary>Enemies this close to the one that started it (or to the leader) join the battle.</summary>
+    public const float JoinRadius = 150;
+
+    /// <summary>Seconds after running away (or a battle ending) before another can start.</summary>
+    public const float Grace = 3;
+
+    /// <summary>Seconds for a party member's gauge to fill.</summary>
+    public const float PartyFillTime = 2.5f;
+
+    /// <summary>How much of a gauge a stagger knocks back.</summary>
+    public const float StaggerKnock = 0.5f;
+
+    /// <summary>How far apart the party stands across the battle line.</summary>
+    public const float Spacing = 36;
+
+    /// <summary>How far the party's line stands from the middle of the enemies.</summary>
+    public const float MinDistance = 70, MaxDistance = 100;
+
+    /// <summary>How far from the middle of them the enemies stand.</summary>
+    public const float FoeRadius = 40;
+
+    /// <summary>How far either side of a target the two halves of a combo stand.</summary>
+    public const float ComboSpread = 34;
+
+    /// <summary>Seconds for an enemy's gauge to fill: quicker for fast ones, slower for heavy ones.</summary>
+    public static float EnemyFillTime(EnemyDef def) =>
+        Math.Clamp(2.8f + (100 - def.ChaseSpeed) / 40f + (def.Heavy || def.Boss ? 0.5f : 0), 2.6f, 5.5f);
+
+    /// <summary>How much quicker than usual everyone moves about in a battle, so turns don't drag.</summary>
+    public const float MoveScale = 1.5f;
+
+    /// <summary>Whether battles are fought in turns on a map.</summary>
+    public static bool UsesTurns(FightStyle style, string mapId) => style == FightStyle.Turns && TurnMaps.Contains(mapId);
+
+    /// <summary>Where the gauges start: whoever started the fight gets a head start.</summary>
+    public static float StartingGauge(bool partyStruckFirst, bool isParty, Random random) =>
+        (partyStruckFirst == isParty ? 0.55f : 0.1f) + random.NextSingle() * 0.25f;
+
+    /// <summary>
+    /// Where the party stands: a line across the way from the enemies to the leader, the leader in
+    /// the middle, at a fair distance from the middle of the enemies.
+    /// </summary>
+    public static IReadOnlyList<Vector2> Formation(Vector2 leader, Vector2 enemies, int count)
+    {
+        var toward = leader - enemies;
+        var distance = toward.Length();
+        var way = distance < 1 ? Vector2.UnitY : toward / distance;
+        var centre = enemies + way * Math.Clamp(distance, MinDistance, MaxDistance);
+        var across = new Vector2(-way.Y, way.X);
+        // The leader first, in the middle; the rest alternating either side.
+        var spots = new List<Vector2>();
+        for (var i = 0; i < count; i++)
+        {
+            var side = i == 0 ? 0 : (i + 1) / 2 * (i % 2 == 1 ? 1 : -1);
+            spots.Add(centre + across * side * Spacing);
+        }
+        return spots;
+    }
+
+    /// <summary>
+    /// Where the two halves of a combo stand to catch <paramref name="target"/> in the line between
+    /// them: either side of it, across the way the party faces it.
+    /// </summary>
+    public static (Vector2 User, Vector2 Partner) ComboSpots(Vector2 target, Vector2 party, float spread = ComboSpread)
+    {
+        var toward = party - target;
+        var way = toward.LengthSquared() < 1 ? Vector2.UnitY : Vector2.Normalize(toward);
+        var across = new Vector2(-way.Y, way.X);
+        return (target + across * spread, target - across * spread);
+    }
+
+    /// <summary>
+    /// Pushes points apart until none are closer than <paramref name="min"/> (enemies bunched up
+    /// when a battle starts), moving each as little as it can.
+    /// </summary>
+    public static List<Vector2> Spread(IReadOnlyList<Vector2> points, float min, int rounds = 8)
+    {
+        var p = points.ToList();
+        for (var r = 0; r < rounds; r++)
+        {
+            var moved = false;
+            for (var i = 0; i < p.Count; i++)
+                for (var j = i + 1; j < p.Count; j++)
+                {
+                    var d = p[j] - p[i];
+                    var len = d.Length();
+                    if (len >= min) continue;
+                    var push = (len < 0.01f ? new Vector2(1, 0) : d / len) * (min - len) / 2;
+                    p[i] -= push;
+                    p[j] += push;
+                    moved = true;
+                }
+            if (!moved) break;
+        }
+        return p;
+    }
+}
