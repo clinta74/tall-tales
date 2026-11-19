@@ -88,8 +88,6 @@ public sealed class BattleClock
 /// <summary>The rules of a battle on the map: who joins, how fast turns come, where everyone stands.</summary>
 public static class BattleRules
 {
-    /// <summary>The maps battles happen on while they're being tried out; elsewhere fights stay real-time.</summary>
-    public static readonly IReadOnlySet<string> TurnMaps = new HashSet<string> { "creek_road" };
 
     /// <summary>
     /// Enemies this close to the one that started it (or to the leader) join the battle; anything
@@ -131,8 +129,11 @@ public static class BattleRules
     /// <summary>How much quicker than usual everyone moves about in a battle, so turns don't drag.</summary>
     public const float MoveScale = 1.5f;
 
-    /// <summary>Whether battles are fought in turns on a map.</summary>
-    public static bool UsesTurns(FightStyle style, string mapId) => style == FightStyle.Turns && TurnMaps.Contains(mapId);
+    /// <summary>
+    /// Whether fights are battles: with turns chosen, everywhere but a map with a lurker on it (the
+    /// Hidebehind's trick, hiding at your back until you switch who you steer, needs real time).
+    /// </summary>
+    public static bool UsesTurns(FightStyle style, bool lurkerHere = false) => style == FightStyle.Turns && !lurkerHere;
 
     /// <summary>Where the gauges start: whoever started the fight gets a head start.</summary>
     public static float StartingGauge(bool partyStruckFirst, bool isParty, Random random) =>

@@ -39,7 +39,7 @@ public partial class BossBar : CanvasLayer
     {
         if (boss is not null && (!IsInstanceValid(boss) || boss.IsDown)) boss = null;
         // A boss shows up on the bar once it's after someone, and stays until it falls.
-        boss ??= Enemies().FirstOrDefault(e => IsInstanceValid(e) && e.Def.Boss && !e.IsDown && e.Target is not null);
+        boss ??= Enemies().FirstOrDefault(e => IsInstanceValid(e) && e.Def.Boss && !e.IsDown && e.Engaging);
         root.Visible = boss is not null;
         if (boss is null) return;
         name.Text = boss.Def.Name;

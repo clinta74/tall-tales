@@ -1,7 +1,7 @@
 namespace TallTales.Core.Combat;
 
 /// <summary>How a blow in a battle turns out. It's decided first; the swing or lunge on screen only shows it.</summary>
-public enum Outcome { Hit, Miss, Dodge }
+public enum Outcome { Hit, Miss, Dodge, Block }
 
 /// <summary>
 /// The odds in a battle. Any blow can simply miss now and then; beyond that, whoever's on the
@@ -13,6 +13,9 @@ public static class BattleOdds
 {
     /// <summary>How often a swing or a lunge simply misses.</summary>
     public const float MissChance = 0.05f;
+
+    /// <summary>How often something that guards (see <see cref="EnemyDef.Guards"/>) blocks a blow; half that for a tech.</summary>
+    public const float BlockChance = 0.4f;
 
     /// <summary>A party member's chance to dodge an enemy's blow.</summary>
     public static float PartyEvasion(int level, int enemyLevel) =>
@@ -26,12 +29,15 @@ public static class BattleOdds
     /// How a blow turns out, from a roll in [0, 1).
     /// </summary>
     /// <param name="evasion">The receiver's chance to dodge; 0 for anything reeling or held.</param>
-    /// <param name="tech">A tech: it never misses, and only half as easy to dodge.</param>
-    public static Outcome Roll(float evasion, double roll, bool tech = false)
+    /// <param name="tech">A tech: it never misses, and only half as easy to dodge or block.</param>
+    /// <param name="block">The receiver's chance to block what it doesn't dodge; 0 for anything that doesn't guard, or is reeling.</param>
+    public static Outcome Roll(float evasion, double roll, bool tech = false, float block = 0)
     {
         var miss = tech ? 0 : MissChance;
         var dodge = Math.Clamp(tech ? evasion / 2 : evasion, 0, 1);
+        var guard = Math.Clamp(tech ? block / 2 : block, 0, 1);
         if (roll < miss) return Outcome.Miss;
-        return roll < miss + dodge ? Outcome.Dodge : Outcome.Hit;
+        if (roll < miss + dodge) return Outcome.Dodge;
+        return roll < miss + dodge + guard ? Outcome.Block : Outcome.Hit;
     }
 }

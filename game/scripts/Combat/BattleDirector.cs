@@ -50,6 +50,13 @@ public partial class BattleDirector : Node
 
     static BattleDirector? current;
 
+    /// <summary>Whether fights on a map are battles (see <see cref="BattleRules.UsesTurns"/>).</summary>
+    public static bool TurnsOn(FieldMap field) =>
+        BattleRules.UsesTurns(Settings.Fights, field.Enemies.Any(e => IsInstanceValid(e) && !e.IsDown && e.Def.Lurks));
+
+    /// <summary>A boss is in the battle: nobody runs from that.</summary>
+    public bool AgainstBoss => Foes.Any(f => f.Def.Boss);
+
     /// <summary>
     /// A party member went at an enemy where fights are battles: the nearest enemy within reach
     /// (with nothing in between) is taken on, and the party gets the head start.
@@ -110,7 +117,7 @@ public partial class BattleDirector : Node
     public void Begin(Enemy trigger, bool partyFirst)
     {
         if (IsActive || grace > 0 || Controls.IsLocked || GetTree().Paused || Map() is not { } field) return;
-        if (!BattleRules.UsesTurns(Settings.Fights, field.Layout.Id) || !IsInstanceValid(trigger) || trigger.IsDown) return;
+        if (!TurnsOn(field) || !IsInstanceValid(trigger) || trigger.IsDown) return;
         var leader = Party.Leader;
         if (leader.IsDown || !leader.IsInsideTree()) return;
         // Spotted from a way off: it has to come to you first.
@@ -120,6 +127,7 @@ public partial class BattleDirector : Node
 
         IsActive = true;
         ending = false;
+        startedAt = Time.GetTicksMsec() / 1000.0;
         clock = new BattleClock();
         foes.Clear();
         frozen.Clear();
@@ -245,6 +253,7 @@ public partial class BattleDirector : Node
     void End(bool ran)
     {
         if (!IsActive) return;
+        DevTools.Log($"battle: ends, {(ran ? "ran" : Party.OnField.All(m => m.IsDown) ? "party down" : "won")} after {Time.GetTicksMsec() / 1000.0 - startedAt:0.0} s; party {string.Join(", ", Party.OnField.Select(m => $"{m.State.Id} {m.State.Hp}/{m.State.MaxHp}"))}");
         IsActive = false;
         Menu.Close();
         Menu.HideStatus();
@@ -292,7 +301,7 @@ public partial class BattleDirector : Node
 
     public override void _Process(double delta)
     {
-        TurnsHere = !IsActive && Map() is { } here && BattleRules.UsesTurns(Settings.Fights, here.Layout.Id);
+        TurnsHere = !IsActive && Map() is { } here && TurnsOn(here);
         if (!IsActive)
         {
             grace = Math.Max(0, grace - delta);
@@ -344,8 +353,6 @@ public partial class BattleDirector : Node
 
     bool Held(string id)
     {
-        // With "wait" battle time the gauges stand still while anyone's turn plays out.
-        if (acting && Settings.BattleTime == BattleTime.Wait) return true;
         if (queued.Contains(id) || choosing?.State.Id == id) return true;
         if (Party.OnField.FirstOrDefault(m => m.State.Id == id) is { } member) return member.IsDown;
         return foes.FirstOrDefault(f => IsInstanceValid(f) && IdOf(f) == id) is { IsReeling: true };
@@ -353,6 +360,13 @@ public partial class BattleDirector : Node
 
     void Choose(PartyMember member)
     {
+        if (Autopilot)
+        {
+            foreach (var m in Party.OnField) m.State.ClearCooldowns();
+            var foe = Foes.MinBy(f => f.GlobalPosition.DistanceSquaredTo(member.GlobalPosition));
+            if (foe is not null) Enqueue(member.State.Id, () => Do(member, new BattleCommand.Attack(foe)));
+            return;
+        }
         choosing = member;
         member.Guarding = false;
         // Turns are what spaces techs out in a battle, not cooldowns.
@@ -390,6 +404,8 @@ public partial class BattleDirector : Node
     async Task Next()
     {
         var (id, act) = queue.Dequeue();
+        DevTools.Log($"battle: turn {id}");
+        var began = Time.GetTicksMsec();
         acting = true;
         try
         {
@@ -404,6 +420,7 @@ public partial class BattleDirector : Node
             queued.Remove(id);
             clock.Spend(id);
             acting = false;
+            DevTools.Log($"battle: turn {id} done in {(Time.GetTicksMsec() - began) / 1000.0:0.0} s");
         }
     }
 
@@ -418,8 +435,18 @@ public partial class BattleDirector : Node
     /// For scripted runs: uses a combo (by its first user on the field, at the nearest enemy) or
     /// calls a legend, as if it had been picked from the menu, closing the menu if it's open.
     /// </summary>
+    /// <summary>For scripted runs: every party turn is an attack on the nearest enemy, with no menu.</summary>
+    public static bool Autopilot { get; set; }
+
+    double startedAt;
+
     public void DevAct(string kind, string id)
     {
+        if (kind == "auto")
+        {
+            Autopilot = id != "off";
+            return;
+        }
         if (!IsActive)
         {
             DevTools.Log($"battle: no battle for {kind} {id}");
@@ -495,6 +522,8 @@ public partial class BattleDirector : Node
                 DamageNumber.Spawn(member.GetParent(), member.GlobalPosition + new Vector2(0, -30), "GUARD", new Color("b8c4d0"));
                 Sound.Play("block", -4);
                 await Seconds(0.3);
+                break;
+            case BattleCommand.Run when AgainstBoss:
                 break;
             case BattleCommand.Run:
                 Sound.Play("cancel");
@@ -662,12 +691,16 @@ public partial class BattleDirector : Node
     void Resolve(PartyMember member, Enemy foe, Hit hit, bool tech)
     {
         var evasion = foe.IsReeling ? 0 : BattleOdds.EnemyEvasion(foe.Def, member.State.Level);
-        var rolled = BattleOdds.Roll(evasion, luck.NextDouble(), tech);
+        var block = foe.Def.Guards && !foe.IsReeling ? BattleOdds.BlockChance : 0;
+        var rolled = BattleOdds.Roll(evasion, luck.NextDouble(), tech, block);
         DevTools.Log($"battle: {member.State.Id} -> {foe.Def.Id}: {rolled} (hp {foe.Hp})");
         switch (rolled)
         {
-            case Outcome.Hit:
+            case Outcome.Hit or Outcome.Block:
+                // A block still lands, but only a quarter of it gets through (the enemy shows GUARD).
+                foe.BattleBlock = rolled == Outcome.Block;
                 if (foe.TakeHit(hit)) member.CreditHit(foe, swing: !tech);
+                foe.BattleBlock = false;
                 break;
             case Outcome.Dodge:
                 foe.Hop(member.GlobalPosition);
@@ -716,6 +749,13 @@ public partial class BattleDirector : Node
         var outcome = BattleOdds.Roll(evasion, luck.NextDouble());
         var side = (target.GlobalPosition - foe.GlobalPosition).Normalized().Orthogonal() * (luck.Next(2) == 0 ? 1 : -1);
 
+        // Something big with a sweep uses it when it can catch more than one, and now and then anyway.
+        if (foe.Def.SweepRange > 0 && (targets.Count(m => m.GlobalPosition.DistanceTo(target.GlobalPosition) <= foe.Def.SweepRange * 1.6f) >= 2 || luck.NextDouble() < 0.3))
+        {
+            await Sweep(foe, target, targets);
+            return;
+        }
+
         if (foe.Def.Throw is { } thrown)
         {
             foe.BattleLook = target.GlobalPosition;
@@ -758,6 +798,48 @@ public partial class BattleDirector : Node
                 await Seconds(arrives);
                 Land(foe, target, outcome, new Hit(foe.Def.Power, foe.Def.Attack, 170, foe.GlobalPosition));
                 await Seconds(Math.Max(0, foe.Def.AttackTime - arrives) + 0.1);
+            }
+            foe.EndStrike();
+            await Seconds(0.2);
+        }
+        if (IsInstanceValid(foe) && !foe.IsDown)
+        {
+            foe.BattleGoal = foeSpots.GetValueOrDefault(foe, foe.GlobalPosition);
+            foe.BattleLook = partyCentre;
+        }
+        await Seconds(0.2);
+    }
+
+    /// <summary>
+    /// A sweep all round: it walks in among the party, winds up, and everyone within its reach is
+    /// rolled for on their own (each can be missed or dodge it).
+    /// </summary>
+    async Task Sweep(Enemy foe, PartyMember target, List<PartyMember> party)
+    {
+        // Into the middle of whoever's nearest the target.
+        var near = party.Where(m => m.GlobalPosition.DistanceTo(target.GlobalPosition) <= foe.Def.SweepRange * 1.6f).ToList();
+        var middle = near.Aggregate(Vector2.Zero, (sum, m) => sum + m.GlobalPosition) / near.Count;
+        var way = (foe.GlobalPosition - middle).Normalized();
+        foe.BattleGoal = middle + way * (foe.Def.SweepRange * 0.5f);
+        await Until(() => foe.AtGoal || foe.IsDown || foe.IsReeling, 2.5);
+        foe.BattleGoal = null;
+        if (!foe.IsDown && !foe.IsReeling)
+        {
+            foe.BattleLook = middle;
+            foe.WindUp();
+            await Seconds(foe.Def.WindUp + 0.2);
+            if (!foe.IsDown && !foe.IsReeling)
+            {
+                foe.SweepShow();
+                await Seconds(foe.Def.AttackTime * 0.5);
+                foreach (var m in party.Where(m => !m.IsDown && m.GlobalPosition.DistanceTo(foe.GlobalPosition) <= foe.Def.SweepRange + 10))
+                {
+                    var evasion = m.Busy ? 0 : BattleOdds.PartyEvasion(m.State.Level, foe.Def.Level);
+                    var outcome = BattleOdds.Roll(evasion, luck.NextDouble());
+                    if (outcome == Outcome.Dodge) m.Sidestep(m.GlobalPosition - foe.GlobalPosition);
+                    Land(foe, m, outcome, new Hit(foe.Def.SweepPower, foe.Def.Attack, 220, foe.GlobalPosition));
+                }
+                await Seconds(foe.Def.AttackTime * 0.5 + 0.1);
             }
             foe.EndStrike();
             await Seconds(0.2);

@@ -56,11 +56,11 @@ public class BattleTests
     }
 
     [Fact]
-    public void Turns_are_only_tried_out_on_the_prototype_maps()
+    public void Fights_are_battles_with_turns_chosen_except_where_something_lurks()
     {
-        Assert.True(BattleRules.UsesTurns(FightStyle.Turns, "creek_road"));
-        Assert.False(BattleRules.UsesTurns(FightStyle.Action, "creek_road"));
-        Assert.False(BattleRules.UsesTurns(FightStyle.Turns, "north_road"));
+        Assert.True(BattleRules.UsesTurns(FightStyle.Turns));
+        Assert.False(BattleRules.UsesTurns(FightStyle.Action));
+        Assert.False(BattleRules.UsesTurns(FightStyle.Turns, lurkerHere: true));
     }
 
     [Fact]
@@ -130,6 +130,17 @@ public class BattleTests
         // A tech never misses, and is half as easy to dodge.
         Assert.Equal(Outcome.Dodge, BattleOdds.Roll(0.2f, 0.01, tech: true));
         Assert.Equal(Outcome.Hit, BattleOdds.Roll(0.2f, 0.11, tech: true));
+    }
+
+    [Fact]
+    public void Something_that_guards_blocks_some_of_what_it_doesnt_dodge()
+    {
+        Assert.Equal(Outcome.Block, BattleOdds.Roll(0.1f, 0.2, block: 0.4f));
+        Assert.Equal(Outcome.Hit, BattleOdds.Roll(0.1f, 0.6, block: 0.4f));
+        // A tech is blocked half as often.
+        Assert.Equal(Outcome.Hit, BattleOdds.Roll(0, 0.25, tech: true, block: 0.4f));
+        Assert.Equal(Outcome.Block, BattleOdds.Roll(0, 0.15, tech: true, block: 0.4f));
+        Assert.Equal(Outcome.Hit, BattleOdds.Roll(0.1f, 0.2));
     }
 
     [Fact]

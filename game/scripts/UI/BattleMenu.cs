@@ -221,7 +221,9 @@ public partial class BattleMenu : CanvasLayer
             list.Add(new Entry("Legends", party.Gauge.IsFull ? "›" : "gauge not full", party.Gauge.IsFull,
                 "Call on a legend's Great Feat once the legend gauge is full.", () => Show(Page.Legends)));
         list.Add(new Entry("Guard", "", true, "Brace until their next turn: hits do half.", () => Choose(new BattleCommand.Guard())));
-        list.Add(new Entry("Run", "", true, "Get away. They'll lose track of you for a little while.", () => Choose(new BattleCommand.Run())));
+        var boss = director.AgainstBoss;
+        list.Add(new Entry("Run", boss ? "not from this" : "", !boss, boss ? "There's no running from this one." : "Get away. They'll lose track of you for a little while.",
+            () => Choose(new BattleCommand.Run())));
         return list;
     }
 

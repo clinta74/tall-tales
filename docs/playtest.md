@@ -21,7 +21,7 @@ in [`plan.md`](plan.md) · `done` (say which commit) · `won't` (say why)
 | PT-7 | Music is too loud by default; it could also be higher fidelity, keeping the feel but losing the cheap low-end-synth sound | done |
 | PT-8 | Mouse buttons should be settable in the options: left click to move, right click to attack, middle click for the tech, the wheel to pick one | done |
 | PT-9 | Fighting is too easy and levels come too fast: a fight is running up and clicking quickly | done |
-| PT-10 | Fights are still won by clicking quickly, and combo techs need room the party never has: try turn-based battles on the map | prototype on Creek Road |
+| PT-10 | Fights are still won by clicking quickly, and combo techs need room the party never has: try turn-based battles on the map | done: every map |
 | PT-11 | Items and legends should be usable in fights and while walking about; the pause menu shouldn't hold the game's own screens | done |
 | PT-12 | The notebook is hard to read, and should have its own key | done |
 
@@ -293,7 +293,7 @@ anything (bosses too) from ever fighting back. Now:
   comes from all sides. The cats, badgers, bears, the glawackus, the hodag and Quill hit straight back
   with a quick wind-up when they get their feet again after a stagger, with a "!" as the only warning.
 
-### PT-10: Battles on the map (prototype, Creek Road)
+### PT-10: Battles on the map
 
 **Prototype.** Options has **Fights: Turns / Action** (Turns by default) and **Battle time: Wait /
 Active**. With Turns, a fight on Creek Road becomes a battle where you stand. An enemy that spots
@@ -302,7 +302,7 @@ with nothing in between, or as soon as the party hits one. Nothing lands a blow 
 these maps. Only enemies within 72 px of the one that started it join; the rest hold still. The party
 lines up across the way to the enemies, 36 px apart, turned round until there's clear ground (never
 on an exit or the map's edge). Everyone has a time gauge (2.5 s for the party; enemies 2.6 to 5.5 s,
-quicker for fast ones). One turn plays out at a time; with Wait, the gauges also hold while it does.
+quicker for fast ones). One turn plays out at a time (the gauges keep filling meanwhile); Wait stops the battle only while a command is picked.
 Whoever struck first gets a head start.
 
 - **Party turn:** Attack (walk up, one swing, walk back), Techs (a heal goes from the middle of the
@@ -315,7 +315,7 @@ Whoever struck first gets a head start.
   off; a counter-hitter gets a turn straight away once it's back on its feet. Guards still block
   hits from in front.
 - **Playtest 2:** no hits before a battle starts (they hold back and walk in); only close enemies
-  join; a battle Attack is one swing (power 12, heavy), not the combo.
+  join; a battle Attack is one swing (power 16), not the combo.
 - **Real-time fights (Fights: Action and every other map):** an enemy that has struck or been struck
   stays in the fight however far it is from home, and only gives up if the party gets two and a half
   times further off than it would usually let them go, or it's blinded. It still dodges about.
@@ -342,6 +342,18 @@ Whoever struck first gets a head start.
   the enemies in it. Annie's, Stormalong's and Joe's feats used to freeze the game (in real-time fights
   too): they waited for a wave that had already finished coming in. Fixed. Scripted test runs are
   silent.
+- **Rolled out to every map** (Fights: Turns), except the Hidebehind's stacks: a lurker on the map
+  keeps fights there real-time, since its trick (hiding at your back until you switch who you steer)
+  needs it. Bosses and big critters with a sweep use it in battles when it would catch two or more of
+  the party (and now and then anyway): they walk in among them, wind up, and everyone in reach is
+  rolled for. There's no running from a boss. The boss bar and boss music now show in a battle too.
+  Checked with scripted auto-battles (`battle:auto/on`, `spawnnear:enemy/dx/dy`) on a road in every
+  region and against the hodag and the critter wagon: every battle ran to the end and was won (8 to
+  50 s; the hodag 31 s, the wagon 50 s), the boss bar showing throughout.
+- **Guarding is rolled too:** in a battle, a guarding enemy blocks 40% of swings (20% of techs) that
+  it doesn't dodge, whichever way it faces, and never while reeling: a block lets a quarter through
+  and shows GUARD. (Facing used to decide it, and since enemies face the party in a battle, a
+  snapping turtle shrugged off nearly everything.)
 - **Still to look at:** enemies walk straight at their target and can be held up by fences; bosses
   and set pieces haven't been tried; the numbers (gauge times, enemy damage with no dodging) are a
   first guess.

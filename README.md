@@ -73,17 +73,18 @@ up to someone or something and talks to it; it also reads dialogue on. **Right c
 **mouse wheel** picks a tech and **middle click** uses it, aimed at the pointer. Characters face and
 swing eight ways.
 
-### Battles (being tried out on Creek Road)
+### Battles
 
-With **Options → Fights: Turns** (the default), a fight on Creek Road is a battle on the map: an
-enemy spotting you, or you hitting one, starts it where you stand. Enemies close by join in, the
+With **Options → Fights: Turns** (the default), every fight is a battle on the map: an enemy
+spotting you, or you going at one, starts it where you stand. Enemies close by join in, the
 party fans out facing them, and everyone's time gauge fills (bottom left). When one of the party's
 fills, their commands come up (bottom right): **Attack**, **Techs**, **Items**, **Legends** (once
 the legend gauge is full), **Guard** (half damage until their next turn) and **Run**. Up/down or the
 mouse picks; then left/right (or a click) picks the target. A combo sends the pair to either side of
 the target, so it's caught in the line between them. **Options → Battle time**: *Wait* stops the
-battle while a command is picked; *Active* doesn't. Everywhere else, and with *Fights: Action*,
-fights are real-time.
+battle while a command is picked; *Active* doesn't. Every blow is rolled (hit, miss or dodge) and the
+animation shows the result. Bosses sweep all round and can't be run from. With *Fights: Action*,
+and in the Hidebehind's stacks (its trick needs it), fights are real-time.
 
 An enemy that spots you comes at you first; the battle starts once it's close (or as soon as you hit
 one), and only the enemies close by join in. Attack is one swing: a turn is one action.

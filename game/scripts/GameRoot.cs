@@ -228,7 +228,7 @@ public partial class GameRoot : Node
         // A boss that's after the party has music of its own.
         if (map is not null && !actCard.IsShowing && !title.IsShowing)
         {
-            var fighting = map.Enemies.Any(e => IsInstanceValid(e) && e.Def.Boss && !e.IsDown && e.Target is not null);
+            var fighting = map.Enemies.Any(e => IsInstanceValid(e) && e.Def.Boss && !e.IsDown && e.Engaging);
             Sound.Music(fighting ? GameData.Music.Boss : GameData.Music.For(map.Layout.Id));
         }
     }
@@ -476,7 +476,7 @@ public partial class GameRoot : Node
     void Wire(Enemy enemy)
     {
         enemy.Engaged += battles.Begin;
-        enemy.TurnBased = () => map is not null && BattleRules.UsesTurns(Settings.Fights, map.Layout.Id);
+        enemy.TurnBased = () => map is not null && BattleDirector.TurnsOn(map);
         enemy.Targets = () => party.OnField;
         enemy.Steered = () => party.Leader;
         enemy.Defeated += OnEnemyDefeated;
@@ -695,6 +695,11 @@ public partial class GameRoot : Node
     {
         switch (name)
         {
+            case "spawnnear" when arg.Split('/') is [var near, var dx, var dy] && GameData.Enemies.Contains(near) && map is not null
+                                  && int.TryParse(dx, out var ox) && int.TryParse(dy, out var oy):
+                var tile = new GridPoint((int)party.Leader.Position.X / 16 + ox, (int)party.Leader.Position.Y / 16 + oy);
+                Wire(map.SpawnEnemy(near, tile, GameData.Enemies));
+                break;
             case "battle" when arg.Split('/') is [var kind, var id]:
                 battles.DevAct(kind, id);
                 break;

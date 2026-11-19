@@ -184,6 +184,19 @@ public partial class Enemy : Combatant
         return Math.Min(Def.AttackTime, Math.Max(0, (lungeTo - GlobalPosition).Length()) / Def.AttackSpeed);
     }
 
+    /// <summary>A sweep all round, shown (the battle decides who it catches).</summary>
+    public void SweepShow()
+    {
+        battleWinding = false;
+        brain.Battling(EnemyMood.Attack, Def.AttackTime + 1);
+        Sprite.Perform(Act.Attack, Def.AttackTime, from: 1);
+        TechFlash.Ring(GetParent(), GlobalPosition, Def.SweepRange + 8, heal: false, Def.AttackTime);
+        Sound.Play("swing", -2);
+    }
+
+    /// <summary>After the party: chasing them, or in a battle with them.</summary>
+    public bool Engaging => Target is not null || InBattle;
+
     /// <summary>A hop back, showing a dodge a battle has already decided.</summary>
     public void Hop(Vector2 from)
     {
@@ -365,9 +378,17 @@ public partial class Enemy : Combatant
         Target = null;
     }
 
-    /// <summary>A guarding enemy turns aside most of a hit from in front.</summary>
+    /// <summary>In a battle, whether the blow about to land was rolled as blocked (facing doesn't come into it there).</summary>
+    public bool BattleBlock { get; set; }
+
+    /// <summary>A guarding enemy turns aside most of a hit from in front (in a battle, most of one the roll says it blocked).</summary>
     protected override float DamageScale(Hit hit)
     {
+        if (InBattle)
+        {
+            blocked = BattleBlock;
+            return blocked ? GuardedShare : 1;
+        }
         var (fx, fy) = Sprite.Facing.Direction();
         var toAttacker = hit.From - GlobalPosition;
         blocked = brain.Blocks(new NVector2(fx, fy), ToCore(toAttacker));
