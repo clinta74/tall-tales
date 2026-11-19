@@ -161,6 +161,11 @@ public partial class PartyController : Node
     {
         var aim = user.GlobalPosition + FacingStep(user) * 16;
         if (!tech.IsCombo) return user.TryTech(tech, aim);
+        if (user.HoldsFire && tech.Effect == TechEffect.Damage)
+        {
+            BattleDirector.Challenge(user);
+            return TechReadiness.NoPartner;
+        }
 
         var partner = Partner(user, tech);
         var readiness = TechRules.CheckCombo(user.State, partner?.State, tech, partner is null ? float.MaxValue : partner.GlobalPosition.DistanceTo(user.GlobalPosition));
@@ -433,7 +438,7 @@ public partial class PartyController : Node
             var spot = ToGodot(trail.PointBehind(gap * (i + 1)));
             body.FollowPoint = spot;
             var brain = brains.TryGetValue(body.State.Id, out var b) ? b : brains[body.State.Id] = new CompanionBrain(random);
-            body.Command(brain.Decide(situation with { Self = View(body) }, body.State.Tactics, Kit(body)));
+            body.Command(BattleDirector.TurnsHere ? CompanionOrder.Follow : brain.Decide(situation with { Self = View(body) }, body.State.Tactics, Kit(body)));
             if (body.Order.Kind == OrderKind.Follow) Unstick(body, spot, delta);
         }
     }

@@ -45,6 +45,25 @@ public partial class BattleDirector : Node
 
     public bool IsActive { get; private set; }
 
+    /// <summary>Fights on the current map are battles, and none is on (so nobody strikes until one is).</summary>
+    public static bool TurnsHere { get; private set; }
+
+    static BattleDirector? current;
+
+    /// <summary>
+    /// A party member went at an enemy where fights are battles: the nearest enemy within reach
+    /// (with nothing in between) is taken on, and the party gets the head start.
+    /// </summary>
+    public static void Challenge(PartyMember member)
+    {
+        if (current is not { IsActive: false } battles || battles.Map() is not { } field) return;
+        var reach = BattleRules.StartRange * 1.6f;
+        var foe = field.Enemies.Where(e => IsInstanceValid(e) && !e.IsDown && e.GlobalPosition.DistanceTo(member.GlobalPosition) <= reach
+                && ClearLine(field, member.GlobalPosition, e.GlobalPosition))
+            .MinBy(e => e.GlobalPosition.DistanceSquaredTo(member.GlobalPosition));
+        if (foe is not null) battles.Begin(foe, partyFirst: true);
+    }
+
     BattleClock clock = new();
     readonly List<Enemy> foes = [];
     readonly List<Enemy> frozen = [];
@@ -59,10 +78,20 @@ public partial class BattleDirector : Node
     PartyMember? choosing;
     PartyMember? packTarget;
     bool acting, ending, pausedForMenu;
+
+    /// <summary>A scripted action is waiting its turn: nobody's menu opens until it's done.</summary>
+    bool devPending;
     double grace;
+
+    public override void _ExitTree()
+    {
+        if (current == this) current = null;
+        TurnsHere = false;
+    }
 
     public override void _Ready()
     {
+        current = this;
         anchor = new Node2D { Name = "BattleView" };
         AddChild(anchor);
     }
@@ -157,6 +186,7 @@ public partial class BattleDirector : Node
             .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
         Sound.Play("notice");
         DamageNumber.Spawn(leader.GetParent(), leader.GlobalPosition + new Vector2(0, -34), partyFirst ? "FIRST STRIKE!" : "BATTLE!", Ui.Accent);
+        DevTools.Log($"battle: begins, {(partyFirst ? "party first" : trigger.Def.Id + " first")}; foes {string.Join(", ", foes.Select(f => f.Def.Id))}; party {string.Join(", ", members.Select(m => $"{m.State.Id} {m.State.Hp}"))}");
         Menu.ShowStatus(this, members);
         Changed?.Invoke(true);
     }
@@ -262,6 +292,7 @@ public partial class BattleDirector : Node
 
     public override void _Process(double delta)
     {
+        TurnsHere = !IsActive && Map() is { } here && BattleRules.UsesTurns(Settings.Fights, here.Layout.Id);
         if (!IsActive)
         {
             grace = Math.Max(0, grace - delta);
@@ -301,7 +332,7 @@ public partial class BattleDirector : Node
         foreach (var foe in Foes.Where(f => clock.IsReady(IdOf(f)) && !queued.Contains(IdOf(f)) && !f.IsReeling).ToList())
             Enqueue(IdOf(foe), () => EnemyTurn(foe));
 
-        if (choosing is null && !Menu.IsOpen && (Settings.BattleTime == BattleTime.Active || !acting))
+        if (choosing is null && !Menu.IsOpen && !devPending && (Settings.BattleTime == BattleTime.Active || !acting))
         {
             var ready = Party.OnField.FirstOrDefault(m => !m.IsDown && clock.IsReady(m.State.Id) && !queued.Contains(m.State.Id));
             if (ready is not null) Choose(ready);
@@ -383,6 +414,55 @@ public partial class BattleDirector : Node
         End(ran: false);
     }
 
+    /// <summary>
+    /// For scripted runs: uses a combo (by its first user on the field, at the nearest enemy) or
+    /// calls a legend, as if it had been picked from the menu, closing the menu if it's open.
+    /// </summary>
+    public void DevAct(string kind, string id)
+    {
+        if (!IsActive)
+        {
+            DevTools.Log($"battle: no battle for {kind} {id}");
+            return;
+        }
+        if (Menu.IsOpen)
+        {
+            Menu.Close();
+            choosing = null;
+            Unpause();
+        }
+        var nearest = Foes.MinBy(f => f.GlobalPosition.DistanceSquaredTo(partyCentre));
+        switch (kind)
+        {
+            case "combo" when GameData.Techs.Contains(id):
+                var tech = GameData.Techs[id];
+                if (Party.OnField.FirstOrDefault(m => tech.Users.Contains(m.State.Id) && !m.IsDown) is not { } user)
+                {
+                    DevTools.Log($"battle: nobody on the field for {id}");
+                    return;
+                }
+                devPending = true;
+                Enqueue(user.State.Id, async () =>
+                {
+                    try { await Do(user, new BattleCommand.Tech(tech, nearest)); }
+                    finally { devPending = false; }
+                });
+                break;
+            case "legend" when GameData.Legends.All.FirstOrDefault(l => l.Id == id) is { } legend:
+                Party.Gauge.Value = LegendGauge.Max;
+                devPending = true;
+                Enqueue(Party.Leader.State.Id, async () =>
+                {
+                    try { await Do(Party.Leader, new BattleCommand.Legend(legend)); }
+                    finally { devPending = false; }
+                });
+                break;
+            default:
+                DevTools.Log($"battle: can't {kind} {id}");
+                break;
+        }
+    }
+
     // ---- The party's turns ----------------------------------------------------------------------
 
     async Task Do(PartyMember member, BattleCommand command)
@@ -406,7 +486,9 @@ public partial class BattleDirector : Node
                 member.BattleLook = foeCentre;
                 break;
             case BattleCommand.Legend legend:
+                DevTools.Log($"battle: calling {legend.Def.Id}; foes {string.Join(", ", Foes.Select(f => $"{f.Def.Id} {f.Hp}"))}");
                 await Summon(legend.Def);
+                DevTools.Log($"battle: after {legend.Def.Id}; foes {string.Join(", ", Foes.Select(f => $"{f.Def.Id} {f.Hp}"))}; party {string.Join(", ", Party.OnField.Select(m => $"{m.State.Id} {m.State.Hp}"))}; outside the battle {string.Join(", ", frozen.Where(e => IsInstanceValid(e) && !e.IsDown).Select(e => $"{e.Def.Id} {e.Hp}"))}");
                 break;
             case BattleCommand.Guard:
                 member.Guarding = true;
@@ -483,12 +565,14 @@ public partial class BattleDirector : Node
     async Task Combo(PartyMember member, TechDef tech, Enemy? target)
     {
         if (Party.Partner(member, tech) is not { IsDown: false } partner || target is null) return;
-        var (mine, theirs) = BattleRules.ComboSpots(ToCore(target.GlobalPosition), ToCore(partyCentre));
-        member.BattleGoal = ToGodot(mine);
-        partner.BattleGoal = ToGodot(theirs);
+        var (mine, theirs) = ComboPlaces(member, partner, target);
+        member.BattleGoal = mine;
+        partner.BattleGoal = theirs;
         await Until(() => (member.AtGoal && partner.AtGoal) || member.IsDown || partner.IsDown || target.IsDown, 2.2);
         member.BattleGoal = partner.BattleGoal = null;
-        if (!member.IsDown && !partner.IsDown && Party.UseTech(member, tech) == TechReadiness.Ready)
+        var readiness = member.IsDown || partner.IsDown ? TechReadiness.Down : Party.UseTech(member, tech);
+        DevTools.Log($"battle: {tech.Id} by {member.State.Id} and {partner.State.Id}: {readiness}, {member.GlobalPosition.DistanceTo(partner.GlobalPosition):0} apart");
+        if (readiness == TechReadiness.Ready)
         {
             // It takes the partner's turn too.
             clock.Spend(partner.State.Id);
@@ -499,6 +583,33 @@ public partial class BattleDirector : Node
             await Until(() => !member.Busy && !partner.Busy, 4);
         }
         await Task.WhenAll(GoBack(member), GoBack(partner));
+    }
+
+    /// <summary>
+    /// Where a combo's pair stand: either side of the target, across the way the party faces it if
+    /// there's clear ground there that each can walk straight to, or turned further round the
+    /// target (and closer in) until there is. Each takes whichever side is nearer them.
+    /// </summary>
+    (Vector2 Mine, Vector2 Theirs) ComboPlaces(PartyMember member, PartyMember partner, Enemy target)
+    {
+        var field = Map();
+        var t = target.GlobalPosition;
+        foreach (var spread in new[] { BattleRules.ComboSpread, BattleRules.ComboSpread * 0.75f })
+            foreach (var turn in new[] { 0, 30, -30, 60, -60, 90, -90, 120, -120, 150 })
+            {
+                var from = t + (partyCentre - t).Rotated(Mathf.DegToRad(turn));
+                var (a, b) = BattleRules.ComboSpots(ToCore(t), ToCore(from), spread);
+                var (one, two) = (ToGodot(a), ToGodot(b));
+                // Whoever's nearer a side takes it.
+                if (member.GlobalPosition.DistanceTo(two) + partner.GlobalPosition.DistanceTo(one)
+                    < member.GlobalPosition.DistanceTo(one) + partner.GlobalPosition.DistanceTo(two)) (one, two) = (two, one);
+                if (field is null) return (one, two);
+                if (field.CanFightAt(one) && field.CanFightAt(two)
+                    && ClearLine(field, member.GlobalPosition, one) && ClearLine(field, partner.GlobalPosition, two))
+                    return (one, two);
+            }
+        var (x, y) = BattleRules.ComboSpots(ToCore(t), ToCore(partyCentre));
+        return (ToGodot(x), ToGodot(y));
     }
 
     /// <summary>
@@ -552,6 +663,7 @@ public partial class BattleDirector : Node
     {
         var evasion = foe.IsReeling ? 0 : BattleOdds.EnemyEvasion(foe.Def, member.State.Level);
         var rolled = BattleOdds.Roll(evasion, luck.NextDouble(), tech);
+        DevTools.Log($"battle: {member.State.Id} -> {foe.Def.Id}: {rolled} (hp {foe.Hp})");
         switch (rolled)
         {
             case Outcome.Hit:
@@ -662,6 +774,7 @@ public partial class BattleDirector : Node
     void Land(Enemy foe, PartyMember target, Outcome outcome, Hit hit)
     {
         if (!IsInstanceValid(foe) || foe.IsDown || target.IsDown) return;
+        DevTools.Log($"battle: {foe.Def.Id} -> {target.State.Id}: {outcome}");
         if (outcome == Outcome.Hit) target.TakeHit(hit);
         else Say(target, outcome == Outcome.Dodge ? "DODGE" : "MISS");
     }

@@ -150,10 +150,21 @@ public partial class PartyMember : Combatant
     /// <summary>Drops any mouse order.</summary>
     public void StopMouse() => mouse = null;
 
+    /// <summary>
+    /// On a map where fights are battles, and not in one: nobody swings or uses a damaging tech;
+    /// going at an enemy starts the battle instead.
+    /// </summary>
+    public bool HoldsFire => BattleDirector.TurnsHere && !InBattle;
+
     /// <summary>Swings (or carries on the combo) towards a spot, from where they stand; caught in a net, it's a struggle instead.</summary>
     public void SwingAt(Vector2 at)
     {
         mouse = null;
+        if (HoldsFire)
+        {
+            BattleDirector.Challenge(this);
+            return;
+        }
         if (net is not null && IsInstanceValid(net))
         {
             Struggle();
@@ -257,7 +268,13 @@ public partial class PartyMember : Combatant
             {
                 Velocity = Vector2.Zero;
                 Face(to);
-                if (order.Attack)
+                if (order.Attack && HoldsFire)
+                {
+                    // Where fights are battles, going at an enemy starts one instead.
+                    mouse = null;
+                    BattleDirector.Challenge(this);
+                }
+                else if (order.Attack)
                 {
                     if (CanAct) OnCombo(combo.Press());
                 }
@@ -318,6 +335,10 @@ public partial class PartyMember : Combatant
         {
             case OrderKind.MoveTo:
                 Walk(OrderPoint, delta);
+                break;
+            // Where fights are battles, the others don't fight until there's one; they keep up.
+            case OrderKind.Attack or OrderKind.UseTech when HoldsFire:
+                Follow(delta);
                 break;
             case OrderKind.Attack:
                 Velocity = Velocity.MoveToward(Vector2.Zero, Deceleration * delta);
@@ -393,7 +414,8 @@ public partial class PartyMember : Combatant
         }
         if (e.IsActionPressed("attack"))
         {
-            if (CanAct) OnCombo(combo.Press());
+            if (HoldsFire) BattleDirector.Challenge(this);
+            else if (CanAct) OnCombo(combo.Press());
             GetViewport().SetInputAsHandled();
         }
         else if (e.IsActionPressed("dodge"))
@@ -558,7 +580,13 @@ public partial class PartyMember : Combatant
     public bool InBattle { get; private set; }
 
     /// <summary>Where they're walking to in a battle; null to stand.</summary>
-    public Vector2? BattleGoal { get; set; }
+    public Vector2? BattleGoal
+    {
+        get => route.Goal;
+        set => route.Set(value, GlobalPosition, Field);
+    }
+
+    readonly BattleRoute route = new();
 
     /// <summary>What they face while they stand in a battle.</summary>
     public Vector2? BattleLook { get; set; }
@@ -567,7 +595,7 @@ public partial class PartyMember : Combatant
     int battleSwings;
 
     /// <summary>Close enough to where they're walking to.</summary>
-    public bool AtGoal => BattleGoal is not { } goal || GlobalPosition.DistanceTo(goal) < 3;
+    public bool AtGoal => route.Done;
 
     /// <summary>Swinging, using a tech, reeling or caught in a net: not ready to do anything else.</summary>
     public bool Busy => combo.IsAttacking || casting is not null || Stunned > 0 || dodging > 0 || helping > 0;
@@ -639,9 +667,9 @@ public partial class PartyMember : Combatant
 
     void BattleStand(float delta)
     {
-        if (BattleGoal is { } goal && !AtGoal)
+        if (route.Next(GlobalPosition, delta) is { } next)
         {
-            Walk(goal, delta, BattleRules.MoveScale);
+            Walk(next, delta, BattleRules.MoveScale);
             return;
         }
         Velocity = Velocity.MoveToward(Vector2.Zero, Deceleration * delta);

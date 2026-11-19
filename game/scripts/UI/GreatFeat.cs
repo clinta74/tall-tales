@@ -65,7 +65,7 @@ public partial class GreatFeat : CanvasLayer
         stride.TweenProperty(shade, "color:a", 0.55f, 0.3);
         stride.TweenProperty(title, "modulate:a", 1f, 0.3);
         stride.TweenProperty(giant, "position:x", 24f, 0.55).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
-        await ToSignal(stride, Tween.SignalName.Finished);
+        await Done(stride);
         await Pause(0.25);
 
         if (legend.Style is "quake" or "orchard" or "flood" or "weather" or "cyclone" or "pour" or "wave" or "tale")
@@ -113,7 +113,7 @@ public partial class GreatFeat : CanvasLayer
         var fall = CreateTween().SetParallel();
         for (var i = 0; i < trees.Count; i++)
             fall.TweenProperty(trees[i], "rotation", Mathf.Pi / 2.1f, 0.45).SetDelay(0.15 + i * 0.07).SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
-        await ToSignal(fall, Tween.SignalName.Finished);
+        await Done(fall);
 
         Blow(targets, legend.Power, legend.Attack);
         await Shake(root, 0.35);
@@ -128,7 +128,7 @@ public partial class GreatFeat : CanvasLayer
             await Pause(0.35);
             Blow(targets, legend.FollowUp, legend.Attack);
             await Shake(root, 0.25);
-            await ToSignal(charge, Tween.SignalName.Finished);
+            await Done(charge);
         }
 
         await Finish(root);
@@ -138,7 +138,7 @@ public partial class GreatFeat : CanvasLayer
     {
         var fade = CreateTween();
         fade.TweenProperty(root, "modulate:a", 0f, 0.4);
-        await ToSignal(fade, Tween.SignalName.Finished);
+        await Done(fade);
         root.QueueFree();
         GetTree().Paused = false;
         Controls.Unlock(this);
@@ -155,7 +155,7 @@ public partial class GreatFeat : CanvasLayer
             var lift = CreateTween();
             lift.TweenProperty(giant, "rotation", -0.35f, 0.25).SetEase(Tween.EaseType.Out);
             lift.TweenProperty(giant, "rotation", 0.3f, 0.08).SetEase(Tween.EaseType.In);
-            await ToSignal(lift, Tween.SignalName.Finished);
+            await Done(lift);
 
             // A crack racing out across the ground from the hammer.
             var crack = new Line2D { Width = 3, DefaultColor = new Color("2a1a0e"), Points = [new Vector2(110, crackY)] };
@@ -182,7 +182,7 @@ public partial class GreatFeat : CanvasLayer
             await Shake(root, 0.45);
             var settle = CreateTween();
             settle.TweenProperty(giant, "rotation", 0f, 0.15);
-            await ToSignal(settle, Tween.SignalName.Finished);
+            await Done(settle);
         }
         await Pause(0.3);
     }
@@ -278,7 +278,7 @@ public partial class GreatFeat : CanvasLayer
         await Pause(0.45);
         Blow(targets, legend.Power, legend.Attack);
         await Shake(root, 0.4);
-        await ToSignal(rush, Tween.SignalName.Finished);
+        await Done(rush);
         var back = CreateTween();
         back.TweenProperty(wave, "position:x", fromRight ? screen.X * 2 : -screen.X, 0.8).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
         await Pause(0.4);
@@ -287,7 +287,7 @@ public partial class GreatFeat : CanvasLayer
             Blow(targets, legend.FollowUp, legend.Attack);
             await Shake(root, 0.25);
         }
-        await ToSignal(back, Tween.SignalName.Finished);
+        await Done(back);
     }
 
     /// <summary>
@@ -319,7 +319,7 @@ public partial class GreatFeat : CanvasLayer
             rise.TweenProperty(bars[i], "position:y", screen.Y - 30 - height, 0.25).SetDelay(i * 0.04);
             rise.TweenProperty(bars[i], "color", new Color(0.55f, 0.57f, 0.62f), 0.6).SetDelay(0.3 + i * 0.04);
         }
-        await ToSignal(rise, Tween.SignalName.Finished);
+        await Done(rise);
         await Pause(0.4);
     }
 
@@ -356,7 +356,7 @@ public partial class GreatFeat : CanvasLayer
             var come = CreateTween().SetParallel();
             come.TweenProperty(caption, "modulate:a", 1f, 0.2);
             come.TweenProperty(figure, "position:x", screen.X - figure.Size.X - 20, 0.35).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
-            await ToSignal(come, Tween.SignalName.Finished);
+            await Done(come);
             var swing = CreateTween();
             swing.TweenProperty(giant, "rotation", 0.25f, 0.1);
             swing.TweenProperty(giant, "rotation", 0f, 0.15);
@@ -365,7 +365,7 @@ public partial class GreatFeat : CanvasLayer
             var go = CreateTween().SetParallel();
             go.TweenProperty(figure, "modulate:a", 0f, 0.25);
             go.TweenProperty(caption, "modulate:a", 0f, 0.25).SetDelay(0.3);
-            await ToSignal(go, Tween.SignalName.Finished);
+            await Done(go);
             figure.QueueFree();
         }
     }
@@ -414,7 +414,7 @@ public partial class GreatFeat : CanvasLayer
         var away = CreateTween().SetParallel();
         away.TweenProperty(fog, "color:a", 0.85f, 0.6);
         away.TweenProperty(giant, "modulate:a", 0f, 0.6);
-        await ToSignal(away, Tween.SignalName.Finished);
+        await Done(away);
         await Pause(0.4);
     }
 
@@ -452,7 +452,7 @@ public partial class GreatFeat : CanvasLayer
         // The legend jumps on and rides it across.
         var ride = CreateTween().SetParallel();
         ride.TweenProperty(giant, "position", new Vector2(-60, screen.Y - 12 * 14 - 190), 0.4);
-        await ToSignal(ride, Tween.SignalName.Finished);
+        await Done(ride);
         giant.Reparent(twister);
         giant.Position = new Vector2(-giant.Size.X / 2, -11 * 14 - giant.Size.Y + 30);
 
@@ -515,7 +515,16 @@ public partial class GreatFeat : CanvasLayer
         for (var t = 0.0; t < seconds; t += 0.04)
             shake.TweenProperty(root, "position", new Vector2(random.Next(-5, 6), random.Next(-4, 5)), 0.04);
         shake.TweenProperty(root, "position", Vector2.Zero, 0.04);
-        await ToSignal(shake, Tween.SignalName.Finished);
+        await Done(shake);
+    }
+
+    /// <summary>
+    /// Waits for a tween to finish, or not at all if it already has: waiting on the signal of one
+    /// that's already done (a wave that came in while the screen shook) would wait for ever.
+    /// </summary>
+    async Task Done(Tween tween)
+    {
+        if (tween.IsValid() && tween.IsRunning()) await ToSignal(tween, Tween.SignalName.Finished);
     }
 
     SignalAwaiter Pause(double seconds) =>

@@ -650,14 +650,17 @@ public partial class GameRoot : Node
     static IEnumerable<LegendDef> KnownLegends() =>
         GameData.Legends.All.Where(l => GameData.QuestLog.IsComplete(l.Quest, GameData.Flags));
 
-    /// <summary>Spends the full gauge on a legend's Great Feat, hitting every enemy on screen.</summary>
+    /// <summary>Spends the full gauge on a legend's Great Feat, hitting every enemy in the battle (or, outside one, on screen).</summary>
     async Task Summon(LegendDef legend)
     {
         if (feat.IsPlaying || !party.Gauge.Spend()) return;
         var centre = camera.GetScreenCenterPosition();
         var half = GetViewport().GetVisibleRect().Size / camera.Zoom / 2 + new Vector2(16, 16);
         var view = new Rect2(centre - half, half * 2);
-        var targets = (map?.Enemies ?? []).Where(e => IsInstanceValid(e) && !e.IsDown && view.HasPoint(e.GlobalPosition)).ToList();
+        // In a battle, only the enemies in it; otherwise everything on screen.
+        var targets = battles.IsActive
+            ? battles.Foes.ToList()
+            : (map?.Enemies ?? []).Where(e => IsInstanceValid(e) && !e.IsDown && view.HasPoint(e.GlobalPosition)).ToList();
         await feat.Play(legend, targets);
     }
 
@@ -692,6 +695,9 @@ public partial class GameRoot : Node
     {
         switch (name)
         {
+            case "battle" when arg.Split('/') is [var kind, var id]:
+                battles.DevAct(kind, id);
+                break;
             case "join" when GameData.Characters.Contains(arg) && map is not null:
                 party.Join(GameData.Characters[arg], map.Actors, party.Leader.Position, party.Leader.Facing);
                 SetFlag($"joined:{arg}");

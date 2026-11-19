@@ -328,6 +328,20 @@ Whoever struck first gets a head start.
   a dodge is a sidestep or a hop back with DODGE; a miss is MISS (a missed throw lands wide). A
   tech catches the enemy it was aimed at and any other inside its area, each rolled on its own.
   Nothing in a battle is hurt by touching a hitbox.
+- **Playtest 3:** on a battle map nobody fights outside a battle. Attack, a right click on an
+  enemy, or a damaging tech near one (within about 90 px, nothing in between) starts the battle with
+  the party's head start instead; the followers just follow (no chasing enemies) until a battle
+  starts. Everyone walks to their battle places, and up to their targets, round trees and fences by
+  the map's path-finding (anyone held up for over half a second counts as there). A combo's pair
+  stand either side of the target across the party's line if there's clear ground, or turned round
+  the target until there is.
+- **Combos and legends, checked in battles** (scripted runs; `battle:combo/<tech>` and
+  `battle:legend/<id>` dev steps): all five combos (Crosscut Saw, Log Jam, Rope and Hammer, Two
+  Tellers, Lay the Line) send the pair 52 to 68 px apart either side of the target and land on it
+  (Lay the Line caught two). All nine legends play and clear the battle; a feat in a battle hits only
+  the enemies in it. Annie's, Stormalong's and Joe's feats used to freeze the game (in real-time fights
+  too): they waited for a wave that had already finished coming in. Fixed. Scripted test runs are
+  silent.
 - **Still to look at:** enemies walk straight at their target and can be held up by fences; bosses
   and set pieces haven't been tried; the numbers (gauge times, enemy damage with no dodging) are a
   first guess.

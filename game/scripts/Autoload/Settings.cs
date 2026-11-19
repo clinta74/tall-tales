@@ -86,8 +86,10 @@ public partial class Settings : Node
     /// <summary>Puts the volumes and window mode into effect.</summary>
     public static void Apply()
     {
-        Sound.SetVolume(music: true, MusicVolume);
-        Sound.SetVolume(music: false, SfxVolume);
+        // Scripted test runs (--steps) play silently, so they don't sound off while you work.
+        var silent = OS.GetCmdlineUserArgs().Any(a => a.StartsWith("--steps="));
+        Sound.SetVolume(music: true, silent ? 0 : MusicVolume);
+        Sound.SetVolume(music: false, silent ? 0 : SfxVolume);
         // Headless test runs and the editor's embedded window keep their own mode.
         if (DisplayServer.GetName() == "headless") return;
         var want = Fullscreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed;

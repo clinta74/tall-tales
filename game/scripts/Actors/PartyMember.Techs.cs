@@ -53,6 +53,12 @@ public partial class PartyMember
     /// <summary>Spends the energy and starts a tech of their own, if it's ready.</summary>
     public TechReadiness TryTech(TechDef tech, Vector2 aim)
     {
+        if (HoldsFire && tech.Effect == TechEffect.Damage)
+        {
+            // Where fights are battles, a damaging tech near an enemy starts one instead.
+            BattleDirector.Challenge(this);
+            return TechReadiness.NoPartner;
+        }
         var readiness = TechRules.Check(State, tech);
         if (readiness != TechReadiness.Ready || !CanStartTech) return readiness;
         TechRules.Spend(State, tech);

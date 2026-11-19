@@ -19,6 +19,7 @@ namespace TallTales.Game;
 /// <item><c>flag:name</c> sets a world flag (quests move on as if it happened); <c>gauge:amount</c> sets the legend gauge</item>
 /// <item><c>hurt:character/amount</c> takes HP off a party member without a hit</item>
 /// <item><c>ko:character</c> knocks out one party member; <c>wipe</c> knocks out all of them</item>
+/// <item><c>battle:combo/tech</c> and <c>battle:legend/id</c> have the battle under way use a combo (its first user, on the nearest enemy) or call a legend, as if picked from the menu</item>
 /// <item><c>quit</c> exits</item>
 /// </list>
 /// Does nothing without <c>--steps</c>.
@@ -28,10 +29,20 @@ public partial class DevTools : Node
     /// <summary>A step for the game itself to carry out (<c>join</c>, <c>goto</c>): name and argument.</summary>
     public static event Action<string, string>? Command;
 
+    /// <summary>A scripted run: the game prints what it decides (in battles, say) for the run to check.</summary>
+    public static bool Scripted { get; private set; }
+
+    /// <summary>Prints a line for a scripted run to read; nothing otherwise.</summary>
+    public static void Log(string line)
+    {
+        if (Scripted) GD.Print($"[dev] {line}");
+    }
+
     public override void _Ready()
     {
         ProcessMode = ProcessModeEnum.Always;
         var steps = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--steps="))?["--steps=".Length..];
+        Scripted = steps is not null;
         if (steps is not null) Play(steps.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
     }
 
@@ -54,7 +65,7 @@ public partial class DevTools : Node
                         var error = GetViewport().GetTexture().GetImage().SavePng(arg);
                         GD.Print(error == Error.Ok ? $"[dev] saved {arg}" : $"[dev] couldn't save {arg}: {error}");
                         break;
-                    case "join" or "goto" or "place" or "hurt" or "ko" or "wipe" or "flag" or "gauge" or "smite" or "spawn" or "give" or "money" or "xp" or "where" or "name":
+                    case "join" or "goto" or "place" or "hurt" or "ko" or "wipe" or "flag" or "gauge" or "smite" or "spawn" or "battle" or "give" or "money" or "xp" or "where" or "name":
                         Command?.Invoke(name, arg ?? "");
                         await Wait(0.05);
                         break;

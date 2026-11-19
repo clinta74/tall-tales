@@ -104,7 +104,13 @@ public partial class Enemy : Combatant
     public bool Frozen { get; set; }
 
     /// <summary>Where it's walking to in a battle; null to stand.</summary>
-    public Vector2? BattleGoal { get; set; }
+    public Vector2? BattleGoal
+    {
+        get => route.Goal;
+        set => route.Set(value, GlobalPosition, GetParent()?.GetParent() as FieldMap);
+    }
+
+    readonly BattleRoute route = new();
 
     /// <summary>What it faces while it stands in a battle.</summary>
     public Vector2? BattleLook { get; set; }
@@ -113,7 +119,7 @@ public partial class Enemy : Combatant
     public bool IsReeling => brain.IsReeling;
 
     /// <summary>Close enough to where it's walking to.</summary>
-    public bool AtGoal => BattleGoal is not { } goal || GlobalPosition.DistanceTo(goal) < 3;
+    public bool AtGoal => route.Done;
 
     float battleLunge;
     Vector2 lungeTo;
@@ -213,9 +219,9 @@ public partial class Enemy : Combatant
             var left = (lungeTo - GlobalPosition).Dot(lungeWay);
             velocity = left > 1 ? lungeWay * Mathf.Min(Def.AttackSpeed, left / Math.Max(dt, 0.001f)) : Vector2.Zero;
         }
-        else if (InBattle && !brain.IsReeling && BattleGoal is { } goal && !AtGoal)
+        else if (InBattle && !brain.IsReeling && route.Next(GlobalPosition, dt) is { } next)
         {
-            var toward = goal - GlobalPosition;
+            var toward = next - GlobalPosition;
             velocity = toward.Normalized() * Mathf.Min(Def.ChaseSpeed * BattleRules.MoveScale, toward.Length() * 8);
         }
         Velocity = velocity + Knockback;
