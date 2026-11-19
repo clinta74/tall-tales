@@ -120,6 +120,40 @@ public class BattleTests
     }
 
     [Fact]
+    public void A_blow_is_decided_by_the_roll_miss_then_dodge_then_hit()
+    {
+        Assert.Equal(Outcome.Miss, BattleOdds.Roll(0.1f, 0.01));
+        Assert.Equal(Outcome.Dodge, BattleOdds.Roll(0.1f, 0.1));
+        Assert.Equal(Outcome.Hit, BattleOdds.Roll(0.1f, 0.2));
+        // Nothing reeling dodges, but a swing can still miss.
+        Assert.Equal(Outcome.Hit, BattleOdds.Roll(0, 0.06));
+        // A tech never misses, and is half as easy to dodge.
+        Assert.Equal(Outcome.Dodge, BattleOdds.Roll(0.2f, 0.01, tech: true));
+        Assert.Equal(Outcome.Hit, BattleOdds.Roll(0.2f, 0.11, tech: true));
+    }
+
+    [Fact]
+    public void Over_many_rolls_the_outcomes_come_out_at_their_odds()
+    {
+        var random = new Random(7);
+        var counts = new Dictionary<Outcome, int> { [Outcome.Hit] = 0, [Outcome.Miss] = 0, [Outcome.Dodge] = 0 };
+        for (var i = 0; i < 20000; i++) counts[BattleOdds.Roll(0.15f, random.NextDouble())]++;
+        Assert.InRange(counts[Outcome.Miss] / 20000.0, 0.04, 0.06);
+        Assert.InRange(counts[Outcome.Dodge] / 20000.0, 0.13, 0.17);
+    }
+
+    [Fact]
+    public void Being_above_the_other_side_makes_you_harder_to_hit()
+    {
+        Assert.True(BattleOdds.PartyEvasion(5, 1) > BattleOdds.PartyEvasion(1, 1));
+        Assert.True(BattleOdds.PartyEvasion(1, 9) >= 0.03f);
+        Assert.True(BattleOdds.PartyEvasion(40, 1) <= 0.3f);
+        var wolf = Wolf();
+        Assert.True(BattleOdds.EnemyEvasion(wolf, 1) > BattleOdds.EnemyEvasion(wolf, 5));
+        Assert.InRange(BattleOdds.EnemyEvasion(wolf, 1), 0f, 0.25f);
+    }
+
+    [Fact]
     public void Waiting_its_turn_it_stands_but_gets_over_a_stagger()
     {
         var brain = new EnemyBrain(Wolf(), new Random(1));

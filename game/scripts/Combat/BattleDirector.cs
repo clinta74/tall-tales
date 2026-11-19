@@ -437,6 +437,11 @@ public partial class BattleDirector : Node
         {
             member.BattleGoal = null;
             member.BattleAttack(target.GlobalPosition + new Vector2(0, -6));
+            // The blow lands as the swing does; how it lands was down to the roll.
+            await Until(() => member.Striking || !member.Busy || member.IsDown, 1);
+            var swing = AttackCombo.Single[0];
+            if (!member.IsDown && IsInstanceValid(target) && !target.IsDown)
+                Resolve(member, target, new Hit(swing.Power, member.Attack, swing.Knockback, member.GlobalPosition), tech: false);
             await Until(() => !member.Busy, 3);
         }
         await GoBack(member);
@@ -462,7 +467,15 @@ public partial class BattleDirector : Node
         if (member.IsDown) return;
         member.BattleGoal = null;
         member.Aim(aim);
-        if (member.TryTech(tech, aim) == TechReadiness.Ready) await Until(() => !member.Busy, 4);
+        if (member.TryTech(tech, aim) == TechReadiness.Ready)
+        {
+            await Until(() => member.TechLive || !member.Busy, 2);
+            // Gran's techs come out as whichever tale she tells.
+            if (member.TechLive && member.Casting is { } told && told.Effect != TechEffect.Heal)
+                foreach (var (foe, from) in Caught(member, told, target, partner: null))
+                    Resolve(member, foe, Blow(member, told, from), tech: true);
+            await Until(() => !member.Busy, 4);
+        }
         await GoBack(member);
     }
 
@@ -479,9 +492,86 @@ public partial class BattleDirector : Node
         {
             // It takes the partner's turn too.
             clock.Spend(partner.State.Id);
+            await Until(() => member.TechLive || !member.Busy, 2);
+            if (member.TechLive)
+                foreach (var (foe, from) in Caught(member, tech, target, partner))
+                    Resolve(member, foe, Blow(member, tech, from), tech: true);
             await Until(() => !member.Busy && !partner.Busy, 4);
         }
         await Task.WhenAll(GoBack(member), GoBack(partner));
+    }
+
+    /// <summary>
+    /// Who a tech catches: the enemy it was aimed at, and any other in its area (round the user, out
+    /// in front of them, or on the line between a combo's pair), each with where the blow comes from.
+    /// </summary>
+    List<(Enemy Foe, Vector2 From)> Caught(PartyMember user, TechDef tech, Enemy? aimed, PartyMember? partner)
+    {
+        var at = user.GlobalPosition;
+        var caught = new List<(Enemy, Vector2)>();
+        foreach (var foe in Foes)
+        {
+            var r = foe.GlobalPosition - at;
+            var slack = 6 * foe.Def.Scale;
+            var inside = false;
+            var from = at;
+            switch (tech.Area)
+            {
+                case TechArea.Around:
+                    inside = r.Length() <= tech.Reach + slack;
+                    break;
+                case TechArea.Front:
+                    var along = r.Dot(user.FacingWay);
+                    inside = along >= 0 && along <= tech.Reach + slack && Mathf.Abs(r.Cross(user.FacingWay)) <= tech.Width / 2 + slack;
+                    break;
+                case TechArea.Between when partner is not null:
+                    inside = DistanceToLine(foe.GlobalPosition, at, partner.GlobalPosition) <= tech.Width / 2 + slack;
+                    from = (at + partner.GlobalPosition) / 2;
+                    break;
+            }
+            if (inside || foe == aimed) caught.Add((foe, from));
+        }
+        return caught;
+    }
+
+    static float DistanceToLine(Vector2 p, Vector2 a, Vector2 b)
+    {
+        var ab = b - a;
+        var t = ab.LengthSquared() < 1 ? 0 : Mathf.Clamp((p - a).Dot(ab) / ab.LengthSquared(), 0, 1);
+        return p.DistanceTo(a + ab * t);
+    }
+
+    static Hit Blow(PartyMember user, TechDef tech, Vector2 from) =>
+        new(tech.Power, user.Attack, tech.Knockback, from, tech.Breaks, tech.Pulls, tech.Stuns, tech.Blinds);
+
+    /// <summary>
+    /// A party member's blow on an enemy: the roll says whether it lands, misses or is dodged, and
+    /// the enemy shows it (anything reeling can't dodge).
+    /// </summary>
+    void Resolve(PartyMember member, Enemy foe, Hit hit, bool tech)
+    {
+        var evasion = foe.IsReeling ? 0 : BattleOdds.EnemyEvasion(foe.Def, member.State.Level);
+        var rolled = BattleOdds.Roll(evasion, luck.NextDouble(), tech);
+        switch (rolled)
+        {
+            case Outcome.Hit:
+                if (foe.TakeHit(hit)) member.CreditHit(foe, swing: !tech);
+                break;
+            case Outcome.Dodge:
+                foe.Hop(member.GlobalPosition);
+                Say(foe, "DODGE");
+                break;
+            default:
+                Say(foe, "MISS");
+                break;
+        }
+    }
+
+    void Say(Node2D over, string what)
+    {
+        Sound.Play("swing", -6);
+        var scale = over is Enemy e ? e.Def.Scale : 1;
+        DamageNumber.Spawn(over.GetParent(), over.GlobalPosition + new Vector2(0, -26 * scale), what, new Color("c8d0dc"));
     }
 
     async Task GoBack(PartyMember member)
@@ -508,15 +598,31 @@ public partial class BattleDirector : Node
         else target = targets.OrderBy(m => m.GlobalPosition.DistanceSquaredTo(foe.GlobalPosition)).Take(2).ElementAt(luck.Next(Math.Min(2, targets.Count)));
         if (foe.Def.Pack) packTarget = target;
 
-        if (foe.Def.Throw is not null)
+        // How it turns out is decided now; the lunge or the throw only shows it. Anyone caught in a
+        // net, or busy, can't dodge.
+        var evasion = target.Busy ? 0 : BattleOdds.PartyEvasion(target.State.Level, foe.Def.Level);
+        var outcome = BattleOdds.Roll(evasion, luck.NextDouble());
+        var side = (target.GlobalPosition - foe.GlobalPosition).Normalized().Orthogonal() * (luck.Next(2) == 0 ? 1 : -1);
+
+        if (foe.Def.Throw is { } thrown)
         {
             foe.BattleLook = target.GlobalPosition;
             foe.WindUp();
             await Seconds(foe.Def.WindUp + 0.2);
             if (!foe.IsDown && !foe.IsReeling)
             {
-                foe.Strike(target.GlobalPosition - foe.GlobalPosition);
-                await Seconds(0.9);
+                // A miss goes wide; anything else comes right at them.
+                var at = outcome == Outcome.Miss ? target.GlobalPosition + side * 22 : target.GlobalPosition;
+                var flight = foe.Strike(at);
+                if (outcome == Outcome.Dodge)
+                {
+                    await Seconds(flight * 0.6);
+                    target.Sidestep(side);
+                    await Seconds(flight * 0.4);
+                }
+                else await Seconds(flight);
+                Land(foe, target, outcome, new Hit(thrown.Power, foe.Def.Attack, thrown.Holds > 0 ? 30 : 110, foe.GlobalPosition, Stuns: thrown.Holds));
+                await Seconds(0.3);
             }
             foe.EndStrike();
             return;
@@ -534,8 +640,12 @@ public partial class BattleDirector : Node
             await Seconds(foe.Def.WindUp + 0.15);
             if (!foe.IsDown && !foe.IsReeling)
             {
-                foe.Strike(target.GlobalPosition - foe.GlobalPosition);
-                await Seconds(foe.Def.AttackTime + 0.1);
+                var arrives = foe.Strike(target.GlobalPosition);
+                // A dodge gets out of the way as it comes.
+                if (outcome == Outcome.Dodge) target.Sidestep(side);
+                await Seconds(arrives);
+                Land(foe, target, outcome, new Hit(foe.Def.Power, foe.Def.Attack, 170, foe.GlobalPosition));
+                await Seconds(Math.Max(0, foe.Def.AttackTime - arrives) + 0.1);
             }
             foe.EndStrike();
             await Seconds(0.2);
@@ -546,6 +656,14 @@ public partial class BattleDirector : Node
             foe.BattleLook = partyCentre;
         }
         await Seconds(0.2);
+    }
+
+    /// <summary>An enemy's blow arriving: it hurts if the roll said so, and otherwise says why not.</summary>
+    void Land(Enemy foe, PartyMember target, Outcome outcome, Hit hit)
+    {
+        if (!IsInstanceValid(foe) || foe.IsDown || target.IsDown) return;
+        if (outcome == Outcome.Hit) target.TakeHit(hit);
+        else Say(target, outcome == Outcome.Dodge ? "DODGE" : "MISS");
     }
 
     // ---- Waiting --------------------------------------------------------------------------------

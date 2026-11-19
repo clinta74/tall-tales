@@ -106,15 +106,20 @@ public partial class PartyMember
         }
 
         Hit Hitting(Vector2 from) => new(tech.Power, Attack, tech.Knockback, from, tech.Breaks, tech.Pulls, tech.Stuns, tech.Blinds);
+        // In a battle who it catches, and how, is decided by the battle; this only shows it.
+        void Begin(Shape2D shape, Transform2D at, Func<Hit> hit)
+        {
+            if (!InBattle) Hitbox.Begin(shape, at, hit);
+        }
         switch (tech.Area)
         {
             case TechArea.Around:
-                Hitbox.Begin(new CircleShape2D { Radius = tech.Reach }, new Transform2D(0, chest), () => Hitting(GlobalPosition));
+                Begin(new CircleShape2D { Radius = tech.Reach }, new Transform2D(0, chest), () => Hitting(GlobalPosition));
                 TechFlash.Ring(GetParent(), GlobalPosition, tech.Reach, heal: false, tech.Active + 0.1);
                 break;
             case TechArea.Front:
                 // Out ahead along whichever of the eight ways they face.
-                Hitbox.Begin(new RectangleShape2D { Size = new Vector2(tech.Reach, tech.Width) },
+                Begin(new RectangleShape2D { Size = new Vector2(tech.Reach, tech.Width) },
                     new Transform2D(FacingVector.Angle(), chest + FacingVector * (tech.Reach / 2 + 4)), () => Hitting(GlobalPosition));
                 // A lasso goes out as a rope; anything else is a swing.
                 if (tech.Pulls) TechFlash.Rope(GetParent(), GlobalPosition + chest, GlobalPosition + chest + FacingVector * tech.Reach, tech.Active + 0.15);
@@ -123,7 +128,7 @@ public partial class PartyMember
             case TechArea.Between when castPartner is { } partner && IsInstanceValid(partner):
                 var span = partner.GlobalPosition - GlobalPosition;
                 var band = new RectangleShape2D { Size = new Vector2(span.Length() + 12, tech.Width) };
-                Hitbox.Begin(band, new Transform2D(span.Angle(), chest + span / 2), () => Hitting(GlobalPosition + span / 2));
+                Begin(band, new Transform2D(span.Angle(), chest + span / 2), () => Hitting(GlobalPosition + span / 2));
                 TechFlash.Saw(GetParent(), GlobalPosition, partner.GlobalPosition, tech.Active + 0.1);
                 break;
         }

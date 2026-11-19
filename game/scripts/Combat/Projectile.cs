@@ -23,13 +23,18 @@ public partial class Projectile : Node2D
     float travelled;
     float spin;
     bool spent;
-    Hitbox hitbox = null!;
+    Hitbox? hitbox;
+    float? landsAt;
     Node2D body = null!;
 
     /// <summary>Throws <paramref name="def"/> from <paramref name="from"/> (the thrower's feet) along <paramref name="direction"/>.</summary>
-    public static Projectile Throw(Node parent, Vector2 from, Vector2 direction, ThrowDef def, int attack)
+    /// <param name="landsAt">
+    /// In a battle, where the throw's already decided: it lands this far off and hurts nobody by
+    /// itself (the battle applies the blow). Null for a real throw that hits whoever it meets.
+    /// </param>
+    public static Projectile Throw(Node parent, Vector2 from, Vector2 direction, ThrowDef def, int attack, float? landsAt = null)
     {
-        var p = new Projectile { def = def, direction = direction.Normalized(), attack = attack, GlobalPosition = from, ZIndex = 1 };
+        var p = new Projectile { def = def, direction = direction.Normalized(), attack = attack, GlobalPosition = from, ZIndex = 1, landsAt = landsAt };
         parent.AddChild(p);
         p.GlobalPosition = from;
         Sound.Play("throw", -4);
@@ -40,6 +45,7 @@ public partial class Projectile : Node2D
     {
         body = new ThrownBody { Kind = def.Kind };
         AddChild(body);
+        if (landsAt is not null) return;
         hitbox = Hitbox.Create(PhysicsLayers.PartyHurt);
         AddChild(hitbox);
         var radius = def.Kind == "net" ? 8 : 6;
@@ -69,7 +75,7 @@ public partial class Projectile : Node2D
         GlobalPosition += step;
         travelled += step.Length();
 
-        var reach = def.Range * Carry;
+        var reach = landsAt ?? def.Range * Carry;
         var t = Math.Clamp(travelled / reach, 0, 1);
         body.Position = new Vector2(0, -6 - 4 * Peak * t * (1 - t));
         spin += dt * (def.Kind == "net" ? 3 : 14);
@@ -84,7 +90,7 @@ public partial class Projectile : Node2D
     {
         if (spent) return;
         spent = true;
-        hitbox.End();
+        hitbox?.End();
         var tween = CreateTween();
         if (fall) tween.TweenProperty(body, "position:y", -1f, 0.12);
         tween.TweenInterval(fall ? 0.35 : 0.05);

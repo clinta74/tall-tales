@@ -421,8 +421,12 @@ public partial class PartyMember : Combatant
         if (events.HasFlag(ComboEvent.HitStarted) && combo.Current is { } step)
         {
             var heavy = combo.Step == combo.Steps.Count;
-            var (shape, at) = SwingArea(FacingVector, heavy);
-            Hitbox.Begin(shape, at, () => new Hit(step.Power, Attack, step.Knockback, GlobalPosition));
+            // In a battle the blow's already been decided; the swing only shows it.
+            if (!InBattle)
+            {
+                var (shape, at) = SwingArea(FacingVector, heavy);
+                Hitbox.Begin(shape, at, () => new Hit(step.Power, Attack, step.Knockback, GlobalPosition));
+            }
             swing.Play(FacingVector, step.Active + 0.12, heavy);
         }
     }
@@ -470,7 +474,8 @@ public partial class PartyMember : Combatant
         helping = 0;
         helpingUp = null;
         Stunned = Math.Max(HurtStun, hit.Stuns);
-        Invulnerable = HurtInvulnerable;
+        // In a battle blows are decided one at a time, so nothing should glance off a moment later.
+        Invulnerable = InBattle ? 0 : HurtInvulnerable;
         if (hit.Stuns > HurtStun && !State.IsKnockedOut) Netted(hit.Stuns);
         HitStop.Freeze(this, 0.07);
         Hurt?.Invoke(this);
@@ -591,6 +596,36 @@ public partial class PartyMember : Combatant
         BattleLook = null;
         Order = CompanionOrder.Follow;
         FollowPoint = GlobalPosition;
+    }
+
+    /// <summary>The swing is at the point where it lands (a battle applies its blow then).</summary>
+    public bool Striking => combo.Phase == SwingPhase.Active;
+
+    /// <summary>A tech's effect is going off (a battle applies its blows then).</summary>
+    public bool TechLive => casting is not null && castLive;
+
+    /// <summary>The way they face, as a unit vector.</summary>
+    public Vector2 FacingWay => FacingVector;
+
+    /// <summary>
+    /// A blow of theirs landed on <paramref name="enemy"/> in a battle (where blows are decided, not
+    /// found by touching): it counts as theirs for the legend gauge, and a plain swing gives energy.
+    /// </summary>
+    public void CreditHit(Enemy enemy, bool swing)
+    {
+        lastStruck = enemy;
+        if (swing) State.Energy += TechRules.EnergyPerHit;
+        HitStop.Freeze(this, 0.05);
+        Struck?.Invoke(this);
+    }
+
+    /// <summary>A quick step aside, showing a dodge a battle has already decided.</summary>
+    public void Sidestep(Vector2 away)
+    {
+        if (IsDown) return;
+        dodgeDirection = away == Vector2.Zero ? Vector2.Left : away.Normalized();
+        dodging = DodgeTime;
+        Sprite.Pose(FacingRules.FromMovement(dodgeDirection.X, dodgeDirection.Y, Facing), walking: true);
     }
 
     /// <summary>One swing at whatever they face (they've walked up to it first).</summary>

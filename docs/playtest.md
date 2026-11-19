@@ -319,6 +319,15 @@ Whoever struck first gets a head start.
 - **Real-time fights (Fights: Action and every other map):** an enemy that has struck or been struck
   stays in the fight however far it is from home, and only gives up if the party gets two and a half
   times further off than it would usually let them go, or it's blinded. It still dodges about.
+- **Blows are rolled, not found by touching** (`BattleOdds`). Every blow in a battle is decided
+  first: 5% of swings and lunges simply miss (techs never do), then the one on the receiving end
+  may dodge. The party dodges 8% of the time, 2% more for each level above the enemy (3% to 30%).
+  An enemy dodges more the quicker it is and the higher its level than the party's (0 to 25%).
+  Techs are half as easy to dodge, and anything reeling or caught in a net can't dodge. The swing,
+  lunge or throw then only shows the result: a hit lands its damage as the swing or lunge arrives;
+  a dodge is a sidestep or a hop back with DODGE; a miss is MISS (a missed throw lands wide). A
+  tech catches the enemy it was aimed at and any other inside its area, each rolled on its own.
+  Nothing in a battle is hurt by touching a hitbox.
 - **Still to look at:** enemies walk straight at their target and can be held up by fences; bosses
   and set pieces haven't been tried; the numbers (gauge times, enemy damage with no dodging) are a
   first guess.

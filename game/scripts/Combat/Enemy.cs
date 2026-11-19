@@ -116,6 +116,7 @@ public partial class Enemy : Combatant
     public bool AtGoal => BattleGoal is not { } goal || GlobalPosition.DistanceTo(goal) < 3;
 
     float battleLunge;
+    Vector2 lungeTo;
     float engageAgain;
     Vector2 lungeWay;
     bool battleWinding;
@@ -152,21 +153,36 @@ public partial class Enemy : Combatant
         Sprite.Hold(Act.Attack, 0);
     }
 
-    /// <summary>Lets go: a lunge (or a throw) <paramref name="way"/>.</summary>
-    public void Strike(Vector2 way)
+    /// <summary>
+    /// Lets go at <paramref name="at"/>: a lunge that stops just short of it, or a throw that lands
+    /// on it. Neither hurts anyone by itself: in a battle the blow's already decided, and the
+    /// battle applies it.
+    /// </summary>
+    /// <returns>Seconds until the blow arrives.</returns>
+    public double Strike(Vector2 at)
     {
         battleWinding = false;
         brain.Battling(EnemyMood.Attack, Def.AttackTime + 1);
+        var way = at - GlobalPosition;
         if (Def.Throw is { } thrown)
         {
             Sprite.Perform(Act.Attack, 0.3, from: 1);
-            Projectile.Throw(GetParent(), GlobalPosition, way, thrown, Def.Attack);
-            return;
+            var flight = way.Length() / thrown.Speed;
+            Projectile.Throw(GetParent(), GlobalPosition, way, thrown, Def.Attack, landsAt: way.Length());
+            return flight;
         }
         Sprite.Perform(Act.Attack, Def.AttackTime, from: 1);
-        Hitbox.Begin(BodyArea.Grow(2), () => new Hit(Def.Power, Def.Attack, LungeKnockback, GlobalPosition));
         lungeWay = way.Normalized();
+        lungeTo = at - lungeWay * (10 + 4 * Def.Scale);
         battleLunge = Def.AttackTime;
+        return Math.Min(Def.AttackTime, Math.Max(0, (lungeTo - GlobalPosition).Length()) / Def.AttackSpeed);
+    }
+
+    /// <summary>A hop back, showing a dodge a battle has already decided.</summary>
+    public void Hop(Vector2 from)
+    {
+        var away = GlobalPosition - from;
+        Knockback = (away == Vector2.Zero ? Vector2.Up : away.Normalized()) * 140;
     }
 
     void EndStrikeQuietly()
@@ -193,8 +209,9 @@ public partial class Enemy : Combatant
         if (battleLunge > 0)
         {
             battleLunge -= dt;
-            velocity = lungeWay * Def.AttackSpeed;
-            if (battleLunge <= 0) Hitbox.End();
+            // Up to the target and no further.
+            var left = (lungeTo - GlobalPosition).Dot(lungeWay);
+            velocity = left > 1 ? lungeWay * Mathf.Min(Def.AttackSpeed, left / Math.Max(dt, 0.001f)) : Vector2.Zero;
         }
         else if (InBattle && !brain.IsReeling && BattleGoal is { } goal && !AtGoal)
         {
