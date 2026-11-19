@@ -84,6 +84,10 @@ public partial class BattleDirector : Node
         if (!BattleRules.UsesTurns(Settings.Fights, field.Layout.Id) || !IsInstanceValid(trigger) || trigger.IsDown) return;
         var leader = Party.Leader;
         if (leader.IsDown || !leader.IsInsideTree()) return;
+        // Spotted from a way off: it has to come to you first.
+        // (And with nothing in between: a wolf the other side of a fence can't start one.)
+        if (!partyFirst && !Party.OnField.Any(m => !m.IsDown && m.GlobalPosition.DistanceTo(trigger.GlobalPosition) <= BattleRules.StartRange
+                && ClearLine(field, m.GlobalPosition, trigger.GlobalPosition))) return;
 
         IsActive = true;
         ending = false;

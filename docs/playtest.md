@@ -296,14 +296,16 @@ anything (bosses too) from ever fighting back. Now:
 ### PT-10: Battles on the map (prototype, Creek Road)
 
 **Prototype.** Options has **Fights: Turns / Action** (Turns by default) and **Battle time: Wait /
-Active**. With Turns, a fight on Creek Road becomes a battle where you stand: an enemy spotting the
-party (or being hit by it) starts it; enemies within 150 px join, the rest hold still. The party
+Active**. With Turns, a fight on Creek Road becomes a battle where you stand. An enemy that spots
+the party comes at it first (you can still get away), and the battle starts once it's within 56 px
+with nothing in between, or as soon as the party hits one. Nothing lands a blow outside a battle on
+these maps. Only enemies within 72 px of the one that started it join; the rest hold still. The party
 lines up across the way to the enemies, 36 px apart, turned round until there's clear ground (never
 on an exit or the map's edge). Everyone has a time gauge (2.5 s for the party; enemies 2.6 to 5.5 s,
 quicker for fast ones). One turn plays out at a time; with Wait, the gauges also hold while it does.
 Whoever struck first gets a head start.
 
-- **Party turn:** Attack (walk up, whole combo, walk back), Techs (a heal goes from the middle of the
+- **Party turn:** Attack (walk up, one swing, walk back), Techs (a heal goes from the middle of the
   party; a combo sends the pair either side of the target so it's in the line between them, and
   takes the partner's turn too), Items (pick who), Legends, Guard (half damage until their next
   turn) and Run (the enemies lose track of you for 3 s). Cooldowns don't apply in a battle; energy
@@ -312,6 +314,11 @@ Whoever struck first gets a head start.
   Throwers throw from where they stand. A pack goes for the same one. A stagger knocks half a gauge
   off; a counter-hitter gets a turn straight away once it's back on its feet. Guards still block
   hits from in front.
+- **Playtest 2:** no hits before a battle starts (they hold back and walk in); only close enemies
+  join; a battle Attack is one swing (power 12, heavy), not the combo.
+- **Real-time fights (Fights: Action and every other map):** an enemy that has struck or been struck
+  stays in the fight however far it is from home, and only gives up if the party gets two and a half
+  times further off than it would usually let them go, or it's blinded. It still dodges about.
 - **Still to look at:** enemies walk straight at their target and can be held up by fences; bosses
   and set pieces haven't been tried; the numbers (gauge times, enemy damage with no dodging) are a
   first guess.

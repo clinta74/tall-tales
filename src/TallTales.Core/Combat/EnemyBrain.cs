@@ -168,8 +168,7 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
                 return Think(senses, 0);
 
             case EnemyMood.Chase:
-                if (toTarget is null || distance > loseSight || Vector2.Distance(senses.Self, senses.Home) > Def.Leash)
-                    return GoHome(senses);
+                if (GivesUp(toTarget, distance, loseSight, senses)) return GoHome(senses);
                 if (distance <= Def.AttackRange || distance <= Def.SweepRange)
                 {
                     circling = 0;
@@ -210,9 +209,11 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
                 {
                     // Let go: it stands while it throws, then recovers like after any attack.
                     throwCooldown = Def.Throw!.Cooldown;
+                    Fighting = true;
                     Enter(EnemyMood.Attack, 0.15f);
                     return new EnemyIntent(EnemyMood.Attack, Vector2.Zero, lunge, Hitting: false, Throw: lunge);
                 }
+                Fighting = true;
                 Enter(EnemyMood.Attack, Def.AttackTime);
                 return Attacking();
 
@@ -235,7 +236,7 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
                 if (timer > 0) return Stand(Vector2.Zero);
                 staggered = false;
                 circled = false;
-                if (toTarget is null || distance > loseSight) return GoHome(senses);
+                if (GivesUp(toTarget, distance, loseSight, senses)) return GoHome(senses);
                 Mood = EnemyMood.Chase;
                 return Think(senses, 0);
 
@@ -256,6 +257,7 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
     {
         if (Mood == EnemyMood.Down) return false;
         returning = false;
+        Fighting = true;
         sinceHit = 0;
         if (Poise < 0) Poise = MaxPoise;
         if (!forced)
@@ -338,8 +340,27 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
         Enter(EnemyMood.WindUp, seconds);
     }
 
+    /// <summary>
+    /// Whether it gives up on whoever it's after. Before a fight it lets them go once they're out
+    /// of sight or it's strayed too far from home. Once it's in a fight (it's struck or been
+    /// struck) it stays in it, however far from home, unless they get well away or it can't see.
+    /// </summary>
+    bool GivesUp(Vector2? toTarget, float distance, float loseSight, Senses senses)
+    {
+        if (toTarget is null || blind > 0) return true;
+        if (Fighting) return distance > loseSight * FightingSight;
+        return distance > loseSight || Vector2.Distance(senses.Self, senses.Home) > Def.Leash;
+    }
+
+    /// <summary>In a fight, it keeps after them this many times further than it usually would.</summary>
+    public const float FightingSight = 2.5f;
+
+    /// <summary>Has struck or been struck since it last went home: it won't run off now.</summary>
+    public bool Fighting { get; private set; }
+
     EnemyIntent GoHome(Senses senses)
     {
+        Fighting = false;
         wanderTo = senses.Home;
         returning = true;
         Enter(EnemyMood.Wander, 6);

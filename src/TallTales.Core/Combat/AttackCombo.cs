@@ -44,6 +44,12 @@ public sealed class AttackCombo(IReadOnlyList<AttackStep> steps)
         new(Power: 10, WindUp: 0.10f, Active: 0.10f, Recover: 0.35f, Knockback: 220, Lunge: 90),
     ];
 
+    /// <summary>A battle attack: one good swing, since a turn is one action.</summary>
+    public static readonly IReadOnlyList<AttackStep> Single =
+    [
+        new(Power: 12, WindUp: 0.1f, Active: 0.1f, Recover: 0.3f, Knockback: 180, Lunge: 70),
+    ];
+
     public IReadOnlyList<AttackStep> Steps { get; } = steps.Count > 0 ? steps : throw new ArgumentException("A combo needs at least one swing.", nameof(steps));
 
     /// <summary>Which swing is under way, from 1; 0 when not attacking.</summary>

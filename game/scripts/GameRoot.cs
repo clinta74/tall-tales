@@ -1,4 +1,5 @@
 using Godot;
+using TallTales.Core.Combat;
 using TallTales.Core.Dialogue;
 using TallTales.Core.Items;
 using TallTales.Core.Legends;
@@ -475,6 +476,7 @@ public partial class GameRoot : Node
     void Wire(Enemy enemy)
     {
         enemy.Engaged += battles.Begin;
+        enemy.TurnBased = () => map is not null && BattleRules.UsesTurns(Settings.Fights, map.Layout.Id);
         enemy.Targets = () => party.OnField;
         enemy.Steered = () => party.Leader;
         enemy.Defeated += OnEnemyDefeated;

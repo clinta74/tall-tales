@@ -212,7 +212,7 @@ public partial class BattleMenu : CanvasLayer
         var party = director!.Party;
         var list = new List<Entry>
         {
-            new("Attack", "", true, "Go at one of them with the whole combo.", () => PickEnemy(t => Choose(new BattleCommand.Attack(t)))),
+            new("Attack", "", true, "One good swing at one of them.", () => PickEnemy(t => Choose(new BattleCommand.Attack(t)))),
         };
         var techs = party.TechChoices(m);
         if (techs.Count > 0) list.Add(new Entry("Techs", "›", true, "Techs of their own, and combos with someone else in the party.", () => Show(Page.Techs)));

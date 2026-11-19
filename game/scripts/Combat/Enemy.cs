@@ -97,6 +97,9 @@ public partial class Enemy : Combatant
     /// <summary>In a battle: it does nothing of its own accord, only what the battle tells it.</summary>
     public bool InBattle { get; private set; }
 
+    /// <summary>Whether fights on its map are battles (so it never strikes outside one). Set by the game.</summary>
+    public Func<bool> TurnBased { get; set; } = () => false;
+
     /// <summary>Held still while a battle goes on that it isn't part of.</summary>
     public bool Frozen { get; set; }
 
@@ -237,6 +240,15 @@ public partial class Enemy : Combatant
         {
             engageAgain = 0.25f;
             Engaged?.Invoke(this, false);
+        }
+        // Where fights are battles, nothing lands a blow outside one: it stands off and waits for the battle.
+        if (TurnBased() && intent.Mood is EnemyMood.WindUp or EnemyMood.Attack or EnemyMood.Recover)
+        {
+            Engaged?.Invoke(this, false);
+            // It keeps coming (a thrower winds up from well off) until it's close enough for the battle.
+            var come = target is null ? NVector2.Zero : ToCore(target.GlobalPosition - GlobalPosition);
+            var closing = come.Length() > BattleRules.StartRange * 0.8f ? NVector2.Normalize(come) * Def.ChaseSpeed : NVector2.Zero;
+            intent = intent with { Mood = EnemyMood.Chase, Velocity = closing, Facing = come, Hitting = false, Throw = null };
         }
         if (intent.Mood != mood) Changed(mood, intent);
 

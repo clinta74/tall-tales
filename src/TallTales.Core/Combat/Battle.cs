@@ -91,8 +91,17 @@ public static class BattleRules
     /// <summary>The maps battles happen on while they're being tried out; elsewhere fights stay real-time.</summary>
     public static readonly IReadOnlySet<string> TurnMaps = new HashSet<string> { "creek_road" };
 
-    /// <summary>Enemies this close to the one that started it (or to the leader) join the battle.</summary>
-    public const float JoinRadius = 150;
+    /// <summary>
+    /// Enemies this close to the one that started it (or to the leader) join the battle; anything
+    /// further off holds still and stays out of it.
+    /// </summary>
+    public const float JoinRadius = 72;
+
+    /// <summary>
+    /// How close an enemy that's spotted the party has to come before the battle starts: it comes
+    /// at you first (you can still get away), and the battle starts when it's on you.
+    /// </summary>
+    public const float StartRange = 56;
 
     /// <summary>Seconds after running away (or a battle ending) before another can start.</summary>
     public const float Grace = 3;

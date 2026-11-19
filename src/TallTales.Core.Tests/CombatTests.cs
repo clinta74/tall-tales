@@ -193,6 +193,26 @@ public class CombatTests
     }
 
     [Fact]
+    public void Once_its_in_a_fight_it_stays_in_it_however_far_from_home()
+    {
+        var def = Critter();
+        var brain = new EnemyBrain(def, new Random(1));
+        Run(brain, Home, Home + new Vector2(50, 0), 0.6f);
+        brain.Hurt(0.35f, 1);
+        Assert.True(brain.Fighting);
+
+        // Well past where it would usually give up and go home, it keeps after them.
+        var strayed = Home + new Vector2(def.Leash + 40, 0);
+        var target = strayed + new Vector2(def.LoseSight + 10, 0);
+        Assert.Equal(EnemyMood.Chase, Run(brain, strayed, target, 0.5f).Mood);
+
+        // Only once they're well and truly gone does it give up.
+        var gone = strayed + new Vector2(def.LoseSight * EnemyBrain.FightingSight + 10, 0);
+        Assert.Equal(EnemyMood.Wander, brain.Think(new Senses(strayed, Home, gone), 0.01f).Mood);
+        Assert.False(brain.Fighting);
+    }
+
+    [Fact]
     public void Nobody_standing_means_nobody_to_chase()
     {
         var brain = new EnemyBrain(Critter(), new Random(1));

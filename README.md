@@ -85,6 +85,9 @@ the target, so it's caught in the line between them. **Options → Battle time**
 battle while a command is picked; *Active* doesn't. Everywhere else, and with *Fights: Action*,
 fights are real-time.
 
+An enemy that spots you comes at you first; the battle starts once it's close (or as soon as you hit
+one), and only the enemies close by join in. Attack is one swing: a turn is one action.
+
 ## Content
 
 - **Maps:** `game/data/maps/*.json`. Each row is a string of tile symbols (listed in

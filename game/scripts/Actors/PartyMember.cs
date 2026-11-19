@@ -87,7 +87,8 @@ public partial class PartyMember : Combatant
     /// <summary>They were hit.</summary>
     public event Action<PartyMember>? Hurt;
 
-    readonly AttackCombo combo = new(AttackCombo.Basic);
+    /// <summary>The swings on the attack button: the full combo, or a single swing in a battle.</summary>
+    AttackCombo combo = new(AttackCombo.Basic);
     double dodging, dodgeCooldown, helping;
     Vector2 dodgeDirection;
     PartyMember? helpingUp;
@@ -576,11 +577,15 @@ public partial class PartyMember : Combatant
         BattleGoal = null;
         dodgeOrderFor = 0;
         OnCombo(combo.Cancel());
+        // A turn is one action: one swing, not the whole combo.
+        combo = new AttackCombo(AttackCombo.Single);
     }
 
     public void LeaveBattle()
     {
         InBattle = false;
+        OnCombo(combo.Cancel());
+        combo = new AttackCombo(AttackCombo.Basic);
         Guarding = false;
         BattleGoal = null;
         BattleLook = null;
@@ -588,12 +593,12 @@ public partial class PartyMember : Combatant
         FollowPoint = GlobalPosition;
     }
 
-    /// <summary>The whole combo at whatever they face (they've walked up to it first).</summary>
+    /// <summary>One swing at whatever they face (they've walked up to it first).</summary>
     public void BattleAttack(Vector2 at)
     {
         if (!CanAct) return;
         Aim(at);
-        battleSwings = combo.Steps.Count;
+        battleSwings = 1;
         OnCombo(combo.Press());
     }
 
