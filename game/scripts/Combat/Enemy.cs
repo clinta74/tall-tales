@@ -194,6 +194,16 @@ public partial class Enemy : Combatant
         Sound.Play("swing", -2);
     }
 
+    /// <summary>The way it faces, as a unit vector.</summary>
+    public Vector2 FacingWay
+    {
+        get
+        {
+            var (x, y) = Sprite.Facing.Direction();
+            return new Vector2(x, y).Normalized();
+        }
+    }
+
     /// <summary>After the party: chasing them, or in a battle with them.</summary>
     public bool Engaging => Target is not null || InBattle;
 
@@ -268,7 +278,7 @@ public partial class Enemy : Combatant
         var target = Targets().Where(m => !m.IsDown && m.IsInsideTree()).MinBy(m => m.GlobalPosition.DistanceSquaredTo(GlobalPosition));
         if (lurker is not null && Steered() is { IsDown: false } steered && steered.IsInsideTree())
             target = Lurk(steered, dt);
-        var intent = brain.Think(new Senses(ToCore(GlobalPosition), ToCore(Home), target is null ? null : ToCore(target.GlobalPosition)), dt);
+        var intent = brain.Think(new Senses(ToCore(GlobalPosition), ToCore(Home), target is null ? null : ToCore(target.GlobalPosition), ToCore(FacingWay)), dt);
         // Only counts as after someone once it has noticed them.
         Target = intent.Mood is EnemyMood.Idle or EnemyMood.Wander ? null : target;
         // After someone and no battle yet (one couldn't start the moment it noticed them): keep asking.

@@ -68,6 +68,7 @@ public partial class BattleDirector : Node
         var foe = field.Enemies.Where(e => IsInstanceValid(e) && !e.IsDown && e.GlobalPosition.DistanceTo(member.GlobalPosition) <= reach
                 && ClearLine(field, member.GlobalPosition, e.GlobalPosition))
             .MinBy(e => e.GlobalPosition.DistanceSquaredTo(member.GlobalPosition));
+        DevTools.Log($"battle: challenge by {member.State.Id}: {foe?.Def.Id ?? "nobody in reach"}");
         if (foe is not null) battles.Begin(foe, partyFirst: true);
     }
 
@@ -128,6 +129,15 @@ public partial class BattleDirector : Node
         if (!partyFirst && !Party.OnField.Any(m => !m.IsDown && m.GlobalPosition.DistanceTo(trigger.GlobalPosition) <= BattleRules.StartRange
                 && ClearLine(field, m.GlobalPosition, trigger.GlobalPosition))) return;
 
+        // Who got the jump on whom, judged before anyone moves: whoever started it coming at the
+        // other's back, a party reaching something that hadn't noticed them, or something that
+        // lies in wait.
+        var opener = Party.OnField.Where(m => !m.IsDown).MinBy(m => m.GlobalPosition.DistanceSquaredTo(trigger.GlobalPosition)) ?? leader;
+        var fromBehind = partyFirst
+            ? Behind(trigger.FacingWay, trigger.GlobalPosition, opener.GlobalPosition)
+            : Behind(opener.FacingWay, opener.GlobalPosition, trigger.GlobalPosition);
+        var opening = BattleRules.OpeningFor(partyFirst, trigger.Engaging, fromBehind, trigger.Def.Ambush);
+
         IsActive = true;
         ending = false;
         startedAt = Time.GetTicksMsec() / 1000.0;
@@ -168,7 +178,7 @@ public partial class BattleDirector : Node
             member.JoinBattle();
             member.BattleGoal = spot;
             member.BattleLook = foeCentre;
-            clock.Add(member.State.Id, BattleRules.PartyFillTime, BattleRules.StartingGauge(partyFirst, isParty: true, luck));
+            clock.Add(member.State.Id, BattleRules.PartyFillTime, BattleRules.StartingGauge(opening, isParty: true, luck));
         }
         // The enemies draw in round the middle of them, keeping roughly where they were.
         var drawn = foes.Select(e =>
@@ -188,7 +198,7 @@ public partial class BattleDirector : Node
             foe.BattleLook = partyCentre;
             foe.Defeated += OnFoeDown;
             foe.Staggered += OnStaggered;
-            clock.Add(IdOf(foe), BattleRules.EnemyFillTime(foe.Def), BattleRules.StartingGauge(partyFirst, isParty: false, luck));
+            clock.Add(IdOf(foe), BattleRules.EnemyFillTime(foe.Def), BattleRules.StartingGauge(opening, isParty: false, luck));
         }
 
         // The camera takes in the whole battle.
@@ -197,11 +207,21 @@ public partial class BattleDirector : Node
         CreateTween().TweenProperty(anchor, "global_position", (foeCentre + partyCentre) / 2, 0.45)
             .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
         Sound.Play("notice");
-        DamageNumber.Spawn(leader.GetParent(), leader.GlobalPosition + new Vector2(0, -34), partyFirst ? "FIRST STRIKE!" : "BATTLE!", Ui.Accent);
-        DevTools.Log($"battle: begins, {(partyFirst ? "party first" : trigger.Def.Id + " first")}; foes {string.Join(", ", foes.Select(f => f.Def.Id))}; party {string.Join(", ", members.Select(m => $"{m.State.Id} {m.State.Hp}"))}");
+        var (banner, colour) = opening switch
+        {
+            Opening.Ambush => ("AMBUSH!", new Color("e06850")),
+            Opening.FirstStrike => ("FIRST STRIKE!", Ui.Accent),
+            _ => ("BATTLE!", Ui.Accent),
+        };
+        DamageNumber.Spawn(leader.GetParent(), leader.GlobalPosition + new Vector2(0, -34), banner, colour);
+        DevTools.Log($"battle: begins, {(partyFirst ? "party first" : trigger.Def.Id + " first")}, {opening}{(fromBehind ? " from behind" : "")}; foes {string.Join(", ", foes.Select(f => f.Def.Id))}; party {string.Join(", ", members.Select(m => $"{m.State.Id} {m.State.Hp}"))}");
         Menu.ShowStatus(this, members);
         Changed?.Invoke(true);
     }
+
+    /// <summary>Whether <paramref name="from"/> is round the back of someone at <paramref name="at"/> facing <paramref name="facing"/>.</summary>
+    static bool Behind(Vector2 facing, Vector2 at, Vector2 from) =>
+        facing != Vector2.Zero && (from - at).Normalized().Dot(facing) < -0.3f;
 
     /// <summary>
     /// Where the party lines up: across the way from the enemies to the leader if there's room

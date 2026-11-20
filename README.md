@@ -86,8 +86,12 @@ battle while a command is picked; *Active* doesn't. Every blow is rolled (hit, m
 animation shows the result. Bosses sweep all round and can't be run from. With *Fights: Action*,
 and in the Hidebehind's stacks (its trick needs it), fights are real-time.
 
-An enemy that spots you comes at you first; the battle starts once it's close (or as soon as you hit
-one), and only the enemies close by join in. Attack is one swing: a turn is one action.
+An enemy that spots you comes at you first; the battle starts once it's close (or as soon as you go
+at one), and only the enemies close by join in. Attack is one swing: a turn is one action. How a
+battle opens sets the gauges: two sides that saw each other coming start even; something that comes
+at your back, or that lies in wait by nature (snakes, gators, big cats, rustlers...), ambushes you
+(your gauges start empty); and creeping up on one from behind (enemies see only half as far behind
+them) and going at it gets you the first strike.
 
 ## Content
 

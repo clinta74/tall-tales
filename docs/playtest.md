@@ -303,7 +303,7 @@ these maps. Only enemies within 72 px of the one that started it join; the rest 
 lines up across the way to the enemies, 36 px apart, turned round until there's clear ground (never
 on an exit or the map's edge). Everyone has a time gauge (2.5 s for the party; enemies 2.6 to 5.5 s,
 quicker for fast ones). One turn plays out at a time (the gauges keep filling meanwhile); Wait stops the battle only while a command is picked.
-Whoever struck first gets a head start.
+How it opens decides the gauges (see "Openings" below).
 
 - **Party turn:** Attack (walk up, one swing, walk back), Techs (a heal goes from the middle of the
   party; a combo sends the pair either side of the target so it's in the line between them, and
@@ -354,6 +354,27 @@ Whoever struck first gets a head start.
   it doesn't dodge, whichever way it faces, and never while reeling: a block lets a quarter through
   and shows GUARD. (Facing used to decide it, and since enemies face the party in a battle, a
   snapping turtle shrugged off nearly everything.)
+- **Back to their places:** after each turn, anyone knocked back, sidestepped, hopped or lunged off
+  their place walks back to it, so the lines keep their shape. A place is wherever each one really
+  stood once the opening walk-in was done (a big body that can't quite fit its planned spot no
+  longer stops the same few pixels short every time).
+- **Openings** (the enemy used to go first nearly every time: it saw the party from further off
+  than the party could challenge it, and whoever started the battle got a big head start):
+  - *Even* (the usual): both sides saw each other coming. Gauges start a quarter to a half full
+    (the enemies' a touch more), so who goes first is down to speed and luck. Shows BATTLE!
+  - *Ambush*: an enemy comes at the party's back, or it's the kind that lies in wait (`"ambush":
+    true` in `enemies.json`: snakes, gators, snapping turtles, panthers and mountain lions, the
+    wampus cat, splinter cat, agropelters, whirling whimpus, snallygaster, wolf spider, scorpion,
+    hoop snake, rustlers). The party's gauges start empty; the enemies' most of the way. Shows
+    AMBUSH!
+  - *First strike*: the party challenges something that hadn't noticed them, or that they reached
+    from behind. The other way round. Shows FIRST STRIKE!
+  - Enemies now see only half as far behind them as in front (everywhere, real-time fights too), so
+    creeping up from behind is how you catch one unawares.
+  - Checked with scripted runs: a wolf seen coming opened Even; a rattlesnake opened Ambush (both
+    enemies went before Wren); a wolf from behind opened Ambush; creeping up behind a wolf to
+    64 px (it didn't notice) and challenging it opened First strike; challenging one face to face
+    opened Even.
 - **Still to look at:** enemies walk straight at their target and can be held up by fences; bosses
   and set pieces haven't been tried; the numbers (gauge times, enemy damage with no dodging) are a
   first guess.

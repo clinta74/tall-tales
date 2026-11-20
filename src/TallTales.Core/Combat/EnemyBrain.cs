@@ -25,7 +25,8 @@ public enum EnemyMood
 /// <param name="Self">Where its feet are.</param>
 /// <param name="Home">Where it was put on the map.</param>
 /// <param name="Target">The nearest party member still standing, if any.</param>
-public readonly record struct Senses(Vector2 Self, Vector2 Home, Vector2? Target);
+/// <param name="Facing">Which way it's looking (zero: it sees all round alike).</param>
+public readonly record struct Senses(Vector2 Self, Vector2 Home, Vector2? Target, Vector2 Facing = default);
 
 /// <summary>What an enemy wants to do this tick.</summary>
 /// <param name="Velocity">How it wants to move, in pixels per second.</param>
@@ -45,6 +46,12 @@ public readonly record struct EnemyIntent(EnemyMood Mood, Vector2 Velocity, Vect
 public sealed class EnemyBrain(EnemyDef def, Random random)
 {
     const float NoticeTime = 0.45f;
+
+    /// <summary>
+    /// How far it sees behind it, as a share of its sight: anyone can creep up on something from
+    /// behind (and in a battle, catching it unawares gets the party the first strike).
+    /// </summary>
+    public const float RearSight = 0.5f;
     const float WanderRadius = 40;
     const float Arrived = 3;
 
@@ -121,6 +128,13 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
     /// </summary>
     public void Blind(float seconds) => blind = MathF.Max(blind, seconds);
 
+    /// <summary>How far it sees toward someone: all its sight ahead or to the side, less behind.</summary>
+    static float Sees(Vector2? toTarget, Vector2 facing, float sight)
+    {
+        if (toTarget is not { } to || facing == Vector2.Zero || to.LengthSquared() < 1) return sight;
+        return Vector2.Dot(Vector2.Normalize(to), Vector2.Normalize(facing)) < -0.3f ? sight * RearSight : sight;
+    }
+
     public EnemyIntent Think(Senses senses, float delta)
     {
         timer -= delta;
@@ -137,7 +151,7 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
 
         switch (Mood)
         {
-            case EnemyMood.Idle or EnemyMood.Wander when distance <= sight && !returning:
+            case EnemyMood.Idle or EnemyMood.Wander when distance <= Sees(toTarget, senses.Facing, sight) && !returning:
                 Enter(EnemyMood.Notice, NoticeTime);
                 return Stand(toTarget!.Value);
 

@@ -89,6 +89,9 @@ public sealed record EnemyDef(
 
     /// <summary>Hits straight back when it gets its feet again after being staggered, with a short wind-up.</summary>
     public bool Counters { get; init; }
+
+    /// <summary>Lies in wait: a battle it starts is an ambush (the party's gauges start empty).</summary>
+    public bool Ambush { get; init; }
 }
 
 /// <summary>Every kind of enemy, loaded from <c>game/data/enemies.json</c>: an object of id → enemy.</summary>
@@ -143,6 +146,7 @@ public sealed class EnemyBook
                     Guards = Flag(e, "guards"),
                     Pack = Flag(e, "pack"),
                     Counters = Flag(e, "counters"),
+                    Ambush = Flag(e, "ambush"),
                 };
                 if (e.TryGetProperty("poise", out _)) enemies[id] = enemies[id] with { Poise = (int)read.Number("poise") };
                 if (e.TryGetProperty("level", out _)) enemies[id] = enemies[id] with { Level = (int)read.Number("level") };

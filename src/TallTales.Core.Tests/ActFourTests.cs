@@ -151,6 +151,18 @@ public class ActFourTests
     static readonly Vector2 Home = new(100, 100);
 
     [Fact]
+    public void Enemies_see_half_as_far_behind_them()
+    {
+        var behind = Home + new Vector2(-60, 0);
+        var lookingAway = new EnemyBrain(Critter(), new Random(1));
+        Assert.NotEqual(EnemyMood.Notice, lookingAway.Think(new Senses(Home, Home, behind, Facing: new Vector2(1, 0)), 0.01f).Mood);
+        var lookingRound = new EnemyBrain(Critter(), new Random(1));
+        Assert.Equal(EnemyMood.Notice, lookingRound.Think(new Senses(Home, Home, behind, Facing: new Vector2(-1, 0)), 0.01f).Mood);
+        var close = new EnemyBrain(Critter(), new Random(1));
+        Assert.Equal(EnemyMood.Notice, close.Think(new Senses(Home, Home, Home + new Vector2(-20, 0), Facing: new Vector2(1, 0)), 0.01f).Mood);
+    }
+
+    [Fact]
     public void Fog_cuts_how_far_enemies_see()
     {
         var target = Home + new Vector2(60, 0);

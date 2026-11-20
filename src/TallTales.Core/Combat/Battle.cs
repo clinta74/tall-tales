@@ -5,6 +5,9 @@ namespace TallTales.Core.Combat;
 /// <summary>How fights go: in real time, or as a battle on the map where everyone takes turns.</summary>
 public enum FightStyle { Turns, Action }
 
+/// <summary>How a battle opens: see <see cref="BattleRules.OpeningFor"/>.</summary>
+public enum Opening { Even, Ambush, FirstStrike }
+
 /// <summary>In a battle, whether time stops while the player picks a command or keeps running.</summary>
 public enum BattleTime { Wait, Active }
 
@@ -135,9 +138,32 @@ public static class BattleRules
     /// </summary>
     public static bool UsesTurns(FightStyle style, bool lurkerHere = false) => style == FightStyle.Turns && !lurkerHere;
 
-    /// <summary>Where the gauges start: whoever started the fight gets a head start.</summary>
-    public static float StartingGauge(bool partyStruckFirst, bool isParty, Random random) =>
-        (partyStruckFirst == isParty ? 0.55f : 0.1f) + random.NextSingle() * 0.25f;
+    /// <summary>
+    /// How a battle opens. Two sides that saw each other coming start even; anything that comes at
+    /// the party from behind, or that lies in wait by nature (a snake in the grass, a gator under
+    /// the bank, a cat in the branches, a rustler behind a rock), ambushes them; and the party gets
+    /// the first strike on something that hadn't noticed them, or that they reached from behind.
+    /// </summary>
+    /// <param name="partyStarted">The party went at it (rather than it coming at them).</param>
+    /// <param name="foeAware">It had already noticed the party.</param>
+    /// <param name="fromBehind">Whoever started it came at the other's back.</param>
+    /// <param name="ambusher">It's the kind that lies in wait (see <see cref="EnemyDef.Ambush"/>).</param>
+    public static Opening OpeningFor(bool partyStarted, bool foeAware, bool fromBehind, bool ambusher) =>
+        partyStarted
+            ? !foeAware || fromBehind ? Opening.FirstStrike : Opening.Even
+            : ambusher || fromBehind ? Opening.Ambush : Opening.Even;
+
+    /// <summary>
+    /// Where a gauge starts: even, both sides part full, the party's a little less so the quickest
+    /// enemies can still go first; an ambush leaves the party empty and the enemies most of the
+    /// way; a first strike the other way round.
+    /// </summary>
+    public static float StartingGauge(Opening opening, bool isParty, Random random) => opening switch
+    {
+        Opening.Ambush => isParty ? 0 : 0.6f + random.NextSingle() * 0.25f,
+        Opening.FirstStrike => isParty ? 0.6f + random.NextSingle() * 0.25f : random.NextSingle() * 0.1f,
+        _ => (isParty ? 0.25f : 0.3f) + random.NextSingle() * 0.25f,
+    };
 
     /// <summary>
     /// Where the party stands: a line across the way from the enemies to the leader, the leader in

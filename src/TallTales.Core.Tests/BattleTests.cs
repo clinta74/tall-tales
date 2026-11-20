@@ -75,13 +75,44 @@ public class BattleTests
         Assert.InRange(BattleRules.EnemyFillTime(Wolf()), 2.6f, 5.5f);
     }
 
+    [Theory]
+    // The party goes at something: a first strike if it hadn't noticed them or they came from behind.
+    [InlineData(true, false, false, false, Opening.FirstStrike)]
+    [InlineData(true, true, true, false, Opening.FirstStrike)]
+    [InlineData(true, true, false, false, Opening.Even)]
+    [InlineData(true, true, false, true, Opening.Even)]
+    // Something comes at the party: an ambush from behind, or from anything that lies in wait.
+    [InlineData(false, true, false, false, Opening.Even)]
+    [InlineData(false, true, true, false, Opening.Ambush)]
+    [InlineData(false, true, false, true, Opening.Ambush)]
+    public void How_a_battle_opens(bool partyStarted, bool foeAware, bool fromBehind, bool ambusher, Opening expected) =>
+        Assert.Equal(expected, BattleRules.OpeningFor(partyStarted, foeAware, fromBehind, ambusher));
+
     [Fact]
-    public void Whoever_strikes_first_gets_a_head_start()
+    public void An_even_start_gives_nobody_much_of_a_head_start_and_a_surprise_gives_one_side_all_of_it()
     {
         var random = new Random(3);
-        Assert.True(BattleRules.StartingGauge(partyStruckFirst: true, isParty: true, random) >= 0.55f);
-        Assert.True(BattleRules.StartingGauge(partyStruckFirst: true, isParty: false, random) < 0.4f);
-        Assert.True(BattleRules.StartingGauge(partyStruckFirst: false, isParty: false, random) >= 0.55f);
+        for (var i = 0; i < 50; i++)
+        {
+            Assert.InRange(BattleRules.StartingGauge(Opening.Even, isParty: true, random), 0.25f, 0.5f);
+            Assert.InRange(BattleRules.StartingGauge(Opening.Even, isParty: false, random), 0.3f, 0.55f);
+            Assert.Equal(0, BattleRules.StartingGauge(Opening.Ambush, isParty: true, random));
+            Assert.InRange(BattleRules.StartingGauge(Opening.Ambush, isParty: false, random), 0.6f, 0.85f);
+            Assert.InRange(BattleRules.StartingGauge(Opening.FirstStrike, isParty: true, random), 0.6f, 0.85f);
+            Assert.InRange(BattleRules.StartingGauge(Opening.FirstStrike, isParty: false, random), 0, 0.1f);
+        }
+    }
+
+    [Fact]
+    public void Lying_in_wait_is_read_from_the_enemy_file()
+    {
+        var book = new EnemyBook();
+        book.Load("""
+            { "snake": { "name": "Snake", "look": "snake", "ambush": true, "hp": 30, "attack": 10, "defense": 3, "power": 8,
+                         "speed": 30, "chaseSpeed": 70, "sight": 60, "attackRange": 30, "attackSpeed": 200 } }
+            """, "enemies.json");
+        Assert.True(book["snake"].Ambush);
+        Assert.False(Wolf().Ambush);
     }
 
     [Fact]
