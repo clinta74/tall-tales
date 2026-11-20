@@ -29,9 +29,11 @@
     "name": "The Steel-Driving Man",
     "start": "paul_axe_returned",
     "stages": [
-      { "id": "camp", "goal": "Gran went south-east, to the railroad. Go back down the North Road to the Crossroads, take the road south out of town, and pick Appalachian Rail on the map. Find John Henry at the rail camp at Big Bend.", "done": "talked:rail_camp/john_henry" },
-      { "id": "tunnel", "goal": "Go into Big Bend Tunnel and stop whatever is tearing it apart.", "done": "defeated:steam_drill" },
-      { "id": "race", "goal": "Tell John Henry the tunnel is clear.", "done": "john_henry_raced" }
+      { "id": "camp", "goal": "Gran went south-east, to the railroad. Go back down the North Road to the Crossroads, take the road south out of town, and pick Appalachian Rail on the map. Find John Henry at Big Bend: follow the sound of his hammer, west of the rail camp.", "done": "talked:big_bend_cut/john_henry" },
+      { "id": "shake", "goal": "John Henry's shaker has hurt his hand. Hold the steel for him at the cut.", "done": "steel_shaken" },
+      { "id": "night", "goal": "Rest by the rail camp's fire. The race against the steam drill is at dawn.", "done": "john_held_roof" },
+      { "id": "tunnel", "goal": "Go into Big Bend Tunnel and stop the runaway drill.", "done": "defeated:steam_drill" },
+      { "id": "race", "goal": "Race the steam drill with John Henry: tell him the tunnel's clear, and hold the steel.", "done": "john_henry_raced" }
     ],
     "rewards": { "techs": { "pete": ["hammer_drive"] } }
   },

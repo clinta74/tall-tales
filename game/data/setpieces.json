@@ -53,6 +53,48 @@
       {"say": "paul_forty"}
     ]
   },
+  // John Henry: shaking steel at the cut, the night the drill broke loose, and the race.
+  "steel_practice": {
+    "kind": "steel", "on": "steel_go", "won": "steel_shaken"
+  },
+  "after_practice": {
+    "kind": "show", "on": "steel_shaken", "done": "john_to_camp", "steps": [
+      {"say": "john_after_practice"}
+    ]
+  },
+  "drill_loose": {
+    "kind": "show", "on": "night_falls", "done": "john_held_roof", "steps": [
+      {"wait": 1.0},
+      {"look": [23, 8]},
+      {"sound": "crash"},
+      {"shake": 0.5},
+      {"say": "night_drill_wakes"},
+      {"walk": "steam_drill_parked", "to": [23, 4]},
+      {"set": "drill_loose"},
+      {"sound": "crash"},
+      {"shake": 0.8},
+      {"say": "night_roof_going"},
+      {"walk": "john_henry", "to": [23, 6]},
+      {"say": "night_john_holds"},
+      {"shake": 0.4},
+      {"walk": "crew_1", "to": [20, 12]},
+      {"walk": "crew_2", "to": [27, 12]},
+      {"say": "night_crew_out"},
+      {"walk": "john_henry", "to": [21, 9]},
+      {"sound": "crash"},
+      {"shake": 0.6},
+      {"look": "party"},
+      {"say": "john_after_hold"}
+    ]
+  },
+  "steel_race": {
+    "kind": "steel", "on": "race_go", "race": true, "won": "john_henry_raced", "lost": "race_lost"
+  },
+  "after_race": {
+    "kind": "show", "on": "john_henry_raced", "steps": [
+      {"say": "john_race_won"}
+    ]
+  },
   "mike_race": {
     "kind": "race", "on": "race_mike", "rival": "mike_fink", "rivalName": "Mike Fink", "length": 5200, "seed": 11,
     "won": "beat_mike_race", "lost": "lost_mike_race", "to": ["marvelous_deck", "gangway"]

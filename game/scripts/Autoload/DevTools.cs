@@ -20,7 +20,7 @@ namespace TallTales.Game;
 /// <item><c>hurt:character/amount</c> takes HP off a party member without a hit</item>
 /// <item><c>ko:character</c> knocks out one party member; <c>wipe</c> knocks out all of them</item>
 /// <item><c>spawnnear:enemy/dx/dy</c> puts an enemy that many tiles from the leader; <c>battle:auto/on</c> makes every party turn an attack on the nearest enemy</item>
-/// <item><c>herd:on</c> drives a herded animal (Babe) along the map's path as if someone walked behind it; <c>griddle:on</c> makes Paul's griddle skate itself</item>
+/// <item><c>herd:on</c> drives a herded animal (Babe) along the map's path as if someone walked behind it; <c>griddle:on</c> makes Paul's griddle skate itself; <c>steel:on</c> turns John Henry's steel on every beat</item>
 /// <item><c>battle:combo/tech</c> and <c>battle:legend/id</c> have the battle under way use a combo (its first user, on the nearest enemy) or call a legend, as if picked from the menu</item>
 /// <item><c>quit</c> exits</item>
 /// </list>
@@ -67,7 +67,7 @@ public partial class DevTools : Node
                         var error = GetViewport().GetTexture().GetImage().SavePng(arg);
                         GD.Print(error == Error.Ok ? $"[dev] saved {arg}" : $"[dev] couldn't save {arg}: {error}");
                         break;
-                    case "join" or "goto" or "place" or "hurt" or "ko" or "wipe" or "flag" or "gauge" or "smite" or "spawn" or "spawnnear" or "battle" or "griddle" or "herd" or "give" or "money" or "xp" or "where" or "name":
+                    case "join" or "goto" or "place" or "hurt" or "ko" or "wipe" or "flag" or "gauge" or "smite" or "spawn" or "spawnnear" or "battle" or "griddle" or "herd" or "steel" or "give" or "money" or "xp" or "where" or "name":
                         Command?.Invoke(name, arg ?? "");
                         await Wait(0.05);
                         break;

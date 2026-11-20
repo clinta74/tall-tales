@@ -5,29 +5,216 @@
     "A notice is nailed beneath: \"Tunnel closed until further notice. By order of the foreman.\""
   ],
   "john_intro": [
-    { "speaker": "John Henry", "text": "Easy now. You've got the look of folks who came a long way. Name's John Henry. I drive steel on this line." },
-    { "speaker": "John Henry", "text": "The company brought in a steam drill to race me through the mountain. Said a machine would beat a man any day." },
-    { "speaker": "John Henry", "text": "Night before the race, its boiler blew its governor. That drill tore off into the tunnel on its own, chewing up track and shaking the roof down." },
-    { "speaker": "John Henry", "text": "I held the timbers up till the last of the crew got clear. My arms are still shaking from it, and the wampus cats have moved into the dark behind it." },
-    { "speaker": "Cordwood Pete", "text": "A machine loose in a mountain. Paul would've liked this one." },
-    { "speaker": "John Henry", "text": "If you can stop that drill, I'll have my race when it's mended. Fair and square, hammer against steam. Mind the cats in there." }
+    {
+      "speaker": "John Henry",
+      "text": "Easy now. You've got the look of folks who came a long way. Name's John Henry. I drive steel on this line."
+    },
+    {
+      "speaker": "John Henry",
+      "text": "Steel's a drill bit as long as your arm. I hit it, and my shaker turns it between blows so it bites fresh rock. When the hole's deep enough they pack it with powder, and the mountain moves over."
+    },
+    {
+      "speaker": "John Henry",
+      "text": "Only Little Bill turned it wrong this morning, and now he's got a hand like a ham. And the company's racing me against a steam drill at dawn."
+    },
+    {
+      "speaker": "Cordwood Pete",
+      "text": "A race? A man against a machine?"
+    },
+    {
+      "speaker": "John Henry",
+      "text": "Fair and square, hammer against steam. But a steel-driver's nothing without a shaker. You've got steady hands. Want to try?",
+      "choices": [
+        {
+          "text": "Hold the steel.",
+          "sets": "steel_go"
+        },
+        {
+          "text": "Not just yet."
+        }
+      ]
+    }
+  ],
+  "arrive_rail_camp": [
+    "Big Bend rail camp: bunkhouses, a commissary, and the black mouth of the tunnel in the mountainside. Nobody's working it.",
+    "But from somewhere west, past the bunkhouses, comes a sound: a hammer on steel. Clang. Clang. Steady as a heartbeat, and twice as strong.",
+    {
+      "speaker": "Cordwood Pete",
+      "text": "Now that's a man who knows his business."
+    }
+  ],
+  "sign_cut": [
+    "THE CUT. WEST.",
+    "Chalked below: \"JOHN HENRY'S. DON'T STAND TOO CLOSE.\""
+  ],
+  "arrive_cut": [
+    "The cut: a notch blasted into the side of the mountain, the rails running into it and stopping dead against the rock.",
+    "At the face stands the biggest man you've ever seen who isn't Paul Bunyan, a twenty-pound hammer in each hand. Every time one falls, the mountain flinches."
+  ],
+  "john_shaker_again": [
+    {
+      "speaker": "John Henry",
+      "text": "Ready to hold the steel? Watch the hammer, not the steel. Turn it as it lands.",
+      "choices": [
+        {
+          "text": "Hold the steel.",
+          "sets": "steel_go"
+        },
+        {
+          "text": "Not just yet."
+        }
+      ]
+    }
+  ],
+  "bill_hand": [
+    {
+      "speaker": "Little Bill",
+      "text": "Don't let him fool you. He never misses. It's the turning that's hard."
+    },
+    {
+      "speaker": "Little Bill",
+      "text": "Watch the hammer, not the steel. Turn it the moment it lands. Too soon or too late and it binds, and he has to stop and wait for you."
+    }
+  ],
+  "john_after_practice": [
+    {
+      "speaker": "John Henry",
+      "text": "Ha! You've got it. That's steel-driving: a man and a shaker and a mountain, and nobody in a hurry but the mountain."
+    },
+    {
+      "speaker": "John Henry",
+      "text": "Race is at dawn, by the tunnel mouth. The company's drill is parked on the rails already. Get some rest by the camp fire. You'll want to see this."
+    }
+  ],
+  "john_evening": [
+    {
+      "speaker": "John Henry",
+      "text": "Get some sleep by the fire. Dawn comes early when you're racing a machine."
+    }
+  ],
+  "drill_parked": [
+    "The company's steam drill sits on the rails, ticking as its boiler cools. Somebody has chalked a word on its side: TOMORROW."
+  ],
+  "camp_night_before": [
+    "You bed down by the fire. For a long while John Henry sits up, turning a hammer handle over in his big hands. Then the camp goes quiet.",
+    "Some time after midnight, something hisses."
+  ],
+  "night_drill_wakes": [
+    "A shriek of steam! The company's drill jolts forward on the rails all by itself, its pistons pounding, nobody at the controls.",
+    {
+      "speaker": "Cordwood Pete",
+      "text": "It's running wild!"
+    }
+  ],
+  "night_roof_going": [
+    "The drill tears into the tunnel, chewing up the track, and the whole mountainside shudders. Timbers crack somewhere in the dark.",
+    "The night crew is still in there."
+  ],
+  "night_john_holds": [
+    {
+      "speaker": "John Henry",
+      "text": "Get them OUT!"
+    },
+    "John Henry runs into the mouth of the tunnel as the roof comes down, sets his shoulders under the falling timbers, and holds them.",
+    "He holds the mountain up."
+  ],
+  "night_crew_out": [
+    {
+      "speaker": "Rail Crew",
+      "text": "That's everybody! John! Let it go!"
+    },
+    "John Henry lets go of the mountain and steps back out of the dark. Behind him, the tunnel mouth fills with dust."
+  ],
+  "john_after_hold": [
+    {
+      "speaker": "John Henry",
+      "text": "Everybody out? ...Good. That's good."
+    },
+    {
+      "speaker": "John Henry",
+      "text": "My arms are still shaking. And that drill's still in there, chewing up my tunnel. The wampus cats will be moving into the dark behind it."
+    },
+    {
+      "speaker": "Cordwood Pete",
+      "text": "A machine loose in a mountain. Paul would've liked this one."
+    },
+    {
+      "speaker": "John Henry",
+      "text": "If you can stop that drill, I'll have my race when it's mended. Fair and square, hammer against steam. Mind the cats in there."
+    }
+  ],
+  "crew_held": [
+    {
+      "speaker": "Rail Crew",
+      "text": "He held it. The whole roof, on his shoulders, till the last of us was out. I'll tell my grandchildren, and they won't believe a word."
+    }
+  ],
+  "crew_never": [
+    {
+      "speaker": "Rail Crew",
+      "text": "Never saw a man do that. Never will again, I expect."
+    }
+  ],
+  "john_race_again": [
+    {
+      "speaker": "John Henry",
+      "text": "Machine got the better of us that time. It won't twice. Ready?",
+      "choices": [
+        {
+          "text": "(Hold the steel.)",
+          "sets": "race_go"
+        },
+        {
+          "text": "(Not yet.)"
+        }
+      ]
+    }
   ],
   "john_waiting": [
     { "speaker": "John Henry", "text": "The drill's somewhere deep in Big Bend. Polly Ann keeps the commissary stocked. Take what you need." }
   ],
   "john_race": [
-    { "speaker": "John Henry", "text": "You stopped it? Then the race is on. Polly Ann! Fetch me my twenty-pound hammers!" },
-    "Someone sets a lantern on a post by the rock face. John Henry looks at it a long moment.",
-    { "speaker": "John Henry", "text": "Last time I raced a machine there was a girl held the lantern for me. Nine years old. Argued with everything." },
-    { "speaker": "John Henry", "text": "Told the foreman his drill was cheating. Told me I was swinging wrong. Told the mountain to hurry up. Never once let that light shake." },
-    { "speaker": "{lead}", "text": "Was her name Ada?" },
-    { "speaker": "John Henry", "text": "...It was. You've got her frown. Well, then. You hold the lantern." },
-    "They patch the drill's boiler and set it at the rock face beside John Henry. The whistle blows.",
-    "Steam hisses. Hammers ring. The whole camp holds its breath while the mountain shakes...",
-    "...and when the dust settles, John Henry has driven fourteen feet of steel. The drill has managed nine.",
-    { "speaker": "John Henry", "text": "Ha! A good machine, that. But not good enough. Pete, come here. You've got the shoulders for this." },
-    { "speaker": "John Henry", "text": "Don't swing from the arms. Swing from the ground up, and let the hammer do the falling." },
-    { "speaker": "John Henry", "text": "And if you're ever in a tight spot, holler for me. I'll come drive the ground right out from under them." }
+    {
+      "speaker": "John Henry",
+      "text": "You stopped it? Then the race is on. Polly Ann! Fetch me my twenty-pound hammers!"
+    },
+    "They patch the drill's boiler and set it at the rock face by the tunnel mouth. The whole camp gathers round. Somebody hangs a lantern on a post.",
+    {
+      "speaker": "John Henry",
+      "text": "You held the steel for me at the cut. Hold it for me now."
+    }
+  ],
+  "john_race_won": [
+    "When the dust settles, John Henry's steel is deeper in the mountain than the drill's. The whole camp roars.",
+    "John Henry looks at the lantern on its post a long moment.",
+    {
+      "speaker": "John Henry",
+      "text": "Last time I raced a machine there was a girl held the lantern for me. Nine years old. Argued with everything."
+    },
+    {
+      "speaker": "John Henry",
+      "text": "Told the foreman his drill was cheating. Told me I was swinging wrong. Told the mountain to hurry up. Never once let that light shake."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "Was her name Ada?"
+    },
+    {
+      "speaker": "John Henry",
+      "text": "...It was. You've got her frown. And her steady hands."
+    },
+    {
+      "speaker": "John Henry",
+      "text": "Ha! A good machine, that. But not good enough. Pete, come here. You've got the shoulders for this."
+    },
+    {
+      "speaker": "John Henry",
+      "text": "Don't swing from the arms. Swing from the ground up, and let the hammer do the falling."
+    },
+    {
+      "speaker": "John Henry",
+      "text": "And if you're ever in a tight spot, holler for me. I'll come drive the ground right out from under them."
+    }
   ],
   "john_after": [
     { "speaker": "John Henry", "text": "Fill that legend gauge and call my name. I'll bring the hammers." }

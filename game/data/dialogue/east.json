@@ -461,9 +461,17 @@
   "telling_drill": [
     { "speaker": "John Henry", "text": "Now the drill. Tell them about the drill in my tunnel." },
     { "speaker": "{lead}", "text": "The drill...", "choices": [
-      { "text": "Plainly. Somebody cut its governor, and we stopped it.", "sets": "told:drill/plain", "then": "telling_tree" },
-      { "text": "Taller. It was as big as a locomotive, coming right at us.", "sets": "told:drill/tall", "then": "telling_tree" },
-      { "text": "Taller still. I drove it back into the mountain with my bare hands!", "sets": "told:drill/taller", "then": "telling_tree" }
+      { "text": "Plainly. Somebody cut its governor, and we stopped it.", "sets": "told:drill/plain", "then": "telling_race" },
+      { "text": "Taller. It was as big as a locomotive, coming right at us.", "sets": "told:drill/tall", "then": "telling_race" },
+      { "text": "Taller still. I drove it back into the mountain with my bare hands!", "sets": "told:drill/taller", "then": "telling_race" }
+    ] }
+  ],
+  "telling_race": [
+    { "speaker": "Polly Ann", "text": "And the race. Tell them about the race. I still can't watch it, even in a story." },
+    { "speaker": "{lead}", "text": "The race...", "choices": [
+      { "text": "Plainly. John Henry beat the drill, and I held his steel.", "sets": "told:race/plain", "then": "telling_tree" },
+      { "text": "Taller. The mountain rang like a bell.", "sets": "told:race/tall", "then": "telling_tree" },
+      { "text": "Taller still. He drove clean through the mountain!", "sets": "told:race/taller", "then": "telling_tree" }
     ] }
   ],
   "telling_tree": [

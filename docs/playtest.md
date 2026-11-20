@@ -421,3 +421,31 @@ you get there: Sam says he's gone up the trail north after Babe.
 - **To try in play:** whether herding Babe is fun or fiddly by hand; whether the griddle is too easy
   or too hard by hand (the autopilot gets 100%, a person won't); the swing is quick (the trees just
   go, under a sweep ring and a shake).
+
+### PT-14: John Henry's tale, shown rather than told
+
+**Built** (the second legend; see `docs/legend-tales.md`).
+
+- **Arriving at Big Bend:** nobody's working the tunnel, but a hammer rings somewhere west. A sign
+  points to the cut.
+- **The Cut** (new map, west of the rail camp): rails running into a notch in the mountain and
+  stopping at the rock. John Henry explains steel-driving in a few lines: his shaker, Little Bill,
+  has hurt his hand, and the company's racing him against a steam drill at dawn.
+- **Shaking steel** (a screen of its own): a ring closes on the steel's head as each blow comes;
+  press interact (or attack) as it lands. Within 0.1 s is good (half a foot), within 0.2 s fair (a
+  quarter); anything else binds the steel, and John waits a beat. Practice ends at 4 feet.
+- **The night before the race:** rest at the camp fire, and after midnight the parked drill breaks
+  loose and tears into the tunnel. You watch John run in and hold the roof up while the night crew
+  walk out past him. That used to be a line in his intro. The rail camp stays night until the drill's
+  stopped.
+- **The race:** after the tunnel, John races the drill and you hold the steel: 30 blows, the beat
+  quickening from 1 s to 0.62 s, the drill boring 0.4 ft a second beside you. Good turns all the way
+  win about 15 feet to 10; fair turns alone lose. Lose and John says go again. Then he tells you
+  about Ada holding his lantern and teaches Pete.
+- **The Great Telling** has the race in it now, after the drill.
+- A save that had already met John at the rail camp skips the cut and the night on load.
+- Checked with scripted runs (`steel:on`): practice, John going to camp, the night scene, the race
+  won 15 feet to 10, and his story after, all in order.
+- **To try in play:** whether the timing feels right by hand (the windows, the quickening); whether
+  the night scene reads in the dark; whether John's ending should go further (see the plan's
+  questions).

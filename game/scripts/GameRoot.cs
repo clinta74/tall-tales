@@ -40,6 +40,7 @@ public partial class GameRoot : Node
     ActCard actCard = null!;
     RaceScreen raceScreen = null!;
     GriddleScreen griddleScreen = null!;
+    SteelScreen steelScreen = null!;
     TitleScreen title = null!;
     OptionsScreen options = null!;
     FlightScreen flightScreen = null!;
@@ -79,6 +80,8 @@ public partial class GameRoot : Node
         AddChild(raceScreen);
         griddleScreen = new GriddleScreen { Name = "GriddleScreen" };
         AddChild(griddleScreen);
+        steelScreen = new SteelScreen { Name = "SteelScreen" };
+        AddChild(steelScreen);
         flightScreen = new FlightScreen { Name = "FlightScreen" };
         AddChild(flightScreen);
         title = new TitleScreen { Name = "TitleScreen" };
@@ -344,6 +347,16 @@ public partial class GameRoot : Node
         SetFlag(won ? griddle.Won : griddle.Lost);
     }
 
+    /// <summary>Shaking steel for John Henry: practice, or the race (lose it and it can be run again from the start flag).</summary>
+    async Task Steel(SteelDef steel)
+    {
+        await Settle();
+        var won = await steelScreen.Run(steel, party.Leader.State.Def.Look);
+        GameData.Flags.Clear(steel.On);
+        if (won) SetFlag(steel.Won);
+        else if (steel.Lost is { } lost) SetFlag(lost);
+    }
+
     /// <summary>
     /// A scene played out on the map (a legend's deed), the party held still to watch. Steps that
     /// name someone who isn't on the map are skipped.
@@ -532,8 +545,8 @@ public partial class GameRoot : Node
             if (result.Joins is { } id) Join(GameData.Characters[id], entity, entity.Data.AfterJoin);
             // A shopkeeper who's just started something (Sam's griddle) doesn't open the shop on top of it.
             if (result.Shop is { } shopId && piecesUnderWay == 0) shop.Open(GameData.Shops[shopId]);
-            // Campfires are where the journey gets written down.
-            if (result.Rests) saves.OpenToSave(Save);
+            // Campfires are where the journey gets written down (unless the story's about to happen there).
+            if (result.Rests && piecesUnderWay == 0) saves.OpenToSave(Save);
         });
     }
 
@@ -727,6 +740,9 @@ public partial class GameRoot : Node
             case GriddleDef griddle:
                 Run(Piece(Griddle(griddle)));
                 break;
+            case SteelDef steel:
+                Run(Piece(Steel(steel)));
+                break;
             case ShowDef show:
                 Run(Piece(Show(show)));
                 break;
@@ -843,6 +859,9 @@ public partial class GameRoot : Node
                 break;
             case "herd":
                 HerdMover.Autopilot = arg != "off";
+                break;
+            case "steel":
+                SteelScreen.Autopilot = arg != "off";
                 break;
             case "join" when GameData.Characters.Contains(arg) && map is not null:
                 party.Join(GameData.Characters[arg], map.Actors, party.Leader.Position, party.Leader.Facing);

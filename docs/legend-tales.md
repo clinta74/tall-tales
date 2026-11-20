@@ -1,6 +1,6 @@
 # Legend tales: show the legend, don't tell it
 
-**Status:** Paul's built (PT-13 in `docs/playtest.md`); the others are proposals.
+**Status:** Paul's and John Henry's are built (PT-13 and PT-14 in `docs/playtest.md`); the others are proposals.
 
 ## The problem
 
@@ -58,18 +58,19 @@ lakes.
    forty in one sweep on the map, then tells you about Ada (her initials are already in the pine).
 Hands into: the hodag's den (unchanged).
 
-### John Henry: **Big Bend Cut** (Appalachian Rail)
+### John Henry: **The Cut** (Appalachian Rail), built
 The tale: a steel-driving man on the railroad; a shaker holds the steel while he swings; he raced
 the company's steam drill through the mountain and won. (In the song he dies with his hammer in his
-hand; see "Questions" below.)
-1. **Shake for John Henry** (Timing): Polly Ann shows you how, and you hold and turn the steel
-   while John swings. Miss the beat and he stops to let you set it right. This teaches what
-   steel-driving is.
-2. **Hold the timbers** (Carry/Watch): when the drill runs wild, John holds the roof up on his
-   shoulders while you get the crew out. This is played instead of told.
-3. **The race** (Timing), after the tunnel: played, not narrated. You hold the lantern and the
-   steel; John's hammer against the drill's meter, and your beat keeps him on pace.
-Hands into: Big Bend Tunnel (unchanged). The race replaces the "john_race" lines.
+hand; see "Questions" below. The game doesn't show it yet.)
+1. **Shake for John Henry** (Timing): you follow his hammer to the cut, west of the rail camp. His
+   shaker, Little Bill, has hurt his hand, so you hold and turn the steel while John swings. Miss
+   the beat and the steel binds, and he waits while you set it right.
+2. **Hold the timbers** (Watch): the night before the race, the company's drill breaks loose and
+   tears into the tunnel. John runs in and holds the roof up while the crew get out. (Watched; the
+   party doesn't do the carrying.)
+3. **The race** (Timing), after the tunnel: played, not narrated. You hold the steel; John's depth
+   against the drill's, the beat quickening. Then he tells you about Ada holding his lantern.
+Hands into: Big Bend Tunnel (unchanged).
 
 ### Johnny Appleseed: **Seed Road** (Ohio Valley)
 The tale: barefoot, with a tin pot for a hat; he planted ahead of the settlers and gave the

@@ -15,7 +15,7 @@
     },
     "appalachia": {
       "name": "Appalachian Rail", "text": "Mountains, hollows, and the railroad driving through them. John Henry works the Big Bend Tunnel.",
-      "at": [-80.8, 37.6], "entry": ["greenbrier_road", "from_world"], "maps": ["greenbrier_road", "rail_camp", "big_bend_tunnel"],
+      "at": [-80.8, 37.6], "entry": ["greenbrier_road", "from_world"], "maps": ["greenbrier_road", "rail_camp", "big_bend_cut", "big_bend_tunnel"],
       "opensWith": "paul_axe_returned"
     },
     "plains": { "name": "Great Plains", "text": "Wheat to the horizon, and weather that's supposed to change its mind. Febold Feboldson's country.",

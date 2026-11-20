@@ -33,18 +33,31 @@
     "TTTT...................++.................T.TTTT",
     "TTTTT..................++................T.TTTTT"
   ],
-  "spawns": {"from_world": [23, 27], "from_tunnel": [23, 8]},
+  "spawns": {"from_world": [23, 27], "from_tunnel": [23, 8], "from_cut": [1, 6]},
+  "scenes": [
+    {"dialogue": "arrive_rail_camp", "flag": "seen:rail_camp_ringing"}
+  ],
+  "lighting": [
+    {"flag": "night_falls", "until": "defeated:steam_drill", "ambient": "#3a4270"}
+  ],
   "entities": [
-    {"kind": "npc", "id": "john_henry", "at": [21, 9], "look": "john_henry", "dialogue": "john_intro", "repeat": "john_waiting", "when": [{"flag": "john_henry_raced", "dialogue": "john_after"}, {"flag": "defeated:steam_drill", "dialogue": "john_race", "sets": "john_henry_raced"}]},
+    {"kind": "npc", "id": "john_henry", "at": [21, 9], "look": "john_henry", "showIf": "john_to_camp", "dialogue": "john_evening", "when": [{"flag": "john_henry_raced", "dialogue": "john_after"}, {"flag": "race_lost", "dialogue": "john_race_again"}, {"flag": "defeated:steam_drill", "dialogue": "john_race", "sets": "race_go"}, {"flag": "drill_loose", "dialogue": "john_waiting"}]},
+    {"kind": "npc", "id": "steam_drill_parked", "at": [23, 9], "look": "steam_drill", "scale": 1.5, "showIf": "john_to_camp", "hiddenIf": "drill_loose", "dialogue": "drill_parked"},
+    {"kind": "npc", "id": "crew_1", "at": [23, 5], "look": "millhand", "showIf": "drill_loose", "hiddenIf": "john_held_roof", "dialogue": "crew_held"},
+    {"kind": "npc", "id": "crew_2", "at": [24, 5], "look": "lumberjack", "showIf": "drill_loose", "hiddenIf": "john_held_roof", "dialogue": "crew_never"},
+    {"kind": "npc", "id": "crew_1_out", "at": [20, 12], "look": "millhand", "showIf": "john_held_roof", "dialogue": "crew_held"},
+    {"kind": "npc", "id": "crew_2_out", "at": [27, 12], "look": "lumberjack", "showIf": "john_held_roof", "dialogue": "crew_never"},
+    {"kind": "sign", "id": "sign_cut", "at": [4, 7], "dialogue": "sign_cut"},
     {"kind": "npc", "id": "polly_ann", "at": [34, 17], "look": "polly_ann", "dialogue": "polly_hello", "repeat": "polly_waiting", "joins": "polly", "joinsAfter": "john_henry_raced", "afterJoin": "polly_joined", "when": [{"flag": "john_henry_raced", "dialogue": "polly_joins"}, {"flag": "defeated:steam_drill", "dialogue": "polly_drill"}]},
     {"kind": "npc", "id": "shorty", "at": [36, 17], "look": "clerk", "dialogue": "shorty_hello", "shop": "commissary"},
-    {"kind": "camp", "id": "camp_rail", "at": [27, 21], "dialogue": "camp_rest"},
+    {"kind": "camp", "id": "camp_rail", "at": [27, 21], "dialogue": "camp_rest", "when": [{"flag": "drill_loose", "dialogue": "camp_rest"}, {"flag": "john_to_camp", "dialogue": "camp_night_before", "sets": "night_falls"}]},
     {"kind": "sign", "id": "sign_rail", "at": [25, 26], "dialogue": "sign_rail"},
     {"kind": "chest", "id": "chest_bunkhouse", "at": [10, 15], "dialogue": "chest_coffee", "repeat": "chest_empty", "gives": "coffee"}
   ],
   "exits": [
     {"at": [23, 29], "size": [2, 1], "to": "greenbrier_road", "spawn": "from_hub"},
-    {"at": [23, 4], "size": [2, 1], "to": "big_bend_tunnel", "spawn": "from_camp"}
+    {"at": [23, 4], "size": [2, 1], "to": "big_bend_tunnel", "spawn": "from_camp"},
+    {"at": [0, 6], "size": [1, 1], "to": "big_bend_cut", "spawn": "from_camp"}
   ],
   "enemies": [
     {"pool": {"copperhead": 3, "rattlesnake_2": 2, "bobcat_2": 3, "panther": 1, "black_bear_2": 1, "wampus_cat": 2}, "at": [7, 24]},

@@ -47,6 +47,13 @@ public sealed record TravelDef(string Id, string On, MapSpot To) : SetPieceDef(I
 /// </summary>
 public sealed record GriddleDef(string Id, string On, string Won, string Lost) : SetPieceDef(Id, On);
 
+/// <summary>
+/// Shaking for John Henry (<see cref="SteelDrive"/>): practice, or the race against the steam drill
+/// when <paramref name="Race"/>. Done sets <paramref name="Won"/>; a lost race sets
+/// <paramref name="Lost"/> (practice can't be lost). Either way the start flag is cleared.
+/// </summary>
+public sealed record SteelDef(string Id, string On, bool Race, string Won, string? Lost) : SetPieceDef(Id, On);
+
 /// <summary>What a step of a scene does.</summary>
 public enum ShowStepKind
 {
@@ -142,6 +149,9 @@ public sealed class SetPieceBook
                         e.TryGetProperty("seed", out var fs) && fs.TryGetInt32(out var fseed) ? fseed : 1),
                     "travel" => new TravelDef(id, on, Spot("to")),
                     "griddle" => new GriddleDef(id, on, Text("won"), Text("lost")),
+                    "steel" => e.TryGetProperty("race", out var r) && r.ValueKind == JsonValueKind.True
+                        ? new SteelDef(id, on, true, Text("won"), Text("lost"))
+                        : new SteelDef(id, on, false, Text("won"), null),
                     "show" => new ShowDef(id, on,
                         e.TryGetProperty("steps", out var steps) && steps.ValueKind == JsonValueKind.Array && steps.GetArrayLength() > 0
                             ? steps.EnumerateArray().Select((s, i) => Step(s, i, Fail<ShowStep>)).ToList() : Fail<List<ShowStep>>("needs some \"steps\""),

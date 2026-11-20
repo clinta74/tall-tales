@@ -129,6 +129,79 @@ public class LegendTaleTests
         Assert.Contains(problems, p => p.Contains("nobody_wrote_this"));
     }
 
+    static SteelDrive Drive(bool race, Func<SteelDrive, bool> press, int limit = 60 * 120)
+    {
+        var drive = new SteelDrive(race);
+        for (var t = 0; t < limit && !drive.IsOver; t++)
+        {
+            if (press(drive)) drive.Press();
+            drive.Tick(1 / 60f);
+        }
+        return drive;
+    }
+
+    [Fact]
+    public void A_steady_shaker_beats_the_steam_drill_fourteen_feet_to_nine_or_so()
+    {
+        var drive = Drive(race: true, d => d.AutoPress());
+        Assert.True(drive.IsOver);
+        Assert.True(drive.Won);
+        Assert.Equal(SteelDrive.RaceBlows, drive.Good);
+        Assert.InRange(drive.Depth, 14, 16);
+        Assert.InRange(drive.DrillDepth, 8, 11);
+    }
+
+    [Fact]
+    public void Only_fair_turns_lose_the_race_and_a_missed_one_binds_the_steel()
+    {
+        // Pressing a little late every blow: fair, never good.
+        var fair = Drive(race: true, d => d.Clock >= d.NextBlow + 0.15f);
+        Assert.True(fair.IsOver);
+        Assert.Equal(SteelDrive.RaceBlows, fair.Fair);
+        Assert.False(fair.Won);
+
+        var drive = new SteelDrive(race: true);
+        while (drive.Blows == 0) drive.Tick(1 / 60f);
+        Assert.Equal(SteelTurn.Missed, drive.Last);
+        Assert.True(drive.Bound);
+        Assert.Equal(0, drive.Depth);
+        // While it's bound, a press does nothing.
+        drive.Press();
+        while (drive.Bound) drive.Tick(1 / 60f);
+        Assert.Equal(1, drive.Blows);
+    }
+
+    [Fact]
+    public void Practice_ends_once_the_steel_is_driven_deep_enough_and_a_press_far_too_soon_is_ignored()
+    {
+        var drive = new SteelDrive(race: false);
+        drive.Press();   // a beat and a half early: nothing happens
+        while (drive.Blows == 0) drive.Tick(1 / 60f);
+        Assert.Equal(SteelTurn.Missed, drive.Last);
+
+        var practice = Drive(race: false, d => d.AutoPress());
+        Assert.True(practice.Won);
+        Assert.Equal((int)(SteelDrive.PracticeDepth / SteelDrive.GoodDepth), practice.Good);
+        Assert.Equal(0, practice.DrillDepth);
+    }
+
+    [Fact]
+    public void Shaking_steel_is_a_set_piece()
+    {
+        var book = new SetPieceBook();
+        book.Load("""
+            { "practice": { "kind": "steel", "on": "steel_go", "won": "steel_shaken" },
+              "race": { "kind": "steel", "on": "race_go", "race": true, "won": "john_henry_raced", "lost": "race_lost" } }
+            """, "setpieces.json");
+        var practice = Assert.IsType<SteelDef>(book.StartedBy("steel_go"));
+        Assert.False(practice.Race);
+        Assert.Null(practice.Lost);
+        var race = Assert.IsType<SteelDef>(book.StartedBy("race_go"));
+        Assert.True(race.Race);
+        Assert.Equal("race_lost", race.Lost);
+        Assert.Throws<FormatException>(() => new SetPieceBook().Load("""{ "r": { "kind": "steel", "on": "x", "race": true, "won": "y" } }""", "setpieces.json"));
+    }
+
     [Fact]
     public void A_save_from_past_Pauls_axe_has_his_tale_done_too()
     {
@@ -139,5 +212,10 @@ public class LegendTaleTests
         Assert.True(flags.Has("forty_cleared"));
         var fresh = SaveGame.RestoreFlags(new SaveData { Flags = ["road_cleared"] });
         Assert.False(fresh.Has("babe_home"));
+        // Likewise John Henry's: a save that had already met him at the old rail camp skips the cut and the night.
+        var met = SaveGame.RestoreFlags(new SaveData { Flags = ["talked:rail_camp/john_henry"] });
+        Assert.True(met.Has("talked:big_bend_cut/john_henry"));
+        Assert.True(met.Has("john_held_roof"));
+        Assert.False(met.Has("john_henry_raced"));
     }
 }

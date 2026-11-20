@@ -26,6 +26,12 @@
     "tall": "The drill was as big as a locomotive, and it was coming right at us.",
     "taller": "{lead} drove the drill back into the mountain with their bare hands!"
   },
+  "race": {
+    "name": "The Race", "look": "john_henry",
+    "plain": "John Henry beat the steam drill, and I held his steel.",
+    "tall": "His hammer rang so loud the mountain rang back like a bell.",
+    "taller": "{lead} held the steel so steady, John Henry drove clean through the mountain and out the other side!"
+  },
   "tree": {
     "name": "The Grafted Tree", "look": "grafted_tree",
     "plain": "We cut the grafts off a sick apple tree.",
