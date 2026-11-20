@@ -76,6 +76,9 @@ public partial class BattleDirector : Node
     readonly List<Enemy> frozen = [];
     readonly Dictionary<Enemy, Vector2> foeSpots = new();
     readonly Dictionary<string, Vector2> spots = new();
+
+    /// <summary>Who's finished walking to their place at the start (their spot is then wherever they ended up).</summary>
+    readonly HashSet<object> placed = new();
     readonly Queue<(string Id, Func<Task> Act)> queue = new();
     readonly HashSet<string> queued = [];
     readonly HashSet<Enemy> counters = [];
@@ -133,6 +136,7 @@ public partial class BattleDirector : Node
         frozen.Clear();
         foeSpots.Clear();
         spots.Clear();
+        placed.Clear();
         counters.Clear();
         queue.Clear();
         queued.Clear();
@@ -308,6 +312,7 @@ public partial class BattleDirector : Node
             return;
         }
         if (Camera.Target != anchor) Camera.Target = anchor;
+        TakePlaces();
         if (Menu.IsOpen && Settings.BattleTime == BattleTime.Wait)
         {
             // Back from the pause menu while picking: hold the battle again.
@@ -420,6 +425,7 @@ public partial class BattleDirector : Node
             queued.Remove(id);
             clock.Spend(id);
             acting = false;
+            BackToSpots();
             DevTools.Log($"battle: turn {id} done in {(Time.GetTicksMsec() - began) / 1000.0:0.0} s");
         }
     }
@@ -726,6 +732,57 @@ public partial class BattleDirector : Node
         member.BattleLook = foeCentre;
         // Off they go; the next turn needn't wait for them to get all the way back.
         await Seconds(0.25);
+    }
+
+    /// <summary>
+    /// Once someone's done walking to their place at the start, their spot is where they stand: a
+    /// body that can't quite fit the spot planned for it (a tree's branches, a fence post) comes
+    /// back to where it really stood, not to the same few pixels short each time.
+    /// </summary>
+    void TakePlaces()
+    {
+        foreach (var member in Party.OnField)
+            if (!placed.Contains(member) && spots.TryGetValue(member.State.Id, out var spot)
+                && member.BattleGoal is { } goal && goal == spot && member.AtGoal)
+            {
+                placed.Add(member);
+                spots[member.State.Id] = member.GlobalPosition;
+            }
+        foreach (var foe in Foes)
+            if (!placed.Contains(foe) && foeSpots.TryGetValue(foe, out var spot)
+                && foe.BattleGoal is { } goal && goal == spot && foe.AtGoal)
+            {
+                placed.Add(foe);
+                foeSpots[foe] = foe.GlobalPosition;
+            }
+    }
+
+    /// <summary>How far off their spot someone can be before they walk back to it.</summary>
+    const float OffSpot = 4;
+
+    /// <summary>
+    /// After each turn, everyone still up who's been knocked back, dodged, hopped or lunged off the
+    /// spot they took when the battle began walks back to it, so the lines hold their shape.
+    /// </summary>
+    void BackToSpots()
+    {
+        if (!IsActive) return;
+        var sent = new List<string>();
+        foreach (var member in Party.OnField)
+            if (!member.IsDown && spots.TryGetValue(member.State.Id, out var spot) && member.GlobalPosition.DistanceTo(spot) > OffSpot)
+            {
+                sent.Add($"{member.State.Id} {member.GlobalPosition.DistanceTo(spot):0}");
+                member.BattleGoal = spot;
+                member.BattleLook = foeCentre;
+            }
+        foreach (var foe in Foes)
+            if (foeSpots.TryGetValue(foe, out var spot) && foe.GlobalPosition.DistanceTo(spot) > OffSpot)
+            {
+                sent.Add($"{foe.Def.Id} {foe.GlobalPosition.DistanceTo(spot):0}");
+                foe.BattleGoal = spot;
+                foe.BattleLook = partyCentre;
+            }
+        if (sent.Count > 0) DevTools.Log($"battle: back to spots: {string.Join(", ", sent)}");
     }
 
     // ---- The enemies' turns ---------------------------------------------------------------------
