@@ -83,6 +83,10 @@ public enum TileKind
     Rug,
     /// <summary>Store shelving: jars, tins, sacks and cloth rather than books.</summary>
     StoreShelf,
+    /// <summary>Snow, blue as it fell the winter Paul found Babe.</summary>
+    Snow,
+    /// <summary>A frozen pond (one of Paul's footprints, filled and frozen over): you can walk on it.</summary>
+    Ice,
 }
 
 /// <summary>The solid part of a tile in tile pixels, from (Left, Top) up to but not including (Right, Bottom).</summary>

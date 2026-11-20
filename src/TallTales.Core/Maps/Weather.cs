@@ -11,6 +11,8 @@ public enum WeatherKind
     Rain,
     /// <summary>A strong wind that pushes everyone one way.</summary>
     Wind,
+    /// <summary>Snow coming down: enemies see a little less far.</summary>
+    Snow,
 }
 
 /// <summary>
@@ -28,6 +30,7 @@ public readonly record struct Weather(WeatherKind Kind, float WindX = 0, float W
         WeatherKind.Fog => 0.35f,
         WeatherKind.Dust => 0.6f,
         WeatherKind.Rain => 0.85f,
+        WeatherKind.Snow => 0.8f,
         _ => 1,
     };
 
@@ -46,6 +49,7 @@ public readonly record struct Weather(WeatherKind Kind, float WindX = 0, float W
             "fog" => (true, WeatherKind.Fog),
             "rain" => (true, WeatherKind.Rain),
             "wind" => (true, WeatherKind.Wind),
+            "snow" => (true, WeatherKind.Snow),
             _ => (false, WeatherKind.Clear),
         };
         return ok;

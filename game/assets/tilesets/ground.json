@@ -315,5 +315,22 @@
   "edgeWhenNot": [
    "Rug"
   ]
+ },
+ "Snow": {
+  "row": 33,
+  "variants": 4,
+  "frames": 1,
+  "masked": false,
+  "tops": false
+ },
+ "Ice": {
+  "row": 34,
+  "variants": 1,
+  "frames": 1,
+  "masked": true,
+  "tops": false,
+  "edgeWhenNot": [
+   "Ice"
+  ]
  }
 }

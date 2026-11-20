@@ -445,9 +445,17 @@
   "telling_hodag": [
     { "speaker": "Paul Bunyan", "text": "Tell 'em about the hodag. Go on. Tell 'em how you got my axe back." },
     { "speaker": "{lead}", "text": "Well...", "choices": [
-      { "text": "Plainly. We got Paul's axe back off a hodag.", "sets": "told:hodag/plain", "then": "telling_drill" },
-      { "text": "Taller. It had a hundred horns, and every one was sharp.", "sets": "told:hodag/tall", "then": "telling_drill" },
-      { "text": "Taller still. I swung it round by the tail till it let go!", "sets": "told:hodag/taller", "then": "telling_drill" }
+      { "text": "Plainly. We got Paul's axe back off a hodag.", "sets": "told:hodag/plain", "then": "telling_babe" },
+      { "text": "Taller. It had a hundred horns, and every one was sharp.", "sets": "told:hodag/tall", "then": "telling_babe" },
+      { "text": "Taller still. I swung it round by the tail till it let go!", "sets": "told:hodag/taller", "then": "telling_babe" }
+    ] }
+  ],
+  "telling_babe": [
+    { "speaker": "Paul Bunyan", "text": "And Babe! Don't leave out my Babe. Tell 'em how you got her home." },
+    { "speaker": "{lead}", "text": "Babe...", "choices": [
+      { "text": "Plainly. We drove her down the hill to Paul.", "sets": "told:babe/plain", "then": "telling_drill" },
+      { "text": "Taller. The snow was blue, and she left lakes behind her.", "sets": "told:babe/tall", "then": "telling_drill" },
+      { "text": "Taller still. I carried her down on my back!", "sets": "told:babe/taller", "then": "telling_drill" }
     ] }
   ],
   "telling_drill": [

@@ -13,7 +13,7 @@ namespace TallTales.Game;
 /// </summary>
 public partial class FieldMap : Node2D
 {
-    const int Tile = TileKinds.Size;
+    public const int Tile = TileKinds.Size;
 
     static readonly PackedScene NpcScene = GD.Load<PackedScene>("res://scenes/actors/npcs/npc.tscn");
     static readonly PackedScene SignScene = GD.Load<PackedScene>("res://scenes/actors/npcs/sign.tscn");
@@ -48,6 +48,15 @@ public partial class FieldMap : Node2D
     public event Action<MapExit>? ExitReached;
 
     public event Action<FieldEntity, PartyMember>? EntityInteracted;
+
+    /// <summary>An animal being driven got where it was going (see <see cref="HerdMover"/>).</summary>
+    public event Action<HerdDef>? Herded;
+
+    /// <summary>Who herded animals shy away from: the leader's feet. Set by the game.</summary>
+    public Func<Vector2?> Herder { get; set; } = () => null;
+
+    /// <summary>An entity on the map by its id, if it's here.</summary>
+    public FieldEntity? Entity(string id) => entities.FirstOrDefault(e => IsInstanceValid(e) && e.Data.Id == id);
 
     /// <summary>How fast a current tile carries whoever's in it, in pixels per second.</summary>
     const float CurrentSpeed = 55;
@@ -248,6 +257,12 @@ public partial class FieldMap : Node2D
         if (node is Chest chest) chest.Opened = flags.Has(EntityInteraction.FlagFor(Layout.Id, entity));
         node.Interacted += (e, who) => EntityInteracted?.Invoke(e, who);
         if (entity.Scale != 1) node.Scale = Vector2.One * entity.Scale;
+        if (entity.Herd is { } herd && node is Npc)
+        {
+            var mover = new HerdMover { Name = "Herd", Herd = herd, Herder = () => Herder() };
+            mover.Arrived += h => Herded?.Invoke(h);
+            node.AddChild(mover);
+        }
         Actors.AddChild(node);
         entities.Add(node);
     }

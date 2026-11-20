@@ -39,6 +39,7 @@ public partial class GameRoot : Node
     SaveScreen saves = null!;
     ActCard actCard = null!;
     RaceScreen raceScreen = null!;
+    GriddleScreen griddleScreen = null!;
     TitleScreen title = null!;
     OptionsScreen options = null!;
     FlightScreen flightScreen = null!;
@@ -76,6 +77,8 @@ public partial class GameRoot : Node
         nameScreen = GetNode<NameScreen>("NameScreen");
         raceScreen = new RaceScreen { Name = "RaceScreen" };
         AddChild(raceScreen);
+        griddleScreen = new GriddleScreen { Name = "GriddleScreen" };
+        AddChild(griddleScreen);
         flightScreen = new FlightScreen { Name = "FlightScreen" };
         AddChild(flightScreen);
         title = new TitleScreen { Name = "TitleScreen" };
@@ -322,6 +325,128 @@ public partial class GameRoot : Node
         if (won) await Travel(flight.To.Map, flight.To.Spawn, Facing.Right);
     }
 
+    /// <summary>Set pieces under way (or about to be, once the conversation that started them closes).</summary>
+    int piecesUnderWay;
+
+    async Task Piece(Task piece)
+    {
+        piecesUnderWay++;
+        try { await piece; }
+        finally { piecesUnderWay--; }
+    }
+
+    /// <summary>Paul's griddle: breakfast saved or not, it can be tried again from the start flag.</summary>
+    async Task Griddle(GriddleDef griddle)
+    {
+        await Settle();
+        var won = await griddleScreen.Run(griddle, party.Leader.State.Def.Look);
+        GameData.Flags.Clear(griddle.On);
+        SetFlag(won ? griddle.Won : griddle.Lost);
+    }
+
+    /// <summary>
+    /// A scene played out on the map (a legend's deed), the party held still to watch. Steps that
+    /// name someone who isn't on the map are skipped.
+    /// </summary>
+    async Task Show(ShowDef show)
+    {
+        await Settle();
+        DevTools.Log($"scene: {show.Id}");
+        Controls.Lock(this);
+        var following = camera.Target;
+        var look = new Node2D { Name = "SceneLook" };
+        try
+        {
+            foreach (var step in show.Steps)
+            {
+                if (map is null) break;
+                await ShowStep(step, look, following);
+            }
+        }
+        finally
+        {
+            camera.Target = following;
+            if (IsInstanceValid(look)) look.QueueFree();
+            Controls.Unlock(this);
+        }
+        if (show.Done is { } done) SetFlag(done);
+    }
+
+    async Task ShowStep(ShowStep step, Node2D look, Node2D? following)
+    {
+        Node2D? Actor() => step.Actor == "lead" ? party.Leader : map!.Entity(step.Actor!);
+        Vector2 Spot(GridPoint p) => FieldMap.StandingSpot(p);
+        switch (step.Kind)
+        {
+            case ShowStepKind.Walk when Actor() is Npc npc:
+            {
+                var to = Spot(step.At!.Value);
+                const float speed = 70;
+                while (IsInstanceValid(npc) && npc.GlobalPosition.DistanceTo(to) > 1.5f)
+                {
+                    var dt = (float)GetPhysicsProcessDeltaTime();
+                    var way = (to - npc.GlobalPosition).LimitLength(speed * dt);
+                    npc.GlobalPosition += way;
+                    npc.Stride(way / dt);
+                    await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                }
+                if (IsInstanceValid(npc)) npc.Stride(Vector2.Zero);
+                break;
+            }
+            case ShowStepKind.Face when Actor() is { } who:
+            {
+                var toward = Spot(step.At!.Value) - who.GlobalPosition;
+                if (who is Npc npc) npc.Face(toward);
+                else if (who is PartyMember member) member.Aim(Spot(step.At!.Value));
+                break;
+            }
+            case ShowStepKind.Act when Actor() is Npc npc:
+                npc.Swing(0.5);
+                Sound.Play("swing");
+                await Wait(0.3);
+                break;
+            case ShowStepKind.Say:
+            {
+                var said = new TaskCompletionSource();
+                Say(GameData.Dialogue[step.Name!], () => said.TrySetResult());
+                await said.Task;
+                break;
+            }
+            case ShowStepKind.Set:
+                SetFlag(step.Name!);
+                break;
+            case ShowStepKind.Wait:
+                await Wait(step.Seconds);
+                break;
+            case ShowStepKind.Sound:
+                Sound.Play(step.Name!);
+                break;
+            case ShowStepKind.Shake:
+            {
+                var shake = camera.CreateTween();
+                for (var t = 0.0; t < step.Seconds; t += 0.04)
+                    shake.TweenProperty(camera, "offset", new Vector2(luck.Next(-4, 5), luck.Next(-3, 4)), 0.04);
+                shake.TweenProperty(camera, "offset", Vector2.Zero, 0.04);
+                break;
+            }
+            case ShowStepKind.Sweep:
+                TechFlash.Ring(map!.Actors, Spot(step.At!.Value), step.Radius, heal: false, 0.6);
+                break;
+            case ShowStepKind.Look when step.At is { } at:
+                if (look.GetParent() is null) map!.AddChild(look);
+                look.GlobalPosition = Spot(at);
+                camera.Target = look;
+                await Wait(0.6);
+                break;
+            case ShowStepKind.Look:
+                camera.Target = following;
+                await Wait(0.4);
+                break;
+        }
+    }
+
+    async Task Wait(double seconds) => await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
+
     /// <summary>The story carries the party on to somewhere else.</summary>
     async Task Carry(TravelDef travel)
     {
@@ -361,6 +486,9 @@ public partial class GameRoot : Node
             else Run(Travel(exit.ToMap, exit.ToSpawn, FacingFrom(exit, layout)));
         };
         map.EntityInteracted += OnEntityInteracted;
+        // Animals that can be driven shy from the leader (not in a battle), and arriving sets their flag.
+        map.Herder = () => battles.IsActive || party.Leader.IsDown ? null : party.Leader.GlobalPosition;
+        map.Herded += herd => SetFlag(herd.Sets);
         map.DoorTried += () =>
         {
             // A knock, and one of the ways a shut door says no.
@@ -402,7 +530,8 @@ public partial class GameRoot : Node
             map?.Refresh(GameData.Flags, party.Roster);
             if (result.Gives is { } item) Give(item);
             if (result.Joins is { } id) Join(GameData.Characters[id], entity, entity.Data.AfterJoin);
-            if (result.Shop is { } shopId) shop.Open(GameData.Shops[shopId]);
+            // A shopkeeper who's just started something (Sam's griddle) doesn't open the shop on top of it.
+            if (result.Shop is { } shopId && piecesUnderWay == 0) shop.Open(GameData.Shops[shopId]);
             // Campfires are where the journey gets written down.
             if (result.Rests) saves.OpenToSave(Save);
         });
@@ -584,16 +713,22 @@ public partial class GameRoot : Node
         switch (GameData.SetPieces.StartedBy(flag))
         {
             case FlashbackDef flashback when present is null:
-                Run(BeginFlashback(flashback));
+                Run(Piece(BeginFlashback(flashback)));
                 break;
             case RaceDef race:
-                Run(Race(race));
+                Run(Piece(Race(race)));
                 break;
             case FlightDef flight:
-                Run(Fly(flight));
+                Run(Piece(Fly(flight)));
                 break;
             case TravelDef travel:
-                Run(Carry(travel));
+                Run(Piece(Carry(travel)));
+                break;
+            case GriddleDef griddle:
+                Run(Piece(Griddle(griddle)));
+                break;
+            case ShowDef show:
+                Run(Piece(Show(show)));
                 break;
         }
         if (GameData.SetPieces.EndedBy(flag) is { } ended && present is not null) Run(EndFlashback(ended));
@@ -702,6 +837,12 @@ public partial class GameRoot : Node
                 break;
             case "battle" when arg.Split('/') is [var kind, var id]:
                 battles.DevAct(kind, id);
+                break;
+            case "griddle":
+                GriddleScreen.Autopilot = arg != "off";
+                break;
+            case "herd":
+                HerdMover.Autopilot = arg != "off";
                 break;
             case "join" when GameData.Characters.Contains(arg) && map is not null:
                 party.Join(GameData.Characters[arg], map.Actors, party.Leader.Position, party.Leader.Facing);

@@ -17,7 +17,9 @@
     "name": "The Quiet Camp",
     "start": "road_cleared",
     "stages": [
-      { "id": "camp", "goal": "Find Paul Bunyan's camp in the Northwoods.", "done": "talked:northwoods_edge/paul" },
+      { "id": "camp", "goal": "Find Paul Bunyan. His camp's in the Northwoods; folk there say he's gone up the trail north, into the blue snow.", "done": "talked:blue_snow/paul" },
+      { "id": "babe", "goal": "Drive Babe down the hill to Paul. She shies from whoever comes close, so come at her from the side you want her to go away from.", "done": "babe_home" },
+      { "id": "breakfast", "goal": "Back at camp, help Sourdough Sam grease the griddle for breakfast.", "done": "griddle_greased" },
       { "id": "hodag", "goal": "Get Paul's axe back from the hodag's den, east of the camp.", "done": "defeated:hodag" },
       { "id": "return", "goal": "Bring the axe back to Paul.", "done": "paul_axe_returned" }
     ],

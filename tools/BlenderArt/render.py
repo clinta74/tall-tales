@@ -43,7 +43,7 @@ for name in list(people.LOOKS) + list(critters.BUILDERS):
 # The order of the ground rows doesn't matter to the game (the manifest says where each kind is).
 GROUND = ["Grass", "Path", "Flowers", "Water", "Bridge", "Floor", "Wall", "Roof", "Door", "Rail", "RailSide",
           "Stone", "Cliff", "Mouth", "Void", "CurrentNorth", "CurrentEast", "CurrentSouth", "CurrentWest", "Deck", "Blight",
-          "Dust", "Wheat", "Sand", "Chasm", "Mesa", "Molten", "Iron", "Cobble", "Marble", "Plaster", "Brick", "Rug"]
+          "Dust", "Wheat", "Sand", "Chasm", "Mesa", "Molten", "Iron", "Cobble", "Marble", "Plaster", "Brick", "Rug", "Snow", "Ice"]
 
 
 def write_json(data, path):

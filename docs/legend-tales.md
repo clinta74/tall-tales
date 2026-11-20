@@ -1,6 +1,6 @@
 # Legend tales: show the legend, don't tell it
 
-**Status:** proposal, not built yet.
+**Status:** Paul's built (PT-13 in `docs/playtest.md`); the others are proposals.
 
 ## The problem
 
@@ -44,16 +44,18 @@ Seven kinds cover all eight legends:
 
 Beats come from the folklore. The new map name is a working title.
 
-### Paul Bunyan: **Blue Snow Camp** (Northwoods)
+### Paul Bunyan: **The Blue Snow** (Northwoods), built
 The tale: a giant logger; Babe the Blue Ox, found as a calf in the Winter of the Blue Snow; a
 griddle so big the cooks skated on it with bacon strapped to their feet; footprints that became
 lakes.
-1. **Babe's gone astray** (Herd): Babe has wandered off in the blue snow. Follow tracks so big each
-   hoofprint is a frozen pond, and walk him home before dark.
-2. **Grease the griddle** (Timing/Carry): breakfast for the whole camp. Skate across the giant
-   griddle with bacon on your boots, greasing it before the batter hits.
-3. **Paul's first swing** (Watch), after the axe comes back: he clears a forty in one sweep on the
-   map, then carves Ada's initials in the big pine.
+1. **Babe's gone astray** (Herd): Paul's gone up into the blue snow after Babe, his footprints
+   frozen into ponds all the way up the hill. She bolts from him (too big to sneak up on anyone),
+   so you get round behind her and drive her down to him.
+2. **Grease the griddle** (a skating game): breakfast for the whole camp. Skate across the giant
+   griddle with bacon on your boots, greasing it before the batter lands. Then Paul eats, and tells
+   you about the hodag.
+3. **Paul's first swing** (Watch), after the axe comes back: he walks out to the pines and clears a
+   forty in one sweep on the map, then tells you about Ada (her initials are already in the pine).
 Hands into: the hodag's den (unchanged).
 
 ### John Henry: **Big Bend Cut** (Appalachian Rail)
@@ -132,9 +134,10 @@ Hands into: the Fogbanks (unchanged).
 
 ## Building it
 
-1. **The deed kinds, then Paul as the model**: the seven deed kinds (or as many as Paul needs:
-   Herd, Timing, Watch), Blue Snow Camp, and the trimmed intro. Playtest it, and adjust the pattern
-   before going further.
+1. **The deed kinds, then Paul as the model** (done): Herd (`"herd"` on an NPC), the griddle (a
+   set piece of its own), Watch (`"kind": "show"` set pieces: walk, face, act, say, set, wait, shake,
+   sound, sweep, look), snow and ice tiles and snow weather, the Blue Snow map, and the trimmed
+   intro. Playtest it, and adjust the pattern before going further.
 2. **One legend at a time after that**, in play order: John Henry, Johnny, Annie, Febold, Pecos
    Bill, Joe, Stormalong. Each one is a new map, its deeds, a trimmed intro, telling entries and a
    playtest note, committed on its own.

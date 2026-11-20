@@ -14,6 +14,12 @@
     "tall": "The hodag had a hundred horns, and every one of them was sharp.",
     "taller": "{lead} grabbed the hodag by the tail and swung it round till it let go of the axe!"
   },
+  "babe": {
+    "name": "Babe in the Blue Snow", "look": "babe",
+    "plain": "We drove Babe the Blue Ox home through the snow.",
+    "tall": "The snow was blue, and so deep Babe left lakes behind her.",
+    "taller": "{lead} carried Babe down the mountain on their back, and she only weighed as much as a barn!"
+  },
   "drill": {
     "name": "The Steam Drill", "look": "steam_drill",
     "plain": "We stopped a steam drill with its governor cut.",

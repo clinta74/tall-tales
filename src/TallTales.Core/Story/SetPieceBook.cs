@@ -40,6 +40,46 @@ public sealed record FlightDef(string Id, string On, float Length, float Dawn, s
 /// <summary>The story carries the party somewhere else: a fade, and they're at <paramref name="To"/>.</summary>
 public sealed record TravelDef(string Id, string On, MapSpot To) : SetPieceDef(Id, On);
 
+/// <summary>
+/// Greasing Paul's griddle (<see cref="GriddleRun"/>): breakfast saved sets <paramref name="Won"/>,
+/// too much stuck sets <paramref name="Lost"/>. Either way the start flag is cleared, so it can be
+/// tried again.
+/// </summary>
+public sealed record GriddleDef(string Id, string On, string Won, string Lost) : SetPieceDef(Id, On);
+
+/// <summary>What a step of a scene does.</summary>
+public enum ShowStepKind
+{
+    /// <summary>Someone on the map walks to <see cref="ShowStep.At"/>.</summary>
+    Walk,
+    /// <summary>Someone turns to face <see cref="ShowStep.At"/>.</summary>
+    Face,
+    /// <summary>Someone swings (an axe, a hammer).</summary>
+    Act,
+    /// <summary>A conversation (<see cref="ShowStep.Name"/>), waited out.</summary>
+    Say,
+    /// <summary>A world flag (<see cref="ShowStep.Name"/>) is set: a map patch can change the ground then.</summary>
+    Set,
+    Wait,
+    /// <summary>The screen shakes for <see cref="ShowStep.Seconds"/>.</summary>
+    Shake,
+    /// <summary>A sound effect (<see cref="ShowStep.Name"/>).</summary>
+    Sound,
+    /// <summary>A great sweep across the ground round <see cref="ShowStep.At"/>, <see cref="ShowStep.Radius"/> pixels across.</summary>
+    Sweep,
+    /// <summary>The camera goes to <see cref="ShowStep.At"/>, or back to the party if that's null.</summary>
+    Look,
+}
+
+/// <param name="Actor">For walking, facing and acting: an entity's id on the map, or "lead" for whoever leads the party.</param>
+public sealed record ShowStep(ShowStepKind Kind, string? Actor = null, Maps.GridPoint? At = null, float Seconds = 0, string? Name = null, float Radius = 0);
+
+/// <summary>
+/// A scene played out on the map, the party held still to watch: a legend doing what made them a
+/// legend, step by step (<see cref="ShowStep"/>). <paramref name="Done"/> is set at the end, if given.
+/// </summary>
+public sealed record ShowDef(string Id, string On, IReadOnlyList<ShowStep> Steps, string? Done) : SetPieceDef(Id, On);
+
 /// <summary>The set pieces, loaded from <c>game/data/setpieces.json</c>: an object of id → set piece.</summary>
 public sealed class SetPieceBook
 {
@@ -101,9 +141,39 @@ public sealed class SetPieceBook
                         Text("won"), Text("lost"), Spot("to"),
                         e.TryGetProperty("seed", out var fs) && fs.TryGetInt32(out var fseed) ? fseed : 1),
                     "travel" => new TravelDef(id, on, Spot("to")),
+                    "griddle" => new GriddleDef(id, on, Text("won"), Text("lost")),
+                    "show" => new ShowDef(id, on,
+                        e.TryGetProperty("steps", out var steps) && steps.ValueKind == JsonValueKind.Array && steps.GetArrayLength() > 0
+                            ? steps.EnumerateArray().Select((s, i) => Step(s, i, Fail<ShowStep>)).ToList() : Fail<List<ShowStep>>("needs some \"steps\""),
+                        e.TryGetProperty("done", out var d) && d.ValueKind == JsonValueKind.String ? d.GetString() : null),
                     var other => Fail<SetPieceDef>($"has an unknown kind '{other}'"),
                 };
             }
         }
+    }
+
+    /// <summary>One step of a scene: an object with one of walk, face, act, say, set, wait, shake, sound, sweep or look.</summary>
+    static ShowStep Step(JsonElement s, int i, Func<string, ShowStep> fail)
+    {
+        if (s.ValueKind != JsonValueKind.Object) return fail($"step {i} must be an object");
+        string? Text(string name) => s.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+        float? Number(string name) => s.TryGetProperty(name, out var v) && v.TryGetSingle(out var f) ? f : null;
+        Maps.GridPoint? Point(string name) =>
+            s.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Array && v.GetArrayLength() == 2
+            && v[0].TryGetInt32(out var x) && v[1].TryGetInt32(out var y) ? new Maps.GridPoint(x, y) : null;
+        ShowStep Needs(string what) => fail($"step {i} needs {what}");
+
+        if (Text("walk") is { } walker) return Point("to") is { } to ? new ShowStep(ShowStepKind.Walk, walker, to) : Needs("a \"to\" of [x, y]");
+        if (Text("face") is { } facer) return Point("to") is { } at ? new ShowStep(ShowStepKind.Face, facer, at) : Needs("a \"to\" of [x, y]");
+        if (Text("act") is { } actor) return new ShowStep(ShowStepKind.Act, actor);
+        if (Text("say") is { } say) return new ShowStep(ShowStepKind.Say, Name: say);
+        if (Text("set") is { } flag) return new ShowStep(ShowStepKind.Set, Name: flag);
+        if (Text("sound") is { } sound) return new ShowStep(ShowStepKind.Sound, Name: sound);
+        if (Number("wait") is { } wait) return new ShowStep(ShowStepKind.Wait, Seconds: wait);
+        if (Number("shake") is { } shake) return new ShowStep(ShowStepKind.Shake, Seconds: shake);
+        if (Point("sweep") is { } sweep) return new ShowStep(ShowStepKind.Sweep, At: sweep, Radius: Number("radius") ?? 64);
+        if (Point("look") is { } look) return new ShowStep(ShowStepKind.Look, At: look);
+        if (Text("look") == "party") return new ShowStep(ShowStepKind.Look);
+        return Needs("one of walk, face, act, say, set, wait, shake, sound, sweep or look");
     }
 }

@@ -557,6 +557,54 @@ def dust(seed):
     return t
 
 
+SNOW = hexes("#7e96c8", "#9cb2de", "#b8cbee", "#e2ecfc")
+ICE = hexes("#5e86b8", "#86acd6", "#a8c8e8", "#e6f2fc")
+
+
+def snow(seed):
+    """Snow with a blue cast (the winter of the blue snow): soft drifts, sparkle, the odd shadowed hollow."""
+    t = Tile(SNOW[1], seed)
+    _patch(t, SNOW[2], 2, 7, 8)
+    if seed % 3 == 0:
+        _patch(t, SNOW[0] * 0.4 + SNOW[1] * 0.6, 1, 6, 9)
+    t.speckle([SNOW[0] * 0.3 + SNOW[1] * 0.7, SNOW[2]], 50)
+    for _ in range(6):  # sparkle
+        x, y = (int(v) for v in t.rng.integers(0, SIZE, 2))
+        t.put(x, y, SNOW[3])
+    for _ in range(2):  # a drift's lit crest
+        y, x0 = (int(v) for v in t.rng.integers(2, SIZE - 2, 2))
+        for i in range(int(t.rng.integers(5, 10))):
+            t.put(x0 + i, y, SNOW[3])
+            t.put(x0 + i, y + 1, SNOW[0] * 0.5 + SNOW[1] * 0.5)
+    return t
+
+
+def ice(mask, seed):
+    """A frozen pond: glassy blue with a white sheen and cracks, and a banked rim of snow where it meets the ground."""
+    t = Tile(ICE[1], seed)
+    _patch(t, ICE[2], 2, 8, 6)
+    for _ in range(3):  # sheen streaks, down to the right
+        x0, y0 = (int(v) for v in t.rng.integers(0, SIZE, 2))
+        for i in range(int(t.rng.integers(4, 9))):
+            t.put(x0 + i, y0 + i // 2, ICE[3])
+    for _ in range(2):  # cracks
+        x, y = (int(v) for v in t.rng.integers(0, SIZE, 2))
+        for _ in range(int(t.rng.integers(5, 10))):
+            t.put(x, y, ICE[0])
+            x += int(t.rng.integers(-1, 2))
+            y += 1
+    # The rim: snow banked up on each side that isn't ice.
+    for side, (dx, dy) in ((N, (0, -1)), (E, (1, 0)), (S, (0, 1)), (W, (-1, 0))):
+        if not mask & side:
+            continue
+        for a in range(SIZE):
+            depth = 3 + int(1.5 * np.sin(a * 0.7 + seed))
+            for d in range(depth):
+                x, y = {N: (a, d), S: (a, SIZE - 1 - d), W: (d, a), E: (SIZE - 1 - d, a)}[side]
+                t.put(x, y, SNOW[3] if d == depth - 1 else SNOW[2] if d > 0 else SNOW[1])
+    return t
+
+
 def sand(seed):
     """Desert sand, with scattered pebbles and the odd dry tuft."""
     t = Tile(SAND[1], seed)
@@ -793,6 +841,8 @@ KINDS = {
     "Plaster": dict(variants=1, mask="edgeWhenNot", kinds=["Plaster"], make=lambda v, m, f: plaster(m, 280)),
     "Brick": dict(variants=1, mask="edgeWhenNot", kinds=["Brick"], make=lambda v, m, f: brick(m, 290)),
     "Rug": dict(variants=1, mask="edgeWhenNot", kinds=["Rug"], make=lambda v, m, f: rug(m, 300)),
+    "Snow": dict(variants=4, make=lambda v, m, f: snow(310 + v)),
+    "Ice": dict(variants=1, mask="edgeWhenNot", kinds=["Ice"], make=lambda v, m, f: ice(m, 320)),
     "Mesa": dict(variants=3, tops=True, mask="edgeWhenNot", kinds=["Mesa"],
                  make=lambda v, m, f: cliff(m, 230, rock=MESA, moss=DESERT_EDGE) if v == 0
                  else cliff_top(m, 231, lip=v == 2, top=MESA_TOP, moss=MESA[0])),

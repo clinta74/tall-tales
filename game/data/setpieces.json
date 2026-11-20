@@ -20,6 +20,39 @@
   "home_to_tell": {
     "kind": "travel", "on": "quill_laughed", "to": ["tutorial_town", "telling"]
   },
+  "babe_home": {
+    "kind": "show", "on": "babe_home", "done": "babe_home_seen", "steps": [
+      {"look": [17, 18]},
+      {"face": "paul", "to": [17, 18]},
+      {"say": "paul_babe_home"},
+      {"look": "party"}
+    ]
+  },
+  "griddle": {
+    "kind": "griddle", "on": "griddle_go", "won": "griddle_greased", "lost": "griddle_burnt"
+  },
+  "breakfast": {
+    "kind": "show", "on": "griddle_greased", "steps": [
+      {"say": "paul_breakfast"}
+    ]
+  },
+  // Paul's first swing with his axe home: a forty of pine down in one sweep.
+  "paul_first_swing": {
+    "kind": "show", "on": "paul_axe_returned", "steps": [
+      {"walk": "paul", "to": [31, 7]},
+      {"look": [37, 7]},
+      {"face": "paul", "to": [38, 7]},
+      {"wait": 0.4},
+      {"act": "paul"},
+      {"sweep": [39, 7], "radius": 96},
+      {"sound": "crash"},
+      {"shake": 0.6},
+      {"set": "forty_cleared"},
+      {"wait": 0.9},
+      {"look": "party"},
+      {"say": "paul_forty"}
+    ]
+  },
   "mike_race": {
     "kind": "race", "on": "race_mike", "rival": "mike_fink", "rivalName": "Mike Fink", "length": 5200, "seed": 11,
     "won": "beat_mike_race", "lost": "lost_mike_race", "to": ["marvelous_deck", "gangway"]

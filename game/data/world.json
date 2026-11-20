@@ -10,7 +10,7 @@
     },
     "northwoods": {
       "name": "The Northwoods", "text": "Pine forest to the edge of the sky. Paul Bunyan's camp.",
-      "at": [-92.5, 47.0], "entry": ["northwoods_edge", "from_town"], "maps": ["northwoods_edge", "hodag_den"],
+      "at": [-92.5, 47.0], "entry": ["northwoods_edge", "from_town"], "maps": ["northwoods_edge", "blue_snow", "hodag_den"],
       "opensWith": "road_cleared"
     },
     "appalachia": {

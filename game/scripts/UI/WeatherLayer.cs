@@ -78,6 +78,8 @@ public partial class WeatherLayer : CanvasLayer
                 WeatherKind.Fog => new Vector2(10, 2) + wind * 0.4f,
                 WeatherKind.Rain => new Vector2(60 + wind.X * 2, 380),
                 WeatherKind.Wind => (blow == Vector2.Zero ? new Vector2(1, 0) : blow) * 340,
+                // Flakes drift down, swaying.
+                WeatherKind.Snow => new Vector2(14 * Mathf.Sin(m.Phase * 0.5f) + wind.X * 0.5f, 34),
                 _ => Vector2.Zero,
             };
             m.Phase += dt * 3;
@@ -139,6 +141,15 @@ public partial class WeatherLayer : CanvasLayer
                     {
                         var drop = new Vector2(60 + w.wind.X * 2, 380).Normalized() * (10 + 8 * m.Size);
                         DrawLine(m.At, m.At - drop, new Color(0.8f, 0.88f, 1f, 0.8f * a), 1 + (m.Size > 0.6f ? 1 : 0));
+                    }
+                    break;
+                case WeatherKind.Snow:
+                    // A cold blue wash, and flakes: the near ones bigger and brighter.
+                    DrawRect(new Rect2(Vector2.Zero, size), new Color(0.5f, 0.6f, 0.9f, 0.1f * a));
+                    foreach (var m in w.motes)
+                    {
+                        var r = m.Size > 0.75f ? 1.6f : m.Size > 0.4f ? 1.1f : 0.7f;
+                        DrawCircle(m.At, r, new Color(0.94f, 0.97f, 1f, (0.45f + 0.5f * m.Size) * a));
                     }
                     break;
                 case WeatherKind.Wind:

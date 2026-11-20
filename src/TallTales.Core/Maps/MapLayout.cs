@@ -66,6 +66,12 @@ public sealed record MapChange(string Flag, GridPoint At, IReadOnlyList<string> 
 /// <param name="Sets">A flag to set when the conversation ends.</param>
 public sealed record DialogueBranch(string Flag, string Dialogue, string? Sets = null);
 
+/// <summary>
+/// An animal that can be driven somewhere by walking up behind it (see <see cref="Movement.Herding"/>):
+/// once it's within <paramref name="Radius"/> cells of <paramref name="To"/>, <paramref name="Sets"/> is set.
+/// </summary>
+public sealed record HerdDef(GridPoint To, int Radius, string Sets);
+
 /// <summary>Something on the map the leader can walk up to and interact with.</summary>
 /// <param name="Dialogue">What it says the first time.</param>
 /// <param name="Repeat">What it says after that; null repeats <paramref name="Dialogue"/>.</param>
@@ -96,6 +102,9 @@ public sealed record MapEntity(EntityKind Kind, string Id, GridPoint At, string 
 
     /// <summary>The party member who has to be along to swing from the post (Sluefoot Sue and her lasso).</summary>
     public string? SwingWith { get; init; }
+
+    /// <summary>For an animal that can be driven somewhere: where to, and the flag it sets on arriving.</summary>
+    public HerdDef? Herd { get; init; }
 }
 
 /// <summary>
@@ -283,6 +292,8 @@ public sealed class MapLayout
                 throw new MapFormatException($"Map '{Id}' entity '{entity.Id}' at ({entity.At.X}, {entity.At.Y}) is off the map.");
             if (entity.Swing is { } landing && !IsWalkable(landing))
                 throw new MapFormatException($"Map '{Id}' entity '{entity.Id}' swings to ({landing.X}, {landing.Y}), which isn't walkable ground.");
+            if (entity.Herd is { } herd && !IsWalkable(herd.To))
+                throw new MapFormatException($"Map '{Id}' entity '{entity.Id}' is driven to ({herd.To.X}, {herd.To.Y}), which isn't walkable ground.");
         }
 
         foreach (var enemy in Enemies)
@@ -367,6 +378,8 @@ public sealed class MapLayout
             throw new MapFormatException($"Map '{mapId}' entity '{id}' needs both a \"swing\" landing and who \"swingWith\", or neither.");
         if (e.Swing is not null && kind != EntityKind.Thing)
             throw new MapFormatException($"Map '{mapId}' entity '{id}' can't be swung from; only things (a post) can.");
+        if (e.Herd is not null && kind != EntityKind.Npc)
+            throw new MapFormatException($"Map '{mapId}' entity '{id}' can't be herded; only NPCs (animals) can.");
         var when = (e.When ?? []).Select((w, i) => new DialogueBranch(
             Required(w.Flag, $"when[{i}].flag of entity '{id}' in '{mapId}'"),
             Required(w.Dialogue, $"when[{i}].dialogue of entity '{id}' in '{mapId}'"), w.Sets)).ToList();
@@ -376,6 +389,9 @@ public sealed class MapLayout
         {
             Swing = e.Swing is null ? null : Point(e.Swing, $"entity '{id}' swing", mapId),
             SwingWith = e.SwingWith,
+            Herd = e.Herd is { } h
+                ? new HerdDef(Point(h.To, $"entity '{id}' herd", mapId), h.Radius ?? 2, Required(h.Sets, $"herd.sets of entity '{id}' in '{mapId}'"))
+                : null,
         };
     }
 
@@ -465,7 +481,9 @@ public sealed class MapLayout
 
     sealed record EntityFile(string? Kind, string? Id, int[]? At, string? Dialogue, string? Repeat, string? Look, string? Joins, string? AfterJoin,
         List<BranchFile>? When, string? HiddenIf, float? Scale, string? Gives, string? Shop, string? Sets,
-        string? JoinsAfter, string? ShowIf, int? Heals, int[]? Swing, string? SwingWith);
+        string? JoinsAfter, string? ShowIf, int? Heals, int[]? Swing, string? SwingWith, HerdFile? Herd);
+
+    sealed record HerdFile(int[]? To, int? Radius, string? Sets);
 
     sealed record ExitFile(int[]? At, int[]? Size, string? To, string? Spawn, string? Sign);
 }

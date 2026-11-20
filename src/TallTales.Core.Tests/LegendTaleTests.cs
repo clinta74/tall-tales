@@ -1,0 +1,143 @@
+using System.Numerics;
+using TallTales.Core.Maps;
+using TallTales.Core.Movement;
+using TallTales.Core.Quests;
+using TallTales.Core.Save;
+using TallTales.Core.Story;
+
+namespace TallTales.Core.Tests;
+
+/// <summary>The deeds that tell a legend's tale on their own ground (docs/legend-tales.md): Paul's first.</summary>
+public class LegendTaleTests
+{
+    [Fact]
+    public void A_herded_animal_shies_away_from_whoever_comes_close_and_quicker_the_closer_they_get()
+    {
+        var babe = new Vector2(100, 100);
+        Assert.Equal(Vector2.Zero, Herding.Step(babe, babe + new Vector2(Herding.ShyRadius + 1, 0)));
+        var near = Herding.Step(babe, babe + new Vector2(20, 0));
+        var far = Herding.Step(babe, babe + new Vector2(55, 0));
+        Assert.True(near.X < 0 && MathF.Abs(near.Y) < 0.01f, "it goes away from them");
+        Assert.True(near.Length() > far.Length());
+        Assert.InRange(near.Length(), 0, Herding.Speed);
+        Assert.True(Herding.Arrived(babe, babe + new Vector2(10, 0), 16));
+    }
+
+    [Fact]
+    public void Babe_can_be_herded_on_a_map()
+    {
+        var map = MapLayout.Parse("""
+            { "id": "snow", "rows": [ "NNNNNN", "NIINEN", "NNNNNN" ], "spawns": { "in": [0, 0] },
+              "entities": [ { "kind": "npc", "id": "babe", "at": [1, 0], "look": "babe", "dialogue": "babe_moody",
+                              "herd": { "to": [5, 2], "radius": 2, "sets": "babe_home" } } ] }
+            """);
+        var herd = map.Entities[0].Herd!;
+        Assert.Equal(new GridPoint(5, 2), herd.To);
+        Assert.Equal("babe_home", herd.Sets);
+        Assert.Equal(TileKind.Snow, map.CellAt(new GridPoint(0, 0)).Ground);
+        Assert.Equal(TileKind.Ice, map.CellAt(new GridPoint(1, 1)).Ground);
+        Assert.True(TileKinds.IsWalkable(TileKind.Ice));
+        Assert.Equal(TileKind.Tree, map.CellAt(new GridPoint(4, 1)).Object);
+        Assert.Equal(TileKind.Snow, map.CellAt(new GridPoint(4, 1)).Ground);
+        // Only an animal (an NPC) can be herded, and only onto open ground.
+        Assert.Throws<MapFormatException>(() => MapLayout.Parse("""
+            { "id": "snow", "rows": [ "NNNNNN" ], "spawns": { "in": [0, 0] },
+              "entities": [ { "kind": "sign", "id": "babe", "at": [1, 0], "dialogue": "x", "herd": { "to": [5, 0], "sets": "y" } } ] }
+            """));
+        Assert.Throws<MapFormatException>(() => MapLayout.Parse("""
+            { "id": "snow", "rows": [ "NNNNNE" ], "spawns": { "in": [0, 0] },
+              "entities": [ { "kind": "npc", "id": "babe", "at": [1, 0], "dialogue": "x", "herd": { "to": [5, 0], "sets": "y" } } ] }
+            """));
+    }
+
+    [Fact]
+    public void Snow_is_a_weather()
+    {
+        Assert.True(Weather.TryParse("snow", out var kind));
+        Assert.Equal(WeatherKind.Snow, kind);
+        Assert.True(new Weather(WeatherKind.Snow).SightScale < 1);
+    }
+
+    [Fact]
+    public void The_griddle_can_be_greased_ahead_of_the_batter()
+    {
+        var run = new GriddleRun();
+        for (var t = 0; t < 60 * 60 && !run.IsOver; t++) run.Tick(1 / 60f, run.AutoPush());
+        Assert.True(run.IsOver);
+        Assert.True(run.Won, $"stuck {run.Stuck} of {GriddleRun.Columns * GriddleRun.Rows}");
+        Assert.Equal(GriddleRun.Columns * GriddleRun.Rows, run.Flapjacks + run.Stuck);
+    }
+
+    [Fact]
+    public void Standing_about_on_the_griddle_ruins_breakfast()
+    {
+        var run = new GriddleRun();
+        Assert.Equal(0, run.Batter);
+        for (var t = 0; t < 60 * 60 && !run.IsOver; t++) run.Tick(1 / 60f, Vector2.Zero);
+        Assert.True(run.IsOver);
+        Assert.False(run.Won);
+        Assert.True(run.Stuck > run.Flapjacks);
+    }
+
+    [Fact]
+    public void Skating_slides_on_after_you_stop_pushing_and_bounces_off_the_rim()
+    {
+        var run = new GriddleRun();
+        for (var i = 0; i < 30; i++) run.Tick(1 / 60f, new Vector2(1, 0));
+        var pushed = run.Velocity.X;
+        for (var i = 0; i < 10; i++) run.Tick(1 / 60f, Vector2.Zero);
+        Assert.InRange(run.Velocity.X, 0.01f, pushed);
+        for (var i = 0; i < 300; i++) run.Tick(1 / 60f, new Vector2(1, 0));
+        Assert.InRange(run.Position.X, 0, GriddleRun.Columns);
+    }
+
+    [Fact]
+    public void The_griddle_and_scenes_are_set_pieces()
+    {
+        var book = new SetPieceBook();
+        book.Load("""
+            { "griddle": { "kind": "griddle", "on": "griddle_go", "won": "griddle_greased", "lost": "griddle_burnt" },
+              "swing": { "kind": "show", "on": "paul_axe_returned", "done": "swing_seen", "steps": [
+                  { "look": [30, 10] }, { "walk": "paul", "to": [30, 10] }, { "face": "paul", "to": [38, 10] },
+                  { "act": "paul" }, { "sweep": [36, 10], "radius": 80 }, { "shake": 0.5 }, { "sound": "timber" },
+                  { "set": "forty_cleared" }, { "wait": 0.4 }, { "say": "paul_forty" }, { "look": "party" } ] } }
+            """, "setpieces.json");
+        var griddle = Assert.IsType<GriddleDef>(book.StartedBy("griddle_go"));
+        Assert.Equal("griddle_greased", griddle.Won);
+        var show = Assert.IsType<ShowDef>(book.StartedBy("paul_axe_returned"));
+        Assert.Equal("swing_seen", show.Done);
+        Assert.Equal(
+            [ShowStepKind.Look, ShowStepKind.Walk, ShowStepKind.Face, ShowStepKind.Act, ShowStepKind.Sweep, ShowStepKind.Shake,
+             ShowStepKind.Sound, ShowStepKind.Set, ShowStepKind.Wait, ShowStepKind.Say, ShowStepKind.Look],
+            show.Steps.Select(s => s.Kind));
+        Assert.Equal(new GridPoint(30, 10), show.Steps[1].At);
+        Assert.Equal("paul", show.Steps[1].Actor);
+        Assert.Equal(80, show.Steps[4].Radius);
+        Assert.Null(show.Steps[^1].At);
+
+        var bad = new SetPieceBook();
+        Assert.Throws<FormatException>(() => bad.Load("""{ "s": { "kind": "show", "on": "x", "steps": [ { "dance": "paul" } ] } }""", "setpieces.json"));
+        Assert.Throws<FormatException>(() => bad.Load("""{ "s": { "kind": "show", "on": "y", "steps": [ { "walk": "paul" } ] } }""", "setpieces.json"));
+    }
+
+    [Fact]
+    public void A_scene_that_says_something_missing_is_a_problem()
+    {
+        var pieces = new SetPieceBook();
+        pieces.Load("""{ "s": { "kind": "show", "on": "x", "steps": [ { "say": "nobody_wrote_this" } ] } }""", "setpieces.json");
+        var problems = WorldCheck.Problems(new GameContent { SetPieces = pieces });
+        Assert.Contains(problems, p => p.Contains("nobody_wrote_this"));
+    }
+
+    [Fact]
+    public void A_save_from_past_Pauls_axe_has_his_tale_done_too()
+    {
+        var save = new SaveData { Flags = ["paul_axe_returned", "defeated:hodag"] };
+        var flags = SaveGame.RestoreFlags(save);
+        Assert.True(flags.Has("babe_home"));
+        Assert.True(flags.Has("griddle_greased"));
+        Assert.True(flags.Has("forty_cleared"));
+        var fresh = SaveGame.RestoreFlags(new SaveData { Flags = ["road_cleared"] });
+        Assert.False(fresh.Has("babe_home"));
+    }
+}

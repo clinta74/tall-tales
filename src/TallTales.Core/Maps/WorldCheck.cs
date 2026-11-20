@@ -173,6 +173,10 @@ public static class WorldCheck
                 case Story.TravelDef travel:
                     CheckSpot($"Set piece '{piece.Id}' goes to", travel.To);
                     break;
+                case Story.ShowDef show:
+                    foreach (var step in show.Steps.Where(s => s.Kind == Story.ShowStepKind.Say && !dialogue.Contains(s.Name!)))
+                        problems.Add($"Scene '{piece.Id}' says '{step.Name}', which isn't a conversation.");
+                    break;
             }
         }
         foreach (var deed in content.Tellings.All)

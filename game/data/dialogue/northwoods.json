@@ -2,6 +2,10 @@
   "rockfall_alone": [
     "A heap of boulders blocks the road north. Far too heavy to shift on your own."
   ],
+  "sign_trail_north": [
+    "THE BLUE SNOW. NORTH.",
+    "The trail climbs into the pines. The snow on it is blue, and every one of the footprints going up it is big enough to bathe in."
+  ],
   "sign_northwoods": [
     "NORTHWOODS. BUNYAN CAMP, STRAIGHT ON.",
     "Someone has added: \"Mind the Babe. She's bigger than she looks. She looks very big.\""
@@ -9,23 +13,19 @@
   "paul_intro": [
     {
       "speaker": "Paul Bunyan",
-      "text": "Petey? Little brother? ...And you've brought a friend. Well. Sit by the fire, if you like."
+      "text": "Petey? Little brother? ...And a friend. Hush, now. Keep your voices down."
     },
     {
       "speaker": "Cordwood Pete",
-      "text": "Paul, the whole Northwoods is crawling with critters. Since when do you sit around?"
+      "text": "Paul? What are you doing up here in the snow?"
     },
     {
       "speaker": "Paul Bunyan",
-      "text": "Since the hodag took my axe. Snuck in one night, grinned that awful grin, and dragged it off to its den."
+      "text": "Babe's run off. Hasn't been herself since the hodag stole my axe. She came up here, where I found her. Where she was a calf."
     },
     {
       "speaker": "Paul Bunyan",
-      "text": "Can't fell a tree without my axe. Can't keep the critters back without the trees cut. And I'm too big to fit in the den."
-    },
-    {
-      "speaker": "Paul Bunyan",
-      "text": "The den's east of camp. If you bring my axe home, I'll owe you more than I can say. Mind its horns. And its spikes. And its grin."
+      "text": "Every time I go near, she bolts. Hard to sneak up on anybody when every step you take leaves a pond."
     },
     {
       "speaker": "{lead}",
@@ -33,21 +33,138 @@
     },
     {
       "speaker": "Paul Bunyan",
-      "text": "Ada? ...Little Ada?! Get me my axe and I'll tell you all about Ada. It's a long story, and I tell it better holding my axe."
-    }
-  ],
-  "paul_waiting": [
-    {
-      "speaker": "Paul Bunyan",
-      "text": "The hodag's den is east of camp. Rest by the fire before you go. You'll want your strength."
-    }
-  ],
-  "paul_axe_back": [
-    {
-      "speaker": "Paul Bunyan",
-      "text": "Is that... MY AXE! Ha! Babe, look! They beat the hodag and brought it home!"
+      "text": "Ada? ...Little Ada?! Well, I'll be. Help me get Babe home, and I'll tell you all about her over breakfast."
     },
-    "Paul lifts the axe like it weighs nothing and swings it round his head. The pines lean away from the wind of it.",
+    {
+      "speaker": "Paul Bunyan",
+      "text": "Babe shies from whoever comes close, and goes the other way. So get round behind her, and walk her down the hill to me. Slow, now."
+    }
+  ],
+  "arrive_blue_snow": [
+    "Snow is coming down up here, and it's blue. Not icy blue: BLUE, blue as a jay's wing.",
+    "A line of great hollows climbs the hill ahead of you, each one long as a wagon and frozen over smooth. Footprints. Somebody very big came up this way."
+  ],
+  "sign_blue_snow": [
+    "THE BLUE SNOW.",
+    "Carved below, in letters a foot high: \"Found Babe here, the winter it snowed blue. Froze half to death in a drift. Carried her down to camp in my coat. She never did turn white again. P.B.\""
+  ],
+  "paul_herd_hint": [
+    {
+      "speaker": "Paul Bunyan",
+      "text": "Get round the far side of her. Whichever way you come at her from, she goes the other. Down here to me."
+    }
+  ],
+  "babe_snow": [
+    "Babe the Blue Ox snorts a cloud of blue frost and swings her great head away from you.",
+    "She isn't going anywhere you tell her to. Only away from you."
+  ],
+  "paul_babe_home": [
+    {
+      "speaker": "Paul Bunyan",
+      "text": "There's my girl. There's my Babe."
+    },
+    "Babe pushes her huge blue head into Paul's chest. He laughs, and the snow shakes off every pine on the hill.",
+    {
+      "speaker": "Paul Bunyan",
+      "text": "Well, now. Now we can eat. Down to camp, all of you. Sam'll have the griddle hot, and I'm hungry enough to eat a forty of flapjacks."
+    }
+  ],
+  "arrive_bunyan_camp": [
+    "Bunyan's camp: a cookhouse, a fire, a pine with something carved in it. And no Paul.",
+    {
+      "speaker": "Sourdough Sam",
+      "text": "If it's Paul you're after, he's gone up the north trail into the blue snow, after Babe. She ran off. Ox has been moping since the hodag took his axe."
+    },
+    {
+      "speaker": "Sourdough Sam",
+      "text": "Go on up. Bring 'em both down, and I'll make breakfast."
+    }
+  ],
+  "sam_griddle": [
+    {
+      "speaker": "Sourdough Sam",
+      "text": "Paul's back, and Babe with him! He'll want ninety flapjacks before he says a word."
+    },
+    {
+      "speaker": "Sourdough Sam",
+      "text": "Trouble is the griddle. It's so big you have to skate on it to grease it. We strap a side of bacon to each boot and skate her down."
+    },
+    {
+      "speaker": "Sourdough Sam",
+      "text": "The batter starts coming down from the far end in a few breaths. Get it all greased before it lands, or it sticks like tar.",
+      "choices": [
+        {
+          "text": "Strap on the bacon.",
+          "sets": "griddle_go"
+        },
+        {
+          "text": "Not just yet."
+        }
+      ]
+    }
+  ],
+  "sam_griddle_again": [
+    {
+      "speaker": "Sourdough Sam",
+      "text": "Stuck like tar! Never mind. Scrape it off and we'll go again.",
+      "choices": [
+        {
+          "text": "Strap on the bacon.",
+          "sets": "griddle_go"
+        },
+        {
+          "text": "In a minute."
+        }
+      ]
+    }
+  ],
+  "sam_after": [
+    {
+      "speaker": "Sourdough Sam",
+      "text": "Never saw a griddle skated better! Flapjacks! Get 'em while they're hot."
+    }
+  ],
+  "paul_before_breakfast": [
+    {
+      "speaker": "Paul Bunyan",
+      "text": "Go and help Sam with breakfast. He'll want somebody light on their feet for that griddle."
+    }
+  ],
+  "paul_breakfast": [
+    "Paul sits down to a stack of flapjacks as tall as a pine and eats every one. Babe gets the burnt ones.",
+    {
+      "speaker": "Paul Bunyan",
+      "text": "Ahh. Now. You've earned the long of it."
+    },
+    {
+      "speaker": "Paul Bunyan",
+      "text": "The hodag snuck in one night, grinned that awful grin, and dragged my axe off to its den. Can't fell a tree without it. Can't keep the critters back without the trees cut."
+    },
+    {
+      "speaker": "Paul Bunyan",
+      "text": "And I'm too big to fit in the den. It's east of camp. Bring my axe home, and I'll owe you more than I can say. Mind its horns. And its spikes. And its grin."
+    },
+    {
+      "speaker": "{lead}",
+      "text": "And Gran?"
+    },
+    {
+      "speaker": "Paul Bunyan",
+      "text": "When I've an axe in my hand. I tell it better that way."
+    }
+  ],
+  "babe_camp": [
+    "Babe is back by the fire, warm and fed. She still won't look at the den road. She's waiting on Paul's axe as much as he is."
+  ],
+  "chest_forty": [
+    "In the middle of the new clearing, someone has left a plate, wrapped in a cloth. Flapjacks, still warm."
+  ],
+  "paul_forty": [
+    "Where the pines stood a moment ago, a whole forty lies flat: every tree laid down in a row, every stump cut level as a table.",
+    {
+      "speaker": "Paul Bunyan",
+      "text": "That's a forty. One swing. Took me a whole winter to learn to do it in one."
+    },
     {
       "speaker": "Paul Bunyan",
       "text": "Now, a favour for a favour. {lead}, watch close: don't chop, SWEEP. Wide and flat, like you're clearing a forty."
@@ -89,6 +206,22 @@
       "text": "Wouldn't stay for flapjacks. Said Silas was \"going to sell John Henry by the ticket\" and somebody had to stop him. Go on. The rail camp's at Big Bend. And mind that girl's temper."
     }
   ],
+  "paul_waiting": [
+    {
+      "speaker": "Paul Bunyan",
+      "text": "The hodag's den is east of camp. Rest by the fire before you go. You'll want your strength."
+    }
+  ],
+  "paul_axe_back": [
+    {
+      "speaker": "Paul Bunyan",
+      "text": "Is that... MY AXE! Ha! Babe, look! They beat the hodag and brought it home!"
+    },
+    {
+      "speaker": "Paul Bunyan",
+      "text": "Stand back, all of you. I've been wanting to do this for a week."
+    }
+  ],
   "paul_after": [
     {
       "speaker": "Paul Bunyan",
@@ -98,7 +231,7 @@
   "sam_hello": [
     {
       "speaker": "Sourdough Sam",
-      "text": "Flapjacks! Get 'em while they're hot. Paul eats ninety a morning, so don't dawdle."
+      "text": "Paul's up the north trail, in the blue snow, after Babe. Bring 'em down and I'll have breakfast on."
     }
   ],
   "babe_moody": [

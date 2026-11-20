@@ -392,3 +392,32 @@ Quit.
 **Done.** Its own key (N, or the right stick on a pad), as well as in the pack. Titles stay in
 Gran's hand, but the tales and what Wren found out are now in the game's print at twice the size,
 and both the list and the page scroll (left/right or the wheel to read on).
+
+### PT-13: Paul's tale, shown rather than told
+
+**Built** (the model for the other legends; see `docs/legend-tales.md`). Paul isn't at camp when
+you get there: Sam says he's gone up the trail north after Babe.
+
+- **The Blue Snow** (new map, north of camp, up a signed trail): blue snow falling, and Paul's
+  footprints frozen into ponds all the way up the hill. Paul tells you in a few lines that Babe ran
+  off since the hodag took his axe, to where he found her as a calf.
+- **Herding Babe:** she shies from whoever comes close (within 4 tiles), faster the closer they
+  are, and slides along trees rather than sticking. Get round behind her and drive her down the
+  hill to Paul. Then the two of them go home to camp.
+- **The griddle:** back at camp, Sam's griddle is so big you skate on it with bacon on your boots.
+  A screen of its own: the move keys push, you slide, and every cell you pass is greased. After
+  5 s the batter comes down from the far end a row at a time; a greased cell makes a flapjack, an
+  ungreased one sticks. More than 16 stuck (of 112) and you scrape it off and go again.
+- **Breakfast:** Paul eats a stack as tall as a pine, then tells you about the hodag and his axe
+  (the old intro, now after you've seen who he is).
+- **His first swing:** bring the axe home and Paul walks out to the pines, swings once, and a whole
+  forty comes down: the trees east of camp become a clearing of stumps (a plate of flapjacks in the
+  middle), then he teaches the sweep and tells you about Ada.
+- **The Great Telling** has Babe in it now, after the hodag.
+- A save from past Paul's axe gets Babe home, breakfast and the forty done on load, so its quest
+  log doesn't reopen.
+- Checked with scripted runs (`herd:on`, `griddle:on`): Babe driven down in about 8 s along the
+  map's path, the griddle saved, breakfast, the swing and the clearing all played in order.
+- **To try in play:** whether herding Babe is fun or fiddly by hand; whether the griddle is too easy
+  or too hard by hand (the autopilot gets 100%, a person won't); the swing is quick (the trees just
+  go, under a sweep ring and a shake).

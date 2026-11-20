@@ -1,0 +1,110 @@
+{
+  "id": "blue_snow",
+  "name": "The Blue Snow",
+  "ambient": "#d4dcf8",
+  "weather": [
+    {
+      "kind": "snow"
+    }
+  ],
+  "rows": [
+    "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+    "EEEEEEEEEEEEEENNNNNNNNNEEEEEEEEEEEEE",
+    "EEEEEEEEEEENNNNNNNNNNNNNNNEEEEEEEEEE",
+    "EEEEEEEEENNNNNNNNNNNNNNNNNNEEEEEEEEE",
+    "EEEEEEEENNNNNLNNNNNNNNNQNNNNEEEEEEEE",
+    "EEEEEEEENNNNNNNNNNNNNNNNNNNNNEEEEEEE",
+    "EEEEEEEEENNNNNNNNNNNNNNNNNNNNNEEEEEE",
+    "EEEEEEEEEEEEEEEEENNNNNNNNNNNNNEEEEEE",
+    "EEEEEEEEEEEEEEEEEEEENNNNNIINNNEEEEEE",
+    "EEEEEEEEEEEEEEEEEEEENNNNIIINNNNEEEEE",
+    "EEEEEEEEEEEEEEEEEEEENNNNIIINNNNEEEEE",
+    "EEEEEEEEEEEEEEEEEEENNNNNNNNNNNNEEEEE",
+    "EEEEEEEEENNNNNNNNNNNNNNNNIINNNNEEEEE",
+    "EEEEEEENNNNIINNNNNNNNNNNNNNNNNEEEEEE",
+    "EEEEEENNNNIIINNNNNNNNNNNNNNEEEEEEEEE",
+    "EEEEEENNNNIIINNNNNNQEEEEEEEEEEEEEEEE",
+    "EEEEEENNNNNNNNNNNNNEEEEEEEEEEEEEEEEE",
+    "EEEEEEENNNNIINNNNNNEEEEEEEEEEEEEEEEE",
+    "EEEEEEEEENNNNNNNNNNNEEEEEEEEEEEEEEEE",
+    "EEEEEEEEEEENNNNZNNNNNEEEEEEEEEEEEEEE",
+    "EEEEEEEEEEENNNNIINNNNNEEEEEEEEEEEEEE",
+    "EEEEEEEEEEENNNIIINNNNNNEEEEEEEEEEEEE",
+    "EEEEEEEEEENNNNNNNNNNNNNNEEEEEEEEEEEE",
+    "EEEEEEEEEENNNZNIINNNNNNNEEEEEEEEEEEE",
+    "EEEEEEEEEEENNNNNNNNNNNNEEEEEEEEEEEEE",
+    "EEEEEEEEEEEEEEENNNNNNEEEEEEEEEEEEEEE",
+    "EEEEEEEEEEEEEEEEENNEEEEEEEEEEEEEEEEE",
+    "EEEEEEEEEEEEEEEEENNEEEEEEEEEEEEEEEEE"
+  ],
+  "spawns": {
+    "from_camp": [
+      17,
+      26
+    ]
+  },
+  "scenes": [
+    {
+      "dialogue": "arrive_blue_snow",
+      "flag": "seen:blue_snow"
+    }
+  ],
+  "entities": [
+    {
+      "kind": "sign",
+      "id": "sign_blue_snow",
+      "at": [
+        19,
+        24
+      ],
+      "dialogue": "sign_blue_snow"
+    },
+    {
+      "kind": "npc",
+      "id": "paul",
+      "at": [
+        17,
+        21
+      ],
+      "look": "paul",
+      "scale": 2,
+      "dialogue": "paul_intro",
+      "repeat": "paul_herd_hint",
+      "hiddenIf": "babe_home_seen"
+    },
+    {
+      "kind": "npc",
+      "id": "babe",
+      "at": [
+        18,
+        3
+      ],
+      "look": "babe",
+      "scale": 2,
+      "dialogue": "babe_snow",
+      "hiddenIf": "babe_home_seen",
+      "herd": {
+        "to": [
+          17,
+          19
+        ],
+        "radius": 3,
+        "sets": "babe_home"
+      }
+    }
+  ],
+  "exits": [
+    {
+      "at": [
+        17,
+        27
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "northwoods_edge",
+      "spawn": "from_snow"
+    }
+  ]
+}

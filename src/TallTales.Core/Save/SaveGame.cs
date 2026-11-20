@@ -132,6 +132,7 @@ public static class SaveGame
     {
         var flags = new WorldFlags();
         foreach (var flag in save.Flags) flags.Set(flag);
+        foreach (var flag in Story.StoryUpgrades.Implied(flags).ToList()) flags.Set(flag);
         return flags;
     }
 }
