@@ -36,6 +36,51 @@ public class BattleTests
         Assert.Equal(0f, clock["wolf"]);
     }
 
+    static EnemyBrain Battling(EnemyDef def)
+    {
+        var brain = new EnemyBrain(def, new Random(1)) { TurnBased = true };
+        brain.Wait(0.01f);
+        return brain;
+    }
+
+    [Fact]
+    public void In_a_battle_poise_only_comes_back_with_its_turn()
+    {
+        var brain = Battling(Wolf());
+        var poise = brain.Poise;
+        Assert.False(brain.Hurt(0.1f, poise / 2));
+        // Seconds go by between turns; in a battle that doesn't steady it.
+        brain.Wait(10);
+        Assert.Equal(poise / 2, brain.Poise, 3);
+        Assert.Equal(0.5f, brain.PoiseShare, 3);
+        brain.TakesTurn();
+        Assert.Equal(poise, brain.Poise);
+        Assert.Equal(1, brain.PoiseShare);
+    }
+
+    [Fact]
+    public void Broken_it_stays_broken_till_its_turn_and_cant_break_again()
+    {
+        var brain = Battling(Wolf());
+        Assert.False(brain.Hurt(0.1f, brain.Poise * 0.6f));
+        Assert.True(brain.Hurt(0.1f, brain.Poise));
+        Assert.True(brain.Broken);
+        Assert.Equal(0, brain.PoiseShare);
+        // The reel wears off, but it's still broken.
+        brain.Wait(EnemyBrain.StaggerTime + 0.1f);
+        Assert.False(brain.IsReeling);
+        Assert.True(brain.Broken);
+        Assert.False(brain.Hurt(0.1f, 1000));
+        brain.TakesTurn();
+        Assert.False(brain.Broken);
+        // Out of a battle it's the old way: a stagger, then steady for a while, poise back after a pause.
+        var field = new EnemyBrain(Wolf(), new Random(1));
+        field.Wait(0.01f);
+        Assert.True(field.Hurt(0.1f, 1000));
+        Assert.False(field.Broken);
+        Assert.Equal(1, field.PoiseShare);
+    }
+
     [Fact]
     public void A_held_gauge_doesnt_fill_and_a_stagger_knocks_one_back()
     {

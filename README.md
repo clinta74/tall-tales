@@ -91,7 +91,9 @@ at one), and only the enemies close by join in. Attack is one swing: a turn is o
 battle opens sets the gauges: two sides that saw each other coming start even; something that comes
 at your back, or that lies in wait by nature (snakes, gators, big cats, rustlers...), ambushes you
 (your gauges start empty); and creeping up on one from behind (enemies see only half as far behind
-them) and going at it gets you the first strike.
+them) and going at it gets you the first strike. Hits wear down an enemy's poise (the amber bar under it, with its
+health and its turn gauge); break it before its next turn and it loses that turn and takes extra
+damage until it comes round again.
 
 ## Content
 

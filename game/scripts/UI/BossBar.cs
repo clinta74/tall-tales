@@ -15,6 +15,11 @@ public partial class BossBar : CanvasLayer
     /// <summary>The enemies on the current map.</summary>
     public Func<IEnumerable<Enemy>> Enemies { get; set; } = () => [];
 
+    /// <summary>Whether a battle's on: the bar goes to the top then, clear of the party's status and commands.</summary>
+    public Func<bool> BattleOn { get; set; } = () => false;
+
+    bool atTop;
+
     public override void _Ready()
     {
         Layer = 12;
@@ -37,6 +42,14 @@ public partial class BossBar : CanvasLayer
 
     public override void _Process(double delta)
     {
+        if (BattleOn() != atTop)
+        {
+            atTop = !atTop;
+            root.SetAnchorsPreset(atTop ? Control.LayoutPreset.CenterTop : Control.LayoutPreset.CenterBottom);
+            root.GrowVertical = atTop ? Control.GrowDirection.End : Control.GrowDirection.Begin;
+            if (atTop) (root.OffsetTop, root.OffsetBottom) = (30, 30);
+            else (root.OffsetTop, root.OffsetBottom) = (-8, -8);
+        }
         if (boss is not null && (!IsInstanceValid(boss) || boss.IsDown)) boss = null;
         // A boss shows up on the bar once it's after someone, and stays until it falls.
         boss ??= Enemies().FirstOrDefault(e => IsInstanceValid(e) && e.Def.Boss && !e.IsDown && e.Engaging);

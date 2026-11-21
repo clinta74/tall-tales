@@ -103,6 +103,27 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
     /// <summary>Seconds left in which it can't be staggered again.</summary>
     public float Steady { get; private set; }
 
+    /// <summary>
+    /// In a battle, where time between blows means turns, not seconds: its poise only comes back
+    /// when it takes its turn (<see cref="TakesTurn"/>), and a stagger leaves it
+    /// <see cref="Broken"/> until then.
+    /// </summary>
+    public bool TurnBased { get; set; }
+
+    /// <summary>In a battle: its poise broke, and it's open until its next turn (no dodging, no guarding, hits land harder).</summary>
+    public bool Broken { get; private set; }
+
+    /// <summary>How much poise it has left, from 1 (steady) to 0 (broken).</summary>
+    public float PoiseShare => Broken ? 0 : Poise < 0 ? 1 : Math.Clamp(Poise / MaxPoise, 0, 1);
+
+    /// <summary>Its turn in a battle: it gathers itself, and its poise is back in full.</summary>
+    public void TakesTurn()
+    {
+        Broken = false;
+        Poise = MaxPoise;
+        Steady = 0;
+    }
+
     /// <summary>Seconds since it was last hit.</summary>
     float sinceHit = float.PositiveInfinity;
 
@@ -276,11 +297,14 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
         if (Poise < 0) Poise = MaxPoise;
         if (!forced)
         {
-            if (Steady > 0) return Shrug();
+            // Already broken, it can't break again until it's had its turn; nor while it's steady.
+            if (TurnBased ? Broken : Steady > 0) return Shrug();
             Poise -= poiseDamage;
             if (Poise > 0) return Shrug();
         }
-        Poise = MaxPoise;
+        else if (TurnBased && Broken) return Shrug();
+        Poise = TurnBased ? 0 : MaxPoise;
+        Broken = TurnBased;
         Steady = Def.Boss ? BossStaggerGuard : StaggerGuard;
         staggered = !forced;
         Countering = false;
@@ -311,15 +335,19 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
     public void Down() => Mood = EnemyMood.Down;
 
     /// <summary>
-    /// Waiting its turn in a battle: it doesn't move or decide anything, but a stagger wears off,
-    /// its steadiness runs down and its poise comes back as usual.
+    /// Waiting its turn in a battle: it doesn't move or decide anything, and a stagger's reel wears
+    /// off. Its poise doesn't come back with time here (see <see cref="TurnBased"/>), only with its turn.
     /// </summary>
     public void Wait(float delta)
     {
         timer -= delta;
-        Steady = MathF.Max(0, Steady - delta);
-        sinceHit += delta;
-        if (Poise < 0 || sinceHit >= PoiseRecovers) Poise = MaxPoise;
+        if (!TurnBased)
+        {
+            Steady = MathF.Max(0, Steady - delta);
+            sinceHit += delta;
+            if (Poise < 0 || sinceHit >= PoiseRecovers) Poise = MaxPoise;
+        }
+        else if (Poise < 0) Poise = MaxPoise;
         if (Mood is EnemyMood.Down) return;
         if (Mood is EnemyMood.Hurt or EnemyMood.Recover or EnemyMood.Attack or EnemyMood.WindUp && timer > 0) return;
         Mood = EnemyMood.Chase;

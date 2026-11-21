@@ -383,6 +383,24 @@ How it opens decides the gauges (see "Openings" below).
     (more than about 60 degrees off); anything else is even. Checked: ran at a wolf, first strike;
     walked away from one, ambushed from behind; a rattlesnake from the side, ambushed; stood facing
     a wolf, even.
+- **Stagger, reworked for turns** (playtest 4: it never seemed to happen). Poise came back after
+  2 s without a hit, and turns come about 2.5 s apart, so single swings never broke it; and a break
+  only knocked back a turn gauge nobody could see. Now, in a battle, an enemy's poise only comes
+  back when it takes its turn, so two or three blows between its turns break it. Broken, it loses
+  its turn (its gauge empties), can't dodge or guard, and takes half as much again from every hit
+  until its next turn; it can't break again till then. A break shows BROKEN! (it used to say
+  STAGGER, which real-time fights still do). Cats and bears still hit straight back when they get
+  their feet, which ends their break. Checked in auto battles: the hodag broke five times in one
+  fight; wolves, coyotes and rattlers broke too; a black bear didn't (heavy, lots of poise).
+- **Each enemy's own status in a battle**, under its feet: health (red), its turn gauge (blue,
+  bright when its turn's due) and its poise (amber, emptying as it's hit; flashing red while it's
+  broken), with BROKEN or BLIND written under them.
+- **The boss bar goes to the top of the screen in a battle** (it was hidden behind the party's
+  status and commands along the bottom).
+- **Boss battles are fought in the middle of the map**, or as near it as there's room (the
+  boss's spot needs open ground all round it, and somewhere the boss can walk to; it moves at most
+  14 tiles from where the boss was). Checked: the hodag's den and the wranglers' camp both put the
+  boss in the middle.
 - **Enemies outside a battle hold still** for as long as it lasts. The ones there when it began
   always did (0 px moved, measured); anything that turned up after it began didn't, and wandered.
   Now nothing outside a battle moves while one's on.

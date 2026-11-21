@@ -75,6 +75,7 @@ public partial class Enemy : Combatant
         notice = new NoticeMark { Position = new Vector2(0, -22) };
         notice.Scale = Vector2.One / Def.Scale;
         AddChild(notice);
+        AddChild(new FoeBars { Name = "FoeBars", Owner_ = this });
         Hitbox.Landed += target =>
         {
             // Bounce off whoever it hit rather than charging on through them.
@@ -130,9 +131,28 @@ public partial class Enemy : Combatant
     Vector2 lungeWay;
     bool battleWinding;
 
+    /// <summary>In a battle: its poise broke, and it's open until its next turn.</summary>
+    public bool IsBroken => brain.Broken;
+
+    /// <summary>How much poise it has left, 1 to 0, for the bar over it in a battle.</summary>
+    public float PoiseShare => brain.PoiseShare;
+
+    /// <summary>Its health, 1 to 0.</summary>
+    public float HpShare => Def.MaxHp <= 0 ? 0 : hp / (float)Def.MaxHp;
+
+    /// <summary>Can't see just now (a blinding tech).</summary>
+    public bool IsBlind => brain.IsBlind;
+
+    /// <summary>In a battle: how full its turn gauge is, 0 to 1 (kept up to date by the battle).</summary>
+    public float BattleGauge { get; set; }
+
+    /// <summary>Its turn in a battle has come: its poise is back.</summary>
+    public void TakesTurn() => brain.TakesTurn();
+
     public void JoinBattle()
     {
         InBattle = true;
+        brain.TurnBased = true;
         Frozen = false;
         BattleGoal = null;
         Target = null;
@@ -145,6 +165,8 @@ public partial class Enemy : Combatant
     public void LeaveBattle(bool lost)
     {
         InBattle = false;
+        brain.TurnBased = false;
+        brain.TakesTurn();
         BattleGoal = null;
         BattleLook = null;
         battleLunge = 0;
@@ -400,7 +422,7 @@ public partial class Enemy : Combatant
         if (InBattle)
         {
             blocked = BattleBlock;
-            return blocked ? GuardedShare : 1;
+            return (blocked ? GuardedShare : 1) * (brain.Broken ? BattleRules.BrokenDamage : 1);
         }
         var (fx, fy) = Sprite.Facing.Direction();
         var toAttacker = hit.From - GlobalPosition;
@@ -431,7 +453,7 @@ public partial class Enemy : Combatant
         else if (flinched && !forced && hp > 0)
         {
             Sound.Play("stagger", -4);
-            DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -32 * Def.Scale), "STAGGER", new Color("ffd070"));
+            DamageNumber.Spawn(GetParent(), GlobalPosition + new Vector2(0, -32 * Def.Scale), InBattle ? "BROKEN!" : "STAGGER", new Color("ffd070"));
         }
         if (flinched && hp > 0)
         {

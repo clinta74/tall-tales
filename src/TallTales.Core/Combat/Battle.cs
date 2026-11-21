@@ -110,8 +110,11 @@ public static class BattleRules
     /// <summary>Seconds for a party member's gauge to fill.</summary>
     public const float PartyFillTime = 2.5f;
 
-    /// <summary>How much of a gauge a stagger knocks back.</summary>
-    public const float StaggerKnock = 0.5f;
+    /// <summary>How much of a gauge a stagger knocks back: all of it, so it loses its turn.</summary>
+    public const float StaggerKnock = 1f;
+
+    /// <summary>How much harder hits land on something broken (its poise gone until its next turn).</summary>
+    public const float BrokenDamage = 1.5f;
 
     /// <summary>How far apart the party stands across the battle line.</summary>
     public const float Spacing = 36;

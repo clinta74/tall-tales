@@ -139,6 +139,7 @@ public partial class GameRoot : Node
         battles.Changed += on => techBar.Visible = !on;
         AddChild(battles);
         GetNode<BossBar>("BossBar").Enemies = () => map?.Enemies ?? (IEnumerable<Enemy>)[];
+        GetNode<BossBar>("BossBar").BattleOn = () => battles.IsActive;
         GetNode<PartyScreen>("PartyScreen").Watch(party);
         shop.Watch(party);
         var pause = GetNode<PauseMenu>("PauseMenu");

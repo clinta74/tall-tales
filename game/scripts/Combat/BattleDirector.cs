@@ -174,6 +174,14 @@ public partial class BattleDirector : Node
         Party.InBattle = true;
         var members = Party.OnField.Where(m => m.IsInsideTree()).OrderBy(m => m == leader ? 0 : 1).ToList();
         foeCentre = foes.Aggregate(Vector2.Zero, (sum, e) => sum + e.GlobalPosition) / foes.Count;
+        // A boss fight is fought out in the middle of the map, where there's room for it.
+        var boss = foes.FirstOrDefault(f => f.Def.Boss);
+        Vector2? arena = boss is null ? null : Arena(field, boss.GlobalPosition);
+        if (arena is { } middle)
+        {
+            foeCentre = middle;
+            DevTools.Log($"battle: boss arena {middle.Round()}, {middle.DistanceTo(boss!.GlobalPosition):0} px from the boss; map middle {(field.Bounds.Size / 2)}");
+        }
         var line = LineUp(field, leader.GlobalPosition, members.Count);
         partyCentre = line[0];
         for (var i = 0; i < members.Count; i++)
@@ -189,6 +197,7 @@ public partial class BattleDirector : Node
         // The enemies draw in round the middle of them, keeping roughly where they were.
         var drawn = foes.Select(e =>
         {
+            if (e == boss && arena is { } middle) return ToCore(middle);
             var off = e.GlobalPosition - foeCentre;
             return ToCore(foeCentre + off.LimitLength(BattleRules.FoeRadius));
         }).ToList();
@@ -253,6 +262,35 @@ public partial class BattleDirector : Node
     }
 
     /// <summary>The nearest spot to <paramref name="p"/>, within a few tiles, where someone can stand and nobody already is.</summary>
+    /// <summary>How far a boss battle can move from where the boss was, towards the middle of the map.</summary>
+    const float ArenaShift = 14 * FieldMap.Tile;
+
+    /// <summary>
+    /// Where a boss battle's fought: the middle of the map if the boss can get there and there's
+    /// room round it for everyone, otherwise the roomiest spot between the boss and the middle
+    /// (no further than <see cref="ArenaShift"/> from where the boss was); null if there's nowhere.
+    /// </summary>
+    static Vector2? Arena(FieldMap field, Vector2 from)
+    {
+        var middle = new Vector2(field.Bounds.Size.X / 2f, field.Bounds.Size.Y / 2f);
+        var to = from.DistanceTo(middle) > ArenaShift ? from + (middle - from).Normalized() * ArenaShift : middle;
+        bool Roomy(Vector2 at)
+        {
+            var open = 0;
+            for (var i = 0; i < 16; i++)
+                foreach (var r in new[] { 60f, 100f })
+                    if (field.CanFightAt(at + Vector2.FromAngle(Mathf.Tau * i / 16) * r)) open++;
+            return open >= 26;
+        }
+        // From the middle back towards the boss, the first spot with room that it can walk to.
+        for (var t = 1f; t >= 0; t -= 0.2f)
+        {
+            var at = from.Lerp(to, t);
+            if (NearestFree(field, at, [], at) is { } spot && Roomy(spot) && field.Path(from, spot).Count > 0) return spot;
+        }
+        return null;
+    }
+
     static Vector2? NearestFree(FieldMap field, Vector2 p, List<Vector2> taken, Vector2 leader)
     {
         bool Free(Vector2 at) => field.CanFightAt(at) && taken.All(t => t.DistanceTo(at) >= 20) && ClearLine(field, leader, at);
@@ -322,6 +360,7 @@ public partial class BattleDirector : Node
 
     void OnStaggered(Enemy foe)
     {
+        DevTools.Log($"battle: {foe.Def.Id} broken");
         clock.Knock(IdOf(foe), BattleRules.StaggerKnock);
         // Cats and bears hit straight back once they get their feet.
         if (foe.Def.Counters) counters.Add(foe);
@@ -369,6 +408,8 @@ public partial class BattleDirector : Node
         }
 
         clock.Tick((float)delta, Held);
+        // Each enemy shows its own gauge under it.
+        foreach (var foe in Foes) foe.BattleGauge = clock[IdOf(foe)];
         foreach (var foe in Foes.Where(f => clock.IsReady(IdOf(f)) && !queued.Contains(IdOf(f)) && !f.IsReeling).ToList())
             Enqueue(IdOf(foe), () => EnemyTurn(foe));
 
@@ -722,8 +763,10 @@ public partial class BattleDirector : Node
     /// </summary>
     void Resolve(PartyMember member, Enemy foe, Hit hit, bool tech)
     {
-        var evasion = foe.IsReeling ? 0 : BattleOdds.EnemyEvasion(foe.Def, member.State.Level);
-        var block = foe.Def.Guards && !foe.IsReeling ? BattleOdds.BlockChance : 0;
+        // Anything reeling or broken can't get out of the way, or guard.
+        var open = foe.IsReeling || foe.IsBroken;
+        var evasion = open ? 0 : BattleOdds.EnemyEvasion(foe.Def, member.State.Level);
+        var block = foe.Def.Guards && !open ? BattleOdds.BlockChance : 0;
         var rolled = BattleOdds.Roll(evasion, luck.NextDouble(), tech, block);
         DevTools.Log($"battle: {member.State.Id} -> {foe.Def.Id}: {rolled} (hp {foe.Hp})");
         switch (rolled)
@@ -817,6 +860,8 @@ public partial class BattleDirector : Node
     {
         if (!IsInstanceValid(foe) || foe.IsDown || !IsActive) return;
         await Until(() => !foe.IsReeling, 2);
+        // Its turn: it gathers itself, and a break's over.
+        foe.TakesTurn();
         var targets = Party.OnField.Where(m => !m.IsDown).ToList();
         if (targets.Count == 0 || foe.IsDown) return;
 
