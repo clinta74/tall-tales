@@ -103,6 +103,9 @@ public partial class Enemy : Combatant
     /// <summary>Held still while a battle goes on that it isn't part of.</summary>
     public bool Frozen { get; set; }
 
+    /// <summary>Whether a battle's on (anything not in it holds still, even if it turned up after it began). Set by the game.</summary>
+    public Func<bool> BattleOn { get; set; } = () => false;
+
     /// <summary>Where it's walking to in a battle; null to stand.</summary>
     public Vector2? BattleGoal
     {
@@ -266,7 +269,7 @@ public partial class Enemy : Combatant
             Slide();
             return;
         }
-        if (InBattle || Frozen)
+        if (InBattle || Frozen || BattleOn())
         {
             BattleTick(dt);
             return;

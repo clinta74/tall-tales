@@ -75,6 +75,9 @@ public partial class BattleDirector : Node
     BattleClock clock = new();
     readonly List<Enemy> foes = [];
     readonly List<Enemy> frozen = [];
+
+    /// <summary>Where each enemy outside the battle was held, to check none of them wander.</summary>
+    readonly Dictionary<Enemy, Vector2> heldAt = new();
     readonly Dictionary<Enemy, Vector2> foeSpots = new();
     readonly Dictionary<string, Vector2> spots = new();
 
@@ -132,11 +135,13 @@ public partial class BattleDirector : Node
         // Who got the jump on whom, judged before anyone moves: whoever started it coming at the
         // other's back, a party reaching something that hadn't noticed them, or something that
         // lies in wait.
-        var opener = Party.OnField.Where(m => !m.IsDown).MinBy(m => m.GlobalPosition.DistanceSquaredTo(trigger.GlobalPosition)) ?? leader;
-        var fromBehind = partyFirst
-            ? Behind(trigger.FacingWay, trigger.GlobalPosition, opener.GlobalPosition)
-            : Behind(opener.FacingWay, opener.GlobalPosition, trigger.GlobalPosition);
-        var opening = BattleRules.OpeningFor(partyFirst, trigger.Engaging, fromBehind, trigger.Def.Ambush);
+        // Judged from the leader, the one the player's steering: running at it counts as going at it.
+        var toIt = (trigger.GlobalPosition - leader.GlobalPosition).Normalized();
+        var running = leader.GetRealVelocity();
+        var wentAtIt = partyFirst || (running.Length() > 20 && running.Normalized().Dot(toIt) > 0.5f);
+        var fromBehind = !wentAtIt && leader.FacingWay.Dot(toIt) < -0.3f;
+        var facingIt = leader.FacingWay.Dot(toIt) > 0.5f;
+        var opening = BattleRules.OpeningFor(wentAtIt, fromBehind, facingIt, trigger.Def.Ambush);
 
         IsActive = true;
         ending = false;
@@ -161,6 +166,7 @@ public partial class BattleDirector : Node
             {
                 enemy.Frozen = true;
                 frozen.Add(enemy);
+                heldAt[enemy] = enemy.GlobalPosition;
             }
         }
 
@@ -214,14 +220,10 @@ public partial class BattleDirector : Node
             _ => ("BATTLE!", Ui.Accent),
         };
         DamageNumber.Spawn(leader.GetParent(), leader.GlobalPosition + new Vector2(0, -34), banner, colour);
-        DevTools.Log($"battle: begins, {(partyFirst ? "party first" : trigger.Def.Id + " first")}, {opening}{(fromBehind ? " from behind" : "")}; foes {string.Join(", ", foes.Select(f => f.Def.Id))}; party {string.Join(", ", members.Select(m => $"{m.State.Id} {m.State.Hp}"))}");
+        DevTools.Log($"battle: begins, {(partyFirst ? "party first" : trigger.Def.Id + " first")}, {opening}{(fromBehind ? " from behind" : wentAtIt && !partyFirst ? " (ran at it)" : "")}; foes {string.Join(", ", foes.Select(f => f.Def.Id))}; party {string.Join(", ", members.Select(m => $"{m.State.Id} {m.State.Hp}"))}");
         Menu.ShowStatus(this, members);
         Changed?.Invoke(true);
     }
-
-    /// <summary>Whether <paramref name="from"/> is round the back of someone at <paramref name="at"/> facing <paramref name="facing"/>.</summary>
-    static bool Behind(Vector2 facing, Vector2 at, Vector2 from) =>
-        facing != Vector2.Zero && (from - at).Normalized().Dot(facing) < -0.3f;
 
     /// <summary>
     /// Where the party lines up: across the way from the enemies to the leader if there's room
@@ -291,6 +293,10 @@ public partial class BattleDirector : Node
             foe.Staggered -= OnStaggered;
             if (!foe.IsDown) foe.LeaveBattle(lost: ran);
         }
+        var drift = frozen.Where(e => IsInstanceValid(e) && heldAt.ContainsKey(e))
+            .Select(e => $"{e.Def.Id} {e.GlobalPosition.DistanceTo(heldAt[e]):0}").ToList();
+        if (drift.Count > 0) DevTools.Log($"battle: held outside it (px moved): {string.Join(", ", drift)}");
+        heldAt.Clear();
         foreach (var enemy in frozen.Where(IsInstanceValid)) enemy.Frozen = false;
         foes.Clear();
         frozen.Clear();

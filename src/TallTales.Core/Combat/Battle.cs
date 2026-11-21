@@ -139,19 +139,20 @@ public static class BattleRules
     public static bool UsesTurns(FightStyle style, bool lurkerHere = false) => style == FightStyle.Turns && !lurkerHere;
 
     /// <summary>
-    /// How a battle opens. Two sides that saw each other coming start even; anything that comes at
-    /// the party from behind, or that lies in wait by nature (a snake in the grass, a gator under
-    /// the bank, a cat in the branches, a rustler behind a rock), ambushes them; and the party gets
-    /// the first strike on something that hadn't noticed them, or that they reached from behind.
+    /// How a battle opens, from the leader's side of it. Going at it (attacking it in reach, or
+    /// running at it) gets the party the first strike. Something that comes at the leader's back
+    /// ambushes them, and so does anything that lies in wait by nature (a snake in the grass, a
+    /// gator under the bank, a cat in the branches, a rustler behind a rock) coming at them from
+    /// anywhere they weren't looking. Otherwise, two sides that saw each other coming start even.
     /// </summary>
-    /// <param name="partyStarted">The party went at it (rather than it coming at them).</param>
-    /// <param name="foeAware">It had already noticed the party.</param>
-    /// <param name="fromBehind">Whoever started it came at the other's back.</param>
+    /// <param name="partyWentAtIt">The party went at it: attacked it in reach, or the leader was running at it.</param>
+    /// <param name="cameFromBehind">It came at the leader's back.</param>
+    /// <param name="leaderFacingIt">The leader was looking its way (more or less straight at it).</param>
     /// <param name="ambusher">It's the kind that lies in wait (see <see cref="EnemyDef.Ambush"/>).</param>
-    public static Opening OpeningFor(bool partyStarted, bool foeAware, bool fromBehind, bool ambusher) =>
-        partyStarted
-            ? !foeAware || fromBehind ? Opening.FirstStrike : Opening.Even
-            : ambusher || fromBehind ? Opening.Ambush : Opening.Even;
+    public static Opening OpeningFor(bool partyWentAtIt, bool cameFromBehind, bool leaderFacingIt, bool ambusher) =>
+        partyWentAtIt ? Opening.FirstStrike
+        : cameFromBehind || (ambusher && !leaderFacingIt) ? Opening.Ambush
+        : Opening.Even;
 
     /// <summary>
     /// Where a gauge starts: even, both sides part full, the party's a little less so the quickest

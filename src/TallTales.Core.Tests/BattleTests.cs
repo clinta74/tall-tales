@@ -76,17 +76,19 @@ public class BattleTests
     }
 
     [Theory]
-    // The party goes at something: a first strike if it hadn't noticed them or they came from behind.
-    [InlineData(true, false, false, false, Opening.FirstStrike)]
-    [InlineData(true, true, true, false, Opening.FirstStrike)]
-    [InlineData(true, true, false, false, Opening.Even)]
-    [InlineData(true, true, false, true, Opening.Even)]
-    // Something comes at the party: an ambush from behind, or from anything that lies in wait.
-    [InlineData(false, true, false, false, Opening.Even)]
-    [InlineData(false, true, true, false, Opening.Ambush)]
-    [InlineData(false, true, false, true, Opening.Ambush)]
-    public void How_a_battle_opens(bool partyStarted, bool foeAware, bool fromBehind, bool ambusher, Opening expected) =>
-        Assert.Equal(expected, BattleRules.OpeningFor(partyStarted, foeAware, fromBehind, ambusher));
+    // Going at it gets the first strike, ambusher or not.
+    [InlineData(true, false, true, false, Opening.FirstStrike)]
+    [InlineData(true, false, true, true, Opening.FirstStrike)]
+    // It comes at the leader: from behind is an ambush.
+    [InlineData(false, true, false, false, Opening.Ambush)]
+    // Seen coming: even, even for a snake.
+    [InlineData(false, false, true, false, Opening.Even)]
+    [InlineData(false, false, true, true, Opening.Even)]
+    // From the side: even for a wolf, an ambush for a snake.
+    [InlineData(false, false, false, false, Opening.Even)]
+    [InlineData(false, false, false, true, Opening.Ambush)]
+    public void How_a_battle_opens(bool wentAtIt, bool fromBehind, bool facingIt, bool ambusher, Opening expected) =>
+        Assert.Equal(expected, BattleRules.OpeningFor(wentAtIt, fromBehind, facingIt, ambusher));
 
     [Fact]
     public void An_even_start_gives_nobody_much_of_a_head_start_and_a_surprise_gives_one_side_all_of_it()

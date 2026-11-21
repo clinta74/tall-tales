@@ -375,6 +375,17 @@ How it opens decides the gauges (see "Openings" below).
     enemies went before Wren); a wolf from behind opened Ambush; creeping up behind a wolf to
     64 px (it didn't notice) and challenging it opened First strike; challenging one face to face
     opened Even.
+  - **Playtest 4:** running up to an enemy still opened as an ambush (any snake or big cat that
+    reached you counted, whichever way you were going), and a first strike never turned up (most
+    enemies notice you before you can challenge them). Now judged from the leader: going at it
+    (attacking it in reach, or running at it) is always a first strike; it coming at the leader's
+    back is an ambush, and so is an ambusher coming at them from anywhere they weren't looking
+    (more than about 60 degrees off); anything else is even. Checked: ran at a wolf, first strike;
+    walked away from one, ambushed from behind; a rattlesnake from the side, ambushed; stood facing
+    a wolf, even.
+- **Enemies outside a battle hold still** for as long as it lasts. The ones there when it began
+  always did (0 px moved, measured); anything that turned up after it began didn't, and wandered.
+  Now nothing outside a battle moves while one's on.
 - **Still to look at:** enemies walk straight at their target and can be held up by fences; bosses
   and set pieces haven't been tried; the numbers (gauge times, enemy damage with no dodging) are a
   first guess.

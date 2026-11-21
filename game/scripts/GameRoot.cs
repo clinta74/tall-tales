@@ -619,6 +619,7 @@ public partial class GameRoot : Node
     {
         enemy.Engaged += battles.Begin;
         enemy.TurnBased = () => map is not null && BattleDirector.TurnsOn(map);
+        enemy.BattleOn = () => battles.IsActive;
         enemy.Targets = () => party.OnField;
         enemy.Steered = () => party.Leader;
         enemy.Defeated += OnEnemyDefeated;
