@@ -77,6 +77,8 @@ public static class TileLegend
         ['L'] = new(TileKind.Snow, TileKind.Bush),
         ['Q'] = new(TileKind.Snow, TileKind.Rock),
         ['Z'] = new(TileKind.Snow, TileKind.Stump),
+        ['H'] = new(TileKind.Hill, null),
+        ['J'] = new(TileKind.Chalk, null),
     };
 
     public static bool TryGet(char symbol, out Cell cell) => Cells.TryGetValue(symbol, out cell);

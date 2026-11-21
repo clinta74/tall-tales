@@ -79,6 +79,9 @@ public partial class FieldMap : Node2D
         var half = Vector2.One * FieldTileSet.LayerScale;
         ground = new TileMapLayer { Name = "Ground", TileSet = tiles, Scale = half };
         AddChild(ground);
+        // Flat decorations lie on the ground, under everyone.
+        decorFlat = new Node2D { Name = "Decor" };
+        AddChild(decorFlat);
         Actors = new Node2D { Name = "Actors", YSortEnabled = true };
         AddChild(Actors);
         objects = new TileMapLayer { Name = "Objects", TileSet = tiles, YSortEnabled = true, Scale = half };
@@ -92,6 +95,7 @@ public partial class FieldMap : Node2D
             AddChild(BuildingArt.Body(building));
         }
         PaintTiles();
+        PaintDecor(flags);
         appliedFlags = layout.Changes.Where(c => flags.Has(c.Flag)).Select(c => c.Flag).ToHashSet();
         Weather = layout.WeatherFor(flags);
         ambient = new CanvasModulate { Name = "Ambient", Color = Light(flags) };
@@ -124,6 +128,34 @@ public partial class FieldMap : Node2D
             }
     }
 
+    Node2D decorFlat = null!;
+    readonly List<Node2D> decorStanding = [];
+    List<DecorSpot> decorShown = [];
+
+    /// <summary>
+    /// Lays the decorations showing just now: flat ones on the ground, standing ones among the
+    /// characters (sorted by their foot, so you can walk behind a fern). Laid again only if they've changed.
+    /// </summary>
+    void PaintDecor(WorldFlags flags)
+    {
+        var spots = GameData.Decor.Place(Layout, flags).ToList();
+        if (spots.SequenceEqual(decorShown)) return;
+        decorShown = spots;
+        foreach (var child in decorFlat.GetChildren()) child.QueueFree();
+        foreach (var node in decorStanding.Where(IsInstanceValid)) node.QueueFree();
+        decorStanding.Clear();
+        foreach (var spot in spots)
+        {
+            if (DecorArt.Make(spot) is not var (sprite, flat)) continue;
+            if (flat) decorFlat.AddChild(sprite);
+            else
+            {
+                Actors.AddChild(sprite);
+                decorStanding.Add(sprite);
+            }
+        }
+    }
+
     /// <summary>
     /// The push on a spot on the map: the current if it's in one, plus the wind on anyone
     /// <paramref name="moving"/> (it speeds you along or holds you back, but doesn't blow anyone
@@ -154,6 +186,7 @@ public partial class FieldMap : Node2D
             appliedFlags = due;
             PaintTiles();
         }
+        PaintDecor(flags);
         Weather = Layout.WeatherFor(flags);
         var light = Light(flags);
         if (!ambient.Color.IsEqualApprox(light)) ambient.CreateTween().TweenProperty(ambient, "color", light, 1.5);

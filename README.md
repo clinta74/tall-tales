@@ -101,7 +101,16 @@ damage until it comes round again.
   `src/TallTales.Core/Maps/TileLegend.cs`), plus spawn points, entities and exits. A building is
   written as roof rows over wall rows with doors in the bottom row (`RRRR`, `WWWW`, `WDWW`); the art
   tool renders a whole cabin for each such shape it finds, so re-run it after adding a new one
-  (until then it's drawn from roof and wall tiles). `%` is the dark mouth of a tunnel.
+  (until then it's drawn from roof and wall tiles). `%` is the dark mouth of a tunnel. Landforms
+  pile up like cliffs and nobody walks over them: `^` rock, `M` mesa, `H` a grassy hill, `J` white
+  chalk; `N` is snow and `I` ice.
+- **Decorations:** small pictures laid anywhere on a map, never in anyone's way
+  (`tools/BlenderArt/tallart/decor.py`; `render.cmd only=decor`, then `tales --headless --import`).
+  Every map is sprinkled by ground type from `game/data/decor.json` (tufts and flowers on grass,
+  reeds by water, ferns under trees, cracks on dust, ripples on sand...). A map can add its own
+  `"scatter"` rules (`{"on": ["Wheat"], "density": 0.3, "looks": ["popcorn"], "until": "herd_in"}`),
+  put `"decor"` by hand (`{"look": "log", "at": [6.5, 11.6]}`, in tiles, anywhere), or say
+  `"plain": true` to skip the defaults. "fern_2" is the second variant of a fern.
 - **Dialogue:** `game/data/dialogue/*.json`, conversation id → lines.
 - **Characters:** `game/data/characters.json`, playable characters (name, sprite, HP, energy).
   A map NPC with `"joins": "<character id>"` joins the party after you talk to them, then says

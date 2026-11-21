@@ -27,12 +27,12 @@
     "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
     "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
     "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
-    "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
-    "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwwwwuuuf",
-    "fuuuuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuuuuuuuuf",
-    "fuuuuuuuuuuuuuuuuuuu,,uuuuuuuuuuuuuuuuuuuuuf",
-    "wwwwwwwwwwwwwwwwwwww,,wwwwwwwwwwwwwwwwwwwwww",
-    "wwwwwwwwwwwwwwwwwwww,,wwwwwwwwwwwwwwwwwwwwww"
+    "fuuwwwwwwwwwwwwwwuuu,,uuuwwwwwwwwwwwwHHwuuuf",
+    "fuuwHHHHHHHwwwwwwuuu,,uuuwwwwwwwwwwHHHHHuuuf",
+    "fuuuHHHHHHHuuuuuuuuu,,uuuuuuuHuuuuuHHHHHuuuf",
+    "fuuuHHHHHHHuuuuuuuuu,,uuuuuHHHHHuuuHHHHHuuuf",
+    "wwwwwwwwwwwwwwwwwwww,,wwwwwHHHHHwwwwwHwwwwww",
+    "wwwwwwwwwwwwwwwwwwww,,wwwwwHHHHHwwwwwwwwwwww"
   ],
   "spawns": {"from_world": [20, 26], "from_bowl": [41, 14], "from_store": [32, 8]},
   "weather": [

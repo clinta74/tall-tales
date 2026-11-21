@@ -2,29 +2,29 @@
   "id": "two_summers",
   "name": "Two-Summers Farm",
   "rows": [
-    "ffffffffffffffffuuffffffffffffffff",
-    "fwwwRRRRRRwwwwwwuuwwwwwwwwwwwwwwff",
-    "fwwwRRRRRRwwwwwwuuwwwwwwwwwwwwwwff",
-    "ffwwWWDWWWwwwwwwuuwwwwwwwwwwwwwwwf",
-    "ffwffffffffffwwwuuwwwwwwwwwwwwwwff",
-    "ffwfuuuuuuuufwwwuuwwwwwwwwwwwwwwff",
-    "ffwfuuuuuuuuuwwwuuwwwwwwwwwwwwwwwf",
-    "ffwfuuuuuuuuuwwwuuwwwwwwwwwwwwwwff",
-    "fwwfuuuuuuuuuwwwuuwwwwwwwwwwwwwwwf",
-    "fwwfuuuuuuuuuwwwuuwwwwwwwwwwwwwwff",
-    "fwwfuuuuuuuufwwwuuwwwwwwwwwwwwwwff",
-    "fwwffffffffffwwwuuwwwwwwwwwwwwwwff",
-    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
-    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwf",
-    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwf",
-    "fwwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
-    "fwwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
-    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
-    "fwwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
-    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwf",
-    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
+    "ffffffffffffffffuufffffffffHHHHHHH",
+    "fwwwRRRRRRwwwwwwuuwwwwwwwwwwHHHHHH",
+    "fwwwRRRRRRwwwwwwuuwwwwwwwwwwwHHHHH",
+    "fwwwWWDWWWwwwwwwuuwwwwwwwwwwwwHHHf",
+    "fwwffffffffffwwwuuwwwwwwwwwwwwwwwf",
+    "fwwfuuuuuuuufwwwuuuuuuuuuuuuwwwwwf",
+    "fwwfuuuuuuuuuuuuuuuuuuuuuuuuuwwwwf",
+    "fwwfuuuuuuuuuuuuuuuuuuuuuuuuuwwwwf",
+    "fwwfuuuuuuuuuuuuuuuuuuuuuuuuuwwwwf",
+    "fwwfuuuuuuuuuuuuuuuuuuuuuuuuuwwwwf",
+    "fwwfuuuuuuuufwwwuuuuuuuuuuuuuwwwwf",
+    "fwwffffffffffwwwuuuuuuuuuuuuuwwwwf",
+    "fwwwwwwwwwwwwwwwuuuuuuuuuuuuuwwwwf",
+    "fwwwwwwwwwwwwwwwuuuuuuuuuuuuuwwwwf",
+    "fwwwwwwwwwwwwwwwuuuuuuuuuuuuuwwwwf",
+    "fwwwwwwwwwwwwwwwuuuuuuuuuuuuuwwwwf",
+    "fHHwwwwwwwwwwwwwuuuuuuuuuuuuuwwwwf",
+    "fHHHwwwwwwwwwwwwuuuuuuuuuuuuuwwwwf",
+    "fHHHwwwwwwwwwwwwuuuuuuuuuuuuuwwwwf",
+    "fHHwwwwwwwwwwwwwuuuuuuuuuuuuuwwwwf",
+    "fwwwwwwwwwwwwwwwuuuuuuuuuuuuwwwwwf",
     "fwwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwf",
-    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwf",
+    "fwwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwf",
     "ffffffffffffffffuuffffffffffffffff"
   ],
   "spawns": {
@@ -44,9 +44,39 @@
     }
   ],
   "entities": [
-    {"kind": "npc", "id": "penned_1", "at": [6, 7], "look": "bison", "dialogue": "buffalo_penned", "showIf": "herd_seen"},
-    {"kind": "npc", "id": "penned_2", "at": [9, 8], "look": "bison", "dialogue": "buffalo_penned", "showIf": "herd_seen"},
-    {"kind": "npc", "id": "penned_3", "at": [8, 6], "look": "bison", "dialogue": "buffalo_penned", "showIf": "herd_seen"},
+    {
+      "kind": "npc",
+      "id": "penned_1",
+      "at": [
+        6,
+        7
+      ],
+      "look": "bison",
+      "dialogue": "buffalo_penned",
+      "showIf": "herd_seen"
+    },
+    {
+      "kind": "npc",
+      "id": "penned_2",
+      "at": [
+        9,
+        8
+      ],
+      "look": "bison",
+      "dialogue": "buffalo_penned",
+      "showIf": "herd_seen"
+    },
+    {
+      "kind": "npc",
+      "id": "penned_3",
+      "at": [
+        8,
+        6
+      ],
+      "look": "bison",
+      "dialogue": "buffalo_penned",
+      "showIf": "herd_seen"
+    },
     {
       "kind": "npc",
       "id": "stranger_febold",
@@ -115,6 +145,16 @@
         "radius": 3,
         "sets": "herd_3"
       }
+    },
+    {
+      "kind": "thing",
+      "id": "windmill",
+      "at": [
+        24,
+        2
+      ],
+      "look": "windmill",
+      "dialogue": "windmill_two_summers"
     }
   ],
   "exits": [
@@ -150,5 +190,60 @@
       "until": "herd_in"
     }
   ],
-  "buildings": "sod"
+  "buildings": "sod",
+  "scatter": [
+    {
+      "on": [
+        "Wheat",
+        "Dust"
+      ],
+      "density": 0.35,
+      "looks": [
+        "popcorn",
+        "popcorn_2",
+        "popcorn_3"
+      ],
+      "until": "herd_in"
+    },
+    {
+      "on": [
+        "Wheat"
+      ],
+      "density": 0.05,
+      "looks": [
+        "sunflower",
+        "sunflower_2"
+      ]
+    }
+  ],
+  "decor": [
+    {
+      "look": "sunflower",
+      "at": [
+        14.4,
+        4.6
+      ]
+    },
+    {
+      "look": "sunflower_3",
+      "at": [
+        15.0,
+        3.9
+      ]
+    },
+    {
+      "look": "dry_tuft",
+      "at": [
+        20.5,
+        12.5
+      ]
+    },
+    {
+      "look": "ruts",
+      "at": [
+        16.9,
+        15.5
+      ]
+    }
+  ]
 }

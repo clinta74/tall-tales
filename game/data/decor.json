@@ -1,0 +1,23 @@
+{
+  // Decorations every map gets sprinkled with, by the ground they're on (see src/TallTales.Core/Maps/Decor.cs).
+  // A map can add its own "scatter" rules, put "decor" by hand, or say "plain": true to have none of these.
+  // Rules are tried in order for each open cell, and the first that lands puts its decoration there,
+  // so the particular ones (reeds by water, ferns under trees) come before the general ones.
+  // Looks come from the decorations sheet (tools/BlenderArt/tallart/decor.py); "fern_2" is fern's second variant.
+  "defaults": [
+    { "on": ["Grass"], "near": ["Water", "CurrentNorth", "CurrentEast", "CurrentSouth", "CurrentWest"], "density": 0.4,
+      "looks": ["reeds", "reeds_2", "cattails", "cattails_2", "reeds_3"] },
+    { "on": ["Grass"], "near": ["Tree"], "density": 0.26,
+      "looks": ["fern", "fern_2", "fern_3", "mushrooms", "tall_grass", "leaves", "moss"] },
+    { "on": ["Grass", "Flowers"], "density": 0.18,
+      "looks": ["tuft", "tuft_2", "tuft_3", "tall_grass", "tall_grass_3", "flowers_white", "flowers_yellow", "flowers_blue", "flowers_pink", "pebbles", "tall_grass", "tall_grass_2"] },
+    { "on": ["Path"], "density": 0.07, "looks": ["ruts", "ruts_2", "pebbles", "pebbles_2"] },
+    { "on": ["Dust"], "density": 0.14, "looks": ["crack", "crack_2", "crack_3", "dry_tuft", "dry_tuft_2", "pebbles", "dead_bush"] },
+    { "on": ["Sand"], "density": 0.12, "looks": ["ripples", "ripples_2", "pebbles", "dry_tuft", "dead_bush", "tumbleweed", "bones"] },
+    { "on": ["Snow"], "density": 0.08, "looks": ["drift", "drift_2", "drift_3", "pebbles_3"] },
+    { "on": ["Stone"], "density": 0.06, "looks": ["pebbles", "pebbles_2", "pebbles_3", "moss"] },
+    { "on": ["Blight"], "density": 0.08, "looks": ["leaves", "leaves_2", "dead_bush", "dead_bush_2", "ash"] },
+    { "on": ["Iron"], "density": 0.05, "looks": ["ash", "ash_2", "sawdust"] },
+    { "on": ["Deck"], "density": 0.03, "looks": ["sawdust"] }
+  ]
+}

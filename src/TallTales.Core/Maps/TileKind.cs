@@ -87,6 +87,10 @@ public enum TileKind
     Snow,
     /// <summary>A frozen pond (one of Paul's footprints, filled and frozen over): you can walk on it.</summary>
     Ice,
+    /// <summary>A grassy hill or bank, piled up like a cliff: nobody climbs it, you go round.</summary>
+    Hill,
+    /// <summary>White chalk cliffs, by the sea.</summary>
+    Chalk,
 }
 
 /// <summary>The solid part of a tile in tile pixels, from (Left, Top) up to but not including (Right, Bottom).</summary>
@@ -106,7 +110,8 @@ public static class TileKinds
     public static TileBox? Blocker(TileKind kind) => kind switch
     {
         TileKind.Water or TileKind.Wall or TileKind.Roof or TileKind.Door or TileKind.Cliff or TileKind.Void
-            or TileKind.Chasm or TileKind.Mesa or TileKind.Molten or TileKind.Plaster or TileKind.Brick => Full,
+            or TileKind.Chasm or TileKind.Mesa or TileKind.Molten or TileKind.Plaster or TileKind.Brick
+            or TileKind.Hill or TileKind.Chalk => Full,
         TileKind.Cactus => new(4, 8, 12, 16),
         TileKind.Bed => new(1, 2, 15, 16),
         TileKind.Shelf => new(0, 6, 16, 16),

@@ -38,6 +38,9 @@ public partial class GameData : Node
     public static Notebook Notebook { get; private set; } = new();
     public static ActBook Acts { get; private set; } = new();
     public static SetPieceBook SetPieces { get; private set; } = new();
+
+    /// <summary>The decorations every map's sprinkled with (see <see cref="DecorBook"/>).</summary>
+    public static DecorBook Decor { get; private set; } = new();
     public static TellingBook Tellings { get; private set; } = new();
 
     /// <summary>Speaker name → the look whose portrait shows beside their lines (game/data/portraits.json).</summary>
@@ -69,6 +72,7 @@ public partial class GameData : Node
         Notebook = new Notebook();
         Acts = new ActBook();
         SetPieces = new SetPieceBook();
+        Decor = new DecorBook();
         Tellings = new TellingBook();
 
         LoadFile("characters.json", Characters.Load);
@@ -82,6 +86,7 @@ public partial class GameData : Node
         LoadFile("notebook.json", Notebook.Load);
         LoadFile("acts.json", Acts.Load);
         LoadFile("setpieces.json", SetPieces.Load);
+        LoadFile("decor.json", Decor.Load);
         LoadFile("tellings.json", Tellings.Load);
         LoadFile("music.json", (text, _) => Music = System.Text.Json.JsonSerializer.Deserialize<MusicPlan>(text,
             new System.Text.Json.JsonSerializerOptions { ReadCommentHandling = System.Text.Json.JsonCommentHandling.Skip, AllowTrailingCommas = true,
@@ -101,7 +106,7 @@ public partial class GameData : Node
         var content = new GameContent
         {
             Maps = Maps.Values, Dialogue = Dialogue, Characters = Characters, Enemies = Enemies,
-            Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops, World = World, Notebook = Notebook, Acts = Acts, SetPieces = SetPieces, Tellings = Tellings,
+            Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops, World = World, Notebook = Notebook, Acts = Acts, SetPieces = SetPieces, Tellings = Tellings, Decor = Decor,
         };
         foreach (var problem in WorldCheck.Problems(content))
             GD.PushError(problem);

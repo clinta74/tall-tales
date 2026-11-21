@@ -3,29 +3,29 @@
   "name": "The Mill Town Fair",
   "rows": [
     "KKKKKKKKKKKKKKKKzzKKKKKKKKKKKKKKKK",
-    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
-    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
-    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
-    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
-    "KKKzzzezzzzzzzzzzzzzzzzzzzezzzzKKK",
-    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
-    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
-    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
-    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
-    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
-    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
-    "KKKzzzezzzzzzzzzzzzzzzzzzzzzzzzKKK",
-    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
-    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
-    "KKzzzzzzzzzzzzzzzzzzzzzzzzezzzzzKK",
-    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
-    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
-    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
-    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
-    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
-    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
-    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
-    "KKKKKKKKKKKKKKKKzzKKKKKKKKKKKKKKKK"
+    "KRRRRRRRRRzzzzzzzzzzzzzzRRRRRRRRRK",
+    "KRRRRRRRRRzzzzzzzzzzzzzzRRRRRRRRRK",
+    "KWWWWWWWWWzzzzzzzzzzzzzzWWWWWWWWWK",
+    "KWWWWDWWWWzzzzzzzzzzzzzzWWWDWWWWWK",
+    "KzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzK",
+    "KzzezzzzzzzzzzzzzzzzzzzzzzzzzezzzK",
+    "KzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzK",
+    "KzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzK",
+    "KzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzK",
+    "KzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzK",
+    "KzzezzzzzzzzzzzzzzzzzzzzzzzzzzzzzK",
+    "KzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzK",
+    "KzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzK",
+    "KzzzzzzzzzzzzzzzzzzzzzzzzzzezzzzzK",
+    "KzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzK",
+    "KzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzK",
+    "K.........zzzzzzzzzzzzzz.........K",
+    "H.........zzzzzzzzzzzzzz.........H",
+    "HHH.......zzzzzzzzzzzzzz.......HHH",
+    "HHHHH.......zzzzzzzzzz.......HHHHH",
+    "~~~HHHHH......zzzzzz......HHHHH~~~",
+    "~~~~~~HHHHHH..zzzzzz..HHHHHH~~~~~~",
+    "~~~~~~~~~HHHHHHzzzzHHHHHH~~~~~~~~~"
   ],
   "spawns": {
     "from_road": [
@@ -70,8 +70,8 @@
       "kind": "thing",
       "id": "fair_tent_1",
       "at": [
-        9,
-        6
+        8,
+        8
       ],
       "look": "tent",
       "dialogue": "fair_tent"
@@ -80,8 +80,8 @@
       "kind": "thing",
       "id": "fair_tent_2",
       "at": [
-        9,
-        16
+        8,
+        14
       ],
       "look": "tent",
       "dialogue": "fair_tent"
@@ -105,6 +105,26 @@
       ],
       "look": "millhand",
       "dialogue": "millhand_fair"
+    },
+    {
+      "kind": "thing",
+      "id": "smokestack_1",
+      "at": [
+        5,
+        2
+      ],
+      "look": "smokestack",
+      "dialogue": "cold_stack"
+    },
+    {
+      "kind": "thing",
+      "id": "smokestack_2",
+      "at": [
+        29,
+        2
+      ],
+      "look": "smokestack",
+      "dialogue": "cold_stack"
     }
   ],
   "exits": [
@@ -133,5 +153,49 @@
       "spawn": "from_hub"
     }
   ],
-  "buildings": "brick"
+  "buildings": "brick",
+  "decor": [
+    {
+      "look": "ash",
+      "at": [
+        4.5,
+        5.5
+      ]
+    },
+    {
+      "look": "ash_2",
+      "at": [
+        28.5,
+        5.4
+      ]
+    },
+    {
+      "look": "sawdust",
+      "at": [
+        20.5,
+        13.4
+      ]
+    },
+    {
+      "look": "pebbles",
+      "at": [
+        13.5,
+        15.5
+      ]
+    },
+    {
+      "look": "flowers_yellow",
+      "at": [
+        5.5,
+        18.5
+      ]
+    },
+    {
+      "look": "flowers_pink",
+      "at": [
+        27.5,
+        18.4
+      ]
+    }
+  ]
 }

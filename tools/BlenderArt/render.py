@@ -43,7 +43,7 @@ for name in list(people.LOOKS) + list(critters.BUILDERS):
 # The order of the ground rows doesn't matter to the game (the manifest says where each kind is).
 GROUND = ["Grass", "Path", "Flowers", "Water", "Bridge", "Floor", "Wall", "Roof", "Door", "Rail", "RailSide",
           "Stone", "Cliff", "Mouth", "Void", "CurrentNorth", "CurrentEast", "CurrentSouth", "CurrentWest", "Deck", "Blight",
-          "Dust", "Wheat", "Sand", "Chasm", "Mesa", "Molten", "Iron", "Cobble", "Marble", "Plaster", "Brick", "Rug", "Snow", "Ice"]
+          "Dust", "Wheat", "Sand", "Chasm", "Mesa", "Molten", "Iron", "Cobble", "Marble", "Plaster", "Brick", "Rug", "Snow", "Ice", "Hill", "Chalk"]
 
 
 def write_json(data, path):
@@ -60,6 +60,11 @@ if not preview and wanted("objects"):
     img, manifest = things.objects_atlas()
     stage.save_png(img, os.path.join(out_dir, "tilesets", "objects.png"))
     write_json(manifest, os.path.join(out_dir, "tilesets", "objects.json"))
+if not preview and wanted("decor"):
+    from tallart import decor
+    img, manifest = decor.sheet()
+    stage.save_png(img, os.path.join(out_dir, "sprites", "decor", "decor.png"))
+    write_json(manifest, os.path.join(out_dir, "sprites", "decor", "decor.json"))
 if not preview and wanted("props"):
     img, manifest = things.props_sheet()
     stage.save_png(img, os.path.join(out_dir, "sprites", "props", "props.png"))

@@ -1,0 +1,1211 @@
+{
+ "tuft": {
+  "rect": [
+   0,
+   0,
+   16,
+   12
+  ],
+  "anchor": [
+   8,
+   9
+  ],
+  "flat": true
+ },
+ "tuft_2": {
+  "rect": [
+   16,
+   0,
+   16,
+   12
+  ],
+  "anchor": [
+   8,
+   9
+  ],
+  "flat": true
+ },
+ "tuft_3": {
+  "rect": [
+   32,
+   0,
+   16,
+   12
+  ],
+  "anchor": [
+   8,
+   9
+  ],
+  "flat": true
+ },
+ "dry_tuft": {
+  "rect": [
+   48,
+   0,
+   16,
+   12
+  ],
+  "anchor": [
+   8,
+   9
+  ],
+  "flat": true
+ },
+ "dry_tuft_2": {
+  "rect": [
+   64,
+   0,
+   16,
+   12
+  ],
+  "anchor": [
+   8,
+   9
+  ],
+  "flat": true
+ },
+ "dry_tuft_3": {
+  "rect": [
+   80,
+   0,
+   16,
+   12
+  ],
+  "anchor": [
+   8,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_white": {
+  "rect": [
+   96,
+   0,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_white_2": {
+  "rect": [
+   116,
+   0,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_white_3": {
+  "rect": [
+   136,
+   0,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_yellow": {
+  "rect": [
+   156,
+   0,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_yellow_2": {
+  "rect": [
+   176,
+   0,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_yellow_3": {
+  "rect": [
+   196,
+   0,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_blue": {
+  "rect": [
+   216,
+   0,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_blue_2": {
+  "rect": [
+   236,
+   0,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_blue_3": {
+  "rect": [
+   0,
+   14,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_pink": {
+  "rect": [
+   20,
+   14,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_pink_2": {
+  "rect": [
+   40,
+   14,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "flowers_pink_3": {
+  "rect": [
+   60,
+   14,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   9
+  ],
+  "flat": true
+ },
+ "pebbles": {
+  "rect": [
+   80,
+   14,
+   18,
+   12
+  ],
+  "anchor": [
+   9,
+   6
+  ],
+  "flat": true
+ },
+ "pebbles_2": {
+  "rect": [
+   98,
+   14,
+   18,
+   12
+  ],
+  "anchor": [
+   9,
+   6
+  ],
+  "flat": true
+ },
+ "pebbles_3": {
+  "rect": [
+   116,
+   14,
+   18,
+   12
+  ],
+  "anchor": [
+   9,
+   6
+  ],
+  "flat": true
+ },
+ "leaves": {
+  "rect": [
+   134,
+   14,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   7
+  ],
+  "flat": true
+ },
+ "leaves_2": {
+  "rect": [
+   154,
+   14,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   7
+  ],
+  "flat": true
+ },
+ "leaves_3": {
+  "rect": [
+   174,
+   14,
+   20,
+   14
+  ],
+  "anchor": [
+   10,
+   7
+  ],
+  "flat": true
+ },
+ "puddle": {
+  "rect": [
+   194,
+   14,
+   24,
+   12
+  ],
+  "anchor": [
+   12,
+   6
+  ],
+  "flat": true
+ },
+ "puddle_2": {
+  "rect": [
+   218,
+   14,
+   24,
+   12
+  ],
+  "anchor": [
+   12,
+   6
+  ],
+  "flat": true
+ },
+ "puddle_3": {
+  "rect": [
+   0,
+   28,
+   24,
+   12
+  ],
+  "anchor": [
+   12,
+   6
+  ],
+  "flat": true
+ },
+ "mud": {
+  "rect": [
+   24,
+   28,
+   24,
+   14
+  ],
+  "anchor": [
+   12,
+   7
+  ],
+  "flat": true
+ },
+ "mud_2": {
+  "rect": [
+   48,
+   28,
+   24,
+   14
+  ],
+  "anchor": [
+   12,
+   7
+  ],
+  "flat": true
+ },
+ "mud_3": {
+  "rect": [
+   72,
+   28,
+   24,
+   14
+  ],
+  "anchor": [
+   12,
+   7
+  ],
+  "flat": true
+ },
+ "ruts": {
+  "rect": [
+   96,
+   28,
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ],
+  "flat": true
+ },
+ "ruts_2": {
+  "rect": [
+   128,
+   28,
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ],
+  "flat": true
+ },
+ "ruts_3": {
+  "rect": [
+   160,
+   28,
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ],
+  "flat": true
+ },
+ "crack": {
+  "rect": [
+   192,
+   28,
+   24,
+   16
+  ],
+  "anchor": [
+   12,
+   8
+  ],
+  "flat": true
+ },
+ "crack_2": {
+  "rect": [
+   216,
+   28,
+   24,
+   16
+  ],
+  "anchor": [
+   12,
+   8
+  ],
+  "flat": true
+ },
+ "crack_3": {
+  "rect": [
+   0,
+   44,
+   24,
+   16
+  ],
+  "anchor": [
+   12,
+   8
+  ],
+  "flat": true
+ },
+ "ripples": {
+  "rect": [
+   24,
+   44,
+   24,
+   14
+  ],
+  "anchor": [
+   12,
+   7
+  ],
+  "flat": true
+ },
+ "ripples_2": {
+  "rect": [
+   48,
+   44,
+   24,
+   14
+  ],
+  "anchor": [
+   12,
+   7
+  ],
+  "flat": true
+ },
+ "ripples_3": {
+  "rect": [
+   72,
+   44,
+   24,
+   14
+  ],
+  "anchor": [
+   12,
+   7
+  ],
+  "flat": true
+ },
+ "bones": {
+  "rect": [
+   96,
+   44,
+   20,
+   12
+  ],
+  "anchor": [
+   10,
+   7
+  ],
+  "flat": true
+ },
+ "bones_2": {
+  "rect": [
+   116,
+   44,
+   20,
+   12
+  ],
+  "anchor": [
+   10,
+   7
+  ],
+  "flat": true
+ },
+ "bones_3": {
+  "rect": [
+   136,
+   44,
+   20,
+   12
+  ],
+  "anchor": [
+   10,
+   7
+  ],
+  "flat": true
+ },
+ "drift": {
+  "rect": [
+   156,
+   44,
+   28,
+   14
+  ],
+  "anchor": [
+   14,
+   9
+  ],
+  "flat": true
+ },
+ "drift_2": {
+  "rect": [
+   184,
+   44,
+   28,
+   14
+  ],
+  "anchor": [
+   14,
+   9
+  ],
+  "flat": true
+ },
+ "drift_3": {
+  "rect": [
+   212,
+   44,
+   28,
+   14
+  ],
+  "anchor": [
+   14,
+   9
+  ],
+  "flat": true
+ },
+ "popcorn": {
+  "rect": [
+   0,
+   60,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   8
+  ],
+  "flat": true
+ },
+ "popcorn_2": {
+  "rect": [
+   22,
+   60,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   8
+  ],
+  "flat": true
+ },
+ "popcorn_3": {
+  "rect": [
+   44,
+   60,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   8
+  ],
+  "flat": true
+ },
+ "shells": {
+  "rect": [
+   66,
+   60,
+   20,
+   12
+  ],
+  "anchor": [
+   10,
+   6
+  ],
+  "flat": true
+ },
+ "shells_2": {
+  "rect": [
+   86,
+   60,
+   20,
+   12
+  ],
+  "anchor": [
+   10,
+   6
+  ],
+  "flat": true
+ },
+ "shells_3": {
+  "rect": [
+   106,
+   60,
+   20,
+   12
+  ],
+  "anchor": [
+   10,
+   6
+  ],
+  "flat": true
+ },
+ "ash": {
+  "rect": [
+   126,
+   60,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   7
+  ],
+  "flat": true
+ },
+ "ash_2": {
+  "rect": [
+   148,
+   60,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   7
+  ],
+  "flat": true
+ },
+ "ash_3": {
+  "rect": [
+   170,
+   60,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   7
+  ],
+  "flat": true
+ },
+ "sawdust": {
+  "rect": [
+   192,
+   60,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   8
+  ],
+  "flat": true
+ },
+ "sawdust_2": {
+  "rect": [
+   214,
+   60,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   8
+  ],
+  "flat": true
+ },
+ "sawdust_3": {
+  "rect": [
+   0,
+   74,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   8
+  ],
+  "flat": true
+ },
+ "moss": {
+  "rect": [
+   22,
+   74,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   7
+  ],
+  "flat": true
+ },
+ "moss_2": {
+  "rect": [
+   44,
+   74,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   7
+  ],
+  "flat": true
+ },
+ "moss_3": {
+  "rect": [
+   66,
+   74,
+   22,
+   14
+  ],
+  "anchor": [
+   11,
+   7
+  ],
+  "flat": true
+ },
+ "fern": {
+  "rect": [
+   88,
+   74,
+   24,
+   20
+  ],
+  "anchor": [
+   12,
+   18
+  ],
+  "flat": false
+ },
+ "fern_2": {
+  "rect": [
+   112,
+   74,
+   24,
+   20
+  ],
+  "anchor": [
+   12,
+   18
+  ],
+  "flat": false
+ },
+ "fern_3": {
+  "rect": [
+   136,
+   74,
+   24,
+   20
+  ],
+  "anchor": [
+   12,
+   18
+  ],
+  "flat": false
+ },
+ "reeds": {
+  "rect": [
+   160,
+   74,
+   16,
+   24
+  ],
+  "anchor": [
+   8,
+   22
+  ],
+  "flat": false
+ },
+ "reeds_2": {
+  "rect": [
+   176,
+   74,
+   16,
+   24
+  ],
+  "anchor": [
+   8,
+   22
+  ],
+  "flat": false
+ },
+ "reeds_3": {
+  "rect": [
+   192,
+   74,
+   16,
+   24
+  ],
+  "anchor": [
+   8,
+   22
+  ],
+  "flat": false
+ },
+ "cattails": {
+  "rect": [
+   208,
+   74,
+   16,
+   26
+  ],
+  "anchor": [
+   8,
+   24
+  ],
+  "flat": false
+ },
+ "cattails_2": {
+  "rect": [
+   224,
+   74,
+   16,
+   26
+  ],
+  "anchor": [
+   8,
+   24
+  ],
+  "flat": false
+ },
+ "cattails_3": {
+  "rect": [
+   240,
+   74,
+   16,
+   26
+  ],
+  "anchor": [
+   8,
+   24
+  ],
+  "flat": false
+ },
+ "tall_grass": {
+  "rect": [
+   0,
+   100,
+   20,
+   18
+  ],
+  "anchor": [
+   10,
+   16
+  ],
+  "flat": false
+ },
+ "tall_grass_2": {
+  "rect": [
+   20,
+   100,
+   20,
+   18
+  ],
+  "anchor": [
+   10,
+   16
+  ],
+  "flat": false
+ },
+ "tall_grass_3": {
+  "rect": [
+   40,
+   100,
+   20,
+   18
+  ],
+  "anchor": [
+   10,
+   16
+  ],
+  "flat": false
+ },
+ "mushrooms": {
+  "rect": [
+   60,
+   100,
+   16,
+   12
+  ],
+  "anchor": [
+   8,
+   10
+  ],
+  "flat": false
+ },
+ "mushrooms_2": {
+  "rect": [
+   76,
+   100,
+   16,
+   12
+  ],
+  "anchor": [
+   8,
+   10
+  ],
+  "flat": false
+ },
+ "mushrooms_3": {
+  "rect": [
+   92,
+   100,
+   16,
+   12
+  ],
+  "anchor": [
+   8,
+   10
+  ],
+  "flat": false
+ },
+ "tumbleweed": {
+  "rect": [
+   108,
+   100,
+   20,
+   18
+  ],
+  "anchor": [
+   10,
+   16
+  ],
+  "flat": false
+ },
+ "tumbleweed_2": {
+  "rect": [
+   128,
+   100,
+   20,
+   18
+  ],
+  "anchor": [
+   10,
+   16
+  ],
+  "flat": false
+ },
+ "tumbleweed_3": {
+  "rect": [
+   148,
+   100,
+   20,
+   18
+  ],
+  "anchor": [
+   10,
+   16
+  ],
+  "flat": false
+ },
+ "log": {
+  "rect": [
+   168,
+   100,
+   36,
+   16
+  ],
+  "anchor": [
+   18,
+   12
+  ],
+  "flat": false
+ },
+ "log_2": {
+  "rect": [
+   204,
+   100,
+   36,
+   16
+  ],
+  "anchor": [
+   18,
+   12
+  ],
+  "flat": false
+ },
+ "log_3": {
+  "rect": [
+   0,
+   118,
+   36,
+   16
+  ],
+  "anchor": [
+   18,
+   12
+  ],
+  "flat": false
+ },
+ "sapling": {
+  "rect": [
+   36,
+   118,
+   16,
+   22
+  ],
+  "anchor": [
+   8,
+   20
+  ],
+  "flat": false
+ },
+ "sapling_2": {
+  "rect": [
+   52,
+   118,
+   16,
+   22
+  ],
+  "anchor": [
+   8,
+   20
+  ],
+  "flat": false
+ },
+ "sapling_3": {
+  "rect": [
+   68,
+   118,
+   16,
+   22
+  ],
+  "anchor": [
+   8,
+   20
+  ],
+  "flat": false
+ },
+ "sunflower": {
+  "rect": [
+   84,
+   118,
+   14,
+   26
+  ],
+  "anchor": [
+   7,
+   24
+  ],
+  "flat": false
+ },
+ "sunflower_2": {
+  "rect": [
+   98,
+   118,
+   14,
+   26
+  ],
+  "anchor": [
+   7,
+   24
+  ],
+  "flat": false
+ },
+ "sunflower_3": {
+  "rect": [
+   112,
+   118,
+   14,
+   26
+  ],
+  "anchor": [
+   7,
+   24
+  ],
+  "flat": false
+ },
+ "driftwood": {
+  "rect": [
+   126,
+   118,
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   8
+  ],
+  "flat": false
+ },
+ "driftwood_2": {
+  "rect": [
+   158,
+   118,
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   8
+  ],
+  "flat": false
+ },
+ "driftwood_3": {
+  "rect": [
+   190,
+   118,
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   8
+  ],
+  "flat": false
+ },
+ "dead_bush": {
+  "rect": [
+   222,
+   118,
+   20,
+   16
+  ],
+  "anchor": [
+   10,
+   14
+  ],
+  "flat": false
+ },
+ "dead_bush_2": {
+  "rect": [
+   0,
+   144,
+   20,
+   16
+  ],
+  "anchor": [
+   10,
+   14
+  ],
+  "flat": false
+ },
+ "dead_bush_3": {
+  "rect": [
+   20,
+   144,
+   20,
+   16
+  ],
+  "anchor": [
+   10,
+   14
+  ],
+  "flat": false
+ }
+}

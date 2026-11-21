@@ -2,30 +2,30 @@
   "id": "coyote_draw",
   "name": "Coyote Draw",
   "rows": [
-    "MMMMMMMMMMMMMMMMnnMMMMMM~~~~~~~~MM",
-    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMMnnnnnknnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMMnnnnnnnnnnnnnnnnnnknn~~~~~~~~MM",
-    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMnnnnnnnnnnnqnnnnnnnnnn~~~~~~~~MM",
-    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMMnnnnnnnnknnnnnnnnnnnn~~~~~~~~MM",
-    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMnnnnnnnnnnnnnnnnnnnnkn~~~~~~~~MM",
-    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMMnnnnknnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
-    "MMMMMMMMMMMMMMMMnnMMMMMM~~~~~~~~MM"
+    "MMMMMMMMMMMMMMMMnnMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMnnnnnnnnMM~~~~~~~MMM",
+    "MMMMMMMMMMMnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMMMMMMMMnnnnnnnnnknnnnnn~~~~~~~MM",
+    "MMMMMMMnnnnnnnnnnnnnnnnnn~~~~~~~MM",
+    "MMMMMMnnnknnnnnnnnnnnnnnn~~~~~~~MM",
+    "MMMMMnnnnnnnnnnnnnnnnnnnn~~~~~~~MM",
+    "MMMMMnnnnnnnnnnnnnnnqnnnnn~~~~~~MM",
+    "MMMMMMnnnnnnnnnnnnnnnnnnnn~~~~~~MM",
+    "MMMMMMMnnnnnnnnnnnnnnnnnnn~~~~~~MM",
+    "MMMMMMMnnnnnnqnnnnnnnnnnnn~~~~~~MM",
+    "MMMMMMnnnnnnnnnnnnnnnnnnnn~~~~~~MM",
+    "MMMMMnnnnnnnnnnnnnnnnnnnnn~~~~~~MM",
+    "MMMMMnnnnnnnnnnnnnnnnnnnnnn~~~~~MM",
+    "MMMMMnnnnnnnnnnnnnnnnnnnnnn~~~~~MM",
+    "MMMMMMnnnnnnnnnnnnnnnnnnnnnn~~~~MM",
+    "MMMMMMMnnnnknnnnnnnnnnnnnnnn~~~~MM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnn~~~~MM",
+    "MMMMMMMMnnnnnnnnnnnnnnnnnnnnn~~~MM",
+    "MMMMMMMMMnnnnnnnnnnnnnnnnnkn~~~~MM",
+    "MMMMMMMMMMnnnnnnnnnnnnnnnnnnn~~~MM",
+    "MMMMMMMMMMMMnnnnnnnnnnnnnnnMM~~MMM",
+    "MMMMMMMMMMMMMMnnnnnnnnnnnMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMnnMMMMMMMMMMMMMMMM"
   ],
   "spawns": {
     "from_road": [
@@ -167,6 +167,43 @@
       ],
       "to": "pecos_trail",
       "spawn": "from_hub"
+    }
+  ],
+  "decor": [
+    {
+      "look": "bones",
+      "at": [
+        8.5,
+        9.5
+      ]
+    },
+    {
+      "look": "bones_2",
+      "at": [
+        22.4,
+        17.6
+      ]
+    },
+    {
+      "look": "tumbleweed",
+      "at": [
+        12.6,
+        4.6
+      ]
+    },
+    {
+      "look": "dead_bush",
+      "at": [
+        7.4,
+        13.5
+      ]
+    },
+    {
+      "look": "dead_bush_2",
+      "at": [
+        23.5,
+        20.5
+      ]
     }
   ]
 }

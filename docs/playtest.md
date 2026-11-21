@@ -513,3 +513,30 @@ they are:
   herding three buffalo might be tedious. Not added to the Great Telling yet (Paul's and John's
   are).
 
+### PT-16: Decorations, and the lie of the land
+
+**Built.** Maps looked like test levels (one ground everywhere, square edges, nothing between the
+trees). Rather than paint every map, the tile grid stays (collision, path-finding, battles and the
+story's map changes all use it) and gets two things on top:
+
+- **A decoration layer**: tufts, flowers, pebbles, leaves, puddles, mud, wagon ruts, cracks, sand
+  ripples, bones, snow drifts, popcorn, shells, ash, sawdust, moss (flat, under everyone) and ferns,
+  reeds, cattails, tall grass, mushrooms, tumbleweeds, logs, saplings, sunflowers, driftwood and
+  dead bushes (standing, sorted with the characters, so you walk behind them). None of them blocks
+  anyone. Every map is sprinkled by ground type; maps can add their own or place them by hand.
+- **Landforms by region**: new grassy hills and white chalk cliffs, as well as rock cliffs and
+  mesas, stamped over open ground and trees to suit each region: mountains (with the odd cave
+  mouth) in Appalachia, up the North Road and round the hodag's den; mesas in the Southwest; hills
+  and ponds in the Northwoods and Ohio; rolling hills on the plains; bluffs along the Mon and the
+  Mississippi; chalk on the coast. Never on roads, water or buildings, never near people, spawns,
+  exits or enemies, and a landform is undone if anything that could be walked to before can't be
+  afterwards. 22 maps changed; Harbour and Mill Town had no room.
+- **The six legends' grounds shaped by hand**: the Seed Road in a valley between hills with a
+  creek under the road; shacks behind the levee; Two-Summers Farm's windmill, hills and popcorn
+  drifts (gone once the buffalo are in); Coyote Draw a real canyon; the fair a cobbled square
+  between brick mills above a river bluff; the Narrows' brown cliffs turning white once the Courser
+  scrapes through.
+- **To look at in play:** whether the decorations are too many or too few, and whether any
+  stamped hill or mountain sits somewhere odd (they're placed by a script, checked for reachability,
+  not by eye). Cave mouths are only alcoves: none leads anywhere yet.
+

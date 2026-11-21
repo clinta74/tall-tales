@@ -332,5 +332,25 @@
   "edgeWhenNot": [
    "Ice"
   ]
+ },
+ "Hill": {
+  "row": 35,
+  "variants": 3,
+  "frames": 1,
+  "masked": true,
+  "tops": true,
+  "edgeWhenNot": [
+   "Hill"
+  ]
+ },
+ "Chalk": {
+  "row": 36,
+  "variants": 3,
+  "frames": 1,
+  "masked": true,
+  "tops": true,
+  "edgeWhenNot": [
+   "Chalk"
+  ]
  }
 }

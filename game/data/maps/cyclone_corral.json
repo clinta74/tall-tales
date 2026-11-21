@@ -30,9 +30,9 @@
     "MMMnnknnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM",
     "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM",
     "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnknMMM",
-    "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM",
-    "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM",
-    "MMMnnnnnnnnnnnnnnn,,,,nnnnnnnnnnnnnnnMMM"
+    "MMMnnnMMMMnnMMMnnn,,,,nnnnnnnnMMMMnnnMMM",
+    "MMMnnnMMMMnnMMMnnn,,,,nnnnnnnnMMMMnnnMMM",
+    "MMMnnnMMMMnnMMMnnn,,,,nnnnnnnnMMMMnnnMMM"
   ],
   "spawns": {"from_mesas": [20, 27]},
   "lighting": [

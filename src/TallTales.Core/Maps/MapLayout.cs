@@ -183,9 +183,18 @@ public sealed class MapLayout
         return new MapLayout(Id, Name, patched, Spawns, Entities, Exits, Enemies)
         {
             Ambient = Ambient, Scenes = Scenes, Lighting = Lighting, Changes = Changes, WeatherChanges = WeatherChanges,
-            BuildingStyle = BuildingStyle,
+            BuildingStyle = BuildingStyle, Decor = Decor, Scatter = Scatter, PlainGround = PlainGround,
         };
     }
+
+    /// <summary>Decorations put on the map by hand (see <see cref="MapDecor"/>).</summary>
+    public IReadOnlyList<MapDecor> Decor { get; private init; } = [];
+
+    /// <summary>Decorations sprinkled over the map by rule, as well as the defaults (see <see cref="DecorBook"/>).</summary>
+    public IReadOnlyList<ScatterRule> Scatter { get; private init; } = [];
+
+    /// <summary>No default sprinkles here (a room, a stage): only the map's own.</summary>
+    public bool PlainGround { get; private init; }
 
     /// <summary>Changes of light the story brings (night falling on a town), checked in order.</summary>
     public IReadOnlyList<MapLighting> Lighting { get; private init; } = [];
@@ -268,6 +277,12 @@ public sealed class MapLayout
             BuildingStyle = file.Buildings is null ? "cabin"
                 : BuildingStyles.Contains(file.Buildings) ? file.Buildings
                 : throw new MapFormatException($"Map '{id}' has buildings of '{file.Buildings}'; they can be {string.Join(", ", BuildingStyles)}."),
+            Decor = (file.Decor ?? []).Select((d, i) => new MapDecor(
+                Required(d.Look, $"decor[{i}].look in '{id}'"),
+                d.At is [var x, var y] && x >= 0 && y >= 0 && x <= cells.GetLength(0) && y <= cells.GetLength(1) ? x : throw new MapFormatException($"Map '{id}' decor[{i}] needs an \"at\" of [x, y] on the map."),
+                d.At[1], d.Flag, d.Until)).ToList(),
+            Scatter = (file.Scatter ?? []).Select((r, i) => ScatterOf(r, $"map '{id}' scatter[{i}]")).ToList(),
+            PlainGround = file.Plain ?? false,
         };
         map.Validate();
         return map;
@@ -430,6 +445,25 @@ public sealed class MapLayout
         return new MapExit(Point(e.At, $"exit to '{to}'", mapId), size[0], size[1], to, spawn, e.Sign);
     }
 
+    /// <summary>A sprinkle rule as written: "on" and "near" name ground kinds (Grass, Snow, Sand...).</summary>
+    internal static ScatterRule ScatterOf(ScatterFile r, string where)
+    {
+        static TileKind Kind(string name, string where) =>
+            Enum.TryParse<TileKind>(name, ignoreCase: true, out var k) ? k : throw new MapFormatException($"{where}: there's no ground called '{name}'.");
+        if (r.On is not { Count: > 0 }) throw new MapFormatException($"{where} needs \"on\": the ground kinds it sprinkles.");
+        if (r.Looks is not { Count: > 0 }) throw new MapFormatException($"{where} needs \"looks\": the decorations it sprinkles.");
+        if (r.Density is not (> 0 and <= 1)) throw new MapFormatException($"{where} needs a \"density\" above 0, up to 1.");
+        return new ScatterRule(r.On.Select(n => Kind(n, where)).ToList(), r.Looks, r.Density.Value,
+            r.Near?.Select(n => Kind(n, where)).ToList(), r.Flag, r.Until);
+    }
+
+    internal static readonly JsonSerializerOptions ReadOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        ReadCommentHandling = JsonCommentHandling.Skip,
+        AllowTrailingCommas = true,
+    };
+
     static bool IsColour(string text) =>
         text.Length == 7 && text[0] == '#' && text.Skip(1).All(Uri.IsHexDigit);
 
@@ -465,7 +499,12 @@ public sealed class MapLayout
 
     sealed record MapFile(string? Id, string? Name, List<string>? Rows, Dictionary<string, int[]>? Spawns,
         List<EntityFile>? Entities, List<ExitFile>? Exits, List<EnemyFile>? Enemies, string? Ambient, List<SceneFile>? Scenes,
-        List<LightingFile>? Lighting, List<ChangeFile>? Changes, List<WeatherFile>? Weather, string? Buildings);
+        List<LightingFile>? Lighting, List<ChangeFile>? Changes, List<WeatherFile>? Weather, string? Buildings,
+        List<DecorFile>? Decor, List<ScatterFile>? Scatter, bool? Plain);
+
+    sealed record DecorFile(string? Look, float[]? At, string? Flag, string? Until);
+
+    internal sealed record ScatterFile(List<string>? On, List<string>? Looks, float? Density, List<string>? Near, string? Flag, string? Until);
 
     sealed record WeatherFile(string? Kind, string? Flag, string? Until, float[]? Wind);
 

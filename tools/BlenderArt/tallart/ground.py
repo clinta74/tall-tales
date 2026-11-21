@@ -557,6 +557,9 @@ def dust(seed):
     return t
 
 
+HILL = hexes("#5a4a30", "#6e5a3a", "#84704a", "#9a8458")
+HILL_TOP = hexes("#3d7a2c", "#4c8e36", "#5ca23f", "#78b84e")
+CHALK = hexes("#b8b4a8", "#d0ccc0", "#e4e0d6", "#f6f4ee")
 SNOW = hexes("#7e96c8", "#9cb2de", "#b8cbee", "#e2ecfc")
 ICE = hexes("#5e86b8", "#86acd6", "#a8c8e8", "#e6f2fc")
 
@@ -842,6 +845,14 @@ KINDS = {
     "Brick": dict(variants=1, mask="edgeWhenNot", kinds=["Brick"], make=lambda v, m, f: brick(m, 290)),
     "Rug": dict(variants=1, mask="edgeWhenNot", kinds=["Rug"], make=lambda v, m, f: rug(m, 300)),
     "Snow": dict(variants=4, make=lambda v, m, f: snow(310 + v)),
+    # A grassy hill: an earth bank with grass along its lip, and grass all over its top.
+    "Hill": dict(variants=3, tops=True, mask="edgeWhenNot", kinds=["Hill"],
+                 make=lambda v, m, f: cliff(m, 330, rock=HILL, moss=HILL_TOP[1:]) if v == 0
+                 else cliff_top(m, 331, lip=v == 2, top=HILL_TOP, moss=HILL_TOP[0])),
+    # White chalk cliffs, grass on top.
+    "Chalk": dict(variants=3, tops=True, mask="edgeWhenNot", kinds=["Chalk"],
+                  make=lambda v, m, f: cliff(m, 340, rock=CHALK) if v == 0
+                  else cliff_top(m, 341, lip=v == 2, top=HILL_TOP, moss=HILL_TOP[0])),
     "Ice": dict(variants=1, mask="edgeWhenNot", kinds=["Ice"], make=lambda v, m, f: ice(m, 320)),
     "Mesa": dict(variants=3, tops=True, mask="edgeWhenNot", kinds=["Mesa"],
                  make=lambda v, m, f: cliff(m, 230, rock=MESA, moss=DESERT_EDGE) if v == 0
