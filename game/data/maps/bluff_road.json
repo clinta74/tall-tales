@@ -59,7 +59,7 @@
   ],
   "exits": [
     {"at": [10, 43], "size": [2, 1], "to": "world"},
-    {"at": [12, 0], "size": [2, 1], "to": "the_landing", "spawn": "from_world"}
+    {"at": [12, 0], "size": [2, 1], "to": "the_levee", "spawn": "from_road"}
   ],
   "enemies": [
     {"pool": {"cottonmouth": 3, "river_rat": 3, "snapping_turtle": 2, "alligator": 1, "snoligoster": 1}, "at": [6, 39]},

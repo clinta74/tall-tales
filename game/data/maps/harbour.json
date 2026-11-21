@@ -54,7 +54,7 @@
     {"kind": "sign", "id": "sign_harbour", "at": [3, 10], "dialogue": "sign_harbour"}
   ],
   "exits": [
-    {"at": [0, 11], "size": [1, 3], "to": "shore_road", "spawn": "from_hub"},
+    {"at": [0, 11], "size": [1, 3], "to": "the_narrows", "spawn": "from_home"},
     {"at": [45, 11], "size": [1, 2], "to": "fogbanks", "spawn": "gangway"},
     {"at": [22, 8], "to": "chandlery", "spawn": "door", "sign": "shop"}
   ],

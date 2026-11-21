@@ -59,7 +59,7 @@
   ],
   "exits": [
     {"at": [15, 43], "size": [2, 1], "to": "world"},
-    {"at": [16, 0], "size": [2, 1], "to": "rio_grande_camp", "spawn": "from_world"}
+    {"at": [16, 0], "size": [2, 1], "to": "coyote_draw", "spawn": "from_road"}
   ],
   "enemies": [
     {"pool": {"coyote_4": 3, "scorpion": 3, "tarantula": 2, "diamondback": 3, "javelina": 2, "mountain_lion": 1, "hoop_snake": 1}, "at": [11, 39]},

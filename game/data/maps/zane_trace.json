@@ -59,7 +59,7 @@
   ],
   "exits": [
     {"at": [16, 43], "size": [2, 1], "to": "world"},
-    {"at": [17, 0], "size": [2, 1], "to": "appleseed_orchard", "spawn": "from_world"}
+    {"at": [17, 0], "size": [2, 1], "to": "seed_road", "spawn": "from_road"}
   ],
   "enemies": [
     {"pool": {"coyote_3": 3, "raccoon": 3, "bobcat_3": 2, "cottonmouth": 2, "black_bear_3": 1, "panther_3": 1, "jackalope": 1}, "at": [12, 39]},

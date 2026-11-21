@@ -1,6 +1,8 @@
 # Legend tales: show the legend, don't tell it
 
-**Status:** Paul's and John Henry's are built (PT-13 and PT-14 in `docs/playtest.md`); the others are proposals.
+**Status:** all eight are built (PT-13 to PT-15 in `docs/playtest.md`). Paul's and John Henry's
+are as planned below; for the other six, see "As built" at the end: each got its own small map and
+two deeds, a little less than planned.
 
 ## The problem
 
@@ -153,3 +155,24 @@ Hands into: the Fogbanks (unchanged).
   on, or left out.
 - **Which legend first?** Paul is the first one players meet, so he sets the pattern. John Henry
   already has the most to build on.
+
+## As built: the other six
+
+Each has a small map of its own on the road just before their home (between the region's road and
+the place they used to be met), where you see what they do before anyone tells you who they are:
+they're "the barefoot stranger", "the tall woman" and so on until you reach their home, where their
+intro now opens by remembering you.
+
+| Legend | Their ground | Deeds | Left out (for now) |
+|---|---|---|---|
+| Johnny Appleseed | The Seed Road | Plant three seeds where he's scratched the ground (each comes up an apple tree); free a trapped wolf without fighting it (a choice) | The bear in the hollow log |
+| Annie Christmas | The Levee | The levee breaks in a storm: pass sandbags on the beat against the rising river; then she hauls a swamped keelboat in and adds a pearl to her necklace | Loading the bales |
+| Febold Feboldson | Two-Summers Farm | The popcorn blizzard: herd three shivering buffalo into the barnyard; then he takes one summer back | Laying the fog |
+| Pecos Bill | Coyote Draw | Three coyotes (Bill's kin) block the trail: howl back; then race Sue down the Rio Grande on catfish, to her camp | Breaking Widow-Maker |
+| Joe Magarac | The Mill Town Fair | The strength contest: lift the bar on the beat; then he lifts it with the contestants still hanging on, and turns down the dance | Rails by hand (Joe already bends a bar over the molten steel in the Works) |
+| Old Stormalong | The Narrows | The Courser's wedged in the channel: soap her hull (three buckets), and she slides through, leaving the cliffs white; then haul the anchor against the kraken | |
+
+New tools for these: the timing game comes in skins (sandbags, the strength contest, the kraken
+tug-of-war, as well as John Henry's steel); a set piece of kind `"all"` sets a flag once several
+others are all set (three seeds, three buckets, three buffalo); a race can be ridden on a catfish.
+

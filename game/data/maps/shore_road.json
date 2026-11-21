@@ -45,7 +45,7 @@
   ],
   "exits": [
     {"at": [8, 29], "size": [2, 1], "to": "world"},
-    {"at": [55, 14], "size": [1, 2], "to": "harbour", "spawn": "from_world"}
+    {"at": [55, 14], "size": [1, 2], "to": "the_narrows", "spawn": "from_road"}
   ],
   "buildings": "clapboard",
   "enemies": [

@@ -60,7 +60,7 @@
   ],
   "exits": [
     {"at": [17, 43], "size": [2, 1], "to": "world"},
-    {"at": [22, 0], "size": [2, 1], "to": "mill_town", "spawn": "from_world"}
+    {"at": [22, 0], "size": [2, 1], "to": "mill_fair", "spawn": "from_road"}
   ],
   "buildings": "brick",
   "lighting": [

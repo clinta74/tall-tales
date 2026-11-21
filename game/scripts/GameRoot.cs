@@ -750,6 +750,9 @@ public partial class GameRoot : Node
                 break;
         }
         if (GameData.SetPieces.EndedBy(flag) is { } ended && present is not null) Run(EndFlashback(ended));
+        // Flags that wait for several others (three seeds planted, say).
+        foreach (var all in GameData.SetPieces.All.OfType<AllOfDef>().ToList())
+            if (!GameData.Flags.Has(all.Sets) && all.Of.All(GameData.Flags.Has)) SetFlag(all.Sets);
         if (map is not null)
         {
             map.Refresh(GameData.Flags, party.Roster);
@@ -864,6 +867,9 @@ public partial class GameRoot : Node
                 break;
             case "steel":
                 SteelScreen.Autopilot = arg != "off";
+                break;
+            case "race":
+                RaceScreen.Autopilot = arg != "off";
                 break;
             case "join" when GameData.Characters.Contains(arg) && map is not null:
                 party.Join(GameData.Characters[arg], map.Actors, party.Leader.Position, party.Leader.Facing);

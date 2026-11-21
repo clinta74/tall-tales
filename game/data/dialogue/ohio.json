@@ -11,6 +11,7 @@
     "A newer board is nailed across it: PROPERTY OF QUILL'S AUTHENTIC AMERICANA. HOME OF THE ONE TRUE APPLE."
   ],
   "johnny_intro": [
+    {"speaker": "Johnny Appleseed", "text": "My planting crew! And you let that wolf go. I saw. That's the whole of it, right there."},
     { "speaker": "Johnny Appleseed", "text": "Mind your feet, friend, there's seeds everywhere. John Chapman. Folks call me Johnny Appleseed, on account of the obvious." },
     { "speaker": "{lead}", "text": "We're looking for my gran. Ada." },
     { "speaker": "Johnny Appleseed", "text": "Ada? Ada Marsh? She was born in that cabin by the creek. I planted the tree in her yard the spring she came along, so they'd grow up together." },

@@ -203,6 +203,25 @@ public class LegendTaleTests
     }
 
     [Fact]
+    public void Timing_games_come_in_skins_flags_can_wait_for_all_of_several_and_a_race_can_be_ridden_on_a_catfish()
+    {
+        var book = new SetPieceBook();
+        book.Load("""
+            { "levee": { "kind": "steel", "on": "levee_go", "race": true, "skin": "bags", "won": "levee_held", "lost": "levee_broke" },
+              "seeds": { "kind": "all", "of": ["planted_1", "planted_2", "planted_3"], "sets": "seeds_planted" },
+              "catfish": { "kind": "race", "on": "ride_go", "rival": "catfish", "rivalName": "Sluefoot Sue", "mine": "catfish",
+                           "length": 4000, "won": "catfish_won", "lost": "catfish_lost", "to": ["rio_grande_camp", "from_world"] } }
+            """, "setpieces.json");
+        Assert.Equal("bags", Assert.IsType<SteelDef>(book.StartedBy("levee_go")).Skin);
+        var all = Assert.Single(book.All.OfType<AllOfDef>());
+        Assert.Equal(3, all.Of.Count);
+        Assert.Equal("seeds_planted", all.Sets);
+        Assert.Equal("catfish", Assert.IsType<RaceDef>(book.StartedBy("ride_go")).Mine);
+        Assert.Throws<FormatException>(() => new SetPieceBook().Load("""{ "x": { "kind": "steel", "on": "x", "skin": "juggle", "won": "y" } }""", "setpieces.json"));
+        Assert.Throws<FormatException>(() => new SetPieceBook().Load("""{ "x": { "kind": "all", "of": ["a"], "sets": "y" } }""", "setpieces.json"));
+    }
+
+    [Fact]
     public void A_save_from_past_Pauls_axe_has_his_tale_done_too()
     {
         var save = new SaveData { Flags = ["paul_axe_returned", "defeated:hodag"] };

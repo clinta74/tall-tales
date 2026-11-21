@@ -26,7 +26,11 @@ public sealed record FlashbackDef(string Id, string On, IReadOnlyList<string> Pa
 /// cleared, so it can be raced again.
 /// </summary>
 public sealed record RaceDef(string Id, string On, string Rival, string RivalName, float Length, string Won, string Lost, MapSpot To, int Seed)
-    : SetPieceDef(Id, On);
+    : SetPieceDef(Id, On)
+{
+    /// <summary>What the party rides: a keelboat, or (down the Rio Grande) a catfish.</summary>
+    public string Mine { get; init; } = "keelboat_blue";
+}
 
 /// <summary>
 /// The flying canoe (<see cref="CanoeFlight"/>): <paramref name="Length"/> to fly before
@@ -52,7 +56,23 @@ public sealed record GriddleDef(string Id, string On, string Won, string Lost) :
 /// when <paramref name="Race"/>. Done sets <paramref name="Won"/>; a lost race sets
 /// <paramref name="Lost"/> (practice can't be lost). Either way the start flag is cleared.
 /// </summary>
-public sealed record SteelDef(string Id, string On, bool Race, string Won, string? Lost) : SetPieceDef(Id, On);
+public sealed record SteelDef(string Id, string On, bool Race, string Won, string? Lost) : SetPieceDef(Id, On)
+{
+    /// <summary>
+    /// How it's dressed: "steel" (John Henry's hammer), "bags" (passing sandbags along Annie's line
+    /// against the river), "lift" (the strength contest) or "tug" (hauling Stormalong's anchor
+    /// against the kraken). The game underneath is the same.
+    /// </summary>
+    public string Skin { get; init; } = "steel";
+
+    public static readonly IReadOnlyList<string> Skins = ["steel", "bags", "lift", "tug"];
+}
+
+/// <summary>
+/// Sets <paramref name="Sets"/> once every one of <paramref name="Of"/> is set (three seeds planted,
+/// three buckets of soap on the hull), so a quest or a scene can wait for all of them.
+/// </summary>
+public sealed record AllOfDef(string Id, IReadOnlyList<string> Of, string Sets) : SetPieceDef(Id, $"all:{Id}");
 
 /// <summary>What a step of a scene does.</summary>
 public enum ShowStepKind
@@ -130,6 +150,14 @@ public sealed class SetPieceBook
                         ? new MapSpot(map, spawn) : Fail<MapSpot>($"needs \"{name}\" as [map, spawn]");
                 if (e.ValueKind != JsonValueKind.Object) Fail<bool>("must be an object");
                 if (pieces.ContainsKey(id)) Fail<bool>("is already defined");
+                if (e.ValueKind == JsonValueKind.Object && e.TryGetProperty("kind", out var k) && k.GetString() == "all")
+                {
+                    pieces[id] = new AllOfDef(id,
+                        e.TryGetProperty("of", out var of) && of.ValueKind == JsonValueKind.Array && of.GetArrayLength() > 1
+                            ? of.EnumerateArray().Select(x => x.GetString() ?? "").ToList() : Fail<List<string>>("needs \"of\": two or more flags"),
+                        Text("sets"));
+                    continue;
+                }
                 var on = Text("on");
                 if (pieces.Values.Any(p => p.On == on)) Fail<bool>($"starts on '{on}', which already starts another");
                 pieces[id] = Text("kind") switch
@@ -141,7 +169,10 @@ public sealed class SetPieceBook
                     "race" => new RaceDef(id, on, Text("rival"), Text("rivalName"),
                         e.TryGetProperty("length", out var l) && l.TryGetSingle(out var length) && length > 0 ? length : Fail<float>("needs a \"length\" above 0"),
                         Text("won"), Text("lost"), Spot("to"),
-                        e.TryGetProperty("seed", out var sd) && sd.TryGetInt32(out var seed) ? seed : 1),
+                        e.TryGetProperty("seed", out var sd) && sd.TryGetInt32(out var seed) ? seed : 1)
+                    {
+                        Mine = e.TryGetProperty("mine", out var mn) && mn.GetString() is { Length: > 0 } mine ? mine : "keelboat_blue",
+                    },
                     "flight" => new FlightDef(id, on,
                         e.TryGetProperty("length", out var fl) && fl.TryGetSingle(out var flen) && flen > 0 ? flen : Fail<float>("needs a \"length\" above 0"),
                         e.TryGetProperty("dawn", out var dw) && dw.TryGetSingle(out var dawn) && dawn > 0 ? dawn : Fail<float>("needs a \"dawn\" above 0"),
@@ -149,9 +180,14 @@ public sealed class SetPieceBook
                         e.TryGetProperty("seed", out var fs) && fs.TryGetInt32(out var fseed) ? fseed : 1),
                     "travel" => new TravelDef(id, on, Spot("to")),
                     "griddle" => new GriddleDef(id, on, Text("won"), Text("lost")),
-                    "steel" => e.TryGetProperty("race", out var r) && r.ValueKind == JsonValueKind.True
+                    "steel" => (e.TryGetProperty("race", out var r) && r.ValueKind == JsonValueKind.True
                         ? new SteelDef(id, on, true, Text("won"), Text("lost"))
-                        : new SteelDef(id, on, false, Text("won"), null),
+                        : new SteelDef(id, on, false, Text("won"), null)) with
+                        {
+                            Skin = e.TryGetProperty("skin", out var sk) && sk.GetString() is { } skin
+                                ? SteelDef.Skins.Contains(skin) ? skin : Fail<string>($"has a skin '{skin}'; it can be {string.Join(", ", SteelDef.Skins)}")
+                                : "steel",
+                        },
                     "show" => new ShowDef(id, on,
                         e.TryGetProperty("steps", out var steps) && steps.ValueKind == JsonValueKind.Array && steps.GetArrayLength() > 0
                             ? steps.EnumerateArray().Select((s, i) => Step(s, i, Fail<ShowStep>)).ToList() : Fail<List<ShowStep>>("needs some \"steps\""),

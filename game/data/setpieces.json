@@ -95,6 +95,23 @@
       {"say": "john_race_won"}
     ]
   },
+  // The legends' own grounds (docs/legend-tales.md).
+  "seed_road_seeds": {"kind": "all", "of": ["planted_1", "planted_2", "planted_3"], "sets": "seeds_planted"},
+  "seed_road_all": {"kind": "all", "of": ["seeds_planted", "wolf_freed"], "sets": "seed_road_done"},
+  "wolf_runs": {"kind": "show", "on": "wolf_freed", "done": "wolf_gone", "steps": [{"say": "wolf_freed_scene"}, {"walk": "trapped_wolf", "to": [31, 2]}]},
+  "johnny_goes_on": {"kind": "show", "on": "seed_road_done", "done": "seed_road_seen", "steps": [{"say": "johnny_road_done"}, {"walk": "stranger_johnny", "to": [16, 1]}]},
+  "levee_bags": {"kind": "steel", "on": "levee_go", "race": true, "skin": "bags", "won": "levee_held", "lost": "levee_broke"},
+  "annie_hauls": {"kind": "show", "on": "levee_held", "done": "levee_seen", "steps": [{"say": "annie_levee_held"}, {"walk": "stranger_annie", "to": [13, 16]}, {"act": "stranger_annie"}, {"shake": 0.4}, {"set": "boat_hauled"}, {"wait": 0.6}, {"say": "annie_hauls"}, {"walk": "stranger_annie", "to": [16, 1]}]},
+  "two_summers_herd": {"kind": "all", "of": ["herd_1", "herd_2", "herd_3"], "sets": "herd_in"},
+  "febold_cools": {"kind": "show", "on": "herd_in", "done": "herd_seen", "steps": [{"say": "febold_herd_in"}, {"walk": "stranger_febold", "to": [16, 1]}]},
+  "coyotes_part": {"kind": "show", "on": "howled", "done": "coyotes_seen", "steps": [{"say": "coyotes_howl_back"}, {"walk": "coyote_1", "to": [10, 12]}, {"walk": "coyote_2", "to": [9, 14]}, {"walk": "coyote_3", "to": [21, 14]}]},
+  "catfish_ride": {"kind": "race", "on": "catfish_go", "rival": "catfish", "rivalName": "The woman on the catfish", "mine": "catfish", "length": 4200, "seed": 21, "won": "catfish_won", "lost": "catfish_lost", "to": ["rio_grande_camp", "from_world"]},
+  "fair_lift": {"kind": "steel", "on": "lift_go", "skin": "lift", "won": "lift_done"},
+  "joe_lifts": {"kind": "show", "on": "lift_done", "done": "fair_seen", "steps": [{"say": "joe_watch"}, {"walk": "stranger_joe", "to": [21, 11]}, {"act": "stranger_joe"}, {"shake": 0.5}, {"sound": "crash"}, {"say": "joe_lifts"}, {"walk": "stranger_joe", "to": [16, 1]}]},
+  "narrows_soap": {"kind": "all", "of": ["soap_1", "soap_2", "soap_3"], "sets": "hull_soaped"},
+  "courser_slides": {"kind": "show", "on": "hull_soaped", "steps": [{"look": [9, 9]}, {"say": "stormy_heave"}, {"act": "stranger_stormalong"}, {"shake": 0.8}, {"sound": "crash"}, {"set": "hull_free"}, {"wait": 0.8}, {"say": "stormy_cliffs"}, {"look": "party"}]},
+  "kraken_tug": {"kind": "steel", "on": "tug_go", "race": true, "skin": "tug", "won": "kraken_beaten", "lost": "kraken_lost"},
+  "kraken_done": {"kind": "show", "on": "kraken_beaten", "done": "narrows_done", "steps": [{"say": "stormy_kraken_done"}, {"walk": "stranger_stormalong", "to": [16, 1]}]},
   "mike_race": {
     "kind": "race", "on": "race_mike", "rival": "mike_fink", "rivalName": "Mike Fink", "length": 5200, "seed": 11,
     "won": "beat_mike_race", "lost": "lost_mike_race", "to": ["marvelous_deck", "gangway"]

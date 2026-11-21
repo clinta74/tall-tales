@@ -22,6 +22,13 @@ public static class StoryUpgrades
         ["talked:rail_camp/john_henry"] = JohnHenry,
         ["defeated:steam_drill"] = JohnHenry,
         ["john_henry_raced"] = JohnHenry,
+        // The other legends' grounds, for a save that had already met them at home.
+        ["seen:orchard"] = ["seen:seed_road", "planted_1", "planted_2", "planted_3", "seeds_planted", "wolf_freed", "wolf_gone", "seed_road_done", "seed_road_seen"],
+        ["talked:the_landing/annie"] = ["seen:the_levee", "levee_held", "boat_hauled", "levee_seen"],
+        ["seen:sod_house"] = ["seen:two_summers", "herd_1", "herd_2", "herd_3", "herd_in", "herd_seen"],
+        ["talked:rio_grande_camp/sue"] = ["seen:coyote_draw", "howled", "coyotes_seen", "catfish_won"],
+        ["talked:mill_town/joe"] = ["seen:mill_fair", "lift_done", "fair_seen"],
+        ["talked:harbour/stormalong"] = ["seen:the_narrows", "soap_1", "soap_2", "soap_3", "hull_soaped", "hull_free", "kraken_beaten", "narrows_done"],
     };
 
     /// <summary>The flags these flags imply that aren't set yet.</summary>

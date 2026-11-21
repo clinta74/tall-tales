@@ -29,6 +29,11 @@ public partial class RaceScreen : CanvasLayer
 
     public bool IsRacing => root.Visible;
 
+    /// <summary>For scripted runs: the boat poles itself and steers round snags, and the result closes by itself.</summary>
+    public static bool Autopilot { get; set; }
+
+    double poled;
+
     public override void _Ready()
     {
         Layer = 50;
@@ -75,6 +80,7 @@ public partial class RaceScreen : CanvasLayer
         def = race;
         this.race = new KeelboatRace(race.Length, race.Seed);
         view.Rival = race.Rival;
+        view.Mine = race.Mine;
         view.RivalLane = 1;
         going = waitingToClose = false;
         root.Modulate = Colors.Transparent;
@@ -110,6 +116,17 @@ public partial class RaceScreen : CanvasLayer
     {
         if (!IsRacing || race is null) return;
         view.Scroll += (float)delta * (going ? race.Speed : 20);
+        if (going && Autopilot)
+        {
+            if ((poled -= delta) <= 0) { race.Pole(); poled = 0.12; }
+            var snag = race.Snags.FirstOrDefault(s => s.Lane == race.Lane && s.At > race.Distance && s.At - race.Distance < 90);
+            if (snag != default)
+            {
+                var free = new[] { race.Lane - 1, race.Lane + 1 }.Where(l => l is >= 0 and < 3)
+                    .FirstOrDefault(l => !race.Snags.Any(s => s.Lane == l && s.At > race.Distance - 20 && s.At - race.Distance < 120), -1);
+                if (free >= 0) race.Steer(free - race.Lane);
+            }
+        }
         if (going)
         {
             var hits = race.SnagsHit;
@@ -125,12 +142,23 @@ public partial class RaceScreen : CanvasLayer
                 waitingToClose = true;
                 banner.Text = race.Won ? "You win the race!" : $"{def!.RivalName} wins!";
                 hint.Text = "Press interact";
+                DevTools.Log($"race: {(race.Won ? "won" : "lost")} against {def!.RivalName}");
+                if (Autopilot) CloseSoon();
             }
         }
         view.Shake = Math.Max(0, view.Shake - (float)delta);
         mine.Value = race.Distance / race.Length;
         theirs.Value = race.RivalDistance / race.Length;
         view.QueueRedraw();
+    }
+
+    async void CloseSoon()
+    {
+        await ToSignal(GetTree().CreateTimer(1.0, processAlways: true), SceneTreeTimer.SignalName.Timeout);
+        if (!waitingToClose || race is null) return;
+        waitingToClose = false;
+        hint.Text = "Interact: pole    Left / Right: change lanes";
+        done?.TrySetResult(race.Won);
     }
 
     public override void _Input(InputEvent e)
@@ -159,6 +187,8 @@ public partial class RaceScreen : CanvasLayer
     {
         public RaceScreen Screen = null!;
         public string Rival = "";
+        public string Mine = "keelboat_blue";
+        string? mineLoaded, rivalLoaded;
         public int RivalLane = 1;
         public float Scroll;
         public float Shake;
@@ -167,8 +197,8 @@ public partial class RaceScreen : CanvasLayer
 
         public override void _Draw()
         {
-            mine ??= Thing.Texture("keelboat_blue");
-            theirs ??= Thing.Texture("keelboat_red");
+            if (mineLoaded != Mine) { mine = Thing.Texture(Mine); mineLoaded = Mine; }
+            if (rivalLoaded != Rival) { theirs = Thing.Texture(Rival) ?? Thing.Texture("keelboat_red"); rivalLoaded = Rival; }
             snag ??= Thing.Texture("snag");
             pine ??= FieldTileSet.ObjectTexture(Core.Maps.TileKind.Tree, 2);
             var race = Screen.race;

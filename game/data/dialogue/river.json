@@ -10,6 +10,7 @@
     "Underneath, chalked: MIND THE SNOLIGOSTERS. -- A. CHRISTMAS"
   ],
   "annie_intro": [
+    {"speaker": "Annie Christmas", "text": "Held, didn't it? The levee. I told you it would."},
     { "speaker": "Annie Christmas", "text": "You'll be Ada's. You've got her look, like you're about to tell me I'm doing it wrong." },
     { "speaker": "Annie Christmas", "text": "Annie Christmas. I pole the biggest keelboat on this river, and I carried your gran across it once." },
     { "speaker": "{lead}", "text": "Gran's notebook says you carried her and a grand piano." },

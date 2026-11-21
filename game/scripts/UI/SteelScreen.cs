@@ -33,6 +33,32 @@ public partial class SteelScreen : CanvasLayer
     SteelTurn shown;
     TaskCompletionSource<bool>? done;
 
+    /// <summary>
+    /// How each skin's dressed: who works beside you, what you're up against, and the words for it.
+    /// "steel" is John Henry's, drawn as the rock face; the others share one simpler picture.
+    /// </summary>
+    sealed record Skin(string Legend, string Title, string Practice, string Hint, string Start, string Mine, string Rival, string Unit,
+        string Good, string Miss, string Done, string Win, string Lose, Color Sky, Color Ground);
+
+    static readonly Dictionary<string, Skin> Skins = new()
+    {
+        ["steel"] = new("john_henry", "John Henry against the steam drill", "Shaking steel for John Henry", Hint, "The whistle blows!",
+            "John Henry", "Steam drill", "ft", "GOOD!", "BOUND! Set it right...", "That's steel-driving.", "{0} feet to {1}!", "The drill's ahead this time.",
+            new Color("6a7a96"), new Color("5a4a3a")),
+        ["bags"] = new("annie", "The levee's breaking!", "Passing sandbags", "Interact as each sandbag reaches you: pass it on", "Here comes the water!",
+            "The levee", "The river", "ft", "PASSED!", "DROPPED! Pick it up...", "Done.", "The levee holds!", "The river's through. Again!",
+            new Color("3a4458"), new Color("6a5a40")),
+        ["lift"] = new("joe_magarac", "The strength contest", "The strength contest", "Interact on each heave: lift with the beat", "Heave!",
+            "Lifted", "", "ft", "HEAVE!", "SLIPPED! Get a grip...", "Up over your head!", "", "",
+            new Color("8a8478"), new Color("4a4440")),
+        ["tug"] = new("stormalong", "The kraken's got the anchor!", "Hauling the anchor", "Interact on each heave: haul the chain", "HAUL!",
+            "Your crew", "The kraken", "ft", "HAUL!", "IT SLIPPED! Grab it...", "Hauled!", "The kraken lets go!", "The kraken's got it back. Again!",
+            new Color("2e4a6a"), new Color("6a5236")),
+    };
+
+    Skin skin = Skins["steel"];
+    string skinName = "steel";
+
     public bool IsRunning => root.Visible;
 
     public override void _Ready()
@@ -82,13 +108,15 @@ public partial class SteelScreen : CanvasLayer
     public async Task<bool> Run(SteelDef def, string look)
     {
         drive = new SteelDrive(def.Race);
-        john = GD.Load<Texture2D>(CharacterSprite.SheetPath("john_henry"));
+        skinName = def.Skin;
+        skin = Skins.GetValueOrDefault(def.Skin, Skins["steel"]);
+        john = GD.Load<Texture2D>(CharacterSprite.SheetPath(skin.Legend));
         shaker = GD.Load<Texture2D>(CharacterSprite.SheetPath(look));
-        drill = def.Race ? GD.Load<Texture2D>(CharacterSprite.SheetPath("steam_drill")) : null;
-        title.Text = def.Race ? "John Henry against the steam drill" : "Shaking steel for John Henry";
+        drill = def.Race && skinName == "steel" ? GD.Load<Texture2D>(CharacterSprite.SheetPath("steam_drill")) : null;
+        title.Text = def.Race ? skin.Title : skin.Practice;
         going = waitingToClose = false;
         shown = SteelTurn.None;
-        hint.Text = Hint;
+        hint.Text = skin.Hint;
         root.Modulate = Colors.Transparent;
         root.Visible = true;
         Controls.Lock(this);
@@ -98,7 +126,7 @@ public partial class SteelScreen : CanvasLayer
         fadeIn.TweenProperty(root, "modulate:a", 1f, 0.4);
         await ToSignal(fadeIn, Tween.SignalName.Finished);
 
-        banner.Text = def.Race ? "The whistle blows!" : "Watch the hammer...";
+        banner.Text = def.Race ? skin.Start : skinName == "steel" ? "Watch the hammer..." : skin.Start;
         going = true;
         done = new TaskCompletionSource<bool>();
         var won = await done.Task;
@@ -127,9 +155,9 @@ public partial class SteelScreen : CanvasLayer
                 shown = drive.Last;
                 banner.Text = drive.Last switch
                 {
-                    SteelTurn.Good => "GOOD!",
+                    SteelTurn.Good => skin.Good,
                     SteelTurn.Fair => "Fair",
-                    _ => "BOUND! Set it right...",
+                    _ => skin.Miss,
                 };
                 banner.Modulate = drive.Last == SteelTurn.Missed ? new Color(1, 0.6f, 0.5f) : Colors.White;
                 Sound.Play(drive.Last == SteelTurn.Missed ? "block" : "hit", drive.Last == SteelTurn.Good ? -2 : -6, 0.1f);
@@ -140,16 +168,16 @@ public partial class SteelScreen : CanvasLayer
                 going = false;
                 waitingToClose = true;
                 banner.Modulate = Colors.White;
-                banner.Text = !drive.IsRace ? "That's steel-driving."
-                    : drive.Won ? $"{drive.Depth:0} feet to {drive.DrillDepth:0}!" : "The drill's ahead this time.";
+                banner.Text = !drive.IsRace ? skin.Done
+                    : drive.Won ? string.Format(skin.Win, $"{drive.Depth:0}", $"{drive.DrillDepth:0}") : skin.Lose;
                 hint.Text = "Press interact";
                 Sound.Play(drive.Won ? "levelup" : "cancel");
                 if (Autopilot) Run(CloseSoon());
             }
         }
         tally.Text = drive.IsRace
-            ? $"John Henry {drive.Depth:0.0} ft    Steam drill {drive.DrillDepth:0.0} ft    Blow {Math.Min(drive.Blows + 1, SteelDrive.RaceBlows)} of {SteelDrive.RaceBlows}"
-            : $"Driven {drive.Depth:0.0} of {SteelDrive.PracticeDepth:0} ft";
+            ? $"{skin.Mine} {drive.Depth:0.0}    {skin.Rival} {drive.DrillDepth:0.0}    Beat {Math.Min(drive.Blows + 1, SteelDrive.RaceBlows)} of {SteelDrive.RaceBlows}"
+            : $"{(skinName == "steel" ? "Driven" : skin.Mine)} {drive.Depth:0.0} of {SteelDrive.PracticeDepth:0} {skin.Unit}";
         view.QueueRedraw();
     }
 
@@ -189,6 +217,11 @@ public partial class SteelScreen : CanvasLayer
         {
             var drive = Screen.drive;
             if (drive is null) return;
+            if (Screen.skinName != "steel")
+            {
+                Plain(drive, Screen.skin);
+                return;
+            }
             // Sky, ground, and the mountain's face.
             DrawRect(new Rect2(0, 0, 640, 360), new Color("6a7a96"));
             DrawRect(new Rect2(0, 250, 640, 110), new Color("5a4a3a"));
@@ -199,6 +232,81 @@ public partial class SteelScreen : CanvasLayer
 
             Lane(drive, 190, drive.Depth, Screen.john, john: true);
             if (drive.IsRace) Lane(drive, 320, drive.DrillDepth, Screen.drill, john: false);
+        }
+
+        /// <summary>
+        /// The other skins: the legend and the lead side by side, a ring closing over the lead's hands
+        /// on each beat, and how it's going as two bars (or, for the contest, the bar going up).
+        /// </summary>
+        void Plain(SteelDrive drive, Skin skin)
+        {
+            DrawRect(new Rect2(0, 0, 640, 360), skin.Sky);
+            DrawRect(new Rect2(0, 250, 640, 110), skin.Ground);
+            if (Screen.skinName == "bags")
+            {
+                // The river, rising behind the levee as it gains.
+                var water = 60 + 90 * Mathf.Clamp(drive.DrillDepth / 12f, 0, 1);
+                DrawRect(new Rect2(0, 250 - water, 640, water), new Color("2e5a8a"));
+                DrawRect(new Rect2(0, 250 - water, 640, 2), new Color("8cc0e4"));
+                DrawRect(new Rect2(0, 236, 640, 14), new Color("7a6448"));
+            }
+            if (Screen.skinName == "tug")
+            {
+                // The chain running off over the side to something big in the water.
+                DrawRect(new Rect2(470, 120, 170, 240), new Color("1e3a5a"));
+                var pull = Mathf.Clamp((drive.Depth - drive.DrillDepth) * 6, -60, 60);
+                DrawLine(new Vector2(330, 200), new Vector2(560 - pull, 230), new Color("8a8a90"), 4);
+                for (var i = 0; i < 4; i++)
+                    DrawLine(new Vector2(580 - pull + i * 12, 300), new Vector2(560 - pull + i * 6, 228 + i * 4), new Color("6a3a6a"), 6);
+            }
+            var feet = new Vector2(250, 250);
+            if (Screen.john is { } legend)
+            {
+                var size = new Vector2(CharacterSprite.FrameSize(legend).X, CharacterSprite.FrameSize(legend).Y) * 1.6f;
+                DrawTextureRect(CharacterSprite.Still(legend, Facing.Right), new Rect2(feet - new Vector2(size.X / 2 + 40, size.Y), size), false);
+            }
+            var hands = feet + new Vector2(40, -40);
+            if (Screen.shaker is { } who)
+            {
+                var size = new Vector2(CharacterSprite.FrameSize(who).X, CharacterSprite.FrameSize(who).Y) * 1.2f;
+                DrawTextureRect(CharacterSprite.Still(who, Facing.Right), new Rect2(feet + new Vector2(40 - size.X / 2, -size.Y), size), false);
+            }
+            if (Screen.skinName == "lift")
+            {
+                // The bar, going up as it's lifted.
+                var up = Mathf.Clamp(drive.Depth / SteelDrive.PracticeDepth, 0, 1);
+                var y = feet.Y - 30 - 60 * up;
+                DrawRect(new Rect2(feet.X - 30, y, 140, 5), new Color("9aa2ae"));
+                DrawCircle(new Vector2(feet.X - 30, y + 2), 12, new Color("3a3a40"));
+                DrawCircle(new Vector2(feet.X + 110, y + 2), 12, new Color("3a3a40"));
+                hands = new Vector2(feet.X + 40, y);
+            }
+            else if (Screen.skinName == "bags")
+            {
+                // The bag in the lead's arms as it's passed.
+                DrawRect(new Rect2(hands - new Vector2(9, 6), new Vector2(18, 12)), new Color("c8a870"));
+            }
+            if (drive.IsRace)
+            {
+                Meter(new Vector2(160, 300), drive.Depth, new Color("80d080"), skin.Mine);
+                Meter(new Vector2(160, 318), drive.DrillDepth, new Color("e06050"), skin.Rival);
+            }
+            if (drive.IsOver) return;
+            var near = Mathf.Abs(drive.Clock - drive.NextBlow);
+            var colour = drive.Bound ? new Color(1, 0.5f, 0.4f, 0.6f)
+                : near <= SteelDrive.GoodWindow ? new Color("80ff90")
+                : near <= SteelDrive.FairWindow ? new Color("ffe080") : new Color(1, 1, 1, 0.8f);
+            DrawArc(hands, 10, 0, Mathf.Tau, 24, new Color(1, 1, 1, 0.35f), 2);
+            if (!drive.Bound) DrawArc(hands, 10 + 46 * (1 - drive.Approach), 0, Mathf.Tau, 32, colour, 2);
+            if (drive.Clock - drive.LastAt < 0.15f && drive.Last != SteelTurn.Missed)
+                for (var i = 0; i < 6; i++)
+                    DrawLine(hands, hands + Vector2.FromAngle(i * 1.05f + drive.Blows) * 14, new Color("ffd070"), 2);
+        }
+
+        void Meter(Vector2 at, float value, Color colour, string label)
+        {
+            DrawRect(new Rect2(at, new Vector2(320, 8)), new Color(0, 0, 0, 0.5f));
+            DrawRect(new Rect2(at, new Vector2(320 * Mathf.Clamp(value / 16f, 0, 1), 8)), colour);
         }
 
         /// <summary>One bore into the face: the steel at <paramref name="y"/>, driven <paramref name="depth"/> feet.</summary>

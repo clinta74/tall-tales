@@ -1,0 +1,137 @@
+{
+  "id": "mill_fair",
+  "name": "The Mill Town Fair",
+  "rows": [
+    "KKKKKKKKKKKKKKKKzzKKKKKKKKKKKKKKKK",
+    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
+    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
+    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
+    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
+    "KKKzzzezzzzzzzzzzzzzzzzzzzezzzzKKK",
+    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
+    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
+    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
+    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
+    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
+    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
+    "KKKzzzezzzzzzzzzzzzzzzzzzzzzzzzKKK",
+    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
+    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
+    "KKzzzzzzzzzzzzzzzzzzzzzzzzezzzzzKK",
+    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
+    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
+    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
+    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKK",
+    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
+    "KKKzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
+    "KKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzKKK",
+    "KKKKKKKKKKKKKKKKzzKKKKKKKKKKKKKKKK"
+  ],
+  "spawns": {
+    "from_road": [
+      16,
+      22
+    ],
+    "from_home": [
+      16,
+      1
+    ]
+  },
+  "scenes": [
+    {
+      "dialogue": "arrive_mill_fair",
+      "flag": "seen:mill_fair"
+    }
+  ],
+  "entities": [
+    {
+      "kind": "npc",
+      "id": "stranger_joe",
+      "at": [
+        21,
+        10
+      ],
+      "look": "joe_magarac",
+      "dialogue": "stranger_fair",
+      "repeat": "stranger_fair_again",
+      "hiddenIf": "fair_seen"
+    },
+    {
+      "kind": "thing",
+      "id": "lifting_bar",
+      "at": [
+        21,
+        12
+      ],
+      "look": "steel_bars",
+      "dialogue": "lifting_bar"
+    },
+    {
+      "kind": "thing",
+      "id": "fair_tent_1",
+      "at": [
+        9,
+        6
+      ],
+      "look": "tent",
+      "dialogue": "fair_tent"
+    },
+    {
+      "kind": "thing",
+      "id": "fair_tent_2",
+      "at": [
+        9,
+        16
+      ],
+      "look": "tent",
+      "dialogue": "fair_tent"
+    },
+    {
+      "kind": "npc",
+      "id": "mary",
+      "at": [
+        13,
+        9
+      ],
+      "look": "storekeeper",
+      "dialogue": "mary_fair"
+    },
+    {
+      "kind": "npc",
+      "id": "fair_millhand",
+      "at": [
+        24,
+        12
+      ],
+      "look": "millhand",
+      "dialogue": "millhand_fair"
+    }
+  ],
+  "exits": [
+    {
+      "at": [
+        16,
+        0
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "mill_town",
+      "spawn": "from_world"
+    },
+    {
+      "at": [
+        16,
+        23
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "mon_road",
+      "spawn": "from_hub"
+    }
+  ],
+  "buildings": "brick"
+}

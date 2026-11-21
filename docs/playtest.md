@@ -478,3 +478,38 @@ you get there: Sam says he's gone up the trail north after Babe.
 - **To try in play:** whether the timing feels right by hand (the windows, the quickening); whether
   the night scene reads in the dark; whether John's ending should go further (see the plan's
   questions).
+
+### PT-15: The other six legends' grounds
+
+**Built** (see "As built" in `docs/legend-tales.md`). Each legend now has a small map on the road
+just before their home, where you do something from their tale with them before you learn who
+they are:
+
+- **The Seed Road** (between Zane's Trace and the orchard): plant three seeds for a barefoot
+  stranger with a pot on his head, each one an apple tree on the spot; free a trapped wolf by
+  choosing to go slow. Then he goes on up to the orchard, and turns out to be Johnny Appleseed.
+- **The Levee** (between the bluff road and the landing): a storm, and the levee's breaking right
+  across the road. Pass sandbags on the beat (the timing game) against the rising river; lose and
+  you go again. Then the tall woman hauls a swamped keelboat in and threads a pearl. That's Annie.
+- **Two-Summers Farm** (between the cattle trail and the station): so hot the corn's popping, and
+  the buffalo think the popcorn's snow. Herd all three into the barnyard (like Babe). Then the tall
+  Swede takes one of the summers back: Febold.
+- **Coyote Draw** (between the Pecos trail and the Rio Grande camp): three coyotes, Bill's family,
+  sit in the trail waiting for him. Howl back and they let you by. Then race the woman on the
+  catfish down the river (the keelboat race, on catfish) to her camp: Sue.
+- **The Mill Town Fair** (between the Mon road and Mill Town): try the strength contest's bar (the
+  timing game, lifting on the beat); then the man made of steel lifts it, contestants and all, and
+  turns down a dance with Mary Mestrovich because he'd rather work: Joe.
+- **The Narrows** (between the shore road and the harbour): a ship wedged in a channel. Soap her
+  hull, three buckets, and she slides through leaving the cliffs white; then haul the anchor on the
+  beat against the kraken. The giant sailor's Stormalong.
+- Each legend's quest now starts on their ground, and their intro at home opens remembering you.
+  A save that had already met them at home skips their ground's deeds on load.
+- Checked with scripted runs (`herd:on`, `steel:on`, `race:on`): every ground's deeds and scenes
+  played in order, the levee and the kraken won 15 to 10, the catfish race won and landed at
+  Sue's camp.
+- **To try in play:** whether each ground's too short or too plain (they're simpler maps than
+  Paul's and John's); the sandbag, contest and kraken pictures are simpler than John Henry's;
+  herding three buffalo might be tedious. Not added to the Great Telling yet (Paul's and John's
+  are).
+

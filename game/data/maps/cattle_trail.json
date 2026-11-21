@@ -59,7 +59,7 @@
   ],
   "exits": [
     {"at": [17, 43], "size": [2, 1], "to": "world"},
-    {"at": [19, 0], "size": [2, 1], "to": "sod_house_station", "spawn": "from_world"}
+    {"at": [19, 0], "size": [2, 1], "to": "two_summers", "spawn": "from_road"}
   ],
   "buildings": "sod",
   "weather": [

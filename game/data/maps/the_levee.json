@@ -1,0 +1,132 @@
+{
+  "id": "the_levee",
+  "name": "The Levee",
+  "rows": [
+    "TT~~~~~~~~~~~,,,,,TTTTTTTTTTTTTTTT",
+    "TT~~~~~~~~~~~,,,,,..............TT",
+    "TT~~~~~~~~~~~,,,,,..............TT",
+    "TT~~~~~~~~~~~,,,,,.............TTT",
+    "TT~~~~~~~~~~~,,,,,..............TT",
+    "TT~~~~~~~~~~~,,,,,.............TTT",
+    "TT~~~~~~~~~~~,,,,,.............TTT",
+    "TT~~~~~~~~~~~,,,,,..............TT",
+    "TT~~~~~~~~~~~,,,,,.............TTT",
+    "TT~~~~~~~~~~~,,,,,..............TT",
+    "TT~~~~~~~~~~~,,,,,.............TTT",
+    "TT~~~~~~~~~~~~~~~~.............TTT",
+    "TT~~~~~~~~~~~~~~~~.............TTT",
+    "TT~~~~~~~~~~~,,,,,..............TT",
+    "TT~~~~~~~~~~~,,,,,.............TTT",
+    "TT~~~~~~~~~~~,,,,,..............TT",
+    "TT~~~~~~~~~~~,,,,,..............TT",
+    "TT~~~~~~~~~~~,,,,,..............TT",
+    "TT~~~~~~~~~~~,,,,,..............TT",
+    "TT~~~~~~~~~~~,,,,,..............TT",
+    "TT~~~~~~~~~~~,,,,,.............TTT",
+    "TT~~~~~~~~~~~,,,,,.............TTT",
+    "TT~~~~~~~~~~~,,,,,.............TTT",
+    "TT~~~~~~~~~~~,,,,,TTTTTTTTTTTTTTTT"
+  ],
+  "spawns": {
+    "from_road": [
+      16,
+      22
+    ],
+    "from_home": [
+      16,
+      1
+    ]
+  },
+  "scenes": [
+    {
+      "dialogue": "arrive_the_levee",
+      "flag": "seen:the_levee"
+    }
+  ],
+  "entities": [
+    {
+      "kind": "npc",
+      "id": "stranger_annie",
+      "at": [
+        17,
+        14
+      ],
+      "look": "annie",
+      "dialogue": "stranger_levee",
+      "hiddenIf": "levee_seen",
+      "when": [
+        {
+          "flag": "levee_broke",
+          "dialogue": "stranger_levee_again"
+        }
+      ]
+    },
+    {
+      "kind": "thing",
+      "id": "sunk_keelboat",
+      "at": [
+        9,
+        7
+      ],
+      "look": "keelboat_red",
+      "dialogue": "sunk_keelboat",
+      "hiddenIf": "boat_hauled"
+    },
+    {
+      "kind": "thing",
+      "id": "hauled_keelboat",
+      "at": [
+        11,
+        16
+      ],
+      "look": "keelboat_red",
+      "dialogue": "hauled_keelboat",
+      "showIf": "boat_hauled"
+    }
+  ],
+  "exits": [
+    {
+      "at": [
+        16,
+        0
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "the_landing",
+      "spawn": "from_world"
+    },
+    {
+      "at": [
+        16,
+        23
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "bluff_road",
+      "spawn": "from_hub"
+    }
+  ],
+  "weather": [
+    {
+      "kind": "rain",
+      "until": "levee_held"
+    }
+  ],
+  "changes": [
+    {
+      "flag": "levee_held",
+      "at": [
+        13,
+        11
+      ],
+      "rows": [
+        ",,,,,",
+        ",,,,,"
+      ]
+    }
+  ]
+}

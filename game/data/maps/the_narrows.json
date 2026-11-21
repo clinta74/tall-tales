@@ -1,0 +1,156 @@
+{
+  "id": "the_narrows",
+  "name": "The Narrows",
+  "rows": [
+    "^^^^^~~~~~~~~~~^::^^^^^^^^^^^^^^^^",
+    "^^^::~~~~~~~~~~::::::::::::::::^^^",
+    "^^^^:~~~~~~~~~~:::::::::::::::^^^^",
+    "^^^^:~~~~~~~~~~:::::::::::::::^^^^",
+    "^^^::~~~~~~~~~~:::::::::::::::^^^^",
+    "^^^::~~~~~~~~~~:::::::::::::::^^^^",
+    "^^^^:~~~~~~~~~~:::::::::::::::^^^^",
+    "^^^::~~~~~~~~~~::::::::::::::::^^^",
+    "^^^^:~~~~~~~~~~:::::::::::::::^^^^",
+    "^^^^:~~~~~~~~~~::::::::::::::::^^^",
+    "^^^::~~~~~~~~~~::::::::::::::::^^^",
+    "^^^::~~~~~~~~~~::::::::::::::::^^^",
+    "^^^::~~~~~~~~~~::::::::::::::::^^^",
+    "^^^^:~~~~~~~~~~::::::::::::::::^^^",
+    "^^^^:~~~~~~~~~~::::::::::::::::^^^",
+    "^^^::~~~~~~~~~~:::::::::::::::^^^^",
+    "^^^^:~~~~~~~~~~:::::::::::::::^^^^",
+    "^^^^:~~~~~~~~~~:::::::::::::::^^^^",
+    "^^^::~~~~~~~~~~::::::::::::::::^^^",
+    "^^^::~~~~~~~~~~::::::::::::::::^^^",
+    "^^^::~~~~~~~~~~::::::::::::::::^^^",
+    "^^^^:~~~~~~~~~~::::::::::::::::^^^",
+    "^^^^:~~~~~~~~~~:::::::::::::::^^^^",
+    "^^^^^~~~~~~~~~~^::^^^^^^^^^^^^^^^^"
+  ],
+  "spawns": {
+    "from_road": [
+      16,
+      22
+    ],
+    "from_home": [
+      16,
+      1
+    ]
+  },
+  "scenes": [
+    {
+      "dialogue": "arrive_the_narrows",
+      "flag": "seen:the_narrows"
+    }
+  ],
+  "entities": [
+    {
+      "kind": "npc",
+      "id": "stranger_stormalong",
+      "at": [
+        18,
+        9
+      ],
+      "look": "stormalong",
+      "scale": 1.5,
+      "dialogue": "stranger_narrows",
+      "repeat": "stranger_narrows_again",
+      "hiddenIf": "narrows_done",
+      "when": [
+        {
+          "flag": "kraken_lost",
+          "dialogue": "stranger_kraken_again"
+        },
+        {
+          "flag": "hull_free",
+          "dialogue": "stranger_kraken"
+        }
+      ]
+    },
+    {
+      "kind": "thing",
+      "id": "courser_stuck",
+      "at": [
+        9,
+        12
+      ],
+      "look": "courser",
+      "dialogue": "courser_stuck",
+      "hiddenIf": "hull_free"
+    },
+    {
+      "kind": "thing",
+      "id": "courser_free",
+      "at": [
+        9,
+        4
+      ],
+      "look": "courser",
+      "dialogue": "courser_free",
+      "showIf": "hull_free"
+    },
+    {
+      "kind": "thing",
+      "id": "soap_1",
+      "at": [
+        15,
+        8
+      ],
+      "look": "crate",
+      "dialogue": "soap_bucket",
+      "sets": "soap_1",
+      "hiddenIf": "soap_1"
+    },
+    {
+      "kind": "thing",
+      "id": "soap_2",
+      "at": [
+        15,
+        13
+      ],
+      "look": "crate",
+      "dialogue": "soap_bucket",
+      "sets": "soap_2",
+      "hiddenIf": "soap_2"
+    },
+    {
+      "kind": "thing",
+      "id": "soap_3",
+      "at": [
+        15,
+        17
+      ],
+      "look": "crate",
+      "dialogue": "soap_bucket",
+      "sets": "soap_3",
+      "hiddenIf": "soap_3"
+    }
+  ],
+  "exits": [
+    {
+      "at": [
+        16,
+        0
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "harbour",
+      "spawn": "from_world"
+    },
+    {
+      "at": [
+        16,
+        23
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "shore_road",
+      "spawn": "from_hub"
+    }
+  ],
+  "ambient": "#e4ecf4"
+}

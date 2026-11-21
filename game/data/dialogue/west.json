@@ -10,6 +10,7 @@
     "SOD HOUSE STATION. POP. 31. RAINFALL: SEE ALMANAC."
   ],
   "febold_intro": [
+    {"speaker": "Febold Feboldson", "text": "Ja! The buffalo herders! Come in, come in."},
     { "speaker": "Febold Feboldson", "text": "Ja, ja, come in out of it. Not that in is much better. Febold Feboldson." },
     { "speaker": "Febold Feboldson", "text": "I make the weather here. Made. Rain when the wheat wants it, snow at Christmas, fog for courting. A little of everything, so nobody gets bored." },
     { "speaker": "Febold Feboldson", "text": "Then Silas Quill sets up a press in the Dust Bowl and prints an almanac. Quill's Authentic Almanac. Every day for a year, it says DUST." },
@@ -122,7 +123,7 @@
     "RIO GRANDE CAMP. THE MESAS, NORTH. CYCLONE CORRAL, NORTH OF THAT. KEEP OUT. (BY ORDER OF Q.A.A.)"
   ],
   "sue_intro": [
-    { "speaker": "Sluefoot Sue", "text": "Hold it right there. You're not Quill's. Quill's men don't look that worried." },
+    { "speaker": "Sluefoot Sue", "text": "Not bad, for a first catfish. And you're not Quill's. Quill's men don't look that worried." },
     { "speaker": "Sluefoot Sue", "text": "Sluefoot Sue. You'll have heard of me. Rode a catfish down the Rio Grande. That's him in the river, the big fella. Don't feed him." },
     { "speaker": "{lead}", "text": "I'm Ada's grandkid. Gran's notebook says she rode with you." },
     { "speaker": "Sluefoot Sue", "text": "Ada? Ada held on round my middle and screamed from El Paso to the Gulf. Best day of her life, she said. Then she asked to go again." },

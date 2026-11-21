@@ -1,0 +1,154 @@
+{
+  "id": "two_summers",
+  "name": "Two-Summers Farm",
+  "rows": [
+    "ffffffffffffffffuuffffffffffffffff",
+    "fwwwRRRRRRwwwwwwuuwwwwwwwwwwwwwwff",
+    "fwwwRRRRRRwwwwwwuuwwwwwwwwwwwwwwff",
+    "ffwwWWDWWWwwwwwwuuwwwwwwwwwwwwwwwf",
+    "ffwffffffffffwwwuuwwwwwwwwwwwwwwff",
+    "ffwfuuuuuuuufwwwuuwwwwwwwwwwwwwwff",
+    "ffwfuuuuuuuuuwwwuuwwwwwwwwwwwwwwwf",
+    "ffwfuuuuuuuuuwwwuuwwwwwwwwwwwwwwff",
+    "fwwfuuuuuuuuuwwwuuwwwwwwwwwwwwwwwf",
+    "fwwfuuuuuuuuuwwwuuwwwwwwwwwwwwwwff",
+    "fwwfuuuuuuuufwwwuuwwwwwwwwwwwwwwff",
+    "fwwffffffffffwwwuuwwwwwwwwwwwwwwff",
+    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
+    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwf",
+    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwf",
+    "fwwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
+    "fwwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
+    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
+    "fwwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
+    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwf",
+    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwff",
+    "fwwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwf",
+    "ffwwwwwwwwwwwwwwuuwwwwwwwwwwwwwwwf",
+    "ffffffffffffffffuuffffffffffffffff"
+  ],
+  "spawns": {
+    "from_road": [
+      16,
+      22
+    ],
+    "from_home": [
+      16,
+      1
+    ]
+  },
+  "scenes": [
+    {
+      "dialogue": "arrive_two_summers",
+      "flag": "seen:two_summers"
+    }
+  ],
+  "entities": [
+    {"kind": "npc", "id": "penned_1", "at": [6, 7], "look": "bison", "dialogue": "buffalo_penned", "showIf": "herd_seen"},
+    {"kind": "npc", "id": "penned_2", "at": [9, 8], "look": "bison", "dialogue": "buffalo_penned", "showIf": "herd_seen"},
+    {"kind": "npc", "id": "penned_3", "at": [8, 6], "look": "bison", "dialogue": "buffalo_penned", "showIf": "herd_seen"},
+    {
+      "kind": "npc",
+      "id": "stranger_febold",
+      "at": [
+        19,
+        9
+      ],
+      "look": "febold",
+      "dialogue": "stranger_popcorn",
+      "repeat": "stranger_popcorn_again",
+      "hiddenIf": "herd_seen"
+    },
+    {
+      "kind": "npc",
+      "id": "buffalo_1",
+      "at": [
+        24,
+        6
+      ],
+      "look": "bison",
+      "dialogue": "buffalo_shivering",
+      "hiddenIf": "herd_seen",
+      "herd": {
+        "to": [
+          7,
+          7
+        ],
+        "radius": 3,
+        "sets": "herd_1"
+      }
+    },
+    {
+      "kind": "npc",
+      "id": "buffalo_2",
+      "at": [
+        26,
+        15
+      ],
+      "look": "bison",
+      "dialogue": "buffalo_shivering",
+      "hiddenIf": "herd_seen",
+      "herd": {
+        "to": [
+          7,
+          7
+        ],
+        "radius": 3,
+        "sets": "herd_2"
+      }
+    },
+    {
+      "kind": "npc",
+      "id": "buffalo_3",
+      "at": [
+        22,
+        19
+      ],
+      "look": "bison",
+      "dialogue": "buffalo_shivering",
+      "hiddenIf": "herd_seen",
+      "herd": {
+        "to": [
+          7,
+          7
+        ],
+        "radius": 3,
+        "sets": "herd_3"
+      }
+    }
+  ],
+  "exits": [
+    {
+      "at": [
+        16,
+        0
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "sod_house_station",
+      "spawn": "from_world"
+    },
+    {
+      "at": [
+        16,
+        23
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "cattle_trail",
+      "spawn": "from_hub"
+    }
+  ],
+  "ambient": "#fff0d0",
+  "weather": [
+    {
+      "kind": "snow",
+      "until": "herd_in"
+    }
+  ],
+  "buildings": "sod"
+}

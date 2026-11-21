@@ -11,6 +11,7 @@
   ],
   "joe_intro": [
     "In the cold mill yard a man is sitting on an upturned ladle with his chin in his hands. He's made of steel. All of him.",
+    {"speaker": "{lead}", "text": "It's the man from the fair."},
     { "speaker": "Joe Magarac", "text": "Hello. I'm Joe Magarac. Magarac means donkey, you know? Because all I do is eat and work. Only now there's no work." },
     { "speaker": "Joe Magarac", "text": "Mr. Quill bought every mill on the river and let the furnaces go cold. All the steel goes up the hill to his Works now." },
     { "speaker": "Joe Magarac", "text": "He's casting a Definitive Edition. Every story there is, set in iron type, one true way, so nobody can ever tell it different." },
@@ -164,6 +165,7 @@
   ],
   "stormalong_intro": [
     "A sailor as tall as a two-storey house is coiling a rope the size of a tree trunk.",
+    {"speaker": "Old Stormalong", "text": "There's my soap crew! The kraken's still sulking, you'll be glad to hear."},
     { "speaker": "Old Stormalong", "text": "Ahoy. Alfred Bulltop Stormalong, Old Stormy to anyone I like. And that's my Courser." },
     { "speaker": "{lead}", "text": "Gran's notebook says the Courser's so big the mast has to be hinged to let the moon go past." },
     { "speaker": "Old Stormalong", "text": "It does. Ada say that? Then she never changed it. That's the only one she never changed, you know. Couldn't make it any bigger." },

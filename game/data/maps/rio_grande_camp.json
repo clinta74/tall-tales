@@ -52,7 +52,7 @@
     {"kind": "sign", "id": "sign_rio", "at": [19, 24], "dialogue": "sign_rio"}
   ],
   "exits": [
-    {"at": [20, 29], "size": [2, 1], "to": "pecos_trail", "spawn": "from_hub"},
+    {"at": [20, 29], "size": [2, 1], "to": "coyote_draw", "spawn": "from_home"},
     {"at": [22, 0], "size": [2, 1], "to": "the_mesas", "spawn": "from_camp"}
   ],
   "enemies": [

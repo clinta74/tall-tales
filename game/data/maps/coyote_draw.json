@@ -1,0 +1,172 @@
+{
+  "id": "coyote_draw",
+  "name": "Coyote Draw",
+  "rows": [
+    "MMMMMMMMMMMMMMMMnnMMMMMM~~~~~~~~MM",
+    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMMnnnnnknnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMMnnnnnnnnnnnnnnnnnnknn~~~~~~~~MM",
+    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMnnnnnnnnnnnqnnnnnnnnnn~~~~~~~~MM",
+    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMMnnnnnnnnknnnnnnnnnnnn~~~~~~~~MM",
+    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMnnnnnnnnnnnnnnnnnnnnkn~~~~~~~~MM",
+    "MMMnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMMnnnnknnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMnnnnnnnnnnnnnnnnnnnnnn~~~~~~~~MM",
+    "MMMMMMMMMMMMMMMMnnMMMMMM~~~~~~~~MM"
+  ],
+  "spawns": {
+    "from_road": [
+      16,
+      22
+    ],
+    "from_home": [
+      16,
+      1
+    ]
+  },
+  "scenes": [
+    {
+      "dialogue": "arrive_coyote_draw",
+      "flag": "seen:coyote_draw"
+    }
+  ],
+  "entities": [
+    {
+      "kind": "npc",
+      "id": "coyote_1",
+      "at": [
+        15,
+        12
+      ],
+      "look": "coyote",
+      "dialogue": "coyotes_waiting",
+      "hiddenIf": "coyotes_seen"
+    },
+    {
+      "kind": "npc",
+      "id": "coyote_2",
+      "at": [
+        17,
+        12
+      ],
+      "look": "coyote",
+      "dialogue": "coyotes_waiting",
+      "hiddenIf": "coyotes_seen"
+    },
+    {
+      "kind": "npc",
+      "id": "coyote_3",
+      "at": [
+        19,
+        11
+      ],
+      "look": "coyote",
+      "dialogue": "coyotes_waiting",
+      "hiddenIf": "coyotes_seen"
+    },
+    {
+      "kind": "npc",
+      "id": "coyote_1_aside",
+      "at": [
+        10,
+        12
+      ],
+      "look": "coyote",
+      "dialogue": "coyotes_kin",
+      "showIf": "coyotes_seen"
+    },
+    {
+      "kind": "npc",
+      "id": "coyote_2_aside",
+      "at": [
+        9,
+        14
+      ],
+      "look": "coyote",
+      "dialogue": "coyotes_kin",
+      "showIf": "coyotes_seen"
+    },
+    {
+      "kind": "npc",
+      "id": "coyote_3_aside",
+      "at": [
+        21,
+        14
+      ],
+      "look": "coyote",
+      "dialogue": "coyotes_kin",
+      "showIf": "coyotes_seen"
+    },
+    {
+      "kind": "npc",
+      "id": "stranger_sue",
+      "at": [
+        22,
+        6
+      ],
+      "look": "sue",
+      "dialogue": "stranger_catfish_wait",
+      "hiddenIf": "catfish_won",
+      "when": [
+        {
+          "flag": "catfish_lost",
+          "dialogue": "stranger_catfish_again"
+        },
+        {
+          "flag": "coyotes_seen",
+          "dialogue": "stranger_catfish"
+        }
+      ]
+    },
+    {
+      "kind": "thing",
+      "id": "sues_catfish",
+      "at": [
+        25,
+        6
+      ],
+      "look": "catfish",
+      "dialogue": "catfish_waiting",
+      "hiddenIf": "catfish_won"
+    }
+  ],
+  "exits": [
+    {
+      "at": [
+        16,
+        0
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "rio_grande_camp",
+      "spawn": "from_world"
+    },
+    {
+      "at": [
+        16,
+        23
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "pecos_trail",
+      "spawn": "from_hub"
+    }
+  ]
+}

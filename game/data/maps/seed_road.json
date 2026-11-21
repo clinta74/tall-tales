@@ -1,0 +1,171 @@
+{
+  "id": "seed_road",
+  "name": "The Seed Road",
+  "rows": [
+    "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT",
+    "TTT.............,,..............TT",
+    "TT..............,,.............TTT",
+    "TTT............,,...............TT",
+    "TTT...s........,,..............TTT",
+    "TT.............,,..............TTT",
+    "TT..............,,.............TTT",
+    "TT..............,,.............TTT",
+    "TT..............,,..............TT",
+    "TT..............,,.........s....TT",
+    "TT..............,,.............TTT",
+    "TT..............,,..............TT",
+    "TTT............,,..............TTT",
+    "TT.............,,..............TTT",
+    "TT.............,,...............TT",
+    "TT.....s.......,,...............TT",
+    "TTT............,,...............TT",
+    "TTT............,,...............TT",
+    "TT..............,,.............TTT",
+    "TTT.............,,........s....TTT",
+    "TT..............,,.............TTT",
+    "TT..............,,.............TTT",
+    "TT..............,,.............TTT",
+    "TTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTT"
+  ],
+  "spawns": {
+    "from_road": [
+      16,
+      22
+    ],
+    "from_home": [
+      16,
+      1
+    ]
+  },
+  "scenes": [
+    {
+      "dialogue": "arrive_seed_road",
+      "flag": "seen:seed_road"
+    }
+  ],
+  "entities": [
+    {
+      "kind": "npc",
+      "id": "stranger_johnny",
+      "at": [
+        18,
+        20
+      ],
+      "look": "johnny",
+      "dialogue": "stranger_seeds",
+      "repeat": "stranger_seeds_again",
+      "hiddenIf": "seed_road_seen"
+    },
+    {
+      "kind": "thing",
+      "id": "plot_1",
+      "at": [
+        12,
+        18
+      ],
+      "look": "plot",
+      "dialogue": "plant_seed",
+      "sets": "planted_1",
+      "hiddenIf": "planted_1"
+    },
+    {
+      "kind": "thing",
+      "id": "plot_2",
+      "at": [
+        21,
+        13
+      ],
+      "look": "plot",
+      "dialogue": "plant_seed",
+      "sets": "planted_2",
+      "hiddenIf": "planted_2"
+    },
+    {
+      "kind": "thing",
+      "id": "plot_3",
+      "at": [
+        12,
+        7
+      ],
+      "look": "plot",
+      "dialogue": "plant_seed",
+      "sets": "planted_3",
+      "hiddenIf": "planted_3"
+    },
+    {
+      "kind": "npc",
+      "id": "trapped_wolf",
+      "at": [
+        25,
+        5
+      ],
+      "look": "wolf",
+      "dialogue": "wolf_trap",
+      "hiddenIf": "wolf_gone",
+      "when": [
+        {
+          "flag": "wolf_freed",
+          "dialogue": "wolf_free"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "at": [
+        16,
+        0
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "appleseed_orchard",
+      "spawn": "from_world"
+    },
+    {
+      "at": [
+        16,
+        23
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "to": "zane_trace",
+      "spawn": "from_hub"
+    }
+  ],
+  "changes": [
+    {
+      "flag": "planted_1",
+      "at": [
+        12,
+        18
+      ],
+      "rows": [
+        "a"
+      ]
+    },
+    {
+      "flag": "planted_2",
+      "at": [
+        21,
+        13
+      ],
+      "rows": [
+        "a"
+      ]
+    },
+    {
+      "flag": "planted_3",
+      "at": [
+        12,
+        7
+      ],
+      "rows": [
+        "a"
+      ]
+    }
+  ]
+}

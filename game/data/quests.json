@@ -39,8 +39,10 @@
   },
   "johnny": {
     "name": "The Apple Man",
-    "start": "seen:orchard",
+    "start": "seen:seed_road",
     "stages": [
+      { "id": "plant", "goal": "A barefoot stranger is planting apple seeds along the road. Plant one in each of the three scratched patches.", "done": "seeds_planted" },
+      { "id": "wolf", "goal": "Something's crying in a trap off the road. Free it, gently.", "done": "wolf_freed" },
       { "id": "meet", "goal": "Find whoever's camped in the orchard.", "done": "talked:appleseed_orchard/johnny" },
       { "id": "house", "goal": "Find the Grafting House, past the grey Blight Rows to the east. Grow a way across the creek.", "done": "seen:grafting_house" },
       { "id": "tree", "goal": "Stop whatever is grafting the orchard.", "done": "defeated:grafted_tree" },
@@ -50,8 +52,10 @@
   },
   "annie": {
     "name": "The Marvelous",
-    "start": "talked:the_landing/annie",
+    "start": "seen:the_levee",
     "stages": [
+      { "id": "levee", "goal": "The levee's breaking in the storm. Help the tall woman sandbag it.", "done": "levee_held" },
+      { "id": "meet", "goal": "Find her again at the landing, up the levee road.", "done": "talked:the_landing/annie" },
       { "id": "race", "goal": "Beat Mike Fink in a keelboat race down to the Marvelous.", "done": "beat_mike_race" },
       { "id": "hold", "goal": "Free the critters in the showboat's hold.", "done": "hold_freed" },
       { "id": "calliope", "goal": "Get up to the salon and stop the calliope.", "done": "defeated:calliope_engine" },
@@ -61,8 +65,9 @@
   },
   "febold": {
     "name": "The Weather-Maker",
-    "start": "seen:sod_house",
+    "start": "seen:two_summers",
     "stages": [
+      { "id": "herd", "goal": "It's so hot the corn's popping, and the buffalo think it's snow. Herd them into the barnyard.", "done": "herd_in" },
       { "id": "meet", "goal": "Find Febold Feboldson at Sod House Station.", "done": "talked:sod_house_station/febold" },
       { "id": "press", "goal": "Cross the Dust Bowl, east, to Quill's Almanac Press.", "done": "seen:almanac_press" },
       { "id": "storm", "goal": "Stop the press printing the weather.", "done": "defeated:printed_storm" },
@@ -72,8 +77,11 @@
   },
   "pecos": {
     "name": "The Corralled Cyclone",
-    "start": "talked:rio_grande_camp/sue",
+    "start": "seen:coyote_draw",
     "stages": [
+      { "id": "coyotes", "goal": "Three coyotes are sitting in the trail, waiting for something. Answer them.", "done": "howled" },
+      { "id": "catfish", "goal": "Race the woman on the catfish down the Rio Grande to camp.", "done": "catfish_won" },
+      { "id": "meet", "goal": "Talk to her at the camp.", "done": "talked:rio_grande_camp/sue" },
       { "id": "mesas", "goal": "Cross the Mesas, north, to the Cyclone Corral. Sue can rope a post and swing you over a drop.", "done": "seen:cyclone_corral" },
       { "id": "corral", "goal": "Break the corral and set the cyclone loose.", "done": "defeated:corralled_cyclone" },
       { "id": "bill", "goal": "See to Pecos Bill.", "done": "pecos_blessing" }
@@ -82,8 +90,10 @@
   },
   "joe": {
     "name": "Molten Pour",
-    "start": "talked:mill_town/joe",
+    "start": "seen:mill_fair",
     "stages": [
+      { "id": "fair", "goal": "A man made of steel is watching the strength contest at the fair. Try the bar.", "done": "fair_seen" },
+      { "id": "meet", "goal": "Find him in Mill Town, up the road.", "done": "talked:mill_town/joe" },
       { "id": "works", "goal": "Go east into the Marvel Works. Joe will meet you at the molten steel.", "done": "seen:marvel_works" },
       { "id": "press", "goal": "Stop the Press casting the Definitive Edition.", "done": "defeated:the_press" },
       { "id": "back", "goal": "Tell Joe at Mill Town what you found.", "done": "joe_blessing" }
@@ -92,8 +102,11 @@
   },
   "stormalong": {
     "name": "The Courser",
-    "start": "talked:harbour/stormalong",
+    "start": "seen:the_narrows",
     "stages": [
+      { "id": "soap", "goal": "A giant ship's wedged in the narrows. Slop all three buckets of soap on her hull.", "done": "hull_soaped" },
+      { "id": "kraken", "goal": "Something's got hold of the anchor. Haul it up with the sailor.", "done": "kraken_beaten" },
+      { "id": "meet", "goal": "Meet the sailor on the harbour pier.", "done": "talked:harbour/stormalong" },
       { "id": "aboard", "goal": "Go aboard the Courser, at the end of the pier.", "done": "seen:fogbanks" },
       { "id": "fog", "goal": "Get to the bow, through the Fogbanks. Stormalong will steer.", "done": "courser_through" }
     ],

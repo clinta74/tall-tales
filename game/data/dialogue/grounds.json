@@ -1,0 +1,405 @@
+{
+  "arrive_seed_road": [
+    "The road to the orchard runs through bare, scraped ground. Somebody has been along it ahead of you, scratching little patches into the dirt every few yards.",
+    "Up ahead, a man with no shoes and a tin cooking pot for a hat is kneeling in the road, talking to the ground."
+  ],
+  "stranger_seeds": [
+    {
+      "speaker": "Barefoot Stranger",
+      "text": "Mind your feet, friend! There's seeds everywhere. Well, there will be."
+    },
+    {
+      "speaker": "Barefoot Stranger",
+      "text": "Hold out your hand. Apple seeds. I've scratched the ground ready beside the road, three patches. Press one into each."
+    },
+    {
+      "speaker": "Barefoot Stranger",
+      "text": "Somebody coming along this road in ten years will eat an apple and never wonder who planted it. That's the best kind of present."
+    },
+    {
+      "speaker": "Barefoot Stranger",
+      "text": "And if you hear something crying off in the bushes, be gentle with it. Everything's frightened of something."
+    }
+  ],
+  "stranger_seeds_again": [
+    {
+      "speaker": "Barefoot Stranger",
+      "text": "Three patches, one seed each. And be gentle with whatever's crying in the bushes."
+    }
+  ],
+  "plant_seed": [
+    "You press an apple seed into the scratched-up dirt and pat it down.",
+    "By the time you've stood up, there's a green shoot. By the time you've blinked, there's a little apple tree. Things grow fast round here."
+  ],
+  "wolf_trap": [
+    "A grey wolf, one forepaw caught in an iron trap, snarls at you with every tooth it's got.",
+    {
+      "speaker": "{lead}",
+      "text": "Easy...",
+      "choices": [
+        {
+          "text": "(Put your weapons away, go slow, and open the trap.)",
+          "sets": "wolf_freed"
+        },
+        {
+          "text": "(Leave it be.)"
+        }
+      ]
+    }
+  ],
+  "wolf_free": [
+    "The wolf watches you, very still."
+  ],
+  "wolf_freed_scene": [
+    "The jaws of the trap spring open. The wolf pulls its paw free and backs away, never taking its eyes off you.",
+    "At the edge of the trees it stops, looks back once, and is gone."
+  ],
+  "johnny_road_done": [
+    {
+      "speaker": "Barefoot Stranger",
+      "text": "Three trees and a wolf that'll think better of folks. That's a good morning's work."
+    },
+    {
+      "speaker": "Barefoot Stranger",
+      "text": "I'm going on up to the orchard. Come and find me there. There's something wrong with my trees, and I could use the help."
+    }
+  ],
+  "arrive_the_levee": [
+    "Rain like thrown gravel. The river's high and brown and fast, and it's chewing a hole right through the levee where the road runs.",
+    "A woman taller than any man on the levee is throwing sandbags into the break two at a time."
+  ],
+  "stranger_levee": [
+    {
+      "speaker": "Tall Woman",
+      "text": "Don't stand there gawping! There's forty families behind this levee and the river wants every one of them."
+    },
+    {
+      "speaker": "Tall Woman",
+      "text": "Grab a bag. When I pass it, take it, and pass it on. Don't drop it.",
+      "choices": [
+        {
+          "text": "(Grab a sandbag.)",
+          "sets": "levee_go"
+        },
+        {
+          "text": "(Not yet.)"
+        }
+      ]
+    }
+  ],
+  "stranger_levee_again": [
+    {
+      "speaker": "Tall Woman",
+      "text": "It got through! Up! Again, before it gets any wider!",
+      "choices": [
+        {
+          "text": "(Grab a sandbag.)",
+          "sets": "levee_go"
+        },
+        {
+          "text": "(In a moment.)"
+        }
+      ]
+    }
+  ],
+  "sunk_keelboat": [
+    "A keelboat, swamped to the gunwales out in the flood, its crew clinging to the roof."
+  ],
+  "hauled_keelboat": [
+    "The keelboat sits on the bank, dripping. Its crew are kissing the mud."
+  ],
+  "annie_levee_held": [
+    "The last bag goes in. The river shoves against the levee, thinks about it, and gives up.",
+    {
+      "speaker": "Tall Woman",
+      "text": "Held! Now, those boys out there."
+    }
+  ],
+  "annie_hauls": [
+    "She wades out to her waist, takes hold of the swamped keelboat's tow rope, and walks it in. Crew and all.",
+    "On the bank she pulls a pearl out of her pocket and threads it onto the string round her neck. It's a long string.",
+    {
+      "speaker": "Tall Woman",
+      "text": "One for every boat I've brought in. Come on up to the landing when you're dry. I've a race to run."
+    }
+  ],
+  "arrive_two_summers": [
+    "It's hot. It's hotter than anything. And it's snowing.",
+    "No. It isn't snowing. The corn in the fields is popping in the heat, and the white is popcorn, drifting down over everything."
+  ],
+  "stranger_popcorn": [
+    {
+      "speaker": "Tall Swede",
+      "text": "Ja, two summers in one year. Is my fault. I ordered one and the weather sent two."
+    },
+    {
+      "speaker": "Tall Swede",
+      "text": "And now the corn pops, and look, the buffalo think it's a blizzard. They stand there shivering. They'll freeze to death in the heat, the fools."
+    },
+    {
+      "speaker": "Tall Swede",
+      "text": "Get them in the barnyard, by the barn. Walk up behind them and they'll move off ahead of you. Gently."
+    }
+  ],
+  "stranger_popcorn_again": [
+    {
+      "speaker": "Tall Swede",
+      "text": "Into the barnyard with them. Come at them from the far side, and they go the way you want."
+    }
+  ],
+  "buffalo_shivering": [
+    "The buffalo is up to its knees in popcorn, and its teeth are chattering."
+  ],
+  "febold_herd_in": [
+    {
+      "speaker": "Tall Swede",
+      "text": "All in! Good. Now I take one summer back and give it to somebody who wants it. Arizona, maybe."
+    },
+    "He reaches up, takes hold of something you can't see, and pulls. The heat goes out of the air like a cork out of a bottle.",
+    {
+      "speaker": "Tall Swede",
+      "text": "Come to the station, up the road. There's a worse thing than two summers, and it's printed."
+    }
+  ],
+  "arrive_coyote_draw": [
+    "A dry draw down to the Rio Grande. Three coyotes are sitting in the middle of the trail, side by side, the way dogs sit when they're waiting for someone to come home."
+  ],
+  "coyotes_waiting": [
+    "The coyotes don't growl. They watch you. One of them lifts its nose and gives a long, thin howl, and waits.",
+    {
+      "speaker": "{lead}",
+      "text": "...They want an answer.",
+      "choices": [
+        {
+          "text": "(Howl back.)",
+          "sets": "howled"
+        },
+        {
+          "text": "(Back away slowly.)"
+        }
+      ]
+    }
+  ],
+  "coyotes_howl_back": [
+    "You howl. It's not a good howl. The coyotes put their heads on one side.",
+    "Then all three howl with you, and after a while they get up and step aside to let you past."
+  ],
+  "coyotes_kin": [
+    "The coyote looks at you like family. Disappointing family, but family."
+  ],
+  "stranger_catfish_wait": [
+    "Down by the river a woman in a bustle sits on a catfish the size of a canoe, watching the coyotes.",
+    {
+      "speaker": "Woman on a Catfish",
+      "text": "If they don't let you by, you don't go by. Those are Bill's people."
+    }
+  ],
+  "stranger_catfish": [
+    {
+      "speaker": "Woman on a Catfish",
+      "text": "Well, now. They let you past. They've been sitting there a week, waiting for Bill to come home. He was raised by coyotes, you know. They're the only family he's got, bar me."
+    },
+    {
+      "speaker": "Woman on a Catfish",
+      "text": "Bill's gone. Somebody took him. If you want to help find him, you'll want to get to camp quick, and the quick way's the river."
+    },
+    {
+      "speaker": "Woman on a Catfish",
+      "text": "There's a spare catfish. Race you.",
+      "choices": [
+        {
+          "text": "(Climb on a catfish.)",
+          "sets": "catfish_go"
+        },
+        {
+          "text": "(Not just yet.)"
+        }
+      ]
+    }
+  ],
+  "stranger_catfish_again": [
+    {
+      "speaker": "Woman on a Catfish",
+      "text": "Fell off, did you? Everybody does, the first time. Again?",
+      "choices": [
+        {
+          "text": "(Climb back on.)",
+          "sets": "catfish_go"
+        },
+        {
+          "text": "(Dry off first.)"
+        }
+      ]
+    }
+  ],
+  "catfish_waiting": [
+    "A catfish the size of a canoe, wearing a saddle. It looks at you with deep suspicion."
+  ],
+  "arrive_mill_fair": [
+    "The Mill Town fair: bunting, a fiddler, a tent selling pierogi, and in the middle, a steel bar with weights on it the size of cartwheels.",
+    "Next to it stands a man made of steel. All of him. He's watching the bar like it's the most interesting thing in the world."
+  ],
+  "stranger_fair": [
+    {
+      "speaker": "Man of Steel",
+      "text": "Hello! It's the contest. Whoever lifts the bar wins a dance with Mary Mestrovich. Nobody's lifted it yet."
+    },
+    {
+      "speaker": "Man of Steel",
+      "text": "You try. Lift on the beat, not before. A bar knows when you're rushing it.",
+      "choices": [
+        {
+          "text": "(Try the bar.)",
+          "sets": "lift_go"
+        },
+        {
+          "text": "(Not yet.)"
+        }
+      ]
+    }
+  ],
+  "stranger_fair_again": [
+    {
+      "speaker": "Man of Steel",
+      "text": "Try again? Lift on the beat.",
+      "choices": [
+        {
+          "text": "(Try the bar.)",
+          "sets": "lift_go"
+        },
+        {
+          "text": "(Not yet.)"
+        }
+      ]
+    }
+  ],
+  "lifting_bar": [
+    "A steel bar with weights on each end the size of cartwheels. A sign: WHOEVER LIFTS IT DANCES WITH MARY."
+  ],
+  "fair_tent": [
+    "Pierogi, kolache, and a man selling something he says is lemonade."
+  ],
+  "mary_fair": [
+    {
+      "speaker": "Mary Mestrovich",
+      "text": "Nobody's lifted it in years. I think my father welded the weights on."
+    }
+  ],
+  "millhand_fair": [
+    {
+      "speaker": "Millhand",
+      "text": "Last fair before the furnaces went cold. Might as well enjoy it."
+    }
+  ],
+  "joe_watch": [
+    {
+      "speaker": "Man of Steel",
+      "text": "Good! Over your head! Now watch."
+    }
+  ],
+  "joe_lifts": [
+    "He lifts the bar. Then, because three of the contestants are still hanging off it, he lifts them too, and the fiddler, who'd come over to see.",
+    {
+      "speaker": "Mary Mestrovich",
+      "text": "He won! He'll dance with me!"
+    },
+    {
+      "speaker": "Man of Steel",
+      "text": "Ah, no. Thank you, Mary. I don't dance. I'm made for work, you know? Only now there's no work."
+    },
+    {
+      "speaker": "Man of Steel",
+      "text": "Mr. Quill's let the furnaces go cold. Come to Mill Town, up the road, if you want to hear about it. I'll be sitting in the yard."
+    }
+  ],
+  "arrive_the_narrows": [
+    "A narrow channel between two walls of brown cliff. Jammed in it, side to side and stuck fast, is the biggest ship you've ever seen.",
+    "On the shore, a sailor as tall as a two-storey house is pushing on her bow and getting nowhere."
+  ],
+  "stranger_narrows": [
+    {
+      "speaker": "Giant Sailor",
+      "text": "Ahoy! She's stuck. Came through the narrows too fast and wedged herself like a cork."
+    },
+    {
+      "speaker": "Giant Sailor",
+      "text": "Soap. That's the trick. Soap her sides and she'll slide through. There's three buckets of it on the shore. Slop it on her, every one."
+    }
+  ],
+  "stranger_narrows_again": [
+    {
+      "speaker": "Giant Sailor",
+      "text": "Three buckets of soap, on her side. Every one."
+    }
+  ],
+  "soap_bucket": [
+    "You heave the bucket of soap against the hull. It runs down her side in great white streams."
+  ],
+  "courser_stuck": [
+    "The hull goes up and up, like a cliff of its own. She's wedged tight."
+  ],
+  "courser_free": [
+    "The ship rides free in the channel, her hull streaked white with soap."
+  ],
+  "stormy_heave": [
+    {
+      "speaker": "Giant Sailor",
+      "text": "That'll do! Stand clear!"
+    }
+  ],
+  "stormy_cliffs": [
+    "With a squeal like the world's biggest boot on a wet floor, she slides. The soap scrapes off on the cliffs as she goes, and leaves them white.",
+    {
+      "speaker": "Giant Sailor",
+      "text": "There. They'll stay that colour now. Happened over in England, too. Nobody believes me."
+    }
+  ],
+  "stranger_kraken": [
+    {
+      "speaker": "Giant Sailor",
+      "text": "Only now the anchor's fouled. Something down there's got hold of it, and it's pulling back."
+    },
+    {
+      "speaker": "Giant Sailor",
+      "text": "Kraken, I'd say. Grab the chain with me and haul on every heave.",
+      "choices": [
+        {
+          "text": "(Grab the chain.)",
+          "sets": "tug_go"
+        },
+        {
+          "text": "(Not yet.)"
+        }
+      ]
+    }
+  ],
+  "stranger_kraken_again": [
+    {
+      "speaker": "Giant Sailor",
+      "text": "It's got the anchor back! Sulking, it is. Again!",
+      "choices": [
+        {
+          "text": "(Grab the chain.)",
+          "sets": "tug_go"
+        },
+        {
+          "text": "(In a moment.)"
+        }
+      ]
+    }
+  ],
+  "stormy_kraken_done": [
+    "Something enormous lets go deep down. The anchor comes up out of the water streaming weed, and a long purple arm waves once, sulkily, and sinks.",
+    {
+      "speaker": "Giant Sailor",
+      "text": "Ha! That's my anchor, you overgrown calamari!"
+    },
+    {
+      "speaker": "Giant Sailor",
+      "text": "I'll sail her round to the harbour. Meet me on the pier. There's fog out there that wants watching, and a ship this size wants a crew."
+    }
+  ],
+  "buffalo_penned": [
+    "The buffalo is chewing popcorn, warm and sulky."
+  ]
+}
