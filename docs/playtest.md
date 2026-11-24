@@ -540,3 +540,73 @@ story's map changes all use it) and gets two things on top:
   stamped hill or mountain sits somewhere odd (they're placed by a script, checked for reachability,
   not by eye). Cave mouths are only alcoves: none leads anywhere yet.
 
+### PT-17: John Henry's tale out of order; techs in battles
+
+**Playtest 5: "I beat the engine but there's no John."** The tunnel was open from the start and the
+drill was always in it, so you could go straight in and beat it before ever finding John at the
+cut, and John only comes to camp after the practice there. The way west to the cut was a one-tile
+gap at the camp's edge, easy to miss. Fixed:
+
+- **The tunnel is barricaded** ("TUNNEL CLOSED. THE RACE IS AT DAWN", and you hear his hammer to the
+  west) until the night the drill breaks loose and smashes through it.
+- **The way to the cut** is a path two tiles wide off the camp's west edge, with the sign beside it.
+- **Paul's had the same hole:** the hodag's den was open before Babe and breakfast. A rockslide
+  now blocks the den trail until Paul's eaten (he rolls it away).
+- **Old saves only:** saves now have a version (2), and only saves made before the legends' deeds
+  get the deeds they're past marked done on load. Before, a new player who'd walked past a deed
+  (or beaten the drill early, as here) could have it quietly marked done on reload. **A save that
+  already beat the drill without John** is from before, so on loading it John's at the camp,
+  ready to race.
+
+**Techs in battles.** Many techs were weighed for real-time fights against a combo of quick swings,
+and in a battle (where Attack is one swing of power 16, for nothing) several were worse than
+Attack while costing energy, and some of what they did meant nothing: lunges and knockback when
+nobody moves, a lasso's pull, blindness (it only stopped enemies seeing you), and "around" techs
+reached only a step or two, so they rarely caught more than one enemy. Heals never grew, though
+everyone's HP does. Now, in battles only (real-time fights are as they were, except heals):
+
+- Damaging techs hit 1.6 times their power (and so wear poise down faster too).
+- "Around" techs reach the whole group round their user.
+- Lunging techs (Log Roll, Pole Vault) bowl on into the enemy beside their target.
+- A lasso or line yanks: the enemy loses a third of its turn.
+- Blinded enemies miss 45% of the time, and the blindness wears off as the battle goes on.
+- Heals grow an eighth for every level past the first, everywhere.
+- The battle menu says what each tech does in a battle, under its usual description.
+- Checked in scripted battles: Whirlwind and Log Roll each hit both wolves of a pair.
+
+| Tech | Who | Cost | Before (battle) | Now (battle) |
+|---|---|---|---|---|
+| Whirlwind | lead | 8 | power 9, round you, reach 26 (often one enemy) | power 14, every enemy round you |
+| Rally | lead | 10 | Heals 30 at every level | Heals 30 at level 1, 64 at 10, 101 at 20 |
+| Overhand Chop | pete | 8 | power 18, one enemy | power 29, one enemy, heavy on poise |
+| Log Roll | pete | 6 | power 9, one enemy (the lunge did nothing) (weaker than Attack) | power 14, bowls on into the one beside it |
+| Axe Sweep | lead | 9 | power 14, one enemy (weaker than Attack) | power 22, one enemy, heavy on poise |
+| Hammer Drive | pete | 10 | power 24, one enemy | power 38, one enemy, heavy on poise |
+| Spike Drive | polly | 8 | power 15, one enemy, cracks armour | power 24, one enemy, cracks armour |
+| Track Shaker | polly | 12 | power 10, round you, reach 32 (often one enemy), cracks armour | power 16, every enemy round you, cracks armour, heavy on poise |
+| Pole Vault | mike | 7 | power 12, one enemy (the lunge did nothing) (weaker than Attack) | power 19, bowls on into the one beside it, heavy on poise |
+| Haymaker | mike | 10 | power 22, one enemy | power 35, one enemy, heavy on poise |
+| Lasso | sue | 6 | power 8, one enemy, pull did nothing (weaker than Attack) | power 13, one enemy, yanks: it loses a third of its turn |
+| Hogtie | sue | 9 | power 12, one enemy, ties it up (broken) | power 19, one enemy, ties it up: loses its turn |
+| The Bear That Ate the Stove | gran | 10 | power 34, one enemy, cracks armour | power 54, one enemy, cracks armour, heavy on poise |
+| The Twister That Went Home | gran | 10 | power 22, round you, reach 62 (often one enemy) | power 35, every enemy round you, heavy on poise |
+| The Blue Snow Winter | gran | 10 | power 14, round you, reach 70 (often one enemy), ties it up (broken) | power 22, every enemy round you, ties it up: loses its turn |
+| The One That Didn't Get Away | gran | 10 | power 18, one enemy, pull did nothing | power 29, one enemy, yanks: it loses a third of its turn |
+| Chicken Soup | gran | 12 | Heals 45 at every level | Heals 45 at level 1, 96 at 10, 152 at 20 |
+| Grandpa's Tonic | gran | 12 | Heals 30 at every level | Heals 30 at level 1, 64 at 10, 101 at 20 |
+| "You're Not Hurt" | gran | 12 | Heals 70 at every level | Heals 70 at level 1, 149 at 10, 236 at 20 |
+| Crosscut Saw | lead + pete | 10 | power 22, the line between the pair | power 35, the line between the pair |
+| Orchard Rally | lead | 14 | Heals 45 at every level | Heals 45 at level 1, 96 at 10, 152 at 20 |
+| Annie's Heave | polly | 11 | power 22, one enemy, cracks armour | power 35, one enemy, cracks armour, heavy on poise |
+| Log Jam | pete + mike | 12 | power 24, the line between the pair | power 38, the line between the pair |
+| Fog Bank | lead | 12 | power 5, round you, reach 72 (often one enemy), blind did nothing | power 8, every enemy round you, blinded enemies miss 45% of the time |
+| Rattler Whip | sue | 11 | power 22, one enemy | power 35, one enemy, heavy on poise |
+| Rope and Hammer | sue + polly | 12 | power 26, the line between the pair, ties it up (broken), cracks armour | power 42, the line between the pair, ties it up: loses its turn, cracks armour |
+| Drop Forge | pete | 12 | power 34, one enemy, cracks armour | power 54, one enemy, cracks armour, heavy on poise |
+| Hinged Mast | mike | 12 | power 28, one enemy | power 45, one enemy, heavy on poise |
+| Two Tellers | lead + gran | 14 | power 34, the line between the pair, ties it up (broken) | power 54, the line between the pair, ties it up: loses its turn, heavy on poise |
+| Lay the Line | lead + polly | 12 | power 20, the line between the pair, cracks armour | power 32, the line between the pair, cracks armour |
+
+Damage already grows with level through attack against defense (both sides' stats grow), so a
+tech keeps its worth against Attack as you level; it was the heals that didn't.
+

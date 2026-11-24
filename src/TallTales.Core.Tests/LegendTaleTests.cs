@@ -224,7 +224,7 @@ public class LegendTaleTests
     [Fact]
     public void A_save_from_past_Pauls_axe_has_his_tale_done_too()
     {
-        var save = new SaveData { Flags = ["paul_axe_returned", "defeated:hodag"] };
+        var save = new SaveData { Version = 1, Flags = ["paul_axe_returned", "defeated:hodag"] };
         var flags = SaveGame.RestoreFlags(save);
         Assert.True(flags.Has("babe_home"));
         Assert.True(flags.Has("griddle_greased"));
@@ -232,7 +232,11 @@ public class LegendTaleTests
         var fresh = SaveGame.RestoreFlags(new SaveData { Flags = ["road_cleared"] });
         Assert.False(fresh.Has("babe_home"));
         // Likewise John Henry's: a save that had already met him at the old rail camp skips the cut and the night.
-        var met = SaveGame.RestoreFlags(new SaveData { Flags = ["talked:rail_camp/john_henry"] });
+        var met = SaveGame.RestoreFlags(new SaveData { Version = 1, Flags = ["talked:rail_camp/john_henry"] });
+        // A save made since walked past the deeds on purpose (or hasn't done them yet): nothing's marked done.
+        var now = SaveGame.RestoreFlags(new SaveData { Flags = ["seen:orchard", "defeated:steam_drill"] });
+        Assert.False(now.Has("seeds_planted"));
+        Assert.False(now.Has("john_to_camp"));
         Assert.True(met.Has("talked:big_bend_cut/john_henry"));
         Assert.True(met.Has("john_held_roof"));
         Assert.False(met.Has("john_henry_raced"));

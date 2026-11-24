@@ -31,13 +31,14 @@ public static class BattleOdds
     /// <param name="evasion">The receiver's chance to dodge; 0 for anything reeling or held.</param>
     /// <param name="tech">A tech: it never misses, and only half as easy to dodge or block.</param>
     /// <param name="block">The receiver's chance to block what it doesn't dodge; 0 for anything that doesn't guard, or is reeling.</param>
-    public static Outcome Roll(float evasion, double roll, bool tech = false, float block = 0)
+    /// <param name="miss">How often it simply misses, if not the usual (a blinded enemy misses far more).</param>
+    public static Outcome Roll(float evasion, double roll, bool tech = false, float block = 0, float? miss = null)
     {
-        var miss = tech ? 0 : MissChance;
+        var missing = miss ?? (tech ? 0 : MissChance);
         var dodge = Math.Clamp(tech ? evasion / 2 : evasion, 0, 1);
         var guard = Math.Clamp(tech ? block / 2 : block, 0, 1);
-        if (roll < miss) return Outcome.Miss;
-        if (roll < miss + dodge) return Outcome.Dodge;
-        return roll < miss + dodge + guard ? Outcome.Block : Outcome.Hit;
+        if (roll < missing) return Outcome.Miss;
+        if (roll < missing + dodge) return Outcome.Dodge;
+        return roll < missing + dodge + guard ? Outcome.Block : Outcome.Hit;
     }
 }

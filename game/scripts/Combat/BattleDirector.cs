@@ -731,11 +731,14 @@ public partial class BattleDirector : Node
             switch (tech.Area)
             {
                 case TechArea.Around:
-                    inside = r.Length() <= tech.Reach + slack;
+                    // Everything in the group round its user, in a battle.
+                    inside = r.Length() <= Math.Max(tech.Reach, BattleRules.AroundReach) + slack;
                     break;
                 case TechArea.Front:
+                    // A lunge carries on through: anything behind its target, or bowled into beside it.
                     var along = r.Dot(user.FacingWay);
-                    inside = along >= 0 && along <= tech.Reach + slack && Mathf.Abs(r.Cross(user.FacingWay)) <= tech.Width / 2 + slack;
+                    inside = along >= 0 && along <= BattleRules.FrontReach(tech) + slack && Mathf.Abs(r.Cross(user.FacingWay)) <= tech.Width / 2 + slack
+                        || tech.Lunge > 0 && aimed is not null && foe != aimed && foe.GlobalPosition.DistanceTo(aimed.GlobalPosition) <= BattleRules.BowlReach + slack;
                     break;
                 case TechArea.Between when partner is not null:
                     inside = DistanceToLine(foe.GlobalPosition, at, partner.GlobalPosition) <= tech.Width / 2 + slack;
@@ -754,8 +757,9 @@ public partial class BattleDirector : Node
         return p.DistanceTo(a + ab * t);
     }
 
+    /// <summary>A tech's blow in a battle: harder than its power says (see <see cref="BattleRules.TechPower"/>).</summary>
     static Hit Blow(PartyMember user, TechDef tech, Vector2 from) =>
-        new(tech.Power, user.Attack, tech.Knockback, from, tech.Breaks, tech.Pulls, tech.Stuns, tech.Blinds);
+        new((int)MathF.Round(tech.Power * BattleRules.TechPower), user.Attack, tech.Knockback, from, tech.Breaks, tech.Pulls, tech.Stuns, tech.Blinds);
 
     /// <summary>
     /// A party member's blow on an enemy: the roll says whether it lands, misses or is dodged, and
@@ -776,6 +780,12 @@ public partial class BattleDirector : Node
                 foe.BattleBlock = rolled == Outcome.Block;
                 if (foe.TakeHit(hit)) member.CreditHit(foe, swing: !tech);
                 foe.BattleBlock = false;
+                // A lasso or a line yanks it off its feet: it loses part of its turn.
+                if (hit.Pulls && !foe.IsDown)
+                {
+                    clock.Knock(IdOf(foe), BattleRules.YankKnock);
+                    Say(foe, "YANKED");
+                }
                 break;
             case Outcome.Dodge:
                 foe.Hop(member.GlobalPosition);
@@ -874,7 +884,7 @@ public partial class BattleDirector : Node
         // How it turns out is decided now; the lunge or the throw only shows it. Anyone caught in a
         // net, or busy, can't dodge.
         var evasion = target.Busy ? 0 : BattleOdds.PartyEvasion(target.State.Level, foe.Def.Level);
-        var outcome = BattleOdds.Roll(evasion, luck.NextDouble());
+        var outcome = BattleOdds.Roll(evasion, luck.NextDouble(), miss: foe.IsBlind ? BattleRules.BlindMiss : null);
         var side = (target.GlobalPosition - foe.GlobalPosition).Normalized().Orthogonal() * (luck.Next(2) == 0 ? 1 : -1);
 
         // Something big with a sweep uses it when it can catch more than one, and now and then anyway.
@@ -963,7 +973,7 @@ public partial class BattleDirector : Node
                 foreach (var m in party.Where(m => !m.IsDown && m.GlobalPosition.DistanceTo(foe.GlobalPosition) <= foe.Def.SweepRange + 10))
                 {
                     var evasion = m.Busy ? 0 : BattleOdds.PartyEvasion(m.State.Level, foe.Def.Level);
-                    var outcome = BattleOdds.Roll(evasion, luck.NextDouble());
+                    var outcome = BattleOdds.Roll(evasion, luck.NextDouble(), miss: foe.IsBlind ? BattleRules.BlindMiss : null);
                     if (outcome == Outcome.Dodge) m.Sidestep(m.GlobalPosition - foe.GlobalPosition);
                     Land(foe, m, outcome, new Hit(foe.Def.SweepPower, foe.Def.Attack, 220, foe.GlobalPosition));
                 }

@@ -113,6 +113,31 @@ public static class BattleRules
     /// <summary>How much of a gauge a stagger knocks back: all of it, so it loses its turn.</summary>
     public const float StaggerKnock = 1f;
 
+    /// <summary>
+    /// How much harder a damaging tech hits in a battle than its power says. Techs were weighed
+    /// against a real-time combo of quick swings; a battle's Attack is one swing of 16 for nothing,
+    /// so a tech that costs energy has to be worth more than that.
+    /// </summary>
+    public const float TechPower = 1.6f;
+
+    /// <summary>The least reach of a tech that goes off all round its user, in a battle: enough for the whole group it's among.</summary>
+    public const float AroundReach = 48;
+
+    /// <summary>How much of its turn an enemy loses to being yanked off its feet (a lasso, a line).</summary>
+    public const float YankKnock = 0.35f;
+
+    /// <summary>How far from its target a lunging tech bowls on into the next enemy, in a battle.</summary>
+    public const float BowlReach = 44;
+
+    /// <summary>A blinded enemy's chance to miss outright in a battle (a fog bank, a fold of fog).</summary>
+    public const float BlindMiss = 0.45f;
+
+    /// <summary>
+    /// How far a tech reaches out in front in a battle: a lunging one (Log Roll, Pole Vault) carries
+    /// on through the line, catching whatever's behind its target too.
+    /// </summary>
+    public static float FrontReach(Techs.TechDef tech) => tech.Reach + tech.Lunge * tech.Active;
+
     /// <summary>How much harder hits land on something broken (its poise gone until its next turn).</summary>
     public const float BrokenDamage = 1.5f;
 

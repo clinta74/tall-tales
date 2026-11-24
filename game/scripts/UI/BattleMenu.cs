@@ -237,8 +237,25 @@ public partial class BattleMenu : CanvasLayer
             Action pick = c.Tech.Effect == TechEffect.Heal
                 ? () => Choose(new BattleCommand.Tech(c.Tech, null))
                 : () => PickEnemy(t => Choose(new BattleCommand.Tech(c.Tech, t)));
-            return new Entry(name, right, ready, Ui.Fill(c.Tech.Text), pick);
+            return new Entry(name, right, ready, $"{Ui.Fill(c.Tech.Text)} {InBattle(c.Tech, m)}".Trim(), pick);
         }).ToList();
+
+    /// <summary>What a tech does in a battle, beyond its usual description.</summary>
+    static string InBattle(TechDef tech, PartyMember user)
+    {
+        if (tech.Effect == TechEffect.Heal)
+            return $"Heals about {TechRules.ScaledHeal(tech.Power, user.State.Level)} HP.";
+        var notes = new List<string>();
+        if (tech.Area == TechArea.Around) notes.Add("Hits every enemy round you.");
+        else if (tech.Area == TechArea.Between) notes.Add("Hits everything between the two of you.");
+        else if (tech.Lunge > 0) notes.Add("Bowls on into the enemy beside it.");
+        if (tech.Stuns > 0) notes.Add("Ties it up: it loses its turn.");
+        if (tech.Pulls) notes.Add("Yanks it: it loses time.");
+        if (tech.Breaks > 0) notes.Add("Cracks armour.");
+        if (tech.Blinds > 0) notes.Add("Blinds: they miss far more.");
+        if (tech.Knockback >= 200) notes.Add("Heavy: breaks poise fast.");
+        return string.Join(" ", notes);
+    }
 
     IEnumerable<(ItemDef Item, int Have)> Consumables() =>
         director!.Party.Pack.Items.Where(i => GameData.Items.Contains(i.Id) && !GameData.Items[i.Id].IsGear)

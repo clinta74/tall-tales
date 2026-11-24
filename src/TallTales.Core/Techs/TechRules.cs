@@ -26,6 +26,12 @@ public static class TechRules
     /// <summary>Energy back each time a basic attack lands.</summary>
     public const int EnergyPerHit = 2;
 
+    /// <summary>
+    /// A heal grows with whoever's healing: an eighth more for every level past the first, so a
+    /// Rally that was a third of your health at the start is still worth a turn at the end.
+    /// </summary>
+    public static int ScaledHeal(int power, int level) => (int)MathF.Round(power * (1 + 0.125f * (Math.Max(1, level) - 1)));
+
     public static TechReadiness Check(PartyMemberState user, TechDef tech)
     {
         if (user.IsKnockedOut) return TechReadiness.Down;

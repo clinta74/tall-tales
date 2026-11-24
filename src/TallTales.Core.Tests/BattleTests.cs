@@ -82,6 +82,41 @@ public class BattleTests
     }
 
     [Fact]
+    public void In_a_battle_techs_outweigh_a_plain_swing_and_lunges_carry_through_the_line()
+    {
+        var techs = new Techs.TechBook();
+        techs.Load("""
+            { "log_roll": { "name": "Log Roll", "text": "x", "users": ["pete"], "cost": 6, "cooldown": 3, "effect": "damage", "area": "front",
+                            "power": 9, "knockback": 180, "reach": 16, "width": 20, "windUp": 0.08, "active": 0.25, "recover": 0.25, "lunge": 260 } }
+            """, "techs.json");
+        var roll = techs["log_roll"];
+        Assert.True(roll.Power * BattleRules.TechPower > 14);
+        Assert.Equal(16 + 260 * 0.25f, BattleRules.FrontReach(roll), 3);
+        // A blinded enemy misses much more often.
+        Assert.Equal(Outcome.Miss, BattleOdds.Roll(0, 0.3, miss: BattleRules.BlindMiss));
+        Assert.Equal(Outcome.Hit, BattleOdds.Roll(0, 0.3));
+    }
+
+    [Fact]
+    public void Heals_grow_with_whoevers_healing()
+    {
+        Assert.Equal(30, Techs.TechRules.ScaledHeal(30, 1));
+        Assert.Equal(64, Techs.TechRules.ScaledHeal(30, 10));
+        Assert.True(Techs.TechRules.ScaledHeal(30, 20) > 100);
+    }
+
+    [Fact]
+    public void A_blinded_enemy_gets_its_sight_back_while_it_waits_its_turn()
+    {
+        var brain = new EnemyBrain(Wolf(), new Random(1)) { TurnBased = true };
+        brain.Blind(2);
+        brain.Wait(1);
+        Assert.True(brain.IsBlind);
+        brain.Wait(1.1f);
+        Assert.False(brain.IsBlind);
+    }
+
+    [Fact]
     public void A_held_gauge_doesnt_fill_and_a_stagger_knocks_one_back()
     {
         var clock = new BattleClock();

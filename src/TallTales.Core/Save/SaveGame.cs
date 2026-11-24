@@ -22,7 +22,11 @@ public sealed record TacticsSave(string Aggression, string Target, bool HelpUp, 
 /// </summary>
 public sealed record SaveData
 {
-    public const int CurrentVersion = 1;
+    /// <summary>
+    /// 2: the legends' deeds (Paul's Blue Snow, John Henry's cut, the six grounds). A save from before
+    /// gets the deeds it's already past marked done on load (see <see cref="Story.StoryUpgrades"/>).
+    /// </summary>
+    public const int CurrentVersion = 2;
 
     public int Version { get; init; } = CurrentVersion;
     public DateTime SavedAt { get; init; }
@@ -132,7 +136,8 @@ public static class SaveGame
     {
         var flags = new WorldFlags();
         foreach (var flag in save.Flags) flags.Set(flag);
-        foreach (var flag in Story.StoryUpgrades.Implied(flags).ToList()) flags.Set(flag);
+        if (save.Version < 2)
+            foreach (var flag in Story.StoryUpgrades.Implied(flags).ToList()) flags.Set(flag);
         return flags;
     }
 }

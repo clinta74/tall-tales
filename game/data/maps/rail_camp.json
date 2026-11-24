@@ -8,8 +8,8 @@
     "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
     "^^^^^^^^^^^^^^^^^^^^^^^%%^^^^^^^^^^^^^^^^^^^^^^^",
     "^^^^^^^^^^^^^^^^^^^^^^^%%^^^^^^^^^^^^^^^^^^^^^^^",
-    "....^^..^...^^..^..^..^::^^^.......^..^^..^.^...",
-    "TTTT.TT.o.......o......++.....o.......o..T^^^^^T",
+    ",,,,^^..^...^^..^..^..^::^^^.......^..^^..^.^...",
+    ",,,,,,,,,,,,....o......++.....o.......o..T^^^^^T",
     "TTTT.T.............o...++.................^^^^^T",
     "TTTT...................++....o...........T^^^^^T",
     "TTTT..T................++................T..TTTT",
@@ -47,7 +47,9 @@
     {"kind": "npc", "id": "crew_2", "at": [24, 5], "look": "lumberjack", "showIf": "drill_loose", "hiddenIf": "john_held_roof", "dialogue": "crew_never"},
     {"kind": "npc", "id": "crew_1_out", "at": [20, 12], "look": "millhand", "showIf": "john_held_roof", "dialogue": "crew_held"},
     {"kind": "npc", "id": "crew_2_out", "at": [27, 12], "look": "lumberjack", "showIf": "john_held_roof", "dialogue": "crew_never"},
-    {"kind": "sign", "id": "sign_cut", "at": [4, 7], "dialogue": "sign_cut"},
+    {"kind": "sign", "id": "sign_cut", "at": [6, 8], "dialogue": "sign_cut"},
+    {"kind": "obstacle", "id": "tunnel_barricade", "at": [23, 6], "look": "boulders", "dialogue": "tunnel_barricade", "hiddenIf": "drill_loose"},
+    {"kind": "obstacle", "id": "tunnel_barricade_2", "at": [24, 6], "look": "boulders", "dialogue": "tunnel_barricade", "hiddenIf": "drill_loose"},
     {"kind": "npc", "id": "polly_ann", "at": [34, 17], "look": "polly_ann", "dialogue": "polly_hello", "repeat": "polly_waiting", "joins": "polly", "joinsAfter": "john_henry_raced", "afterJoin": "polly_joined", "when": [{"flag": "john_henry_raced", "dialogue": "polly_joins"}, {"flag": "defeated:steam_drill", "dialogue": "polly_drill"}]},
     {"kind": "npc", "id": "shorty", "at": [36, 17], "look": "clerk", "dialogue": "shorty_hello", "shop": "commissary"},
     {"kind": "camp", "id": "camp_rail", "at": [27, 21], "dialogue": "camp_rest", "when": [{"flag": "drill_loose", "dialogue": "camp_rest"}, {"flag": "john_to_camp", "dialogue": "camp_night_before", "sets": "night_falls"}]},
@@ -57,7 +59,7 @@
   "exits": [
     {"at": [23, 29], "size": [2, 1], "to": "greenbrier_road", "spawn": "from_hub"},
     {"at": [23, 4], "size": [2, 1], "to": "big_bend_tunnel", "spawn": "from_camp"},
-    {"at": [0, 6], "size": [1, 1], "to": "big_bend_cut", "spawn": "from_camp"}
+    {"at": [0, 6], "size": [1, 2], "to": "big_bend_cut", "spawn": "from_camp"}
   ],
   "enemies": [
     {"pool": {"copperhead": 3, "rattlesnake_2": 2, "bobcat_2": 3, "panther": 1, "black_bear_2": 1, "wampus_cat": 2}, "at": [7, 24]},

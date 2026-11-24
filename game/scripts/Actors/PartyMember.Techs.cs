@@ -106,7 +106,7 @@ public partial class PartyMember
         if (tech.Effect == TechEffect.Heal)
         {
             foreach (var ally in Allies().Where(a => !a.IsDown && a.GlobalPosition.DistanceTo(GlobalPosition) <= tech.Reach))
-                ally.Heal(tech.Power);
+                ally.Heal(TechRules.ScaledHeal(tech.Power, State.Level));
             TechFlash.Ring(GetParent(), GlobalPosition, tech.Reach, heal: true, 0.6);
             return;
         }

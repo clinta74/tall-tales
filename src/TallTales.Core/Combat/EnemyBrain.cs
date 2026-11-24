@@ -341,6 +341,7 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
     public void Wait(float delta)
     {
         timer -= delta;
+        blind = MathF.Max(0, blind - delta);
         if (!TurnBased)
         {
             Steady = MathF.Max(0, Steady - delta);

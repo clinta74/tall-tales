@@ -142,7 +142,7 @@
     },
     {
       "speaker": "Paul Bunyan",
-      "text": "And I'm too big to fit in the den. It's east of camp. Bring my axe home, and I'll owe you more than I can say. Mind its horns. And its spikes. And its grin."
+      "text": "And I'm too big to fit in the den. It's east of camp: I've rolled the rocks off the trail for you. Bring my axe home, and I'll owe you more than I can say. Mind its horns. And its spikes. And its grin."
     },
     {
       "speaker": "{lead}",
@@ -244,6 +244,10 @@
       "speaker": "Paul Bunyan",
       "text": "She knows that hand. Babe never forgets anybody who fell off her."
     }
+  ],
+  "den_blocked": [
+    "A rockslide has come down across the trail east. Nobody small is shifting that.",
+    "Somebody big could. Paul, say. After breakfast."
   ],
   "sign_den": [
     "HODAG DEN. EAST.",

@@ -60,6 +60,8 @@
     {"kind": "npc", "id": "babe", "at": [28, 8], "look": "babe", "scale": 2, "showIf": "babe_home", "dialogue": "babe_camp", "when": [{"flag": "paul_axe_returned", "dialogue": "babe_happy"}]},
     {"kind": "chest", "id": "forty_chest", "at": [34, 8], "gives": "flapjack", "showIf": "forty_cleared", "dialogue": "chest_forty"},
     {"kind": "sign", "id": "sign_den", "at": [40, 11], "dialogue": "sign_den"},
+    {"kind": "obstacle", "id": "den_rockslide", "at": [45, 12], "dialogue": "den_blocked", "hiddenIf": "griddle_greased"},
+    {"kind": "obstacle", "id": "den_rockslide_2", "at": [45, 13], "dialogue": "den_blocked", "hiddenIf": "griddle_greased"},
     {"kind": "thing", "id": "initials_pine", "at": [31, 5], "look": "initials_pine", "dialogue": "initials_pine", "repeat": "initials_pine_again"}
   ],
   "exits": [
