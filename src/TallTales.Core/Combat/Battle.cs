@@ -86,6 +86,9 @@ public sealed class BattleClock
     {
         if (gauges.TryGetValue(id, out var g)) g.Value = 1;
     }
+
+    /// <summary>Whether all of them have a turn: a combo goes only when both its pair's gauges are full.</summary>
+    public bool AllReady(params string[] ids) => ids.All(IsReady);
 }
 
 /// <summary>The rules of a battle on the map: who joins, how fast turns come, where everyone stands.</summary>
@@ -109,6 +112,12 @@ public static class BattleRules
 
     /// <summary>Seconds for a party member's gauge to fill.</summary>
     public const float PartyFillTime = 2.5f;
+
+    /// <summary>
+    /// Energy that trickles back each second: none in a battle, where what you start with is what you
+    /// have (bar plain swings that land and what's in the pack), so techs have to be planned for.
+    /// </summary>
+    public static float EnergyPerSecond(bool inBattle) => inBattle ? 0 : Techs.TechRules.EnergyPerSecond;
 
     /// <summary>How much of a gauge a stagger knocks back: all of it, so it loses its turn.</summary>
     public const float StaggerKnock = 1f;

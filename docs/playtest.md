@@ -610,3 +610,22 @@ everyone's HP does. Now, in battles only (real-time fights are as they were, exc
 Damage already grows with level through attack against defense (both sides' stats grow), so a
 tech keeps its worth against Attack as you level; it was the heals that didn't.
 
+
+### PT-18: Combos take both turns; no energy back in a battle
+
+**Built.** From play past John Henry (the games look good):
+
+- **A combo waits for both gauges.** Picking a combo used to take the picker's turn and empty the
+  partner's gauge however full it was. Now it waits (the picker's gauge held full, both turn bars
+  orange in the status panel, "WAITING ON PETE" if the partner's isn't full) until the partner's
+  gauge fills too, then goes and empties both. The partner isn't offered a turn of their own while
+  it waits. If either of the pair goes down first it's called off and the picker chooses again; if
+  it can't go (not enough energy by then) the partner keeps their turn.
+- **No energy trickles back in a battle** (it still does walking about between fights). A plain
+  Attack that lands still gives 2 energy, and coffee and the like in the pack restore it, so techs
+  have to be planned for: what you walk in with is most of what you get.
+- **Also fixed:** the barricades at the rail camp's tunnel asked for a picture that doesn't exist
+  ("boulders"); they're drawn as the usual rockfall now.
+- **To look at in play:** whether battles now run dry too soon (the party's max energy is 20 to 30
+  and most techs cost 8 to 14, so two or three techs a fight before Attack or the pack), and
+  whether 2 energy for a landed Attack is enough of a way back.

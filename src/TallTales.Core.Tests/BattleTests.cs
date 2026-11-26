@@ -98,6 +98,25 @@ public class BattleTests
     }
 
     [Fact]
+    public void A_combo_needs_both_gauges_full_and_energy_doesnt_come_back_in_a_battle()
+    {
+        var clock = new BattleClock();
+        clock.Add("pete", 2);
+        clock.Add("gran", 4);
+        clock.Tick(2);
+        Assert.True(clock.IsReady("pete"));
+        Assert.False(clock.AllReady("pete", "gran"));
+        clock.Tick(2);
+        Assert.True(clock.AllReady("pete", "gran"));
+        clock.Spend("pete");
+        clock.Spend("gran");
+        Assert.Equal((0f, 0f), (clock["pete"], clock["gran"]));
+
+        Assert.Equal(0, BattleRules.EnergyPerSecond(inBattle: true));
+        Assert.True(BattleRules.EnergyPerSecond(inBattle: false) > 0);
+    }
+
+    [Fact]
     public void Heals_grow_with_whoevers_healing()
     {
         Assert.Equal(30, Techs.TechRules.ScaledHeal(30, 1));

@@ -128,7 +128,7 @@ public partial class BattleMenu : CanvasLayer
                 var full = director.GaugeOf(m);
                 var fill = (ColorRect)row.GetChild(3).GetChild(0);
                 fill.Size = new Vector2(54 * full, 5);
-                fill.Color = full >= 1 ? new Color("fff0a0") : Ui.Accent;
+                fill.Color = director.InWaitingCombo(m) ? new Color("f0b060") : full >= 1 ? new Color("fff0a0") : Ui.Accent;
             }
         }
         // The mark lives on the map it points at, so it goes when that map does.
@@ -246,6 +246,7 @@ public partial class BattleMenu : CanvasLayer
         if (tech.Effect == TechEffect.Heal)
             return $"Heals about {TechRules.ScaledHeal(tech.Power, user.State.Level)} HP.";
         var notes = new List<string>();
+        if (tech.IsCombo) notes.Add("Takes both your turns: it goes once your partner's gauge is full too.");
         if (tech.Area == TechArea.Around) notes.Add("Hits every enemy round you.");
         else if (tech.Area == TechArea.Between) notes.Add("Hits everything between the two of you.");
         else if (tech.Lunge > 0) notes.Add("Bowls on into the enemy beside it.");

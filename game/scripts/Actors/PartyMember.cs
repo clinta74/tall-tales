@@ -187,7 +187,7 @@ public partial class PartyMember : Combatant
         TickCombat(dt);
         dodgeCooldown = Math.Max(0, dodgeCooldown - dt);
         dodgeOrderFor = Math.Max(0, dodgeOrderFor - dt);
-        State.Tick(dt, TechRules.EnergyPerSecond);
+        State.Tick(dt, BattleRules.EnergyPerSecond(InBattle));
         OnCombo(combo.Tick(dt));
         if (!IsControlled && dodgeOrderFor > 0 && TryDodge(dodgeOrder)) dodgeOrderFor = 0;
 

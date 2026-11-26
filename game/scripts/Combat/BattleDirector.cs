@@ -85,6 +85,14 @@ public partial class BattleDirector : Node
     readonly HashSet<object> placed = new();
     readonly Queue<(string Id, Func<Task> Act)> queue = new();
     readonly HashSet<string> queued = [];
+
+    /// <summary>A combo picked by one of its pair, waiting for the other's gauge to fill too.</summary>
+    sealed record WaitingCombo(PartyMember User, PartyMember Partner, TechDef Tech, Enemy? Target, Action? Done);
+
+    readonly List<WaitingCombo> waiting = [];
+
+    /// <summary>Whether they're half of a combo that's waiting on a gauge (theirs or their partner's).</summary>
+    public bool InWaitingCombo(PartyMember member) => waiting.Any(w => w.User == member || w.Partner == member);
     readonly HashSet<Enemy> counters = [];
     readonly Random luck = new();
     Node2D anchor = null!;
@@ -155,6 +163,7 @@ public partial class BattleDirector : Node
         counters.Clear();
         queue.Clear();
         queued.Clear();
+        CallOffCombos();
         packTarget = null;
         foreach (var enemy in field.Enemies.Where(e => IsInstanceValid(e) && !e.IsDown))
         {
@@ -325,6 +334,7 @@ public partial class BattleDirector : Node
         Unpause();
         queue.Clear();
         queued.Clear();
+        CallOffCombos();
         foreach (var foe in foes.Where(IsInstanceValid))
         {
             foe.Defeated -= OnFoeDown;
@@ -408,6 +418,7 @@ public partial class BattleDirector : Node
         }
 
         clock.Tick((float)delta, Held);
+        StartWaitingCombos();
         // Each enemy shows its own gauge under it.
         foreach (var foe in Foes) foe.BattleGauge = clock[IdOf(foe)];
         foreach (var foe in Foes.Where(f => clock.IsReady(IdOf(f)) && !queued.Contains(IdOf(f)) && !f.IsReeling).ToList())
@@ -415,7 +426,7 @@ public partial class BattleDirector : Node
 
         if (choosing is null && !Menu.IsOpen && !devPending && (Settings.BattleTime == BattleTime.Active || !acting))
         {
-            var ready = Party.OnField.FirstOrDefault(m => !m.IsDown && clock.IsReady(m.State.Id) && !queued.Contains(m.State.Id));
+            var ready = Party.OnField.FirstOrDefault(m => !m.IsDown && clock.IsReady(m.State.Id) && !queued.Contains(m.State.Id) && !InWaitingCombo(m));
             if (ready is not null) Choose(ready);
         }
 
@@ -448,7 +459,7 @@ public partial class BattleDirector : Node
         {
             choosing = null;
             Unpause();
-            Enqueue(member.State.Id, () => Do(member, command));
+            Order(member, command);
         });
         if (Settings.BattleTime == BattleTime.Wait) Pause();
     }
@@ -465,6 +476,67 @@ public partial class BattleDirector : Node
         if (!pausedForMenu) return;
         pausedForMenu = false;
         GetTree().Paused = false;
+    }
+
+    /// <summary>
+    /// What they picked, as their turn; a combo waits (holding their turn) until their partner's
+    /// gauge is full too, and then takes both turns.
+    /// </summary>
+    void Order(PartyMember member, BattleCommand command, Action? done = null)
+    {
+        if (command is BattleCommand.Tech { Def.IsCombo: true } tech && Party.Partner(member, tech.Def) is { IsDown: false } partner)
+        {
+            // Their gauge (full, picked from the menu) stays so; it's kept out of the menu while it waits.
+            waiting.Add(new WaitingCombo(member, partner, tech.Def, tech.Target, done));
+            DevTools.Log($"battle: {tech.Def.Id} by {member.State.Id} waits for {partner.State.Id} (gauge {clock[partner.State.Id]:0.00}); energy {member.State.Energy}/{partner.State.Energy}");
+            if (!clock.IsReady(partner.State.Id))
+                DamageNumber.Spawn(member.GetParent(), member.GlobalPosition + new Vector2(0, -30), $"WAITING ON {partner.State.Def.Name.Split(' ')[0].ToUpperInvariant()}", new Color("f0b060"));
+            return;
+        }
+        Enqueue(member.State.Id, async () =>
+        {
+            try { await Do(member, command); }
+            finally { done?.Invoke(); }
+        });
+    }
+
+    /// <summary>
+    /// Combos whose partner has a turn now (gauge full, not picking or doing anything else) go on
+    /// the queue as both of theirs; one whose pair has lost someone is called off (its user picks again).
+    /// </summary>
+    void StartWaitingCombos()
+    {
+        foreach (var w in waiting.ToList())
+        {
+            var (user, partner) = (w.User.State.Id, w.Partner.State.Id);
+            if (w.User.IsDown || w.Partner.IsDown || !clock.Has(partner))
+            {
+                waiting.Remove(w);
+                w.Done?.Invoke();
+                continue;
+            }
+            if (!clock.AllReady(user, partner) || queued.Contains(user) || queued.Contains(partner) || choosing == w.Partner) continue;
+            waiting.Remove(w);
+            DevTools.Log($"battle: {w.Tech.Id} goes, both gauges full; energy {w.User.State.Energy}/{w.Partner.State.Energy}");
+            Enqueue(user, async () =>
+            {
+                try { await Do(w.User, new BattleCommand.Tech(w.Tech, w.Target)); }
+                finally
+                {
+                    queued.Remove(partner);
+                    w.Done?.Invoke();
+                }
+            });
+            // The partner's turn is the combo's too: it doesn't fill or come up while it waits its go.
+            queued.Add(partner);
+        }
+    }
+
+    /// <summary>Every waiting combo called off (the battle's begun afresh or over).</summary>
+    void CallOffCombos()
+    {
+        foreach (var w in waiting.ToList()) w.Done?.Invoke();
+        waiting.Clear();
     }
 
     void Enqueue(string id, Func<Task> act)
@@ -542,11 +614,7 @@ public partial class BattleDirector : Node
                     return;
                 }
                 devPending = true;
-                Enqueue(user.State.Id, async () =>
-                {
-                    try { await Do(user, new BattleCommand.Tech(tech, nearest)); }
-                    finally { devPending = false; }
-                });
+                Order(user, new BattleCommand.Tech(tech, nearest), () => devPending = false);
                 break;
             case "legend" when GameData.Legends.All.FirstOrDefault(l => l.Id == id) is { } legend:
                 Party.Gauge.Value = LegendGauge.Max;
@@ -676,7 +744,7 @@ public partial class BattleDirector : Node
         DevTools.Log($"battle: {tech.Id} by {member.State.Id} and {partner.State.Id}: {readiness}, {member.GlobalPosition.DistanceTo(partner.GlobalPosition):0} apart");
         if (readiness == TechReadiness.Ready)
         {
-            // It takes the partner's turn too.
+            // It takes the partner's turn too (the user's goes when this turn's done).
             clock.Spend(partner.State.Id);
             await Until(() => member.TechLive || !member.Busy, 2);
             if (member.TechLive)
