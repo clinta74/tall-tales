@@ -45,6 +45,16 @@ dotnet test src/TallTales.Core.Tests
 
 The first command opens the editor, and `.\tales --` runs the game.
 
+To play-test, run `.\play` from the repository root. It builds the game, imports any newly
+rendered art, and then starts the game with your own saves. Anything after `play` goes to the game,
+for example `.\play --skip-intro`. The build and import take a few seconds even when nothing has
+changed. They keep the game from starting on old code, or going black over art that was rendered
+but not imported.
+
+```bash
+.\play
+```
+
 To build the Windows release into `builds\windows\TallTales.exe` (it needs Godot .NET's export
 templates, from the editor's Editor > Manage Export Templates):
 
