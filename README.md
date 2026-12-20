@@ -100,6 +100,28 @@ templates, from the editor's Editor > Manage Export Templates):
 .\export
 ```
 
+To build the Windows installer (`builds\TallTales-<version>-setup.exe`) from that export, with Inno
+Setup 6 installed (`winget install JRSoftware.InnoSetup`). The version comes from the latest git tag
+unless you give one:
+
+```bash
+.\installer 0.1.0
+```
+
+It installs for the current user (no admin prompt) with a Start menu shortcut and an uninstaller;
+saves stay in AppData when it's uninstalled.
+
+**Releases.** Pushing a version tag runs `.github/workflows/release.yml` on GitHub: it runs the tests,
+downloads Godot .NET and its Windows export templates (cached after the first run), exports the
+game, and publishes a GitHub release with the installer and a portable zip. A tag with a suffix
+(`v0.2.0-beta.1`) makes a pre-release. Running the workflow by hand from the Actions tab builds the
+same files as a downloadable artifact, without a release.
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
 ## Controls
 
 | Action | Keyboard | Gamepad |

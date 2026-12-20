@@ -1,0 +1,125 @@
+# Builds the Windows release on a version tag (v1.2.0, or v1.2.0-beta.1 for a pre-release): runs the
+# tests, exports the game, builds the installer, and publishes both on a GitHub release.
+#   git tag v0.1.0
+#   git push origin v0.1.0
+# Run it by hand from the Actions tab to get the same files as a build artifact, without a release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.7.2"
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Version
+        shell: pwsh
+        run: |
+          $v = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME -replace '^v' } else { "0.0.0-dev.$env:GITHUB_RUN_NUMBER" }
+          if ($v -notmatch '^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$') { throw "Tag '$env:GITHUB_REF_NAME' isn't a version like v1.2.0." }
+          # Windows wants four plain numbers on the .exe.
+          $n = ($v -split '[-+]')[0] + '.0'
+          "VERSION=$v" >> $env:GITHUB_ENV
+          $cfg = 'game/export_presets.cfg'
+          $text = (Get-Content $cfg -Raw) -replace 'application/file_version="[^"]*"', "application/file_version=`"$n`"" `
+                                          -replace 'application/product_version="[^"]*"', "application/product_version=`"$n`""
+          Set-Content $cfg $text -NoNewline
+          Write-Host "Tall Tales $v (file version $n)"
+
+      - name: Test
+        run: dotnet test src/TallTales.Core.Tests
+
+      - name: Cache Godot
+        id: godot-cache
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/godot
+          key: godot-${{ env.GODOT_VERSION }}-mono-win64
+
+      - name: Download Godot and its Windows export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $ProgressPreference = 'SilentlyContinue'
+          $base = "https://github.com/godotengine/godot/releases/download/$env:GODOT_VERSION-stable"
+          $dir = "$env:RUNNER_TEMP/godot"
+          New-Item -ItemType Directory -Force "$dir/templates" | Out-Null
+          Invoke-WebRequest "$base/Godot_v$($env:GODOT_VERSION)-stable_mono_win64.zip" -OutFile "$dir/godot.zip"
+          Expand-Archive "$dir/godot.zip" $dir
+          Remove-Item "$dir/godot.zip"
+          # The templates cover every platform (over a gigabyte); keep only the Windows ones.
+          Invoke-WebRequest "$base/Godot_v$($env:GODOT_VERSION)-stable_mono_export_templates.tpz" -OutFile "$dir/templates.zip"
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead("$dir/templates.zip")
+          foreach ($e in $zip.Entries | Where-Object { $_.Name -like 'windows_*x86_64*' -or $_.Name -in 'version.txt', 'icudt_godot.dat' }) {
+            [IO.Compression.ZipFileExtensions]::ExtractToFile($e, "$dir/templates/$($e.Name)", $true)
+          }
+          $zip.Dispose()
+          Remove-Item "$dir/templates.zip"
+
+      - name: Set up Godot
+        shell: pwsh
+        run: |
+          $dir = "$env:RUNNER_TEMP/godot"
+          $exe = Get-ChildItem $dir -Recurse -Filter "Godot_v*_mono_win64.exe" | Select-Object -First 1
+          if (-not $exe) { throw "Godot wasn't found in $dir." }
+          "GODOT=$($exe.FullName)" >> $env:GITHUB_ENV
+          $templates = "$env:APPDATA/Godot/export_templates/$env:GODOT_VERSION.stable.mono"
+          New-Item -ItemType Directory -Force $templates | Out-Null
+          Copy-Item "$dir/templates/*" $templates
+          Get-ChildItem $templates | ForEach-Object { Write-Host $_.Name }
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe")) { choco install innosetup -y --no-progress }
+
+      - name: Import the art
+        shell: cmd
+        run: call tales.cmd --headless --import
+
+      - name: Export and build the installer
+        shell: cmd
+        run: call installer.cmd %VERSION%
+
+      - name: Zip the portable build
+        shell: pwsh
+        run: Compress-Archive -Path builds/windows/* -DestinationPath "builds/TallTales-$env:VERSION-windows.zip"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TallTales-${{ env.VERSION }}-windows
+          path: |
+            builds/TallTales-${{ env.VERSION }}-setup.exe
+            builds/TallTales-${{ env.VERSION }}-windows.zip
+          if-no-files-found: error
+
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $release = @($env:GITHUB_REF_NAME, "builds/TallTales-$env:VERSION-setup.exe", "builds/TallTales-$env:VERSION-windows.zip",
+                    '--title', "Tall Tales $env:VERSION", '--generate-notes', '--verify-tag')
+          if ($env:VERSION -match '-') { $release += '--prerelease' }
+          gh release create @release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
