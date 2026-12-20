@@ -629,3 +629,27 @@ tech keeps its worth against Attack as you level; it was the heals that didn't.
 - **To look at in play:** whether battles now run dry too soon (the party's max energy is 20 to 30
   and most techs cost 8 to 14, so two or three techs a fight before Attack or the pack), and
   whether 2 energy for a landed Attack is enough of a way back.
+
+### PT-19: The six legends' grounds in the Great Telling
+
+**Built.** The Great Telling now has a deed from each of the six newer legends' grounds, each just
+before that legend's boss, so it runs in the order things happened:
+
+- Johnny asks for **the Seed Road** (the seeds and the wolf in the trap), before the grafted tree.
+- Annie asks for **the levee** (the sandbags and the keelboat), before the Marvelous.
+- Febold asks for **the popcorn blizzard** (the three buffalo), before the printed storm.
+- Sue asks for **the catfish race** (and howling with Bill's coyotes), before the cyclone.
+- Mary Mestrovich asks for **the strength contest** at the fair, before the Press.
+- Stormalong asks for **the Narrows** (the soap and the kraken), before the Hidebehind.
+
+Each is told plain, tall or taller like the rest, and can be one of the four deeds in Wren's Tall
+Tale (drawn as the wolf, Annie, a bison, Sue, Joe and Stormalong). There are 17 deeds to tell now, up
+from 11. The data check now fails if any deed's telling can't be reached: at a campfire, or along
+the Great Telling.
+
+- Checked with a scripted run: all seventeen tellings played in order through to
+  `great_telling_done`; with the catfish race, the contest and the Narrows told taller and the
+  buffalo tall, Wren's Tall Tale told those four, each with its own caption and picture.
+- **To try in play:** whether seventeen tellings in a row is too long a sit at the fire (each is
+  two lines and a choice). If it is, the Acts II to V tellings could move to campfires after each
+  deed, as the wagon's does (the plan's still-to-do).

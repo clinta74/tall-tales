@@ -32,11 +32,23 @@
     "tall": "His hammer rang so loud the mountain rang back like a bell.",
     "taller": "{lead} held the steel so steady, John Henry drove clean through the mountain and out the other side!"
   },
+  "seeds": {
+    "name": "The Seed Road", "look": "wolf",
+    "plain": "We planted three apple seeds by the road and let a wolf out of a trap.",
+    "tall": "Every seed came up an apple tree before we'd stood up again.",
+    "taller": "{lead} let the wolf go, and it shook their hand, and now it plants apple seeds too!"
+  },
   "tree": {
     "name": "The Grafted Tree", "look": "grafted_tree",
     "plain": "We cut the grafts off a sick apple tree.",
     "tall": "The tree pulled up its roots and walked at us.",
     "taller": "{lead} talked the tree into growing every apple there is, all at once!"
+  },
+  "levee": {
+    "name": "The Levee", "look": "annie",
+    "plain": "We passed sandbags till the levee held, and Annie hauled a swamped keelboat in.",
+    "tall": "The river was so high the fish were looking down at us.",
+    "taller": "{lead} plugged the break with one sandbag and sat on it till the river gave up!"
   },
   "calliope": {
     "name": "The Calliope Engine", "look": "calliope_engine",
@@ -44,11 +56,23 @@
     "tall": "The calliope played so loud the river ran backwards.",
     "taller": "{lead} played the calliope back at it, louder, till it burst every pipe!"
   },
+  "buffalo": {
+    "name": "The Popcorn Blizzard", "look": "bison",
+    "plain": "We herded three shivering buffalo out of a popcorn blizzard.",
+    "tall": "The popcorn drifted up to the eaves, and it was still popping.",
+    "taller": "{lead} carried all three buffalo into the barnyard: one under each arm and one on their head!"
+  },
   "storm": {
     "name": "The Printed Storm", "look": "printed_storm",
     "plain": "We stopped a press printing the weather.",
     "tall": "It rained ink for an hour, and the storm was made of newspaper.",
     "taller": "{lead} wrung the storm out like a dishrag and hung it on Febold's line to dry!"
+  },
+  "catfish": {
+    "name": "The Catfish Race", "look": "sue",
+    "plain": "We howled back at Bill's coyotes, then raced Sue down the Rio Grande on catfish.",
+    "tall": "The catfish was the size of a steamboat, and it bucked the whole way down the river.",
+    "taller": "{lead} howled so well the coyotes asked them home for supper, then rode a catfish down the Rio Grande standing up!"
   },
   "cyclone": {
     "name": "The Corralled Cyclone", "look": "corralled_cyclone",
@@ -56,11 +80,23 @@
     "tall": "The cyclone was as tall as the sky, and it was chained up like a dog.",
     "taller": "{lead} bit through the last chain, and the cyclone said thank you!"
   },
+  "fair": {
+    "name": "The Strength Contest", "look": "joe_magarac",
+    "plain": "I lifted the bar at the Mill Town fair, and Joe lifted it with the contestants still hanging on.",
+    "tall": "The weights were the size of cartwheels, and the bar bent like a willow.",
+    "taller": "{lead} lifted the bar with Joe, Mary and the fiddler on it, and the fiddler never missed a note!"
+  },
   "press": {
     "name": "The Press", "look": "the_press",
     "plain": "We broke Quill's big press in the Marvel Works.",
     "tall": "The press could stamp a mountain flat, and it tried to stamp us.",
     "taller": "{lead} stood under the press and held it up with one hand while Joe poured!"
+  },
+  "narrows": {
+    "name": "The Narrows", "look": "stormalong",
+    "plain": "We soaped the Courser's hull, she slid through the Narrows, and we hauled her anchor back off a kraken.",
+    "tall": "She scraped through so tight the cliffs turned white, and they've stayed that way.",
+    "taller": "{lead} tied the kraken's arms in a bow, and it waved goodbye with every one!"
   },
   "hall": {
     "name": "The Hidebehind", "look": "hidebehind",

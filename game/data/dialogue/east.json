@@ -471,49 +471,97 @@
   "telling_race": [
     { "speaker": "Polly Ann", "text": "And the race. Tell them about the race. I still can't watch it, even in a story." },
     { "speaker": "{lead}", "text": "The race...", "choices": [
-      { "text": "Plainly. John Henry beat the drill, and I held his steel.", "sets": "told:race/plain", "then": "telling_tree" },
-      { "text": "Taller. The mountain rang like a bell.", "sets": "told:race/tall", "then": "telling_tree" },
-      { "text": "Taller still. He drove clean through the mountain!", "sets": "told:race/taller", "then": "telling_tree" }
+      { "text": "Plainly. John Henry beat the drill, and I held his steel.", "sets": "told:race/plain", "then": "telling_seeds" },
+      { "text": "Taller. The mountain rang like a bell.", "sets": "told:race/tall", "then": "telling_seeds" },
+      { "text": "Taller still. He drove clean through the mountain!", "sets": "told:race/taller", "then": "telling_seeds" }
+    ] }
+  ],
+  "telling_seeds": [
+    { "speaker": "Johnny Appleseed", "text": "Start with the road, though. My road. The seeds, and the wolf in the trap." },
+    { "speaker": "{lead}", "text": "The Seed Road...", "choices": [
+      { "text": "Plainly. We planted three apple seeds and let a wolf out of a trap.", "sets": "told:seeds/plain", "then": "telling_tree" },
+      { "text": "Taller. Every seed came up a tree before I'd stood up.", "sets": "told:seeds/tall", "then": "telling_tree" },
+      { "text": "Taller still. The wolf shook my hand, and now it plants seeds too!", "sets": "told:seeds/taller", "then": "telling_tree" }
     ] }
   ],
   "telling_tree": [
     { "speaker": "Johnny Appleseed", "text": "And my orchard. The poor tree. Tell them about the tree." },
     { "speaker": "{lead}", "text": "The tree...", "choices": [
-      { "text": "Plainly. We cut the grafts off a sick apple tree.", "sets": "told:tree/plain", "then": "telling_calliope" },
-      { "text": "Taller. It pulled up its roots and walked at us.", "sets": "told:tree/tall", "then": "telling_calliope" },
-      { "text": "Taller still. I talked it into growing every apple there is, all at once!", "sets": "told:tree/taller", "then": "telling_calliope" }
+      { "text": "Plainly. We cut the grafts off a sick apple tree.", "sets": "told:tree/plain", "then": "telling_levee" },
+      { "text": "Taller. It pulled up its roots and walked at us.", "sets": "told:tree/tall", "then": "telling_levee" },
+      { "text": "Taller still. I talked it into growing every apple there is, all at once!", "sets": "told:tree/taller", "then": "telling_levee" }
+    ] }
+  ],
+  "telling_levee": [
+    { "speaker": "Annie Christmas", "text": "Now the levee. Tell them about the night the river came through." },
+    { "speaker": "{lead}", "text": "The levee...", "choices": [
+      { "text": "Plainly. We passed sandbags till it held, and Annie hauled a keelboat in.", "sets": "told:levee/plain", "then": "telling_calliope" },
+      { "text": "Taller. The river was so high the fish were looking down at us.", "sets": "told:levee/tall", "then": "telling_calliope" },
+      { "text": "Taller still. I plugged the hole with one sandbag and sat on it!", "sets": "told:levee/taller", "then": "telling_calliope" }
     ] }
   ],
   "telling_calliope": [
     { "speaker": "Tess", "text": "Now the Marvelous! The part where you came and got me!" },
     { "speaker": "{lead}", "text": "The Marvelous...", "choices": [
-      { "text": "Plainly. We stopped the showboat's engine and got Tess back.", "sets": "told:calliope/plain", "then": "telling_storm" },
-      { "text": "Taller. The calliope played so loud the river ran backwards.", "sets": "told:calliope/tall", "then": "telling_storm" },
-      { "text": "Taller still. I played it back at it, louder, till every pipe burst!", "sets": "told:calliope/taller", "then": "telling_storm" }
+      { "text": "Plainly. We stopped the showboat's engine and got Tess back.", "sets": "told:calliope/plain", "then": "telling_buffalo" },
+      { "text": "Taller. The calliope played so loud the river ran backwards.", "sets": "told:calliope/tall", "then": "telling_buffalo" },
+      { "text": "Taller still. I played it back at it, louder, till every pipe burst!", "sets": "told:calliope/taller", "then": "telling_buffalo" }
+    ] }
+  ],
+  "telling_buffalo": [
+    { "speaker": "Febold Feboldson", "text": "Ja, but first the buffalo! In my popcorn. Tell them about my two summers." },
+    { "speaker": "{lead}", "text": "The popcorn blizzard...", "choices": [
+      { "text": "Plainly. We herded three buffalo in out of the popcorn.", "sets": "told:buffalo/plain", "then": "telling_storm" },
+      { "text": "Taller. The popcorn was drifted up to the eaves, and still popping.", "sets": "told:buffalo/tall", "then": "telling_storm" },
+      { "text": "Taller still. I carried all three in: one under each arm and one on my head!", "sets": "told:buffalo/taller", "then": "telling_storm" }
     ] }
   ],
   "telling_storm": [
-    { "speaker": "Febold Feboldson", "text": "Ja, and the storm! The printed storm. Tell them, tell them." },
+    { "speaker": "Febold Feboldson", "text": "Ja, and then the storm! The printed storm. Tell them, tell them." },
     { "speaker": "{lead}", "text": "The storm...", "choices": [
-      { "text": "Plainly. We stopped a press printing the weather.", "sets": "told:storm/plain", "then": "telling_cyclone" },
-      { "text": "Taller. It rained ink for an hour, and the storm was made of newspaper.", "sets": "told:storm/tall", "then": "telling_cyclone" },
-      { "text": "Taller still. I wrung it out like a dishrag and hung it on Febold's line!", "sets": "told:storm/taller", "then": "telling_cyclone" }
+      { "text": "Plainly. We stopped a press printing the weather.", "sets": "told:storm/plain", "then": "telling_catfish" },
+      { "text": "Taller. It rained ink for an hour, and the storm was made of newspaper.", "sets": "told:storm/tall", "then": "telling_catfish" },
+      { "text": "Taller still. I wrung it out like a dishrag and hung it on Febold's line!", "sets": "told:storm/taller", "then": "telling_catfish" }
+    ] }
+  ],
+  "telling_catfish": [
+    { "speaker": "Sluefoot Sue", "text": "Tell them about the catfish. And how you howled for Bill's people. I want to hear how you tell it." },
+    { "speaker": "{lead}", "text": "The catfish...", "choices": [
+      { "text": "Plainly. We howled with Bill's coyotes, then raced Sue to camp on catfish.", "sets": "told:catfish/plain", "then": "telling_cyclone" },
+      { "text": "Taller. The catfish was the size of a steamboat, and it bucked the whole way.", "sets": "told:catfish/tall", "then": "telling_cyclone" },
+      { "text": "Taller still. I rode it standing up, and beat Sue by a mile!", "sets": "told:catfish/taller", "then": "telling_cyclone" }
     ] }
   ],
   "telling_cyclone": [
     { "speaker": "Pecos Bill", "text": "And my girl, the cyclone. Don't you leave out the cyclone." },
     { "speaker": "{lead}", "text": "The cyclone...", "choices": [
-      { "text": "Plainly. We broke a corral and let a cyclone go.", "sets": "told:cyclone/plain", "then": "telling_press" },
-      { "text": "Taller. It was as tall as the sky, chained up like a dog.", "sets": "told:cyclone/tall", "then": "telling_press" },
-      { "text": "Taller still. I bit through the last chain, and it said thank you!", "sets": "told:cyclone/taller", "then": "telling_press" }
+      { "text": "Plainly. We broke a corral and let a cyclone go.", "sets": "told:cyclone/plain", "then": "telling_fair" },
+      { "text": "Taller. It was as tall as the sky, chained up like a dog.", "sets": "told:cyclone/tall", "then": "telling_fair" },
+      { "text": "Taller still. I bit through the last chain, and it said thank you!", "sets": "told:cyclone/taller", "then": "telling_fair" }
+    ] }
+  ],
+  "telling_fair": [
+    { "speaker": "Mary Mestrovich", "text": "Tell them about the fair! The bar, and the dance nobody got." },
+    { "speaker": "{lead}", "text": "The fair...", "choices": [
+      { "text": "Plainly. I lifted the bar, and then Joe lifted it with everyone still on it.", "sets": "told:fair/plain", "then": "telling_press" },
+      { "text": "Taller. The weights were the size of cartwheels, and the bar bent like a willow.", "sets": "told:fair/tall", "then": "telling_press" },
+      { "text": "Taller still. I lifted the bar, Joe, Mary and the fiddler, and he never missed a note!", "sets": "told:fair/taller", "then": "telling_press" }
     ] }
   ],
   "telling_press": [
-    { "speaker": "Joe Magarac", "text": "The Press. Tell them how the type ran away like butter." },
+    { "speaker": "Joe Magarac", "text": "Then the Press. Tell them how the type ran away like butter." },
     { "speaker": "{lead}", "text": "The Press...", "choices": [
-      { "text": "Plainly. We broke Quill's big press in the Marvel Works.", "sets": "told:press/plain", "then": "telling_hall" },
-      { "text": "Taller. It could stamp a mountain flat, and it tried to stamp us.", "sets": "told:press/tall", "then": "telling_hall" },
-      { "text": "Taller still. I held it up with one hand while Joe poured!", "sets": "told:press/taller", "then": "telling_hall" }
+      { "text": "Plainly. We broke Quill's big press in the Marvel Works.", "sets": "told:press/plain", "then": "telling_narrows" },
+      { "text": "Taller. It could stamp a mountain flat, and it tried to stamp us.", "sets": "told:press/tall", "then": "telling_narrows" },
+      { "text": "Taller still. I held it up with one hand while Joe poured!", "sets": "told:press/taller", "then": "telling_narrows" }
+    ] }
+  ],
+  "telling_narrows": [
+    { "speaker": "Old Stormalong", "text": "And my Courser! Stuck in the Narrows like a cork. Don't leave out that sulking kraken." },
+    { "speaker": "{lead}", "text": "The Narrows...", "choices": [
+      { "text": "Plainly. We soaped her hull, she slid through, and we hauled the anchor off a kraken.", "sets": "told:narrows/plain", "then": "telling_hall" },
+      { "text": "Taller. She scraped the cliffs so hard they've been white ever since.", "sets": "told:narrows/tall", "then": "telling_hall" },
+      { "text": "Taller still. I tied the kraken's arms in a bow, and it waved goodbye!", "sets": "told:narrows/taller", "then": "telling_hall" }
     ] }
   ],
   "telling_hall": [

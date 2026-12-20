@@ -179,10 +179,21 @@ public static class WorldCheck
                     break;
             }
         }
+        // Every deed is told somewhere: at a campfire (a conversation on a map) or along the Great Telling.
+        var onMaps = maps.SelectMany(m => m.Entities).SelectMany(e => e.When.Select(w => w.Dialogue).Append(e.Dialogue)).ToHashSet();
+        var followers = dialogue.Followers.ToLookup(f => f.From, f => f.To);
+        var told = new HashSet<string>();
+        var next = new Queue<string>(dialogue.Contains("great_telling") ? ["great_telling"] : []);
+        while (next.TryDequeue(out var at))
+            if (told.Add(at))
+                foreach (var to in followers[at]) next.Enqueue(to);
         foreach (var deed in content.Tellings.All)
         {
-            if (!dialogue.Contains($"telling_{deed.Id}"))
-                problems.Add($"Deed '{deed.Id}' has no telling conversation 'telling_{deed.Id}'.");
+            var id = $"telling_{deed.Id}";
+            if (!dialogue.Contains(id))
+                problems.Add($"Deed '{deed.Id}' has no telling conversation '{id}'.");
+            else if (told.Count > 0 && !told.Contains(id) && !onMaps.Contains(id))
+                problems.Add($"Deed '{deed.Id}' is never told: '{id}' isn't at a campfire or along the Great Telling.");
         }
         foreach (var act in content.Acts.All.Where(a => !dialogue.Contains(a.Dialogue)))
             problems.Add($"Act '{act.Id}' opens with dialogue '{act.Dialogue}', which doesn't exist.");

@@ -724,6 +724,7 @@ public partial class GameRoot : Node
     void SetFlag(string flag)
     {
         if (!GameData.Flags.Set(flag)) return;
+        DevTools.Log($"flag {flag}");
         if (GameData.Acts.OpenedBy(flag) is { } act) Run(OpenAct(act));
         switch (GameData.SetPieces.StartedBy(flag))
         {
