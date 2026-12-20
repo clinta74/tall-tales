@@ -689,7 +689,7 @@ check, and nothing is said when the check fails.
 - Checked: the release logic's tests (29, ported from tube-runner); a development run with
   `--fake-update=0.2.0` showed the notice and menu entry, and the Updates row in the options; an
   export stamped 0.0.1 showed "v0.0.1" in the corner, asked GitHub, got a 404 and carried on.
-- **The repository is private**, so GitHub answers every check with a 404 and no one is ever told
-  of an update. It starts working as soon as the repository (or just its releases) is public.
+- Once the repository was made public, the 0.0.1 build's real check found v0.1.0 ("Update check:
+  0.1.0 is out.").
 - **To try:** v0.1.0 was released before this, so it has no update check. A player on a release
   from now on will be told about the one after it.

@@ -116,8 +116,7 @@ workflow) and shows it in the title's corner. At launch it asks GitHub once, in 
 the latest release; if a newer one is out, the title says so and offers *Get version x.y.z*, which
 opens its release page. It gives up quietly when offline, and **Options → Updates: Off** stops it.
 Development builds (`play`, `tales`) read as 0.0.0 and never check; nor do scripted runs, checkpoints
-or `--no-update-check`. GitHub only answers for a public repository, so while this one is private
-the check finds nothing. To see the notice in a development build, add `--fake-update=0.2.0`.
+or `--no-update-check`. To see the notice in a development build, add `--fake-update=0.2.0`.
 
 **Releases.** Pushing a version tag runs `.github/workflows/release.yml` on GitHub: it runs the tests,
 downloads Godot .NET and its Windows export templates (cached after the first run), exports the
