@@ -1,0 +1,146 @@
+{
+  // Starting points for play-testing: "play <id>" from the repository root (or the game started
+  // with --checkpoint=<id>) begins a game there, with the story done up to that point, the party at
+  // the level and in the gear they'd have by then, and a pack of supplies. "play list" lists them.
+  // "play <id> --level=20" tries it at another level; "--party=gran,sue" picks who's on the field.
+  // Games started this way save to their own folder (user://checkpoint-saves), not your saves.
+  //
+  // "story": the quests in the order they're done. A checkpoint's "upTo": "<quest>" has every quest
+  // before it done and that one started; "<quest>/<stage>" has that quest's stages before the
+  // named one done too. Anything those flags imply is filled in (whoever's been talked to, set
+  // pieces that have played, arrival scenes in earlier regions); "flags" adds any others.
+  // "party": who's joined besides the lead (the first two are on the field with them).
+  // "at": [map, spawn] to start at. "kit": what the party has by the end of that region.
+  //
+  // "kits", by region in play order: "level" is about what clearing each map once gets you, and
+  // the gear is the best in that region's shops and chests or earlier ones (worked out by
+  // tools/checkpoint_kits.py; edit by hand freely).
+  "story": ["grans_trail", "paul", "john_henry", "show_came", "johnny", "annie", "febold", "pecos", "joe", "stormalong", "last_teller", "great_telling"],
+  "kits": {
+    "crossroads": {
+      // Crossroads
+      "level": 6, "money": 100, "items": {"elixir": 5, "coffee": 5, "salts": 3, "tonic": 4},
+      "gear": {
+        "lead": ["bowie_knife", "buckskin", "rabbit_foot"],
+        "pete": ["hatchet", "buckskin", "rabbit_foot"],
+        "polly": ["sledge", "buckskin", "rabbit_foot"],
+        "mike": ["keel_pole", "buckskin", "rabbit_foot"],
+        "sue": ["lariat", "buckskin", "rabbit_foot"],
+        "gran": ["walking_stick", "buckskin", "rabbit_foot"]
+      }
+    },
+    "northwoods": {
+      // The Northwoods
+      "level": 7, "money": 250, "items": {"elixir": 5, "coffee": 5, "salts": 3, "tonic": 4},
+      "gear": {
+        "lead": ["bowie_knife", "buckskin", "rabbit_foot"],
+        "pete": ["double_axe", "buckskin", "rabbit_foot"],
+        "polly": ["sledge", "buckskin", "rabbit_foot"],
+        "mike": ["keel_pole", "buckskin", "rabbit_foot"],
+        "sue": ["lariat", "buckskin", "rabbit_foot"],
+        "gran": ["walking_stick", "buckskin", "rabbit_foot"]
+      }
+    },
+    "appalachia": {
+      // Appalachian Rail
+      "level": 9, "money": 400, "items": {"elixir": 5, "coffee": 5, "salts": 3, "tonic": 4},
+      "gear": {
+        "lead": ["spike_knife", "steel_toes", "rabbit_foot"],
+        "pete": ["spike_maul", "steel_toes", "rabbit_foot"],
+        "polly": ["nine_pound", "steel_toes", "rabbit_foot"],
+        "mike": ["keel_pole", "steel_toes", "rabbit_foot"],
+        "sue": ["lariat", "steel_toes", "rabbit_foot"],
+        "gran": ["walking_stick", "steel_toes", "rabbit_foot"]
+      }
+    },
+    "ohio": {
+      // Ohio Valley
+      "level": 12, "money": 550, "items": {"elixir": 5, "apple_butter": 5, "salts": 3, "tonic": 4},
+      "gear": {
+        "lead": ["spike_knife", "steel_toes", "rabbit_foot"],
+        "pete": ["spike_maul", "steel_toes", "rabbit_foot"],
+        "polly": ["nine_pound", "steel_toes", "rabbit_foot"],
+        "mike": ["keel_pole", "steel_toes", "rabbit_foot"],
+        "sue": ["lariat", "steel_toes", "rabbit_foot"],
+        "gran": ["walking_stick", "steel_toes", "rabbit_foot"]
+      }
+    },
+    "river": {
+      // The Mississippi
+      "level": 13, "money": 700, "items": {"elixir": 5, "sarsaparilla": 5, "salts": 3, "tonic": 4},
+      "gear": {
+        "lead": ["spike_knife", "oilskin", "rabbit_foot"],
+        "pete": ["spike_maul", "oilskin", "rabbit_foot"],
+        "polly": ["nine_pound", "oilskin", "rabbit_foot"],
+        "mike": ["iron_pole", "oilskin", "rabbit_foot"],
+        "sue": ["lariat", "oilskin", "rabbit_foot"],
+        "gran": ["walking_stick", "oilskin", "rabbit_foot"]
+      }
+    },
+    "plains": {
+      // Great Plains
+      "level": 16, "money": 850, "items": {"elixir": 5, "sarsaparilla": 5, "salts": 3, "tonic": 4},
+      "gear": {
+        "lead": ["spike_knife", "slicker", "horseshoe"],
+        "pete": ["spike_maul", "slicker", "horseshoe"],
+        "polly": ["nine_pound", "slicker", "horseshoe"],
+        "mike": ["iron_pole", "slicker", "horseshoe"],
+        "sue": ["lariat", "slicker", "horseshoe"],
+        "gran": ["walking_stick", "slicker", "horseshoe"]
+      }
+    },
+    "southwest": {
+      // Pecos Country
+      "level": 18, "money": 1000, "items": {"elixir": 5, "sarsaparilla": 5, "salts": 3, "tonic": 4},
+      "gear": {
+        "lead": ["spike_knife", "slicker", "horseshoe"],
+        "pete": ["spike_maul", "slicker", "horseshoe"],
+        "polly": ["nine_pound", "slicker", "horseshoe"],
+        "mike": ["iron_pole", "slicker", "horseshoe"],
+        "sue": ["reata", "slicker", "horseshoe"],
+        "gran": ["walking_stick", "slicker", "horseshoe"]
+      }
+    },
+    "steel": {
+      // Steel Valley
+      "level": 19, "money": 1150, "items": {"elixir": 5, "sarsaparilla": 5, "salts": 3, "tonic": 4},
+      "gear": {
+        "lead": ["mill_knife", "mill_coat", "thimble"],
+        "pete": ["joes_axe", "mill_coat", "horseshoe"],
+        "polly": ["ten_pound", "mill_coat", "horseshoe"],
+        "mike": ["iron_pole", "mill_coat", "horseshoe"],
+        "sue": ["reata", "mill_coat", "horseshoe"],
+        "gran": ["walking_stick", "mill_coat", "horseshoe"]
+      }
+    },
+    "coast": {
+      // New England Coast
+      "level": 22, "money": 1300, "items": {"elixir": 5, "chowder": 5, "salts": 3, "tonic": 4},
+      "gear": {
+        "lead": ["mill_knife", "pea_coat", "thimble"],
+        "pete": ["joes_axe", "pea_coat", "scrimshaw"],
+        "polly": ["ten_pound", "pea_coat", "scrimshaw"],
+        "mike": ["spar_pole", "pea_coat", "scrimshaw"],
+        "sue": ["sea_line", "pea_coat", "scrimshaw"],
+        "gran": ["lantern_stick", "pea_coat", "scrimshaw"]
+      }
+    }
+  },
+  "checkpoints": {
+    "wagon": { "name": "Act I's boss: Boss Grady's critter wagon", "kit": "crossroads", "upTo": "grans_trail/wagon", "party": ["pete"], "at": ["wranglers_camp", "from_woods"] },
+    "act2": { "name": "Act II begins: into the Northwoods", "kit": "crossroads", "upTo": "paul", "party": ["pete"], "at": ["northwoods_edge", "from_town"] },
+    "hodag": { "name": "The hodag's den", "kit": "northwoods", "upTo": "paul/hodag", "party": ["pete"], "at": ["hodag_den", "from_camp"] },
+    "drill": { "name": "The steam drill in the Big Bend Tunnel", "kit": "appalachia", "upTo": "john_henry/tunnel", "party": ["pete"], "at": ["big_bend_tunnel", "from_camp"] },
+    "act3": { "name": "Act III begins: the Ohio Valley", "kit": "appalachia", "upTo": "johnny", "party": ["polly", "pete"], "at": ["zane_trace", "from_world"] },
+    "grafted_tree": { "name": "The grafted tree in the grafting house", "kit": "ohio", "upTo": "johnny/tree", "party": ["polly", "pete"], "at": ["grafting_house", "door"] },
+    "calliope": { "name": "The calliope engine on the Marvelous", "kit": "river", "upTo": "annie/calliope", "party": ["mike", "polly", "pete"], "at": ["marvelous_salon", "stairs"] },
+    "act4": { "name": "Act IV begins: the Great Plains", "kit": "river", "upTo": "febold", "party": ["mike", "polly", "pete"], "at": ["cattle_trail", "from_world"] },
+    "printed_storm": { "name": "The Printed Storm at the Almanac Press", "kit": "plains", "upTo": "febold/storm", "party": ["mike", "polly", "pete"], "at": ["almanac_press", "door"] },
+    "cyclone": { "name": "The Corralled Cyclone", "kit": "southwest", "upTo": "pecos/corral", "party": ["sue", "mike", "polly", "pete"], "at": ["cyclone_corral", "from_mesas"] },
+    "act5": { "name": "Act V begins: Steel Valley", "kit": "southwest", "upTo": "joe", "party": ["sue", "mike", "polly", "pete"], "at": ["mon_road", "from_world"] },
+    "press": { "name": "The Press in the Marvel Works", "kit": "steel", "upTo": "joe/press", "party": ["sue", "mike", "polly", "pete"], "at": ["marvel_works", "door"] },
+    "quill": { "name": "The last fight, part one: Professor Quill in his office", "kit": "coast", "upTo": "last_teller/quill", "party": ["gran", "pete", "polly", "mike", "sue"], "at": ["quills_office", "door"] },
+    "hidebehind": { "name": "The last fight, part two: the Hidebehind in the Stacks", "kit": "coast", "upTo": "last_teller/stacks", "party": ["gran", "pete", "polly", "mike", "sue"], "at": ["hall_stacks", "door"] },
+    "finale": { "name": "The ending: Quill's story, then home to the Great Telling", "kit": "coast", "upTo": "last_teller/laugh", "party": ["gran", "pete", "polly", "mike", "sue"], "at": ["hall_stacks", "door"] }
+  }
+}

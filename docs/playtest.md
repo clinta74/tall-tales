@@ -653,3 +653,26 @@ the Great Telling.
 - **To try in play:** whether seventeen tellings in a row is too long a sit at the fire (each is
   two lines and a choice). If it is, the Acts II to V tellings could move to campfires after each
   deed, as the wagon's does (the plan's still-to-do).
+
+### PT-20: Checkpoints, to try any part of the story straight away
+
+**Built.** `.\play <checkpoint>` starts a game partway through the story: `.\play list` shows
+them, `--level=<n>` tries one at another level, `--party=<who>,<who>` picks who's on the field,
+and anything played from one saves to its own folder.
+
+- **Where:** each act's start, each boss (the wagon, the hodag, the drill, the grafted tree, the
+  calliope, the Printed Storm, the cyclone, the Press), Quill, the Hidebehind, and the ending
+  (Quill's story, then home to the Great Telling).
+- **The party:** everyone who's joined by then, at the level for the region (about what clearing
+  each map once earns: 6 for the wagon, 9 for the drill, 13 for the calliope, 18 for the cyclone,
+  19 for the Press, 22 for Quill), in the best gear on sale there or earlier, knowing the techs
+  finished quests teach, with five of the best heal and energy items, three smelling salts and
+  four tonics.
+- **The story:** every quest before it done, and what that implies (whoever's been talked to,
+  set pieces played, arrival scenes passed where the party has already been). A map further back
+  can still be a little off (a scene in an earlier part of the same region may play again).
+- Checked by starting every one: all fifteen load at the right place with the right party and no
+  errors; Quill's goes straight into his battle.
+- **To try in play:** whether the levels feel right for each boss. They're a starting guess from
+  the enemies' experience; `--level` moves them, and the kits in `game/data/checkpoints.json` can
+  be edited.

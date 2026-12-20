@@ -13,6 +13,7 @@ public static class WorldCheck
     {
         var (maps, dialogue, characters, enemies, techs) = (content.Maps, content.Dialogue, content.Characters, content.Enemies, content.Techs);
         var problems = new List<string>();
+        problems.AddRange(content.Checkpoints.Problems(content));
         var byId = new Dictionary<string, MapLayout>();
         foreach (var map in maps)
         {

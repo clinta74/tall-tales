@@ -55,6 +55,25 @@ but not imported.
 .\play
 ```
 
+To try a part of the story without playing up to it, start at a checkpoint:
+
+```bash
+.\play quill
+```
+
+A checkpoint starts with the story done up to that point. The party is at the level and in the
+gear they'd have by then, with a pack of supplies. There's one at each act's start and one at
+each boss, up to Quill, the Hidebehind and the ending. `.\play list` lists them. Add
+`--level=25` to try one at another level, or `--party=gran,sue` to choose who's on the field with
+Wren. Games started this way save to their own folder (`user://checkpoint-saves`), apart from
+your own saves.
+
+The checkpoints are in `game/data/checkpoints.json`. Each one names the quest stage it's up to,
+who's joined, where it starts and which region's kit it uses. Each kit's level is roughly what
+clearing every map once would earn by the end of that region. Its gear is the best in that
+region's shops and chests, or earlier ones. `python tools/checkpoint_kits.py` works the kits out
+again after enemies, maps or shops change; the kits can also be edited by hand.
+
 To read and review the story, run `.\storyboard` (Python 3). It builds
 `builds\storyboard.html` from the game data and opens it. The page holds:
 

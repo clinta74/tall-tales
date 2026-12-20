@@ -43,6 +43,12 @@ public partial class GameData : Node
     public static DecorBook Decor { get; private set; } = new();
     public static TellingBook Tellings { get; private set; } = new();
 
+    /// <summary>Starting points for play-testing (see <see cref="CheckpointBook"/>).</summary>
+    public static CheckpointBook Checkpoints { get; private set; } = new();
+
+    /// <summary>Everything loaded, together (for building a checkpoint).</summary>
+    public static GameContent Content { get; private set; } = new();
+
     /// <summary>Speaker name → the look whose portrait shows beside their lines (game/data/portraits.json).</summary>
     public static Dictionary<string, string> Portraits { get; private set; } = new();
 
@@ -74,6 +80,7 @@ public partial class GameData : Node
         SetPieces = new SetPieceBook();
         Decor = new DecorBook();
         Tellings = new TellingBook();
+        Checkpoints = new CheckpointBook();
 
         LoadFile("characters.json", Characters.Load);
         LoadFile("enemies.json", Enemies.Load);
@@ -88,6 +95,7 @@ public partial class GameData : Node
         LoadFile("setpieces.json", SetPieces.Load);
         LoadFile("decor.json", Decor.Load);
         LoadFile("tellings.json", Tellings.Load);
+        LoadFile("checkpoints.json", Checkpoints.Load);
         LoadFile("music.json", (text, _) => Music = System.Text.Json.JsonSerializer.Deserialize<MusicPlan>(text,
             new System.Text.Json.JsonSerializerOptions { ReadCommentHandling = System.Text.Json.JsonCommentHandling.Skip, AllowTrailingCommas = true,
                 PropertyNameCaseInsensitive = true }) ?? new());
@@ -103,10 +111,11 @@ public partial class GameData : Node
             });
         QuestLog = new QuestLog(Quests);
 
-        var content = new GameContent
+        var content = Content = new GameContent
         {
             Maps = Maps.Values, Dialogue = Dialogue, Characters = Characters, Enemies = Enemies,
             Techs = Techs, Quests = Quests, Legends = Legends, Items = Items, Shops = Shops, World = World, Notebook = Notebook, Acts = Acts, SetPieces = SetPieces, Tellings = Tellings, Decor = Decor,
+            Checkpoints = Checkpoints,
         };
         foreach (var problem in WorldCheck.Problems(content))
             GD.PushError(problem);

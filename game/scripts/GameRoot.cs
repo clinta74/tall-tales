@@ -157,6 +157,7 @@ public partial class GameRoot : Node
     /// </summary>
     async Task NewGame()
     {
+        if (await FromCheckpoint()) return;
         var skip = OS.GetCmdlineUserArgs().Contains("--skip-intro");
         if (!skip)
         {
@@ -196,6 +197,39 @@ public partial class GameRoot : Node
         if (!skip && GameData.Acts.Opening is { } act) await actCard.Show(act);
         if (!skip) Rename(await nameScreen.Ask(GameData.Characters.Lead.Name));
         await Travel(StartMap, StartSpawn, Facing.Up, fadeOut: false);
+    }
+
+    /// <summary>
+    /// For play-testing: <c>--checkpoint=id</c> (or just the id) starts a game at that point of the
+    /// story (see game/data/checkpoints.json), with <c>--level=n</c> for another level than the
+    /// checkpoint's and <c>--party=a,b</c> for who's on the field with the lead. <c>list</c> prints
+    /// them all and quits.
+    /// </summary>
+    /// <returns>Whether a game was started (or the list printed).</returns>
+    /// <summary>A checkpoint named on its own among the game's arguments (<c>play quill</c>), if one is.</summary>
+    public static string? CheckpointArg => OS.GetCmdlineUserArgs().FirstOrDefault(a => !a.StartsWith('-'));
+
+    async Task<bool> FromCheckpoint()
+    {
+        var args = OS.GetCmdlineUserArgs();
+        string? Arg(string name) => args.FirstOrDefault(a => a.StartsWith($"--{name}="))?[(name.Length + 3)..];
+        if ((Arg("checkpoint") ?? CheckpointArg) is not { Length: > 0 } id) return false;
+        if (id == "list" || !GameData.Checkpoints.Contains(id))
+        {
+            if (id != "list") GD.PrintErr($"No checkpoint called '{id}'.");
+            GD.Print("Checkpoints (play <id>, with --level=<n> or --party=<who>,<who> if you like):");
+            foreach (var point in GameData.Checkpoints.All)
+                GD.Print($"  {point.Id,-14} {point.Name} (level {GameData.Checkpoints.Kits.GetValueOrDefault(point.Kit)?.Level})");
+            GetTree().Quit(id == "list" ? 0 : 1);
+            return true;
+        }
+        var level = int.TryParse(Arg("level"), out var l) ? l : (int?)null;
+        var field = Arg("party")?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var at = GameData.Checkpoints[id];
+        var save = GameData.Checkpoints.Build(at, GameData.Content, level, field);
+        GD.Print($"Starting at checkpoint '{id}': {at.Name}; party {string.Join(", ", save.Members.Select(m => $"{m.Id} {m.Level}"))}.");
+        await LoadGame(save, at.At.Spawn);
+        return true;
     }
 
     /// <summary>The most recently saved game, if there is one.</summary>
@@ -699,7 +733,8 @@ public partial class GameRoot : Node
         if (error != Error.Ok) notice.Post($"Couldn't save: {error}.");
     }
 
-    async Task LoadGame(SaveData save)
+    /// <param name="spawn">Where on the map to start, instead of the save's position (a checkpoint).</param>
+    async Task LoadGame(SaveData save, string? spawn = null)
     {
         if (!GameData.Characters.Contains(CharacterBook.LeadId)) return;
         if (save.LeadName is { Length: > 0 } name) GameData.Characters.Rename(CharacterBook.LeadId, name);
@@ -709,7 +744,8 @@ public partial class GameRoot : Node
         party.Load(SaveGame.RestoreParty(save, GameData.Characters, GameData.Items), SaveGame.RestorePack(save, GameData.Items), save.Gauge);
         playSeconds = save.PlaySeconds;
         var facing = Enum.TryParse<Facing>(save.Facing, out var f) ? f : Facing.Down;
-        await Travel(save.Map, null, facing, at: new Vector2(save.X, save.Y));
+        if (spawn is not null) await Travel(save.Map, spawn, Facing.Up, fadeOut: false);
+        else await Travel(save.Map, null, facing, at: new Vector2(save.X, save.Y));
     }
 
     async Task SayAfter(double seconds, string conversation)

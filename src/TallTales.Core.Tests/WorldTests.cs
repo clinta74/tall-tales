@@ -174,42 +174,43 @@ public class WorldTests
     [Fact]
     public void Shipped_game_data_is_consistent()
     {
-        var data = Path.Combine(RepoRoot(), "game", "data");
-        var book = new DialogueBook();
-        foreach (var file in Directory.GetFiles(Path.Combine(data, "dialogue"), "*.json"))
-            book.Load(File.ReadAllText(file), Path.GetFileName(file));
-        var maps = Directory.GetFiles(Path.Combine(data, "maps"), "*.json").Select(f => MapLayout.Parse(File.ReadAllText(f))).ToList();
-        var characters = new CharacterBook();
-        characters.Load(File.ReadAllText(Path.Combine(data, "characters.json")), "characters.json");
-        var enemies = new EnemyBook();
-        enemies.Load(File.ReadAllText(Path.Combine(data, "enemies.json")), "enemies.json");
-        var techs = new TechBook();
-        techs.Load(File.ReadAllText(Path.Combine(data, "techs.json")), "techs.json");
-        var quests = new QuestBook();
-        quests.Load(File.ReadAllText(Path.Combine(data, "quests.json")), "quests.json");
-        var legends = new LegendBook();
-        legends.Load(File.ReadAllText(Path.Combine(data, "legends.json")), "legends.json");
-        var items = new ItemBook();
-        items.Load(File.ReadAllText(Path.Combine(data, "items.json")), "items.json");
-        var shops = new ShopBook();
-        shops.Load(File.ReadAllText(Path.Combine(data, "shops.json")), "shops.json");
-        var world = new WorldAtlas();
-        world.Load(File.ReadAllText(Path.Combine(data, "world.json")), "world.json");
-        var notebook = new Story.Notebook();
-        notebook.Load(File.ReadAllText(Path.Combine(data, "notebook.json")), "notebook.json");
-        var acts = new Story.ActBook();
-        acts.Load(File.ReadAllText(Path.Combine(data, "acts.json")), "acts.json");
-        var pieces = new Story.SetPieceBook();
-        pieces.Load(File.ReadAllText(Path.Combine(data, "setpieces.json")), "setpieces.json");
-        var tellings = new Story.TellingBook();
-        tellings.Load(File.ReadAllText(Path.Combine(data, "tellings.json")), "tellings.json");
+        var content = Shipped();
+        Assert.NotEmpty(content.Maps);
+        Assert.Empty(WorldCheck.Problems(content));
+    }
 
-        Assert.NotEmpty(maps);
-        Assert.Empty(WorldCheck.Problems(new GameContent
+    /// <summary>Everything in game/data, loaded as the game loads it.</summary>
+    internal static GameContent Shipped()
+    {
+        var data = Path.Combine(RepoRoot(), "game", "data");
+        string Read(string name) => File.ReadAllText(Path.Combine(data, name));
+        T Book<T>(string name, Action<T, string, string> load) where T : new()
         {
-            Maps = maps, Dialogue = book, Characters = characters, Enemies = enemies, Techs = techs, Quests = quests, Legends = legends,
-            Items = items, Shops = shops, World = world, Notebook = notebook, Acts = acts, SetPieces = pieces, Tellings = tellings,
-        }));
+            var book = new T();
+            load(book, Read(name), name);
+            return book;
+        }
+        var dialogue = new DialogueBook();
+        foreach (var file in Directory.GetFiles(Path.Combine(data, "dialogue"), "*.json"))
+            dialogue.Load(File.ReadAllText(file), Path.GetFileName(file));
+        return new GameContent
+        {
+            Maps = Directory.GetFiles(Path.Combine(data, "maps"), "*.json").Select(f => MapLayout.Parse(File.ReadAllText(f))).ToList(),
+            Dialogue = dialogue,
+            Characters = Book<CharacterBook>("characters.json", (b, t, n) => b.Load(t, n)),
+            Enemies = Book<EnemyBook>("enemies.json", (b, t, n) => b.Load(t, n)),
+            Techs = Book<TechBook>("techs.json", (b, t, n) => b.Load(t, n)),
+            Quests = Book<QuestBook>("quests.json", (b, t, n) => b.Load(t, n)),
+            Legends = Book<LegendBook>("legends.json", (b, t, n) => b.Load(t, n)),
+            Items = Book<ItemBook>("items.json", (b, t, n) => b.Load(t, n)),
+            Shops = Book<ShopBook>("shops.json", (b, t, n) => b.Load(t, n)),
+            World = Book<WorldAtlas>("world.json", (b, t, n) => b.Load(t, n)),
+            Notebook = Book<Story.Notebook>("notebook.json", (b, t, n) => b.Load(t, n)),
+            Acts = Book<Story.ActBook>("acts.json", (b, t, n) => b.Load(t, n)),
+            SetPieces = Book<Story.SetPieceBook>("setpieces.json", (b, t, n) => b.Load(t, n)),
+            Tellings = Book<Story.TellingBook>("tellings.json", (b, t, n) => b.Load(t, n)),
+            Checkpoints = Book<Story.CheckpointBook>("checkpoints.json", (b, t, n) => b.Load(t, n)),
+        };
     }
 
     internal static string RepoRoot()

@@ -5,14 +5,16 @@ namespace TallTales.Game;
 
 /// <summary>
 /// The save slots on disk: <c>user://saves/slotN.json</c>. Pass <c>--save-dir=path</c> after
-/// <c>--</c> to keep saves somewhere else (for tests).
+/// <c>--</c> to keep saves somewhere else (for tests). A game started from a checkpoint
+/// (<c>--checkpoint=id</c>) saves to <c>user://checkpoint-saves</c>, apart from the player's own.
 /// </summary>
 public static class SaveFiles
 {
     public const int Slots = 3;
 
     static string Folder =>
-        OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--save-dir="))?["--save-dir=".Length..] ?? "user://saves";
+        OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--save-dir="))?["--save-dir=".Length..]
+        ?? (OS.GetCmdlineUserArgs().Any(a => a.StartsWith("--checkpoint=")) || GameRoot.CheckpointArg is not null ? "user://checkpoint-saves" : "user://saves");
 
     static string PathOf(int slot) => $"{Folder}/slot{slot}.json";
 

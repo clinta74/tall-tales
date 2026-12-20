@@ -30,4 +30,7 @@ public sealed record GameContent
 
     public Maps.DecorBook Decor { get; init; } = new();
     public TellingBook Tellings { get; init; } = new();
+
+    /// <summary>Starting points for play-testing (game/data/checkpoints.json).</summary>
+    public CheckpointBook Checkpoints { get; init; } = new();
 }
