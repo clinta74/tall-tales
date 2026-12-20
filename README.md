@@ -55,6 +55,25 @@ but not imported.
 .\play
 ```
 
+To read and review the story, run `.\storyboard` (Python 3). It builds
+`builds\storyboard.html` from the game data and opens it. The page holds:
+
+- the playthrough: act cards, then each quest's stages, each with the scene or conversation that
+  finishes it
+- every map by region, with a mini-map and who's there, what they say the first time and after,
+  and what they say once the story has moved on
+- the set pieces, written as screenplays
+- every conversation, with where it's used
+- the story flags, with what sets each one and what waits on it
+- loose ends: unused conversations, and flags nothing sets
+
+You can write notes on any line and tick conversations off as reviewed. These stay in your browser,
+and "My notes" copies them out as Markdown. Run it again after changing the story; your notes stay.
+
+```bash
+.\storyboard
+```
+
 To build the Windows release into `builds\windows\TallTales.exe` (it needs Godot .NET's export
 templates, from the editor's Editor > Manage Export Templates):
 

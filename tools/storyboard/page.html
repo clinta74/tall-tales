@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tall Tales Storyboard</title>
+<style>
+:root {
+  --bg: #f6f1e7; --panel: #fffdf8; --ink: #2b241c; --muted: #7a6d5d; --line: #e4dccd;
+  --accent: #a8541f; --accent-soft: #f3e3d3; --flag: #2f6f8f; --flag-soft: #e1eef4;
+  --ok: #3f7d3a; --warn: #b3261e; --sticky: #fff4b8; --sticky-ink: #4a3f10; --mark: #ffe58a;
+  --act: #3b2f5c; --shadow: 0 1px 2px rgba(60,40,20,.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d1a16; --panel: #26221d; --ink: #ece4d6; --muted: #a8998a; --line: #3a342c;
+    --accent: #e08a50; --accent-soft: #3b2c20; --flag: #7cc0dd; --flag-soft: #1f3640;
+    --ok: #82c47a; --warn: #ff8a80; --sticky: #4a4220; --sticky-ink: #f5e9b0; --mark: #6b5a10;
+    --act: #c9b8f0; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d1a16; --panel: #26221d; --ink: #ece4d6; --muted: #a8998a; --line: #3a342c;
+  --accent: #e08a50; --accent-soft: #3b2c20; --flag: #7cc0dd; --flag-soft: #1f3640;
+  --ok: #82c47a; --warn: #ff8a80; --sticky: #4a4220; --sticky-ink: #f5e9b0; --mark: #6b5a10;
+  --act: #c9b8f0; --shadow: none;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+input[type=search], textarea { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; }
+header { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header h1 { font: 600 17px/1 Georgia, "Times New Roman", serif; margin: 0; white-space: nowrap; }
+header h1 small { font: 12px system-ui, sans-serif; color: var(--muted); margin-left: 6px; }
+header input[type=search] { flex: 1 1 220px; min-width: 0; max-width: 420px; }
+.progress { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.progress b { color: var(--ink); }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0; }
+nav { position: sticky; top: 53px; align-self: start; height: calc(100vh - 53px); overflow: auto; padding: 14px 10px 40px 16px; border-right: 1px solid var(--line); }
+nav .views a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--ink); }
+nav .views a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+nav .views a .n { float: right; color: var(--muted); font-size: 12px; font-weight: 400; }
+nav .toc { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; }
+nav .toc a { display: block; padding: 2px 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+nav .toc a.h { color: var(--ink); font-weight: 600; margin-top: 8px; }
+nav .toc a:hover { color: var(--accent); }
+main { padding: 20px 28px 120px; max-width: 920px; }
+.view { display: none; }
+.view.on { display: block; }
+h2 { font: 600 24px/1.25 Georgia, "Times New Roman", serif; margin: 28px 0 6px; }
+h3 { font: 600 19px/1.3 Georgia, "Times New Roman", serif; margin: 22px 0 6px; }
+h4 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 6px; }
+.lede { color: var(--muted); margin: 0 0 14px; }
+.small { font-size: 13px; color: var(--muted); }
+.flag { display: inline-block; font: 12px/1.6 ui-monospace, Consolas, monospace; color: var(--flag); background: var(--flag-soft); border-radius: 4px; padding: 0 6px; margin: 1px 2px; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; margin-right: 4px; vertical-align: 1px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 12px 0; box-shadow: var(--shadow); }
+.act { border-left: 5px solid var(--act); background: var(--panel); border-radius: 10px; padding: 16px 20px; margin: 36px 0 18px; box-shadow: var(--shadow); }
+.act .num { font: 600 13px system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--act); }
+.act h2 { margin-top: 2px; }
+.quest > h3 { margin-top: 28px; }
+.stage { position: relative; border-left: 2px solid var(--line); margin: 14px 0 14px 8px; padding: 2px 0 2px 18px; }
+.stage::before { content: attr(data-n); position: absolute; left: -12px; top: 0; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff; font: 600 12px/22px system-ui, sans-serif; text-align: center; }
+.stage .goal { font-weight: 600; }
+.how { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.conv { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 8px 0; box-shadow: var(--shadow); }
+.conv > summary { cursor: pointer; padding: 7px 12px; display: flex; gap: 10px; align-items: baseline; list-style: none; }
+.conv > summary::-webkit-details-marker { display: none; }
+.conv > summary::before { content: "▸"; color: var(--muted); }
+.conv[open] > summary::before { content: "▾"; }
+.conv .cid { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); }
+.conv .peek { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-style: italic; font-size: 13px; }
+.conv[open] .peek { display: none; }
+.conv .done-tick { color: var(--ok); font-weight: 700; }
+.conv .has-note { color: var(--sticky-ink); background: var(--sticky); border-radius: 4px; padding: 0 5px; font-size: 11px; }
+.conv .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding: 6px 12px; font-size: 12px; color: var(--muted); }
+.conv .bar label { cursor: pointer; }
+.conv .bar .src { font-family: ui-monospace, Consolas, monospace; }
+.lines { padding: 4px 12px 8px; }
+.line { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) 26px; gap: 10px; padding: 6px 0; }
+.line + .line { border-top: 1px dashed var(--line); }
+.face { width: 40px; height: 40px; border-radius: 6px; background: var(--bg); display: grid; place-items: center; overflow: hidden; font: 600 13px system-ui, sans-serif; color: #fff; }
+.face img { width: 40px; height: 40px; image-rendering: pixelated; }
+.face.narr { background: transparent; color: var(--muted); font-size: 18px; }
+.who { font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.say { font: 16px/1.5 Georgia, "Times New Roman", serif; }
+.line.narration .say { font-style: italic; color: var(--muted); }
+.lead { color: var(--accent); font-weight: 600; }
+.choices { margin: 6px 0 0; padding: 0; list-style: none; }
+.choices li { margin: 3px 0; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); font-size: 14px; }
+.choices li::before { content: "› "; color: var(--accent); font-weight: 700; }
+.pen { visibility: hidden; border: 0; background: none; padding: 0; font-size: 15px; color: var(--muted); align-self: start; }
+.line:hover .pen, .pen.has { visibility: visible; }
+.pen.has { color: var(--sticky-ink); }
+.sticky { grid-column: 2 / 4; background: var(--sticky); color: var(--sticky-ink); border-radius: 6px; padding: 6px 9px; font-size: 14px; white-space: pre-wrap; cursor: text; }
+.sticky textarea { width: 100%; min-height: 64px; background: transparent; border: 0; color: inherit; padding: 0; resize: vertical; outline: none; }
+.sticky .hint { font-size: 11px; opacity: .7; }
+.notebox { margin: 6px 12px 10px; }
+.uses { padding: 0 12px 8px; font-size: 13px; }
+.uses a { margin-right: 10px; }
+.when { margin: 10px 0 2px; font-size: 13px; color: var(--muted); }
+.when b { color: var(--ink); }
+.ent { border-top: 1px solid var(--line); padding: 12px 0 6px; }
+.ent-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.ent-head .nm { font-weight: 700; font-size: 16px; }
+.ent-head .id { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); }
+.pin { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; font: 600 11px system-ui, sans-serif; color: #fff; padding: 0 5px; }
+.mapwrap { overflow-x: auto; margin: 8px 0; }
+canvas.minimap { image-rendering: pixelated; border-radius: 6px; border: 1px solid var(--line); display: block; }
+.step { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 4px 0; }
+.step .ico { text-align: center; color: var(--muted); }
+.step .act-line { font-style: italic; }
+table.flags { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.flags td { border-top: 1px solid var(--line); padding: 6px 6px; vertical-align: top; }
+table.flags td:first-child { width: 28%; }
+table.flags td a { display: block; }
+table.flags tr.hot td { background: var(--accent-soft); }
+.problem { color: var(--warn); }
+mark { background: var(--mark); color: inherit; border-radius: 2px; }
+.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 4px var(--accent); } to { box-shadow: 0 0 0 0 transparent; } }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.result { padding: 8px 0; border-top: 1px solid var(--line); }
+.result .where { font-size: 12px; color: var(--muted); }
+.tale { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 4px 10px; font-size: 14px; }
+.tale b { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; padding-top: 2px; }
+.empty { color: var(--muted); font-style: italic; }
+@media (max-width: 760px) {
+  header { position: static; }
+  .layout { grid-template-columns: 1fr; }
+  nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 16px; }
+  nav .views { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav .toc { display: none; }
+  main { padding: 14px 16px 80px; }
+  .pen { visibility: visible; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tall Tales Storyboard <small id="built"></small></h1>
+  <input type="search" id="q" placeholder="Search every line, quest and note…" autocomplete="off">
+  <span class="progress" id="progress"></span>
+  <button id="theme" title="Light or dark">◐</button>
+</header>
+<div class="layout">
+  <nav>
+    <div class="views" id="views"></div>
+    <div class="toc" id="toc"></div>
+  </nav>
+  <main id="main"></main>
+</div>
+<script>
+const D = /*DATA*/null;
+
+// ---- Helpers -------------------------------------------------------------------------------------
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const pretty = id => String(id).replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
+const leadText = s => esc(s).replace(/\{lead\}/g, `<span class="lead">${esc(D.lead)}</span>`);
+const speakerName = s => s === "{lead}" ? D.lead : s;
+const hue = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+const enc = s => encodeURIComponent(s);
+const link = (view, anchor, text) => `<a href="#${view}/${enc(anchor)}">${text}</a>`;
+const flagChip = f => f ? `<a class="flag" href="#flags/${enc(f)}" title="What sets it, and what waits on it">⚑ ${esc(f)}</a>` : "";
+const mapName = id => D.maps[id]?.name ?? pretty(id);
+const at = p => p ? `(${p[0]}, ${p[1]})` : "";
+
+function load(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }
+function save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
+const notes = load("tt-storyboard-notes", {});
+const reviewed = load("tt-storyboard-reviewed", {});
+let dirty = new Set();
+
+// ---- Pieces of the page --------------------------------------------------------------------------
+function face(speaker) {
+  if (!speaker) return `<div class="face narr">❦</div>`;
+  const look = D.portraitOf[speaker] ?? (speaker === "{lead}" ? "lead" : null);
+  if (look && D.portraits[look]) return `<div class="face"><img alt="" src="${D.portraits[look]}"></div>`;
+  const name = speakerName(speaker);
+  return `<div class="face" style="background:hsl(${hue(name)} 35% 45%)">${esc(name.split(/\s+/).map(w => w[0]).join("").slice(0, 2))}</div>`;
+}
+
+function sticky(key) {
+  const n = notes[key];
+  return n ? `<div class="sticky" data-key="${esc(key)}">${esc(n.text)}</div>` : "";
+}
+
+function line(cid, l, n) {
+  const key = `line:${cid}:${n}`;
+  const who = l.s ? `<div class="who" style="color:hsl(${hue(speakerName(l.s))} 45% 42%)">${esc(speakerName(l.s))}</div>` : "";
+  const choices = l.c ? `<ul class="choices">${l.c.map(c =>
+      `<li>${leadText(c.t)} ${c.sets ? flagChip(c.sets) : ""} ${c.then ? `→ ${link("talk", c.then, esc(c.then))}` : ""}</li>`).join("")}</ul>` : "";
+  return `<div class="line ${l.s ? "" : "narration"}" data-key="${esc(key)}">${face(l.s)}
+    <div>${who}<div class="say">${leadText(l.t)}</div>${choices}</div>
+    <button class="pen ${notes[key] ? "has" : ""}" data-note="${esc(key)}" title="Write a note on this line">✎</button>${sticky(key)}</div>`;
+}
+
+function refsList(refs) {
+  const seen = new Set();
+  return refs.filter(r => { const k = r.view + r.anchor + r.label; if (seen.has(k)) return false; seen.add(k); return true; })
+    .map(r => link(r.view, r.anchor, esc(r.label))).join("");
+}
+
+/** A conversation as a script. opts: open, id (to be linked to), uses (show where it's used). */
+function conv(cid, opts = {}) {
+  const c = D.conversations[cid];
+  if (!c) return `<div class="card problem">No conversation called “${esc(cid)}”.</div>`;
+  const first = c.lines[0];
+  const peek = (first.s ? speakerName(first.s) + ": " : "") + first.t.replace(/\{lead\}/g, D.lead);
+  const hasNote = Object.keys(notes).some(k => k === `conv:${cid}` || k.startsWith(`line:${cid}:`));
+  return `<details class="conv" data-cid="${esc(cid)}" ${opts.open === false ? "" : "open"} ${opts.id ? `id="c-${esc(cid)}"` : ""}>
+    <summary><span class="cid">${esc(cid)}</span>${reviewed[cid] ? `<span class="done-tick" title="Reviewed">✓</span>` : ""}
+      ${hasNote ? `<span class="has-note">note</span>` : ""}<span class="peek">${esc(peek)}</span></summary>
+    <div class="lines">${c.lines.map((l, n) => line(cid, l, n)).join("")}</div>
+    ${opts.uses ? `<div class="uses"><span class="small">Used by:</span> ${c.refs.length ? refsList(c.refs) : `<span class="problem">nothing (unused)</span>`}</div>` : ""}
+    <div class="notebox">${sticky(`conv:${cid}`)}</div>
+    <div class="bar"><span class="src">${esc(c.file)}:${c.line}</span>
+      <span>${opts.uses ? "" : link("talk", cid, "where it's used")} &nbsp;
+      <button data-note="conv:${esc(cid)}">Note</button>
+      <label><input type="checkbox" data-reviewed="${esc(cid)}" ${reviewed[cid] ? "checked" : ""}> Reviewed</label></span></div>
+  </details>`;
+}
+
+function noteButton(key, label = "Note") {
+  return `<button data-note="${esc(key)}">${label}</button><div class="notebox">${sticky(key)}</div>`;
+}
+
+// ---- Set pieces ------------------------------------------------------------------------------------
+function who(id) {
+  for (const m of Object.values(D.maps)) {
+    const e = m.entities.find(e => e.id === id);
+    if (e) return e.name;
+  }
+  return pretty(id);
+}
+
+function step(s) {
+  const row = (ico, html) => `<div class="step"><span class="ico">${ico}</span><div>${html}</div></div>`;
+  if (s.say) return row("💬", conv(s.say));
+  if (s.walk) return row("🚶", `<span class="act-line"><b>${esc(who(s.walk))}</b> moves to ${at(s.to)}.</span>`);
+  if (s.face) return row("↻", `<span class="act-line"><b>${esc(who(s.face))}</b> turns toward ${at(s.to)}.</span>`);
+  if (s.act) return row("✊", `<span class="act-line"><b>${esc(who(s.act))}</b> sets to it.</span>`);
+  if (s.set) return row("⚑", `Sets ${flagChip(s.set)}`);
+  if (s.wait !== undefined) return row("…", `<span class="act-line">A pause (${s.wait} s).</span>`);
+  if (s.shake !== undefined) return row("〰", `<span class="act-line">The screen shakes (${s.shake}).</span>`);
+  if (s.sound) return row("♪", `<span class="act-line">Sound: ${esc(s.sound)}.</span>`);
+  if (s.sweep) return row("🌀", `<span class="act-line">Everything within ${s.radius ?? "?"} px of ${at(s.sweep)} is cleared away.</span>`);
+  if (s.look) return row("🎥", `<span class="act-line">The camera ${s.look === "party" ? "comes back to the party" : `looks at ${at(s.look)}`}.</span>`);
+  return row("?", `<code>${esc(JSON.stringify(s))}</code>`);
+}
+
+function piece(id, opts = {}) {
+  const p = D.setpieces[id];
+  if (!p) return `<div class="problem">No set piece “${esc(id)}”.</div>`;
+  const on = p.on ? `When ${flagChip(p.on)} is set` : "";
+  const to = p.to ? ` to ${link("places", "map-" + p.to[0], esc(mapName(p.to[0])))}` : "";
+  let body = "";
+  switch (p.kind) {
+    case "show": body = (p.steps || []).map(step).join("") + (p.done ? `<div class="small">Then sets ${flagChip(p.done)}</div>` : ""); break;
+    case "flashback": body = `${on}, the party steps aside and the story plays as <b>${esc((p.party || []).map(pretty).join(" and "))}</b>${to}, until ${flagChip(p.ends)}; then back to ${esc(mapName(p.back?.[0]))}.`; break;
+    case "race": body = `${on}: a ${esc(p.mine || "keelboat")} race against <b>${esc(p.rivalName || p.rival)}</b> (${p.length} long). Win: ${flagChip(p.won)}. Lose: ${flagChip(p.lost)}.${to ? " Then" + to + "." : ""}`; break;
+    case "flight": body = `${on}: the flying canoe, ${p.length} long, down before dawn (${p.dawn} s). Landed: ${flagChip(p.won)}. Fell: ${flagChip(p.lost)}.${to ? " Then" + to + "." : ""}`; break;
+    case "travel": body = `${on}: the party is carried${to}.`; break;
+    case "griddle": body = `${on}: greasing the griddle. Won: ${flagChip(p.won)}. Lost: ${flagChip(p.lost)}.`; break;
+    case "steel": body = `${on}: the timing game${p.skin ? ` (${esc(p.skin)})` : " (holding the steel)"}${p.race ? ", against the clock" : ""}. Won: ${flagChip(p.won)}.${p.lost ? ` Lost: ${flagChip(p.lost)}.` : ""}`; break;
+    case "all": body = `Once ${(p.of || []).map(flagChip).join(" ")} are all set: ${flagChip(p.sets)}.`; break;
+    default: body = `<code>${esc(JSON.stringify(p))}</code>`;
+  }
+  return `<div class="card" ${opts.id ? `id="piece-${esc(id)}"` : ""}>
+    <div><span class="badge">${esc(p.kind)}</span> <b>${esc(pretty(id))}</b> ${p.kind === "show" && p.on ? `<span class="small">— ${on}</span>` : ""}</div>
+    <div style="margin-top:6px">${body}</div>
+    <div class="toolbar">${noteButton("piece:" + id)}</div></div>`;
+}
+
+// ---- Views -----------------------------------------------------------------------------------------
+function howItHappens(flag) {
+  const f = D.flags[flag];
+  if (!f || !f.set.length) return `<div class="how problem">Nothing in the data sets this.</div>`;
+  const shown = new Set();
+  return f.set.map(r => {
+    const key = r.conv || r.piece || r.anchor;
+    if (shown.has(key)) return "";
+    shown.add(key);
+    return `<div class="how">${link(r.view, r.anchor, esc(r.label))}</div>` +
+      (r.piece ? piece(r.piece) : r.conv ? conv(r.conv) : "");
+  }).join("");
+}
+
+function storyView() {
+  let html = `<p class="lede">The game as it plays: act cards, then each quest's stages in order, with the scene or
+    conversation that finishes each one. Click ✎ beside any line to leave a note on it.</p>`;
+  for (const item of D.order) {
+    if (item.type === "act") {
+      const a = D.acts[item.id];
+      html += `<section class="act" id="act-${esc(a.id)}"><div class="num">${a.number ? "Act " + esc(a.number) : "Epilogue"}</div>
+        <h2>${esc(a.title)}</h2>${a.start ? `<div class="small">Opens once ${flagChip(a.start)} is set</div>` : `<div class="small">The game opens here</div>`}
+        ${a.dialogue ? conv(a.dialogue) : ""}</section>`;
+    } else {
+      const q = D.quests[item.id];
+      html += `<section class="quest" id="quest-${esc(item.id)}"><h3>${esc(q.name)}</h3>
+        <div class="small">Starts once ${flagChip(q.start)} is set · ${noteButton("quest:" + item.id, "Note on this quest")}</div>`;
+      q.stages.forEach((st, i) => {
+        html += `<div class="stage" data-n="${i + 1}" id="stage-${esc(item.id)}-${esc(st.id)}">
+          <div class="goal">${leadText(st.goal)}</div>
+          <div class="small">Done when ${flagChip(st.done)} · <button data-note="stage:${esc(item.id)}/${esc(st.id)}">Note</button></div>
+          <div class="notebox">${sticky(`stage:${item.id}/${st.id}`)}</div>
+          ${howItHappens(st.done)}</div>`;
+      });
+      if (q.rewards?.techs) html += `<div class="small">Rewards: ${Object.entries(q.rewards.techs).map(([c, t]) => `${esc(pretty(c))} learns ${t.map(pretty).join(", ")}`).join("; ")}</div>`;
+      html += `</section>`;
+    }
+  }
+  return html;
+}
+
+const KIND_ORDER = ["npc", "sign", "thing", "chest", "camp", "obstacle"];
+const KIND_COLOUR = { npc: "#c9861c", sign: "#8a6d3b", thing: "#5d7f8f", chest: "#c0602a", camp: "#b3261e", obstacle: "#6d5f52" };
+
+function entity(mid, e, n) {
+  const cond = [];
+  if (e.showIf) cond.push(`only once ${flagChip(e.showIf)}`);
+  if (e.hiddenIf) cond.push(`gone once ${flagChip(e.hiddenIf)}`);
+  if (e.joins) cond.push(`joins the party${e.joinsAfter ? ` once ${flagChip(e.joinsAfter)}` : ""}`);
+  if (e.gives) cond.push(`gives ${esc(D.items[e.gives] ?? pretty(e.gives))}`);
+  if (e.shop) cond.push(`opens the shop “${esc(pretty(e.shop))}”`);
+  if (e.herd) cond.push(`is herded to ${at(e.herd.to)}, setting ${flagChip(e.herd.sets)}`);
+  if (e.heals) cond.push(`heals ${e.heals} HP a second nearby`);
+  if (e.swingWith) cond.push(`a swing post (with ${esc(pretty(e.swingWith))})`);
+  let talk = "";
+  if (e.dialogue) talk += `<div class="when"><b>First time</b>${e.sets ? ` · sets ${flagChip(e.sets)}` : ""}</div>${conv(e.dialogue, { open: false })}`;
+  if (e.repeat) talk += `<div class="when"><b>After that</b></div>${conv(e.repeat, { open: false })}`;
+  if (e.afterJoin) talk += `<div class="when"><b>On joining</b></div>${conv(e.afterJoin, { open: false })}`;
+  (e.when || []).forEach((w, i) => {
+    talk += `<div class="when"><b>Once ${flagChip(w.flag)}</b>${i === 0 && e.when.length > 1 ? " (checked first: the first of these that holds wins)" : ""}${w.sets ? ` · sets ${flagChip(w.sets)}` : ""}</div>${conv(w.dialogue, { open: false })}`;
+  });
+  return `<div class="ent" id="ent-${esc(mid)}-${esc(e.id)}"><div class="ent-head">
+      <span class="pin" style="background:${KIND_COLOUR[e.kind] ?? "#777"}">${n}</span><span class="badge">${esc(e.kind)}</span>
+      <span class="nm">${esc(e.name)}</span><span class="id">${esc(e.id)} ${at(e.at)}</span></div>
+    ${cond.length ? `<div class="small">${cond.join(" · ")}</div>` : ""}${talk}
+    <div class="toolbar">${noteButton(`ent:${mid}/${e.id}`)}</div></div>`;
+}
+
+function mapCard(mid) {
+  const m = D.maps[mid];
+  const ents = [...m.entities].sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
+  let html = `<section class="card" id="map-${esc(mid)}"><h3 style="margin-top:0">${esc(m.name)} <span class="small">${esc(mid)} · ${esc(m.file)}</span></h3>
+    <div class="mapwrap"><canvas class="minimap" data-map="${esc(mid)}"></canvas></div>
+    <div class="small">● people and things (numbered below) · ◆ one-off fights · ▬ ways out</div>`;
+  if (m.scenes.length) {
+    html += `<h4>On arrival</h4>`;
+    for (const s of m.scenes) html += `<div class="when"><b>Scene</b>${s.after ? ` once ${flagChip(s.after)}` : ""} · sets ${flagChip(s.flag)}</div>${conv(s.dialogue, { open: false })}`;
+  }
+  if (m.enemies.length) {
+    html += `<h4>Fights</h4>`;
+    for (const en of m.enemies) html += `<div class="when"><b>${en.boss ? "Boss: " : ""}${esc(en.name)}</b> ${at(en.at)}${en.flag ? ` · beaten sets ${flagChip(en.flag)}` : ""}</div>${en.dialogue ? conv(en.dialogue, { open: false }) : ""}`;
+  }
+  if (ents.length) {
+    html += `<h4>People and things</h4>`;
+    ents.forEach(e => { html += entity(mid, e, m.entities.indexOf(e) + 1); });
+  }
+  if (m.changes.length || m.conditions.length) {
+    html += `<h4>The land</h4>`;
+    for (const c of m.changes) html += `<div class="small">Once ${flagChip(c.flag)}, the ground changes at ${at(c.at)}.</div>`;
+    for (const c of m.conditions) html += `<div class="small">${esc(pretty(c.what))}${c.detail ? ` (${esc(c.detail)})` : ""} ${c.kind === "until" ? "until" : "from"} ${flagChip(c.flag)}</div>`;
+  }
+  const outs = m.exits.filter(x => x.to);
+  if (outs.length) html += `<h4>Ways out</h4><div class="small">${outs.map(x => (D.maps[x.to] ? link("places", "map-" + x.to, esc(mapName(x.to))) : esc(pretty(x.to))) + (x.needs ? ` (needs ${flagChip(x.needs)})` : "")).join(" · ")}</div>`;
+  html += `<div class="toolbar">${noteButton("map:" + mid, "Note on this map")}</div></section>`;
+  return html;
+}
+
+function placesView() {
+  let html = `<p class="lede">Every map by region: who's there, what they say first, after, and once the story has moved on
+    (a "once" conversation takes over when its flag is set). <button id="expand">Open every conversation</button></p>`;
+  for (const r of D.regions) {
+    html += `<h2 id="region-${esc(r.id)}">${esc(r.name)}</h2><p class="lede">${esc(r.text)}${r.opensWith ? ` The road opens once ${flagChip(r.opensWith)}.` : ""}</p>`;
+    html += r.maps.map(mapCard).join("");
+  }
+  return html;
+}
+
+function piecesView() {
+  const ids = Object.keys(D.setpieces);
+  return `<p class="lede">Set pieces: the scenes that play out on their own (shown as a screenplay), the mini-games, the flashbacks and the journeys. ${ids.length} in all.</p>` +
+    ids.map(id => piece(id, { id: true })).join("");
+}
+
+function talkView() {
+  const byFile = {};
+  for (const [cid, c] of Object.entries(D.conversations)) (byFile[c.file] ??= []).push(cid);
+  let html = `<p class="lede">Every conversation in the game, by file, with where each is used.</p>
+    <div class="toolbar"><label><input type="checkbox" id="f-unrev"> Not reviewed yet</label>
+    <label><input type="checkbox" id="f-noted"> With notes</label><label><input type="checkbox" id="f-unused"> Unused</label></div>`;
+  for (const [file, ids] of Object.entries(byFile)) {
+    html += `<h2 id="file-${esc(file)}">${esc(file.split("/").pop())} <span class="small">${ids.length} conversations</span></h2>`;
+    html += ids.map(cid => conv(cid, { id: true, uses: true, open: false })).join("");
+  }
+  return html;
+}
+
+function flagsView() {
+  const rows = Object.entries(D.flags).filter(([, f]) => !(f.implicit && !f.read.length)).sort(([a], [b]) => a.localeCompare(b));
+  return `<p class="lede">Story flags: what sets each one and what waits on it. ("talked:map/id" is set by using that
+    person or thing; "opened:" by a chest.) ${rows.length} flags.</p>
+    <div class="toolbar"><input type="search" id="flagfilter" placeholder="Filter flags…"></div>
+    <table class="flags"><tbody>${rows.map(([name, f]) => `<tr id="f-${esc(name)}" data-flag="${esc(name)}"><td>${flagChip(name)}</td>
+      <td><span class="small">set by</span>${f.set.length ? refsList(f.set) : `<span class="problem">nothing</span>`}</td>
+      <td><span class="small">waited on by</span>${f.read.length ? refsList(f.read) : `<span class="empty">nothing</span>`}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function extrasView() {
+  let html = `<h2 id="tellings">The Telling</h2><p class="lede">The deeds told at the campfires. Each is told plain, tall or taller; ${esc(D.lead)}'s Tall Tale is made of the four told tallest.</p>`;
+  for (const [id, t] of Object.entries(D.tellings)) {
+    html += `<div class="card" id="telling-${esc(id)}"><b>${esc(t.name)}</b>
+      <div class="tale" style="margin-top:6px"><b>Plain</b><span>${leadText(t.plain)}</span><b>Tall</b><span>${leadText(t.tall)}</span><b>Taller</b><span>${leadText(t.taller)}</span></div>
+      ${D.conversations["telling_" + id] ? conv("telling_" + id, { open: false }) : ""}<div class="toolbar">${noteButton("telling:" + id)}</div></div>`;
+  }
+  html += `<h2 id="notebook">Gran's notebook</h2><p class="lede">Gran's tales, and the truth ${esc(D.lead)} finds behind each.</p>`;
+  for (const e of D.notebook) {
+    html += `<div class="card" id="note-${esc(e.id)}"><b>${esc(e.title)}</b> <span class="small">shows once ${flagChip(e.shows)}</span>
+      <div class="tale" style="margin-top:6px"><b>Gran</b><span>${(e.gran || []).map(leadText).join("<br>")}</span>
+      <b>Truth</b><span>${(e.truth || []).map(leadText).join("<br>")} ${e.found ? `<span class="small">(found once ${flagChip(e.found)})</span>` : ""}</span>
+      ${(e.more || []).map(m => `<b>More</b><span>${(m.truth || []).map(leadText).join("<br>")} <span class="small">(found once ${flagChip(m.found)})</span></span>`).join("")}</div>
+      <div class="toolbar">${noteButton("notebook:" + e.id)}</div></div>`;
+  }
+  html += `<h2 id="legends">Legends' feats</h2>`;
+  for (const [id, l] of Object.entries(D.legends)) {
+    html += `<div class="card"><b>${leadText(l.name)}</b>: ${esc(l.feat)} <div class="small">${leadText(l.featText)}</div></div>`;
+  }
+  return html;
+}
+
+function checkView() {
+  const unset = Object.entries(D.flags).filter(([, f]) => !f.implicit && f.set.length && !f.read.length).map(([n]) => n).sort();
+  return `<p class="lede">Loose ends the data has: things to fix, or to know are on purpose.</p>
+    <h3>Problems</h3>${D.problems.length ? D.problems.map(p => `<div class="problem">• ${esc(p)}</div>`).join("") : `<div class="empty">None found.</div>`}
+    <h3>Conversations nothing uses</h3>${D.unused.length ? D.unused.map(c => conv(c, { open: false })).join("") : `<div class="empty">None.</div>`}
+    <h3>Flags set but never waited on</h3><p class="small">Fine if they're only there for the record (a seen scene, a choice for the Telling).</p>
+    <div>${unset.map(flagChip).join(" ")}</div>`;
+}
+
+function noteContext(key) {
+  const [kind, rest] = [key.slice(0, key.indexOf(":")), key.slice(key.indexOf(":") + 1)];
+  if (kind === "line") {
+    const i = rest.lastIndexOf(":"), cid = rest.slice(0, i), n = +rest.slice(i + 1);
+    const c = D.conversations[cid], l = c?.lines[n];
+    return { title: `${cid}, line ${n + 1}`, src: c ? `${c.file}:${c.line}` : "", quote: l ? `${l.s ? speakerName(l.s) + ": " : ""}${l.t}` : "(that line has gone)", href: `#talk/${enc(cid)}` };
+  }
+  if (kind === "conv") { const c = D.conversations[rest]; return { title: `conversation ${rest}`, src: c ? `${c.file}:${c.line}` : "", href: `#talk/${enc(rest)}` }; }
+  if (kind === "stage") { const [q, s] = rest.split("/"); const st = D.quests[q]?.stages.find(x => x.id === s); return { title: `${D.quests[q]?.name ?? q}, stage “${s}”`, src: "game/data/quests.json", quote: st?.goal, href: `#story/${enc(`stage-${q}-${s}`)}` }; }
+  if (kind === "quest") return { title: `quest ${D.quests[rest]?.name ?? rest}`, src: "game/data/quests.json", href: `#story/${enc("quest-" + rest)}` };
+  if (kind === "ent") { const [m, e] = rest.split("/"); const ent = D.maps[m]?.entities.find(x => x.id === e); return { title: `${mapName(m)}: ${ent?.name ?? e} (${e})`, src: ent ? `${D.maps[m].file}:${ent.line}` : "", href: `#places/${enc(`ent-${m}-${e}`)}` }; }
+  if (kind === "map") return { title: `map ${mapName(rest)}`, src: D.maps[rest]?.file, href: `#places/${enc("map-" + rest)}` };
+  if (kind === "piece") return { title: `set piece ${rest}`, src: "game/data/setpieces.json", href: `#pieces/${enc("piece-" + rest)}` };
+  if (kind === "telling") return { title: `the Telling: ${rest}`, src: "game/data/tellings.json", href: `#extras/${enc("telling-" + rest)}` };
+  if (kind === "notebook") return { title: `notebook: ${rest}`, src: "game/data/notebook.json", href: `#extras/${enc("note-" + rest)}` };
+  return { title: key, src: "", href: "#notes" };
+}
+
+function notesMarkdown() {
+  const keys = Object.keys(notes).sort();
+  let md = `# Storyboard review notes\n\nStoryboard built ${D.built}. ${keys.length} notes.\n`;
+  for (const k of keys) {
+    const c = noteContext(k);
+    md += `\n- **${c.title}**${c.src ? ` (\`${c.src}\`)` : ""}\n`;
+    if (c.quote) md += `  > ${c.quote.replace(/\n/g, " ")}\n`;
+    md += `  ${notes[k].text.replace(/\n/g, "\n  ")}\n`;
+  }
+  return md;
+}
+
+function notesView() {
+  const keys = Object.keys(notes).sort();
+  const done = Object.keys(reviewed).filter(k => D.conversations[k]).length;
+  return `<p class="lede">Your notes, kept in this browser. Copy them as Markdown and paste them to Claude to have them worked in,
+    or save them to a file as a backup (and load them back in on another computer).</p>
+    <div class="toolbar"><button id="copy-md">Copy as Markdown</button><button id="save-json">Save to a file</button>
+    <label><button id="load-json-btn">Load from a file</button><input type="file" id="load-json" accept=".json" hidden></label>
+    <button id="clear-notes">Clear all notes</button><span class="small" id="notes-msg"></span></div>
+    <p class="small">${keys.length} notes · ${done} of ${Object.keys(D.conversations).length} conversations marked reviewed.</p>
+    ${keys.length ? keys.map(k => { const c = noteContext(k); return `<div class="result"><a href="${c.href}">${esc(c.title)}</a>
+      <div class="where">${esc(c.src)}</div>${c.quote ? `<div class="say small">“${leadText(c.quote)}”</div>` : ""}
+      <div class="sticky" data-key="${esc(k)}">${esc(notes[k].text)}</div></div>`; }).join("") : `<div class="empty">No notes yet. Click ✎ beside a line, or a Note button, to start.</div>`}`;
+}
+
+function searchView(q) {
+  const term = q.trim().toLowerCase();
+  if (term.length < 2) return `<div class="empty">Type at least two letters.</div>`;
+  const hit = s => String(s ?? "").toLowerCase().includes(term);
+  const mark = s => leadText(s).replace(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), m => `<mark>${m}</mark>`);
+  const out = [];
+  for (const [cid, c] of Object.entries(D.conversations)) {
+    c.lines.forEach((l, n) => {
+      const texts = [l.t, speakerName(l.s ?? ""), ...(l.c || []).map(x => x.t)];
+      if (texts.some(hit) || hit(cid)) out.push(`<div class="result"><div class="where">${link("talk", cid, esc(cid))} · line ${n + 1} · ${esc(c.file)}</div>
+        <div>${l.s ? `<b>${esc(speakerName(l.s))}</b>: ` : ""}<span class="say">${mark(l.t)}</span>${(l.c || []).map(x => `<div class="small">› ${mark(x.t)}</div>`).join("")}</div></div>`);
+    });
+  }
+  for (const [qid, qd] of Object.entries(D.quests)) for (const st of qd.stages)
+    if (hit(st.goal) || hit(qd.name)) out.push(`<div class="result"><div class="where">${link("story", `stage-${qid}-${st.id}`, esc(qd.name))} · quest stage</div><div>${mark(st.goal)}</div></div>`);
+  for (const e of D.notebook) for (const t of [...(e.gran || []), ...(e.truth || [])])
+    if (hit(t)) out.push(`<div class="result"><div class="where">${link("extras", "note-" + e.id, esc(e.title))} · notebook</div><div>${mark(t)}</div></div>`);
+  for (const [id, t] of Object.entries(D.tellings)) for (const k of ["plain", "tall", "taller"])
+    if (hit(t[k])) out.push(`<div class="result"><div class="where">${link("extras", "telling-" + id, esc(t.name))} · told ${k}</div><div>${mark(t[k])}</div></div>`);
+  for (const [k, n] of Object.entries(notes))
+    if (hit(n.text)) out.push(`<div class="result"><div class="where"><a href="${noteContext(k).href}">${esc(noteContext(k).title)}</a> · your note</div><div>${mark(n.text)}</div></div>`);
+  return `<p class="lede">${out.length} matches for “${esc(q)}”.</p>` + out.slice(0, 400).join("") + (out.length > 400 ? `<div class="empty">…and ${out.length - 400} more.</div>` : "");
+}
+
+// ---- Minimaps --------------------------------------------------------------------------------------
+const TILE = {
+  ".": "#6aa84f", ",": "#c9a66b", "*": "#8bc34a", "~": "#3d85c6", "=": "#a0522d", "_": "#b08a5a", W: "#5b4636", R: "#8e3b2f",
+  D: "#3b2a1a", T: "#2f6b2f", b: "#4f8f3f", s: "#7a5c3a", "#": "#8b6b4a", o: "#8a8a8a", "|": "#8b6b4a", "+": "#6b6b6b",
+  "-": "#9a8a70", ":": "#9e9e9e", "^": "#6d5f52", O: "#777777", "%": "#141414", X: "#111111", B: "#9a7a4a", h: "#8a6a3a",
+  S: "#555555", c: "#9a7a4a", A: "#5b9bd5", ">": "#5b9bd5", v: "#5b9bd5", "<": "#5b9bd5", d: "#c8b08a", x: "#6b5a6b",
+  Y: "#4a3a4a", a: "#3f7f2f", y: "#4a3a4a", u: "#c2a878", w: "#d9c26a", n: "#e0cc90", V: "#2a1f1a", M: "#b5653a",
+  k: "#5f8f4f", q: "#9a8a6a", f: "#8b6b4a", g: "#8b6b4a", m: "#ff6a00", i: "#7a7f86", z: "#9a948a", j: "#e8e4dc",
+  l: "#8b6b4a", r: "#8a8a8a", P: "#d8cdb8", K: "#8a4a3a", t: "#8a6a3a", C: "#8a6a3a", e: "#7a5a2a", F: "#a33",
+  U: "#9a3a3a", G: "#8a6a3a", N: "#eef3f8", I: "#bfe3f2", E: "#2f6b4f", L: "#7aa58a", Q: "#a8b0b8", Z: "#b8a890",
+  H: "#7fa65a", J: "#f0f0ea",
+};
+function drawMinimaps(root) {
+  for (const cv of root.querySelectorAll("canvas.minimap:not([data-drawn])")) {
+    const m = D.maps[cv.dataset.map];
+    const rows = m.rows, h = rows.length, w = Math.max(...rows.map(r => r.length));
+    const px = Math.max(3, Math.min(8, Math.floor(860 / w)));
+    cv.width = w * px; cv.height = h * px;
+    const g = cv.getContext("2d");
+    rows.forEach((row, y) => [...row].forEach((ch, x) => { g.fillStyle = TILE[ch] ?? "#f0f"; g.fillRect(x * px, y * px, px, px); }));
+    g.fillStyle = "rgba(40,110,200,.9)";
+    for (const x of m.exits) g.fillRect(x.at[0] * px, x.at[1] * px, (x.size?.[0] ?? 1) * px, (x.size?.[1] ?? 1) * px);
+    const dot = (p, colour, label, diamond) => {
+      if (!p) return;
+      const cx = (p[0] + .5) * px, cy = (p[1] + .5) * px, r = Math.max(5, px * .9);
+      g.beginPath();
+      if (diamond) { g.moveTo(cx, cy - r); g.lineTo(cx + r, cy); g.lineTo(cx, cy + r); g.lineTo(cx - r, cy); g.closePath(); }
+      else g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.fillStyle = colour; g.fill(); g.lineWidth = 1.5; g.strokeStyle = "#fff"; g.stroke();
+      if (label) { g.fillStyle = "#fff"; g.font = `bold ${Math.max(8, r * 1.1)}px system-ui`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(label, cx, cy + .5); }
+    };
+    m.enemies.forEach(en => dot(en.at, "#7a2d8f", "", true));
+    m.entities.forEach((e, i) => dot(e.at, KIND_COLOUR[e.kind] ?? "#777", String(i + 1)));
+    cv.dataset.drawn = "1";
+    cv.style.maxWidth = "100%";
+  }
+}
+
+// ---- Routing ------------------------------------------------------------------------------------------
+const VIEWS = [
+  ["story", "Playthrough", storyView], ["places", "Places", placesView], ["pieces", "Set pieces", piecesView],
+  ["talk", "Conversations", talkView], ["flags", "Flags", flagsView], ["extras", "Telling & notebook", extrasView],
+  ["check", "Loose ends", checkView], ["notes", "My notes", notesView], ["search", "Search", null],
+];
+const rendered = {};
+const main = document.getElementById("main");
+
+function counts() {
+  return { talk: Object.keys(D.conversations).length, pieces: Object.keys(D.setpieces).length, places: Object.keys(D.maps).length,
+    notes: Object.keys(notes).length, check: D.problems.length + D.unused.length };
+}
+
+function drawNav(current) {
+  const n = counts();
+  document.getElementById("views").innerHTML = VIEWS.filter(([id]) => id !== "search" || current === "search")
+    .map(([id, name]) => `<a href="#${id}" class="${id === current ? "on" : ""}">${name}${n[id] !== undefined ? `<span class="n">${n[id]}</span>` : ""}</a>`).join("");
+  let toc = "";
+  if (current === "story") toc = D.order.map(i => i.type === "act" ? link("story", "act-" + i.id, `${D.acts[i.id].number ? "Act " + D.acts[i.id].number + ": " : ""}${esc(D.acts[i.id].title)}`).replace("<a ", '<a class="h" ')
+    : link("story", "quest-" + i.id, esc(D.quests[i.id].name))).join("");
+  if (current === "places") toc = D.regions.map(r => link("places", "region-" + r.id, esc(r.name)).replace("<a ", '<a class="h" ') + r.maps.map(m => link("places", "map-" + m, esc(mapName(m)))).join("")).join("");
+  if (current === "talk") toc = [...new Set(Object.values(D.conversations).map(c => c.file))].map(f => link("talk", "file-" + f, esc(f.split("/").pop()))).join("");
+  if (current === "extras") toc = link("extras", "tellings", "The Telling") + link("extras", "notebook", "Gran's notebook") + link("extras", "legends", "Legends' feats");
+  if (current === "pieces") toc = Object.keys(D.setpieces).map(id => link("pieces", "piece-" + id, esc(pretty(id)))).join("");
+  document.getElementById("toc").innerHTML = toc;
+}
+
+function updateProgress() {
+  const total = Object.keys(D.conversations).length;
+  const done = Object.keys(reviewed).filter(k => D.conversations[k]).length;
+  document.getElementById("progress").innerHTML = `<b>${done}</b>/${total} reviewed · <a href="#notes"><b>${Object.keys(notes).length}</b> notes</a>`;
+  const n = document.querySelector('#views a[href="#notes"] .n');
+  if (n) n.textContent = Object.keys(notes).length;
+}
+
+function show(view, anchor) {
+  const def = VIEWS.find(v => v[0] === view) ?? VIEWS[0];
+  view = def[0];
+  let el = document.getElementById("view-" + view);
+  if (!el) { el = document.createElement("section"); el.id = "view-" + view; el.className = "view"; main.appendChild(el); }
+  if (view === "search") el.innerHTML = searchView(document.getElementById("q").value);
+  else if (!rendered[view] || dirty.has(view) || view === "notes") { el.innerHTML = def[2](); rendered[view] = true; dirty.delete(view); }
+  for (const v of main.children) v.classList.toggle("on", v === el);
+  drawNav(view);
+  drawMinimaps(el);
+  if (anchor) {
+    const target = document.getElementById(view === "talk" ? "c-" + anchor : view === "flags" ? "f-" + anchor : anchor);
+    if (target) {
+      for (let p = target; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+      target.scrollIntoView({ block: "start" });
+      window.scrollBy(0, -64);
+      target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash");
+    }
+  } else window.scrollTo(0, 0);
+}
+
+function route() {
+  const [view, ...rest] = location.hash.slice(1).split("/");
+  show(view || "story", rest.length ? decodeURIComponent(rest.join("/")) : null);
+}
+window.addEventListener("hashchange", route);
+
+// ---- Notes and review marks ------------------------------------------------------------------------
+function changed() {
+  save("tt-storyboard-notes", notes);
+  save("tt-storyboard-reviewed", reviewed);
+  for (const v of VIEWS) if (rendered[v[0]]) dirty.add(v[0]);
+  updateProgress();
+}
+
+function editNote(key, near) {
+  // Edit in place: the sticky after the line or button, made if there isn't one.
+  let box = near.closest(".line")?.querySelector(`.sticky[data-key="${CSS.escape(key)}"]`)
+    ?? near.parentElement.querySelector(`.notebox > .sticky[data-key="${CSS.escape(key)}"], .sticky[data-key="${CSS.escape(key)}"]`);
+  if (!box) {
+    box = document.createElement("div");
+    box.className = "sticky";
+    box.dataset.key = key;
+    const line = near.closest(".line");
+    if (line) line.appendChild(box);
+    else (near.closest(".conv")?.querySelector(":scope > .notebox") ?? near.parentElement.querySelector(".notebox") ?? near.parentElement).appendChild(box);
+  }
+  if (box.querySelector("textarea")) return box.querySelector("textarea").focus();
+  box.innerHTML = `<textarea placeholder="What should change here?"></textarea><div class="hint">Saved as you type. Empty it to remove the note.</div>`;
+  const ta = box.querySelector("textarea");
+  ta.value = notes[key]?.text ?? "";
+  ta.focus();
+  ta.addEventListener("input", () => {
+    const text = ta.value.trim();
+    if (text) notes[key] = { text: ta.value, at: new Date().toISOString() };
+    else delete notes[key];
+    changed();
+  });
+  ta.addEventListener("blur", () => {
+    if (!notes[key]) box.remove();
+    else box.textContent = notes[key].text;
+    const pen = box.closest(".line")?.querySelector(".pen");
+    if (pen) pen.classList.toggle("has", !!notes[key]);
+  });
+}
+
+document.addEventListener("click", ev => {
+  const t = ev.target;
+  const noteBtn = t.closest("[data-note]");
+  if (noteBtn) { ev.preventDefault(); editNote(noteBtn.dataset.note, noteBtn); return; }
+  const stick = t.closest(".sticky");
+  if (stick && !t.closest("textarea")) { editNote(stick.dataset.key, stick); return; }
+  if (t.id === "expand") { document.querySelectorAll("#view-places details.conv").forEach(d => d.open = true); return; }
+  if (t.id === "copy-md") {
+    const md = notesMarkdown();
+    navigator.clipboard?.writeText(md).then(() => msg("Copied. Paste it into the chat with Claude."), () => fallbackCopy(md));
+    if (!navigator.clipboard) fallbackCopy(md);
+    return;
+  }
+  if (t.id === "save-json") {
+    const blob = new Blob([JSON.stringify({ notes, reviewed }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "storyboard-notes.json"; a.click();
+    return;
+  }
+  if (t.id === "load-json-btn") { document.getElementById("load-json").click(); return; }
+  if (t.id === "clear-notes" && confirm("Remove every note and review mark? Save them to a file first if you might want them.")) {
+    for (const k of Object.keys(notes)) delete notes[k];
+    for (const k of Object.keys(reviewed)) delete reviewed[k];
+    changed(); show("notes");
+  }
+});
+
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.dataset.reviewed) {
+    if (t.checked) reviewed[t.dataset.reviewed] = new Date().toISOString(); else delete reviewed[t.dataset.reviewed];
+    changed();
+    for (const s of document.querySelectorAll(`details.conv[data-cid="${CSS.escape(t.dataset.reviewed)}"] > summary`)) {
+      s.querySelector(".done-tick")?.remove();
+      if (t.checked) s.querySelector(".cid").insertAdjacentHTML("afterend", `<span class="done-tick" title="Reviewed">✓</span>`);
+    }
+    for (const box of document.querySelectorAll(`input[data-reviewed="${CSS.escape(t.dataset.reviewed)}"]`)) box.checked = t.checked;
+  }
+  if (t.id === "load-json" && t.files[0]) {
+    t.files[0].text().then(text => {
+      const got = JSON.parse(text);
+      Object.assign(notes, got.notes || {}); Object.assign(reviewed, got.reviewed || {});
+      changed(); show("notes"); msg("Loaded.");
+    }).catch(() => msg("That file couldn't be read."));
+  }
+  if (["f-unrev", "f-noted", "f-unused"].includes(t.id)) filterTalk();
+});
+
+function filterTalk() {
+  const unrev = document.getElementById("f-unrev")?.checked, noted = document.getElementById("f-noted")?.checked, unused = document.getElementById("f-unused")?.checked;
+  for (const d of document.querySelectorAll("#view-talk details.conv")) {
+    const cid = d.dataset.cid;
+    const hasNote = Object.keys(notes).some(k => k === `conv:${cid}` || k.startsWith(`line:${cid}:`));
+    d.style.display = (unrev && reviewed[cid]) || (noted && !hasNote) || (unused && D.conversations[cid].refs.length) ? "none" : "";
+  }
+}
+
+document.addEventListener("input", ev => {
+  if (ev.target.id === "flagfilter") {
+    const f = ev.target.value.toLowerCase();
+    for (const tr of document.querySelectorAll("#view-flags tr")) tr.style.display = tr.dataset.flag.toLowerCase().includes(f) ? "" : "none";
+  }
+});
+
+function msg(text) { const m = document.getElementById("notes-msg"); if (m) m.textContent = text; }
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); msg("Copied. Paste it into the chat with Claude."); } catch { msg("Couldn't copy: select the text and copy it."); }
+  ta.remove();
+}
+
+let searchTimer;
+document.getElementById("q").addEventListener("input", ev => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    if (ev.target.value.trim()) { if (location.hash !== "#search") location.hash = "search"; else show("search"); }
+  }, 200);
+});
+
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const now = document.documentElement.dataset.theme ?? (dark ? "dark" : "light");
+  document.documentElement.dataset.theme = now === "dark" ? "light" : "dark";
+  try { localStorage.setItem("tt-storyboard-theme", document.documentElement.dataset.theme); } catch {}
+});
+try { const th = localStorage.getItem("tt-storyboard-theme"); if (th) document.documentElement.dataset.theme = th; } catch {}
+
+document.getElementById("built").textContent = "built " + D.built;
+updateProgress();
+route();
+</script>
+</body>
+</html>
