@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 
 namespace TallTales.Core.Combat;
@@ -388,7 +389,7 @@ public sealed class EnemyBrain(EnemyDef def, Random random)
     /// of sight or it's strayed too far from home. Once it's in a fight (it's struck or been
     /// struck) it stays in it, however far from home, unless they get well away or it can't see.
     /// </summary>
-    bool GivesUp(Vector2? toTarget, float distance, float loseSight, Senses senses)
+    bool GivesUp([NotNullWhen(false)] Vector2? toTarget, float distance, float loseSight, Senses senses)
     {
         if (toTarget is null || blind > 0) return true;
         if (Fighting) return distance > loseSight * FightingSight;

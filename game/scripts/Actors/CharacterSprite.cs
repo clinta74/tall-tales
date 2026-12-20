@@ -234,7 +234,7 @@ public partial class CharacterSprite : AnimatedSprite2D
                 var animation = AnimationName(name, facing);
                 frames.AddAnimation(animation);
                 frames.SetAnimationSpeed(animation, name == "walk" ? WalkFps : IdleFps);
-                frames.SetAnimationLoop(animation, name is "idle" or "walk");
+                frames.SetAnimationLoopMode(animation, name is "idle" or "walk" ? SpriteFrames.LoopMode.Linear : SpriteFrames.LoopMode.None);
                 var row = a * facings + RowOf(facing, facings);
                 for (var column = 0; column < count; column++) frames.AddFrame(animation, Cell(column, row));
             }
