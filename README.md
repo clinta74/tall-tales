@@ -111,6 +111,14 @@ unless you give one:
 It installs for the current user (no admin prompt) with a Start menu shortcut and an uninstaller;
 saves stay in AppData when it's uninstalled.
 
+**Update check.** A release build knows its version (stamped in by the installer and the release
+workflow) and shows it in the title's corner. At launch it asks GitHub once, in the background, for
+the latest release; if a newer one is out, the title says so and offers *Get version x.y.z*, which
+opens its release page. It gives up quietly when offline, and **Options → Updates: Off** stops it.
+Development builds (`play`, `tales`) read as 0.0.0 and never check; nor do scripted runs, checkpoints
+or `--no-update-check`. GitHub only answers for a public repository, so while this one is private
+the check finds nothing. To see the notice in a development build, add `--fake-update=0.2.0`.
+
 **Releases.** Pushing a version tag runs `.github/workflows/release.yml` on GitHub: it runs the tests,
 downloads Godot .NET and its Windows export templates (cached after the first run), exports the
 game, and publishes a GitHub release with the installer and a portable zip. A tag with a suffix
@@ -338,7 +346,8 @@ Drive the game with scripted input and take screenshots. Steps are `action:secon
 `where` (print the leader's position), `name:Name` (rename the lead), `read` (read whatever's being
 said through to the end, taking the first answer to any choice) and `quit`. Add `--save-dir=path` to keep test
 saves out of the real save folder, and `--skip-intro` to skip the opening card and naming.
-`tools\play-steps.ps1 -Steps "..."` does all that and runs the game in the background (a small
+`tools\play-steps.ps1 -Steps "..."` (with `-Intro` to keep the title, and `-Extra` for more game
+arguments, such as `--fake-update=0.2.0`) does all that and runs the game in the background (a small
 window that never takes the keyboard focus), so you can keep working while it plays:
 
 ```bash

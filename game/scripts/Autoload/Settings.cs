@@ -34,6 +34,9 @@ public partial class Settings : Node
     public static int TextSpeed { get; set; } = 1;
     public static bool Fullscreen { get; set; }
 
+    /// <summary>Whether a release build asks GitHub for a newer version at launch.</summary>
+    public static bool CheckForUpdates { get; set; } = true;
+
     /// <summary>How hard the fighting is: how hard enemies hit and how much it takes to stagger them.</summary>
     public static Difficulty Difficulty { get; set; } = Difficulty.Normal;
 
@@ -68,6 +71,7 @@ public partial class Settings : Node
             SfxVolume = (float)config.GetValue("audio", "sfx", SfxVolume);
             TextSpeed = (int)config.GetValue("text", "speed", TextSpeed);
             Fullscreen = (bool)config.GetValue("display", "fullscreen", Fullscreen);
+            CheckForUpdates = (bool)config.GetValue("game", "check_updates", CheckForUpdates);
             if (Enum.TryParse<Difficulty>((string)config.GetValue("game", "difficulty", Difficulty.ToString()), out var difficulty)) Difficulty = difficulty;
             if (Enum.TryParse<FightStyle>((string)config.GetValue("game", "fights", Fights.ToString()), out var fights)) Fights = fights;
             if (Enum.TryParse<BattleTime>((string)config.GetValue("game", "battle_time", BattleTime.ToString()), out var time)) BattleTime = time;
@@ -103,6 +107,7 @@ public partial class Settings : Node
         config.SetValue("audio", "sfx", SfxVolume);
         config.SetValue("text", "speed", TextSpeed);
         config.SetValue("display", "fullscreen", Fullscreen);
+        config.SetValue("game", "check_updates", CheckForUpdates);
         config.SetValue("game", "difficulty", Difficulty.ToString());
         config.SetValue("game", "fights", Fights.ToString());
         config.SetValue("game", "battle_time", BattleTime.ToString());

@@ -29,6 +29,9 @@ if not defined ISCC (
   exit /b 1
 )
 
+rem The game reads its version back for the update check; a pre-release (1.2.0-beta.1) or
+rem 0.0.0-dev counts as a development build, which doesn't check.
+set "GameVersion=%VERSION%"
 call "%~dp0export.cmd" || exit /b 1
 "%ISCC%" /Q "/DVersion=%VERSION%" "%~dp0tools\installer\TallTales.iss" || (
   echo The installer failed to build.

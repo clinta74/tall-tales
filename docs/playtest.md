@@ -676,3 +676,20 @@ and anything played from one saves to its own folder.
 - **To try in play:** whether the levels feel right for each boss. They're a starting guess from
   the enemies' experience; `--level` moves them, and the kits in `game/data/checkpoints.json` can
   be edited.
+
+### PT-21: The update check
+
+**Built.** Like tube-runner's: a release build shows its version in the title's bottom-right corner
+and asks GitHub, once at launch and in the background, for the latest release. If a newer one is
+out, "Version x.y.z is out" shows over the title menu, with **Get version x.y.z** before Quit, which
+opens that release's page in the browser (only a page of this repository's releases is ever
+opened). **Options → Updates** turns it off. Development builds, scripted runs and checkpoints never
+check, and nothing is said when the check fails.
+
+- Checked: the release logic's tests (29, ported from tube-runner); a development run with
+  `--fake-update=0.2.0` showed the notice and menu entry, and the Updates row in the options; an
+  export stamped 0.0.1 showed "v0.0.1" in the corner, asked GitHub, got a 404 and carried on.
+- **The repository is private**, so GitHub answers every check with a 404 and no one is ever told
+  of an update. It starts working as soon as the repository (or just its releases) is public.
+- **To try:** v0.1.0 was released before this, so it has no update check. A player on a release
+  from now on will be told about the one after it.

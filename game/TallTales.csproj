@@ -5,6 +5,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>TallTales.Game</RootNamespace>
+    <!-- The release version, stamped on export through the GameVersion environment variable (the
+         release workflow and "installer 1.2.0" set it); the update check reads it back from the
+         assembly. Unstamped it stays 0.0.0, a development build, which never checks. Left to .NET's
+         own default of 1.0.0, every development build would look like a release from the future. -->
+    <Version>0.0.0</Version>
+    <Version Condition="'$(GameVersion)' != ''">$(GameVersion)</Version>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\src\TallTales.Core\TallTales.Core.csproj" />
