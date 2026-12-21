@@ -3,15 +3,17 @@ using Godot;
 namespace TallTales.Game;
 
 /// <summary>
-/// Music and sound effects. Music crossfades from one looping track to the next; effects play
-/// from a small pool of players so they can overlap, and the same effect asked for twice in a
-/// moment only plays once. Both have their own bus, so their volumes can be set apart. Menus get
-/// their clicks here too, so every screen sounds the same without each one asking.
+/// Music, sound effects and the voices. Music crossfades from one looping track to the next; effects
+/// play from a small pool of players so they can overlap, and the same effect asked for twice in a
+/// moment only plays once. A line of dialogue is spoken from its clip in <c>assets/voice</c>, made by
+/// tools/Voice. Each has its own bus, so their volumes can be set apart. Menus get their clicks here
+/// too, so every screen sounds the same without each one asking.
 /// </summary>
 public partial class Sound : Node
 {
     const string MusicBus = "Music";
     const string SfxBus = "Sfx";
+    const string VoiceBus = "Voice";
     const double FadeTime = 0.9;
 
     static Sound? instance;
@@ -19,7 +21,7 @@ public partial class Sound : Node
     readonly List<AudioStreamPlayer> pool = new();
     readonly Dictionary<string, AudioStream?> streams = new();
     readonly Dictionary<string, ulong> lastPlayed = new();
-    AudioStreamPlayer musicA = null!, musicB = null!;
+    AudioStreamPlayer musicA = null!, musicB = null!, voice = null!;
     string? track;
 
     /// <summary>Turns off the menu clicks while a screen uses the same buttons for something else (paddling).</summary>
@@ -29,7 +31,7 @@ public partial class Sound : Node
     {
         instance = this;
         ProcessMode = ProcessModeEnum.Always;
-        foreach (var bus in new[] { MusicBus, SfxBus })
+        foreach (var bus in new[] { MusicBus, SfxBus, VoiceBus })
         {
             if (AudioServer.GetBusIndex(bus) >= 0) continue;
             AudioServer.AddBus();
@@ -47,7 +49,31 @@ public partial class Sound : Node
         musicB = new AudioStreamPlayer { Bus = MusicBus };
         AddChild(musicA);
         AddChild(musicB);
+        voice = new AudioStreamPlayer { Bus = VoiceBus };
+        AddChild(voice);
     }
+
+    /// <summary>
+    /// Speaks a line of dialogue, if voices are on and it has a clip: returns how long it lasts in
+    /// seconds, or 0 if it isn't spoken. Whatever was being said stops.
+    /// </summary>
+    public static double Speak(string? speaker, string text)
+    {
+        Hush();
+        if (instance is not { } s || !Settings.Voices) return 0;
+        // A line that names the lead was recorded with the name the game gives them; once the
+        // player has chosen another, it's read rather than heard.
+        if (text.Contains("{lead}") && GameData.Characters.Lead.Name != GameData.RecordedLeadName) return 0;
+        var path = $"res://assets/voice/{TallTales.Core.Dialogue.VoiceCast.ClipId(speaker, text)}.ogg";
+        if (!ResourceLoader.Exists(path) || GD.Load<AudioStream>(path) is not { } clip) return 0;
+        s.voice.Stream = clip;
+        s.voice.Play();
+        DevTools.Log($"voice {path.GetFile()} {clip.GetLength():0.0}s ({speaker ?? "narration"})");
+        return clip.GetLength();
+    }
+
+    /// <summary>Stops whatever line is being spoken.</summary>
+    public static void Hush() => instance?.voice.Stop();
 
     public override void _Ready() => GetViewport().GuiFocusChanged += _ => Play("move");
 
@@ -86,10 +112,15 @@ public partial class Sound : Node
         s.CreateTween().TweenProperty(to, "volume_db", 0f, FadeTime);
     }
 
-    /// <summary>Sets a bus's volume from 0 (silent) to 1 (full).</summary>
-    public static void SetVolume(bool music, float level)
+    /// <summary>Sets the music's or the effects' volume from 0 (silent) to 1 (full).</summary>
+    public static void SetVolume(bool music, float level) => SetBus(music ? MusicBus : SfxBus, level);
+
+    /// <summary>Sets the voices' volume from 0 (silent) to 1 (full).</summary>
+    public static void SetVoiceVolume(float level) => SetBus(VoiceBus, level);
+
+    static void SetBus(string name, float level)
     {
-        var bus = AudioServer.GetBusIndex(music ? MusicBus : SfxBus);
+        var bus = AudioServer.GetBusIndex(name);
         if (bus < 0) return;
         AudioServer.SetBusVolumeDb(bus, Mathf.LinearToDb(Mathf.Max(level, 0.0001f)));
         AudioServer.SetBusMute(bus, level <= 0.001f);

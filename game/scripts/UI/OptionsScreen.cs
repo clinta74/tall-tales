@@ -5,7 +5,7 @@ using TallTales.Core.Options;
 namespace TallTales.Game;
 
 /// <summary>
-/// The options, from the title screen or the pause menu: difficulty, music and sound volume, text speed,
+/// The options, from the title screen or the pause menu: difficulty, music, sound and voices, text speed,
 /// fullscreen, checking for updates, the keys, and the mouse buttons. Up and down pick a row, left and right change it,
 /// interact opens the keys or the mouse page (or, there, waits for the new key or button).
 /// Everything is kept as soon as it's changed.
@@ -78,6 +78,8 @@ public partial class OptionsScreen : CanvasLayer
                 _ => { Settings.BattleTime = Settings.BattleTime == BattleTime.Wait ? BattleTime.Active : BattleTime.Wait; Changed(); Sound.Play("move"); }, null),
             new(() => "Music", () => Percent(Settings.MusicVolume), d => { Settings.MusicVolume = Step(Settings.MusicVolume, d); Changed(); }, null),
             new(() => "Sound", () => Percent(Settings.SfxVolume), d => { Settings.SfxVolume = Step(Settings.SfxVolume, d); Changed(); Sound.Play("move"); }, null),
+            new(() => "Voices", () => Settings.Voices ? "On" : "Off", _ => { Settings.Voices = !Settings.Voices; Changed(); Sound.Play("move"); }, null),
+            new(() => "Voice volume", () => Percent(Settings.VoiceVolume), d => { Settings.VoiceVolume = Step(Settings.VoiceVolume, d); Changed(); }, null),
             new(() => "Text speed", () => Settings.TextSpeeds[Settings.TextSpeed].Name,
                 d => { Settings.TextSpeed = Math.Clamp(Settings.TextSpeed + d, 0, Settings.TextSpeeds.Length - 1); Changed(); }, null),
             new(() => "Display", () => Settings.Fullscreen ? "Fullscreen" : "Window", _ => { Settings.Fullscreen = !Settings.Fullscreen; Changed(); }, null),

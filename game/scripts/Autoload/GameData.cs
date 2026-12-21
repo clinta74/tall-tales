@@ -28,6 +28,9 @@ public partial class GameData : Node
 
     public static DialogueBook Dialogue { get; private set; } = new();
     public static CharacterBook Characters { get; private set; } = new();
+
+    /// <summary>The lead's name as the data gives it, which the voices say. Once the player renames them, lines that name them aren't voiced.</summary>
+    public static string RecordedLeadName { get; private set; } = "";
     public static EnemyBook Enemies { get; private set; } = new();
     public static TechBook Techs { get; private set; } = new();
     public static QuestBook Quests { get; private set; } = new();
@@ -83,6 +86,7 @@ public partial class GameData : Node
         Checkpoints = new CheckpointBook();
 
         LoadFile("characters.json", Characters.Load);
+        RecordedLeadName = Characters.Contains(CharacterBook.LeadId) ? Characters.Lead.Name : "";
         LoadFile("enemies.json", Enemies.Load);
         LoadFile("techs.json", Techs.Load);
         LoadFile("quests.json", Quests.Load);

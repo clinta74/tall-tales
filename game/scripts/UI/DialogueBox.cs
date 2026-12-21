@@ -8,6 +8,7 @@ namespace TallTales.Game;
 /// of the line at once, then moves to the next one, and closes after the last. A line with choices
 /// lists them under the text: up and down pick, interact answers, and the answer's own
 /// conversation (if it has one) carries on from there. The party can't move while it's open.
+/// A line that's been recorded is spoken as it types, and types at the pace it's spoken.
 /// </summary>
 public partial class DialogueBox : CanvasLayer
 {
@@ -22,6 +23,8 @@ public partial class DialogueBox : CanvasLayer
     List<DialogueLine> lines = [];
     int index;
     float typed;
+    /// <summary>Characters a second to keep pace with the line being spoken; 0 when it isn't.</summary>
+    float spokenPace;
     int picked;
     Action? closed;
     Action<DialogueChoice>? chosen;
@@ -94,10 +97,12 @@ public partial class DialogueBox : CanvasLayer
         {
             // Text speed comes from the options; "instant" shows the whole line straight away.
             var speed = Settings.CharactersPerSecond;
+            if (speed > 0 && spokenPace > 0) speed = spokenPace;
             var before = text.VisibleCharacters;
             typed = speed <= 0 ? float.MaxValue / 2 : typed + speed * (float)delta;
             text.VisibleCharacters = (int)Math.Min(typed, text.GetTotalCharacterCount());
-            if (speed > 0 && text.VisibleCharacters > before && text.VisibleCharacters % 2 == 0) Sound.Play("blip", -10, 0.03f);
+            // The blips are the voice of a line that hasn't one.
+            if (speed > 0 && spokenPace <= 0 && text.VisibleCharacters > before && text.VisibleCharacters % 2 == 0) Sound.Play("blip", -10, 0.03f);
         }
         more.Visible = LineDone && Choices is null && (Time.GetTicksMsec() / 400) % 2 == 0;
         answers.Visible = LineDone && Choices is not null;
@@ -168,6 +173,9 @@ public partial class DialogueBox : CanvasLayer
         text.VisibleCharacters = 0;
         typed = 0;
         more.Visible = false;
+        // Typed a little ahead of the voice, so the words are there as they're said.
+        var seconds = Sound.Speak(line.Speaker, line.Text);
+        spokenPace = seconds > 0 ? text.GetTotalCharacterCount() / (float)(seconds * 0.85) : 0;
 
         foreach (var child in answers.GetChildren()) child.QueueFree();
         picked = 0;
@@ -187,6 +195,7 @@ public partial class DialogueBox : CanvasLayer
 
     void Close()
     {
+        Sound.Hush();
         panel.Visible = false;
         Controls.Unlock(this);
         var then = closed;

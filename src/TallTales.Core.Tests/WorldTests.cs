@@ -180,38 +180,7 @@ public class WorldTests
     }
 
     /// <summary>Everything in game/data, loaded as the game loads it.</summary>
-    internal static GameContent Shipped()
-    {
-        var data = Path.Combine(RepoRoot(), "game", "data");
-        string Read(string name) => File.ReadAllText(Path.Combine(data, name));
-        T Book<T>(string name, Action<T, string, string> load) where T : new()
-        {
-            var book = new T();
-            load(book, Read(name), name);
-            return book;
-        }
-        var dialogue = new DialogueBook();
-        foreach (var file in Directory.GetFiles(Path.Combine(data, "dialogue"), "*.json"))
-            dialogue.Load(File.ReadAllText(file), Path.GetFileName(file));
-        return new GameContent
-        {
-            Maps = Directory.GetFiles(Path.Combine(data, "maps"), "*.json").Select(f => MapLayout.Parse(File.ReadAllText(f))).ToList(),
-            Dialogue = dialogue,
-            Characters = Book<CharacterBook>("characters.json", (b, t, n) => b.Load(t, n)),
-            Enemies = Book<EnemyBook>("enemies.json", (b, t, n) => b.Load(t, n)),
-            Techs = Book<TechBook>("techs.json", (b, t, n) => b.Load(t, n)),
-            Quests = Book<QuestBook>("quests.json", (b, t, n) => b.Load(t, n)),
-            Legends = Book<LegendBook>("legends.json", (b, t, n) => b.Load(t, n)),
-            Items = Book<ItemBook>("items.json", (b, t, n) => b.Load(t, n)),
-            Shops = Book<ShopBook>("shops.json", (b, t, n) => b.Load(t, n)),
-            World = Book<WorldAtlas>("world.json", (b, t, n) => b.Load(t, n)),
-            Notebook = Book<Story.Notebook>("notebook.json", (b, t, n) => b.Load(t, n)),
-            Acts = Book<Story.ActBook>("acts.json", (b, t, n) => b.Load(t, n)),
-            SetPieces = Book<Story.SetPieceBook>("setpieces.json", (b, t, n) => b.Load(t, n)),
-            Tellings = Book<Story.TellingBook>("tellings.json", (b, t, n) => b.Load(t, n)),
-            Checkpoints = Book<Story.CheckpointBook>("checkpoints.json", (b, t, n) => b.Load(t, n)),
-        };
-    }
+    internal static GameContent Shipped() => GameContent.LoadFolder(Path.Combine(RepoRoot(), "game", "data"));
 
     internal static string RepoRoot()
     {

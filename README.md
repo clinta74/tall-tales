@@ -312,6 +312,28 @@ upright bass and music box, with swing, a room reverb and every tune levelled th
 python tools/Audio/synth.py
 ```
 
+**Voices.** Every line of dialogue is spoken, except the lead's own: Tess reads the narration and the
+act cards (it's her story), and everyone else speaks their own lines. `game/data/voices.json` casts
+them: each speaker gets a Kokoro voice (or a blend of two) and a speed, a legend in disguise keeps
+their own voice, and `"say"` respells words the voices get wrong. `tools/Voice` makes the clips with
+Kokoro (text to speech) and checks them with Whisper (speech to text), both run in Familiar's
+Docker setup. It writes one small Ogg file per line into `game/assets/voice`, named by the speaker
+and the words, so an edited line is simply silent until it's voiced again; it only voices new and
+changed lines and removes clips nothing says any more. The data check fails if anyone who speaks
+has no voice. **Options → Voices** turns them off. Lines that name the lead are only spoken while
+the lead keeps their own name.
+
+```powershell
+cd ..\familiar; docker compose --profile speech up -d tts stt; cd ..\tall-tales
+dotnet run --project tools/Voice -- make
+dotnet run --project tools/Voice -- check
+.\tales --headless --import
+```
+
+`make --only=Paul*` voices one cast member (or conversations matching), `--force` voices everything
+again, and `check` writes `builds\voice-check.txt`: the lines Whisper didn't hear as written, and the
+words it most often heard wrong (candidates for `"say"`).
+
 All the art is made by `tools/BlenderArt`, which runs in Blender (4.2 or later) without opening a
 window. Characters, critters, trees, rocks and props are modelled from simple shapes in code, toon-shaded
 and rendered at the game's camera angle. People and critters are rigged (hips, waist, neck,
@@ -339,7 +361,7 @@ blender -b --factory-startup -P tools/BlenderArt/render.py -- some/folder previe
 ```
 
 Drive the game with scripted input and take screenshots. Steps are `action:seconds` (hold),
-`action` (tap), `wait:seconds`, `shot:path.png`, `join:character`, `goto:map/spawn`,
+`action` (tap), `wait:seconds`, `shot:path.png`, `join:character`, `goto:map/spawn`, `say:conversation`,
 `place:x/y` (put the party on a tile), `hurt:character/amount`, `ko:character`, `wipe`,
 `flag:name`, `unflag:name`, `gauge:amount`, `smite:power` (hit every enemy), `give:item`, `money:amount`, `xp:amount`,
 `where` (print the leader's position), `name:Name` (rename the lead), `read` (read whatever's being

@@ -5,8 +5,8 @@ using TallTales.Core.Options;
 namespace TallTales.Game;
 
 /// <summary>
-/// The player's options, kept in <c>user://settings.cfg</c> apart from the saves: music and sound
-/// volume, how fast text types, windowed or fullscreen, any keys they've rebound, and what the
+/// The player's options, kept in <c>user://settings.cfg</c> apart from the saves: music, sound and
+/// voice volume, whether lines are spoken, how fast text types, windowed or fullscreen, any keys they've rebound, and what the
 /// mouse buttons do.
 /// </summary>
 public partial class Settings : Node
@@ -31,6 +31,10 @@ public partial class Settings : Node
     // Music starts well under the effects, so it sits behind the game rather than on top of it.
     public static float MusicVolume { get; set; } = 0.5f;
     public static float SfxVolume { get; set; } = 0.8f;
+    public static float VoiceVolume { get; set; } = 0.9f;
+
+    /// <summary>Whether lines of dialogue are spoken aloud (those that have been recorded).</summary>
+    public static bool Voices { get; set; } = true;
     public static int TextSpeed { get; set; } = 1;
     public static bool Fullscreen { get; set; }
 
@@ -69,6 +73,8 @@ public partial class Settings : Node
         {
             MusicVolume = (float)config.GetValue("audio", "music", MusicVolume);
             SfxVolume = (float)config.GetValue("audio", "sfx", SfxVolume);
+            VoiceVolume = (float)config.GetValue("audio", "voice", VoiceVolume);
+            Voices = (bool)config.GetValue("audio", "voices", Voices);
             TextSpeed = (int)config.GetValue("text", "speed", TextSpeed);
             Fullscreen = (bool)config.GetValue("display", "fullscreen", Fullscreen);
             CheckForUpdates = (bool)config.GetValue("game", "check_updates", CheckForUpdates);
@@ -94,6 +100,7 @@ public partial class Settings : Node
         var silent = OS.GetCmdlineUserArgs().Any(a => a.StartsWith("--steps="));
         Sound.SetVolume(music: true, silent ? 0 : MusicVolume);
         Sound.SetVolume(music: false, silent ? 0 : SfxVolume);
+        Sound.SetVoiceVolume(silent ? 0 : VoiceVolume);
         // Headless test runs and the editor's embedded window keep their own mode.
         if (DisplayServer.GetName() == "headless") return;
         var want = Fullscreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed;
@@ -105,6 +112,8 @@ public partial class Settings : Node
         var config = new ConfigFile();
         config.SetValue("audio", "music", MusicVolume);
         config.SetValue("audio", "sfx", SfxVolume);
+        config.SetValue("audio", "voice", VoiceVolume);
+        config.SetValue("audio", "voices", Voices);
         config.SetValue("text", "speed", TextSpeed);
         config.SetValue("display", "fullscreen", Fullscreen);
         config.SetValue("game", "check_updates", CheckForUpdates);

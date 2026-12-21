@@ -417,6 +417,8 @@ Goal: the first legends (built) woven into the story.
 | 2026-11-14 | Music and effects are synthesised by a script, tunes written in it note by note | No outside assets; easy to change a note and rebuild, like the art |
 | 2026-11-14 | Portraits are rendered from the same rigs as the sprites, chosen by speaker name | They match the field sprites, and flashbacks show Ada and Silas young or grown as the party is |
 | 2026-11-14 | Options live in their own file, apart from saves; test runs keep theirs beside the test saves | Scripted runs don't change the player's settings |
+| 2026-12-20 | Spoken dialogue by Kokoro (local text to speech), cast in voices.json; Tess reads the narration; the lead is silent | The game is Tess telling a story to children, and its players are 7 to 14; the lead's name and voice are the player's own |
+| 2026-12-20 | A voice clip is named by a hash of its speaker and words, and stored as low-quality Ogg Vorbis | An edited line can never play its old recording, and no index has to be kept in step; about 33 MB for every line |
 
 ## Open questions
 - Final game name?

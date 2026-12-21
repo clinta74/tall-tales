@@ -1,0 +1,116 @@
+{
+  // Who speaks each line aloud. The clips are made by tools/Voice with Kokoro (see the README);
+  // change a voice here and run it again, and only that cast member's lines are redone.
+  //
+  // "voices": cast member -> a Kokoro voice ("af_heart"; a blend, "am_onyx+am_santa"; or weighted,
+  //   "am_onyx(2)+am_santa(1)") and a speed (1 is normal; under 1 is slower and sounds older).
+  //   Voice ids are <accent><f|m>_<name>: a American, b British. Kokoro has no old or child voices,
+  //   so older characters are slowed a little and children sped up. Then, on the recording:
+  //   "pitch" under 1 plays it lower and slower together, like a tape slowed down (0.8 is about
+  //   four semitones deeper), and "waver" (0 to 1) gives it an old voice's shake. Gran is
+  //   breathy and shaky, the way a grandmother sounds.
+  // "speakers": a speaker in the dialogue -> the cast member who voices them, where it isn't
+  //   themself (a legend in disguise keeps their own voice).
+  // "conversations": conversation id (with * for any) -> speakers recast there.
+  // "narrator": who reads narration (lines with no speaker). It's Tess's story, so Tess.
+  // "silent": never voiced. The lead's name is the player's to choose, and their lines and
+  //   answers are the player's own.
+  // "say": words Kokoro gets wrong, respelled the way they should sound.
+  "narrator": "Old Tess",
+  "silent": ["{lead}"],
+
+  "voices": {
+    "Old Tess": { "voice": "af_heart", "speed": 0.9 },
+    "Tess": { "voice": "af_sky", "speed": 1.08 },
+    "A child": { "voice": "af_nova", "speed": 1.1 },
+    "Little Bill": { "voice": "am_puck", "speed": 1.15 },
+
+    "Cordwood Pete": { "voice": "am_puck", "speed": 1.0 },
+    "Polly Ann": { "voice": "af_bella", "speed": 1.0 },
+    "Mike Fink": { "voice": "am_michael+am_puck", "speed": 1.05 },
+    "Sluefoot Sue": { "voice": "af_nova", "speed": 1.05 },
+    "Gran": { "voice": "af_nicole", "speed": 0.95, "pitch": 0.94, "waver": 0.6 },
+    "Ada": { "voice": "af_kore", "speed": 1.05 },
+
+    "Paul Bunyan": { "voice": "am_onyx", "speed": 0.92, "pitch": 0.86 },
+    "John Henry": { "voice": "am_michael", "speed": 0.92 },
+    "Johnny Appleseed": { "voice": "am_echo", "speed": 0.95 },
+    "Annie Christmas": { "voice": "af_aoede", "speed": 0.95 },
+    "Febold Feboldson": { "voice": "am_eric", "speed": 0.95 },
+    "Pecos Bill": { "voice": "am_liam", "speed": 1.0 },
+    "Joe Magarac": { "voice": "am_fenrir", "speed": 0.9 },
+    "Old Stormalong": { "voice": "bm_george", "speed": 0.85 },
+
+    "Professor Quill": { "voice": "bm_fable", "speed": 0.95 },
+    "Silas": { "voice": "bm_lewis", "speed": 1.05 },
+    "Boss Grady": { "voice": "am_onyx+am_fenrir", "speed": 1.0 },
+
+    "Old Hollis": { "voice": "am_santa", "speed": 0.9 },
+    "Amos": { "voice": "am_liam", "speed": 0.95 },
+    "Baptiste": { "voice": "bm_daniel", "speed": 1.0 },
+    "Sourdough Sam": { "voice": "am_santa", "speed": 1.05 },
+    "Ezekiel Pruitt": { "voice": "bm_daniel", "speed": 0.95 },
+    "Mary Mestrovich": { "voice": "af_alloy", "speed": 1.0 },
+
+    "Townsman": { "voice": "am_eric", "speed": 1.0 },
+    "Old Townsman": { "voice": "am_echo", "speed": 0.9 },
+    "Young Townsman": { "voice": "am_puck", "speed": 1.08 },
+    "Townswoman": { "voice": "af_jessica", "speed": 1.0 },
+    "Old Townswoman": { "voice": "bf_isabella", "speed": 0.9 },
+    "Young Townswoman": { "voice": "af_river", "speed": 1.05 },
+    "Storekeeper": { "voice": "bf_alice", "speed": 1.0 }
+  },
+
+  "speakers": {
+    "Lumberjack": "Cordwood Pete",
+    "Barefoot Stranger": "Johnny Appleseed",
+    "Tall Swede": "Febold Feboldson",
+    "Man of Steel": "Joe Magarac",
+    "Giant Sailor": "Old Stormalong",
+    "Tall Woman": "Annie Christmas",
+    "Woman on a Catfish": "Sluefoot Sue",
+
+    "Shorty": "Young Townsman",
+    "Rail Crew": "Townsman",
+    "Stanko": "Townsman",
+    "Stosh": "Young Townsman",
+    "Millhand": "Townsman",
+    "Abe Cottle": "Old Townsman",
+    "Ezra Coffin": "Old Townsman",
+    "Old Salt": "Old Townsman",
+    "Trapper Jake": "Townsman",
+    "Drover Tom": "Young Townsman",
+    "Lou Pettigrew": "Old Townsman",
+    "Dusty": "Young Townsman",
+    "Chandler": "Townsman",
+    "Clerk": "Young Townsman",
+    "Ezra": "Townsman",
+
+    "Mary": "Townswoman",
+    "Olga": "Old Townswoman",
+    "Mabel": "Storekeeper",
+    "Hetty": "Storekeeper",
+    "Katarina": "Storekeeper",
+    "Hepzibah": "Old Townswoman",
+    "Hester Larkin": "Young Townswoman"
+  },
+
+  "conversations": {
+    // The act cards and the end are old Tess at her campfire, telling it.
+    "act*_card": { "Tess": "Old Tess" },
+    "epilogue_card": { "Tess": "Old Tess" }
+  },
+
+  "say": {
+    "Silas": "Sylus",
+    "hodag": "hoe-dag",
+    "hodags": "hoe-dags",
+    "Pecos": "Paycus",
+    "voyageurs": "voyah-zhurs",
+    "reata": "ray-ah-ta",
+    "forme": "form",
+    "MI": "miles",
+    "Rio": "Rio",   // in capitals on signs it's spelled out
+
+  }
+}

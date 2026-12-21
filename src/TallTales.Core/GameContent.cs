@@ -33,4 +33,44 @@ public sealed record GameContent
 
     /// <summary>Starting points for play-testing (game/data/checkpoints.json).</summary>
     public CheckpointBook Checkpoints { get; init; } = new();
+
+    /// <summary>Who voices each line (game/data/voices.json).</summary>
+    public VoiceCast Voices { get; init; } = new();
+
+    /// <summary>
+    /// Everything in a data folder (<c>game/data</c>), read from disk as the game reads it from its
+    /// resources: for the tests and the tools, which run without Godot.
+    /// </summary>
+    public static GameContent LoadFolder(string data)
+    {
+        string Read(string name) => File.ReadAllText(Path.Combine(data, name));
+        T Book<T>(string name, Action<T, string, string> load) where T : new()
+        {
+            var book = new T();
+            load(book, Read(name), name);
+            return book;
+        }
+        var dialogue = new DialogueBook();
+        foreach (var file in Directory.GetFiles(Path.Combine(data, "dialogue"), "*.json").Order())
+            dialogue.Load(File.ReadAllText(file), Path.GetFileName(file));
+        return new GameContent
+        {
+            Maps = Directory.GetFiles(Path.Combine(data, "maps"), "*.json").Select(f => MapLayout.Parse(File.ReadAllText(f))).ToList(),
+            Dialogue = dialogue,
+            Characters = Book<CharacterBook>("characters.json", (b, t, n) => b.Load(t, n)),
+            Enemies = Book<EnemyBook>("enemies.json", (b, t, n) => b.Load(t, n)),
+            Techs = Book<TechBook>("techs.json", (b, t, n) => b.Load(t, n)),
+            Quests = Book<QuestBook>("quests.json", (b, t, n) => b.Load(t, n)),
+            Legends = Book<LegendBook>("legends.json", (b, t, n) => b.Load(t, n)),
+            Items = Book<ItemBook>("items.json", (b, t, n) => b.Load(t, n)),
+            Shops = Book<ShopBook>("shops.json", (b, t, n) => b.Load(t, n)),
+            World = Book<WorldAtlas>("world.json", (b, t, n) => b.Load(t, n)),
+            Notebook = Book<Notebook>("notebook.json", (b, t, n) => b.Load(t, n)),
+            Acts = Book<ActBook>("acts.json", (b, t, n) => b.Load(t, n)),
+            SetPieces = Book<SetPieceBook>("setpieces.json", (b, t, n) => b.Load(t, n)),
+            Tellings = Book<TellingBook>("tellings.json", (b, t, n) => b.Load(t, n)),
+            Checkpoints = Book<CheckpointBook>("checkpoints.json", (b, t, n) => b.Load(t, n)),
+            Voices = Book<VoiceCast>("voices.json", (b, t, n) => b.Load(t, n)),
+        };
+    }
 }

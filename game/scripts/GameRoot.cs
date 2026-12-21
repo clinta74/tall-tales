@@ -950,6 +950,9 @@ public partial class GameRoot : Node
             case "name" when arg.Length > 0:
                 Rename(arg);
                 break;
+            case "say" when GameData.Dialogue.Contains(arg):
+                Say(GameData.Dialogue[arg]);
+                break;
             case "where":
                 GD.Print($"[dev] {map?.Layout.Id} leader at {party.Leader.Position} (tile {(int)party.Leader.Position.X / 16}, {(int)party.Leader.Position.Y / 16}), locked={Controls.IsLocked}, paused={GetTree().Paused}, weather={map?.Weather.Kind}");
                 break;

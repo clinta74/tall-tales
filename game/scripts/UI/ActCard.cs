@@ -108,7 +108,8 @@ public partial class ActCard : CanvasLayer
         picture.Modulate = new Color(glow, glow * 0.98f, glow * 0.95f);
         if (!LineDone)
         {
-            typed += (Settings.CharactersPerSecond <= 0 ? 10000 : Math.Min(CharactersPerSecond, Settings.CharactersPerSecond * 0.9f)) * (float)delta;
+            var pace = spokenPace > 0 ? spokenPace : Math.Min(CharactersPerSecond, Settings.CharactersPerSecond * 0.9f);
+            typed += (Settings.CharactersPerSecond <= 0 ? 10000 : pace) * (float)delta;
             text.VisibleCharacters = Math.Min((int)typed, text.GetTotalCharacterCount());
         }
         more.Visible = LineDone && (Time.GetTicksMsec() / 400) % 2 == 0;
@@ -123,6 +124,7 @@ public partial class ActCard : CanvasLayer
         else if (++index < lines.Count) ShowLine();
         else
         {
+            Sound.Hush();
             var then = done;
             done = null;
             then.TrySetResult();
@@ -138,5 +140,10 @@ public partial class ActCard : CanvasLayer
         text.Text = Ui.Fill(line.Text);
         text.VisibleCharacters = 0;
         typed = 0;
+        // Tess reads her card aloud, when it's been recorded; the words keep pace with her.
+        var seconds = Sound.Speak(line.Speaker, line.Text);
+        spokenPace = seconds > 0 ? text.GetTotalCharacterCount() / (float)(seconds * 0.85) : 0;
     }
+
+    float spokenPace;
 }

@@ -22,6 +22,8 @@ dotnet test src/TallTales.Core.Tests --filter "FullyQualifiedName~Shipped_game_d
 .\play quill               # start at a checkpoint (game/data/checkpoints.json); .\play list
 .\tales                    # open the editor; .\tales -- runs the game; .\tales --headless --import
 .\storyboard               # builds builds\storyboard.html: every quest, conversation, flag (Python 3)
+dotnet run --project tools/Voice -- make    # voice new/changed lines with Kokoro (familiar's Docker: tts); then import
+dotnet run --project tools/Voice -- check   # Whisper (familiar's stt) lists clips that didn't come out as written
 .\export                   # Windows export into builds\windows
 .\installer 0.3.0          # export + Inno Setup installer into builds\
 ```
@@ -30,6 +32,11 @@ Both projects build with **0 warnings**; keep it that way.
 
 **After rendering art** (`tools/BlenderArt/render.cmd`), run `.\tales --headless --import` and
 rebuild before launching, or the game window comes up black. `play.cmd` does both.
+
+**Voices:** `game/data/voices.json` casts every speaker (the data check fails if one speaks with no
+voice). Clips are `game/assets/voice/<VoiceCast.ClipId>.ogg`, keyed by speaker + text, so editing a
+line silences it until `tools/Voice -- make` runs again (it needs familiar's `tts` container up:
+`docker compose --profile speech up -d tts stt` in `..\familiar`). After making clips, import.
 
 **Releases:** pushing a `v*` tag runs `.github/workflows/release.yml` (tests, Godot download,
 export, installer and zip, GitHub release). The version reaches the game through the `GameVersion`

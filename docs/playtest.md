@@ -693,3 +693,26 @@ check, and nothing is said when the check fails.
   0.1.0 is out.").
 - **To try:** v0.1.0 was released before this, so it has no update check. A player on a release
   from now on will be told about the one after it.
+
+### PT-22: Voices
+
+**Built.** Every line of dialogue is spoken, except the lead's own. Tess reads the narration and her
+act cards, Gran sounds old (slower, lower, with a shake), Paul is deep and slow, and every legend
+keeps their own voice in disguise. Townsfolk share a handful of voices by age. The text types along
+with the voice, a little ahead of it, and the blips are left for lines with no recording. Advancing
+or closing the box stops the voice. **Options → Voices** turns them off, and **Voice volume** sets
+their level. Lines that name the lead are only spoken while the lead is still called Wren.
+
+- Made with Kokoro (local text to speech, in Familiar's Docker setup) by `tools/Voice`: 1,028
+  clips, 28 MB of Ogg Vorbis. Paul's and Gran's voices were picked by ear from samples.
+- Checked: Whisper heard every clip back (`tools/Voice -- check`). Most of the 83 it flagged
+  were only spelling (numbers as digits, "hide behind"), but Kokoro said Silas as "seal-us", the
+  hodag as "hot egg" and Pecos as "Peek-os", read signs' "MI." as letters and a leading "..." as
+  "dot dot dot". Those are respelled in voices.json's `say` (or dropped) and their 81 clips
+  remade. A scripted run with the new
+  `say:conversation` step played the opening act card, Gran joining (her voice and the narration
+  in turn), and the Great Telling's arrival, where Tess's "{lead}! You're back!" was silent with
+  the lead renamed Robin and spoken once named Wren again.
+- **To try:** listen through a stretch with voices on: does the typing keep pace, does anyone
+  sound wrong for who they are, and are names said right? A voice is changed in
+  `game/data/voices.json` and only that character's lines are made again.

@@ -198,6 +198,10 @@ public static class WorldCheck
         }
         foreach (var act in content.Acts.All.Where(a => !dialogue.Contains(a.Dialogue)))
             problems.Add($"Act '{act.Id}' opens with dialogue '{act.Dialogue}', which doesn't exist.");
+        // Once there's a cast, everyone who speaks has a voice (the lead and other "silent" ones aside).
+        if (!content.Voices.IsEmpty)
+            foreach (var unvoiced in content.Voices.Lines(dialogue).Where(l => l.Voice is null).GroupBy(l => l.Cast))
+                problems.Add($"'{unvoiced.Key}' speaks (in '{unvoiced.First().Conversation}') but has no voice in voices.json.");
         return problems;
     }
 }
